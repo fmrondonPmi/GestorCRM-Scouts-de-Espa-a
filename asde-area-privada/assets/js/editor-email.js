@@ -23,7 +23,7 @@
 		// Visualizar: el email tal como saldría, con datos de ejemplo, en una ventana (marco aislado, sin scripts).
 		var vista = document.querySelector( '[data-asde-email-vista]' );
 		if ( vista && 'function' === typeof vista.showModal ) {
-			var marco = vista.querySelector( '[data-asde-email-vista-marco]' );
+			var hueco = vista.querySelector( '[data-asde-email-vista-marco]' );
 			Array.prototype.forEach.call( document.querySelectorAll( '[data-asde-email-ver]' ), function ( b ) {
 				b.addEventListener( 'click', function () {
 					var d = null;
@@ -34,7 +34,14 @@
 					}
 					vista.querySelector( '[data-asde-email-vista-titulo]' ).textContent = d.etiqueta;
 					vista.querySelector( '[data-asde-email-vista-asunto]' ).textContent = d.asunto;
+					// El marco se crea aquí (el servidor no deja <iframe> en las plantillas): aislado, sin scripts.
+					var marco = document.createElement( 'iframe' );
+					marco.className = 'asde-email-vista__marco';
+					marco.setAttribute( 'sandbox', '' );
+					marco.setAttribute( 'title', hueco.getAttribute( 'data-titulo' ) || '' );
 					marco.srcdoc = d.html;
+					hueco.textContent = '';
+					hueco.appendChild( marco );
 					vista.showModal();
 				} );
 			} );

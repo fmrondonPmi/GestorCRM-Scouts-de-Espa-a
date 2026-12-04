@@ -57,7 +57,7 @@ defined( 'ABSPATH' ) || exit;
 	</div>
 	<div class="asde-email-vista__cuerpo">
 		<p class="asde-email-vista__asunto"><strong><?php esc_html_e( 'Subject', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?>:</strong> <span data-asde-email-vista-asunto></span></p>
-		<iframe class="asde-email-vista__marco" sandbox="" title="<?php echo esc_attr( esc_attr__( 'Email preview', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-asde-email-vista-marco></iframe>
+		<div data-asde-email-vista-marco data-titulo="<?php echo esc_attr( esc_attr__( 'Email preview', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"></div>
 	</div>
 </dialog>
 
