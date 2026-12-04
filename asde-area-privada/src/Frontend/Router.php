@@ -128,6 +128,20 @@ final class Router {
 		'accesos'            => array( 'asde_accesos', AccesosView::class ), // v0.53 (doc 56).
 	);
 
+	/** Cabeceras contra clickjacking, sniffing y fuga de URLs en las pantallas del área privada. */
+	private static function cabeceras_seguridad(): void {
+		if ( headers_sent() ) {
+			return;
+		}
+		header( 'X-Frame-Options: SAMEORIGIN' );
+		header( 'X-Content-Type-Options: nosniff' );
+		header( 'Referrer-Policy: strict-origin-when-cross-origin' );
+		header( 'Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()' );
+		if ( is_ssl() ) {
+			header( 'Strict-Transport-Security: max-age=31536000' );
+		}
+	}
+
 	public function register(): void {
 		foreach ( self::VIEWS as $key => list( $shortcode, $class ) ) {
 			add_shortcode( $shortcode, static fn( $atts = array(), $content = '' ) => wp_kses( self::vista( (string) $key, $class )->render( (string) $content ), asde_html_permitido() ) );
@@ -193,6 +207,7 @@ final class Router {
 		}
 		do_action( 'litespeed_control_set_nocache', 'asde-area-privada' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- gancho de LiteSpeed Cache: pide no guardar esta página
 		nocache_headers();
+		self::cabeceras_seguridad();
 
 		// Con la sesión ya iniciada, "Acceso socios" lleva directamente al área.
 		if ( 'acceso' === $key && is_user_logged_in() ) {

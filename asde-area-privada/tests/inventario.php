@@ -209,7 +209,7 @@ try {
 	$como( $u_teso );
 	$ok( current_user_can( Servicio::CAP_APROBAR ), 'Tesorería sí' );
 	$como( $u_coord );
-	$ok( ! current_user_can( Servicio::CAP_APROBAR ), 'Coordinación no' );
+	$ok( current_user_can( Servicio::CAP_APROBAR ), 'Coordinación (superusuario) también' );
 	$ok( in_array( 'inventario_tipos', Router::MODALES, true ) && in_array( 'inventario_compras', Router::MODALES, true ) && isset( Pages::DEFINICIONES['inventario'] ), 'las páginas existen y los tipos y las listas se abren en la ventana emergente' );
 
 	echo "\n== Parte B · Tipos de material ==\n";

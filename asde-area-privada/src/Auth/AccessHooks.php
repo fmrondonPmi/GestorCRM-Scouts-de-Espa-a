@@ -26,6 +26,11 @@ final class AccessHooks {
 	public const SIN_MEMBRESIA = 'asde_sin_membresia';
 
 	public static function register(): void {
+		// XML-RPC permite probar contraseñas sin pasar por el límite de intentos; se apaga salvo que se pida lo contrario.
+		if ( apply_filters( 'asde_ap_desactivar_xmlrpc', true ) ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- gancho propio con prefijo asde_ap_
+			add_filter( 'xmlrpc_enabled', '__return_false' );
+			add_filter( 'xmlrpc_methods', '__return_empty_array' );
+		}
 		add_filter( 'authenticate', array( self::class, 'comprobar_acceso' ), 22, 3 );
 		add_filter( 'wordfence_ls_require_captcha', array( self::class, 'captcha_wordfence' ) );
 		add_filter( 'wp_is_application_passwords_available_for_user', array( self::class, 'contrasenas_aplicacion' ), 10, 2 );
