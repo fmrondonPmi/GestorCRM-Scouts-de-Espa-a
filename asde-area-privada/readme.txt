@@ -3,7 +3,7 @@ Tags: scouts, crm, members, treasury, private area
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.64.23
+Stable tag: 0.64.24
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -62,7 +62,7 @@ In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 
 == Changelog ==
 
-= 0.64.23 =
+= 0.64.24 =
 * Group details: new "Email customization" tab. The Coordination team can choose a message (invitation, welcome after an approved request, password recovery, rejected request) and rewrite its subject and text in a simple visual editor (bold, italic, underline, lists, links and data fields such as the group name). The text is cleaned when saved and the message can go back to the original text. The email keeps the group's header and colours.
 
 = 0.64.22 =
@@ -256,7 +256,7 @@ In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 
 == Upgrade Notice ==
 
-= 0.64.23 =
+= 0.64.24 =
 Customize the access emails from Group details. No database changes (one option per group).
 
 = 0.64.22 =

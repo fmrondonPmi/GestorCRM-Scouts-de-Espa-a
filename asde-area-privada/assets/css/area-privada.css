@@ -3508,7 +3508,7 @@ dialog.asde-modal.asde-modal--email {
 	margin: 0 0 12px;
 }
 
-/* v0.64.23 · Personalización de emails: visualizar el mensaje en una ventana. */
+/* v0.64.24 · Personalización de emails: visualizar el mensaje en una ventana. */
 dialog.asde-modal--email-vista {
 	width: min(680px, calc(100vw - 24px));
 }
