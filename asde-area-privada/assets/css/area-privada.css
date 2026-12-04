@@ -3433,3 +3433,94 @@ dialog.asde-menu-nueva {
 .asde-asistente__plazas>span{flex:0 0 110px}
 .asde-asistente__pasos button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;width:100%}
 .asde-asistente__pasos button:focus-visible{outline:2px solid var(--asde-primary);outline-offset:2px}
+
+/* Personalización de emails (Datos del grupo): ventana y editor visual sencillo (assets/js/editor-email.js). */
+dialog.asde-modal.asde-modal--email {
+	width: min(720px, calc(100vw - 24px));
+}
+.asde-email-form {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	overflow: auto;
+}
+.asde-email-form__cuerpo {
+	padding: 16px;
+	overflow: auto;
+}
+.asde-email-form__donde {
+	margin: 0 0 12px;
+	padding: 8px 12px;
+	border-radius: 6px;
+	background: var(--asde-tint);
+	font-size: 14px;
+}
+.asde-email-form__cuerpo input[type="text"] {
+	width: 100%;
+	box-sizing: border-box;
+}
+.asde-editor__barra {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 6px;
+	margin-top: 4px;
+	border: 1px solid var(--asde-tint-line);
+	border-bottom: 0;
+	border-radius: 6px 6px 0 0;
+	background: var(--asde-tint);
+}
+.asde-editor__barra button {
+	min-width: 34px;
+	min-height: 34px;
+	padding: 0 8px;
+	border: 1px solid var(--asde-tint-line);
+	border-radius: 4px;
+	background: #fff;
+	color: inherit;
+	cursor: pointer;
+}
+.asde-editor__barra button:hover,
+.asde-editor__barra button:focus-visible {
+	border-color: var(--asde-primary);
+	color: var(--asde-primary);
+}
+.asde-editor__barra select {
+	min-height: 34px;
+	max-width: 100%;
+	margin-left: auto;
+}
+.asde-editor__area {
+	min-height: 220px;
+	max-height: 50vh;
+	overflow: auto;
+	padding: 12px 14px;
+	border: 1px solid var(--asde-tint-line);
+	border-radius: 0 0 6px 6px;
+	background: #fff;
+	line-height: 1.6;
+}
+.asde-editor__area:focus {
+	outline: 2px solid var(--asde-primary);
+	outline-offset: -1px;
+}
+.asde-editor__area p {
+	margin: 0 0 12px;
+}
+
+/* v0.64.24 · Personalización de emails: visualizar el mensaje en una ventana. */
+dialog.asde-modal--email-vista {
+	width: min(680px, calc(100vw - 24px));
+}
+.asde-email-vista__cuerpo {
+	padding: 12px 16px 16px;
+	overflow: auto;
+}
+.asde-email-vista__marco {
+	display: block;
+	width: 100%;
+	height: min(560px, 62vh);
+	border: 1px solid var(--asde-tint-line);
+	border-radius: 6px;
+	background: #fff;
+}

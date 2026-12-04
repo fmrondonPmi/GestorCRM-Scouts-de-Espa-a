@@ -405,6 +405,9 @@ final class Router {
 		if ( 'federacion' === $key ) {
 			wp_enqueue_script( 'asde-conceptos', plugins_url( 'assets/js/conceptos.js', ASDE_AP_FILE ), array( 'asde-i18n' ), ASDE_AP_VERSION, true );
 		}
+		if ( 'grupo_datos' === $key ) {
+			wp_enqueue_script( 'asde-editor-email', plugins_url( 'assets/js/editor-email.js', ASDE_AP_FILE ), array(), ASDE_AP_VERSION, true ); // Personalización de emails: la ventana y su editor.
+		}
 		if ( 'eventos' === $key ) {
 			wp_enqueue_script( 'asde-eventos', plugins_url( 'assets/js/eventos.js', ASDE_AP_FILE ), array(), ASDE_AP_VERSION, true ); // v0.52: la ventana de publicar.
 		}

@@ -6,6 +6,7 @@ use AsdeBalears\AreaPrivada\Domain\DatosGrupo;
 use AsdeBalears\AreaPrivada\Domain\Grupo;
 use AsdeBalears\AreaPrivada\Domain\Grupos;
 use AsdeBalears\AreaPrivada\Domain\NumeroSocio;
+use AsdeBalears\AreaPrivada\Emails\Personalizacion;
 use AsdeBalears\AreaPrivada\Frontend\Notices;
 use AsdeBalears\AreaPrivada\Socios\Numeracion;
 
@@ -29,10 +30,44 @@ final class DatosGrupoView extends View {
 		if ( '' === $numero || ! Grupos::por_numero( $numero ) ) {
 			return $this->denegado( __( 'The group was not found.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
 		}
+		$editable = current_user_can( self::CAP_EDITAR );
+		$url      = $this->url( 'grupo_datos' );
+		// Pestañas (solo las ve quien puede cambiar los datos): «Datos» y «Personalización de emails».
+		$emails = $editable && 'emails' === sanitize_key( wp_unslash( $_GET['pestana'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification -- solo elige qué pestaña se pinta.
+		$tabs   = $editable ? $this->tpl(
+			'grupo/pestanas',
+			array(
+				'url'    => $url,
+				'activa' => $emails ? 'emails' : 'datos',
+			)
+		) : '';
+		if ( $emails ) {
+			$guardadas = Personalizacion::guardadas( $numero );
+			$mensajes  = array();
+			foreach ( Personalizacion::catalogo() as $clave => $m ) {
+				$g          = $guardadas[ $clave ] ?? null;
+				$mensajes[] = $m + array(
+					'clave'         => $clave,
+					'personalizado' => null !== $g,
+					'asunto_actual' => $g['asunto'] ?? $m['asunto'],
+					'cuerpo_actual' => $g['cuerpo'] ?? $m['cuerpo'],
+				);
+			}
+			return $this->layout(
+				'grupo_datos',
+				$tabs . $this->tpl(
+					'grupo/emails',
+					array(
+						'mensajes' => $mensajes,
+						'url'      => $url,
+					)
+				)
+			);
+		}
 		$d = DatosGrupo::de( $numero );
 		return $this->layout(
 			'grupo_datos',
-			$this->tpl(
+			$tabs . $this->tpl(
 				'grupo/datos',
 				array(
 					'd'        => $d,
@@ -45,9 +80,37 @@ final class DatosGrupoView extends View {
 		);
 	}
 
+	/** Guarda o restaura un email personalizado (pestaña «Personalización de emails»). */
+	private function guardar_email( string $accion ): void {
+		check_admin_referer( 'asde_grupo_emails' );
+		$volver = add_query_arg( 'pestana', 'emails', $this->url( 'grupo_datos' ) );
+		$clave  = sanitize_key( $this->post( 'clave' ) );
+		if ( 'restaurar_email_personalizado' === $accion ) {
+			if ( Personalizacion::restaurar( $clave ) ) {
+				Logger::log( 'email_personalizacion_restaurada', 'grupo', Grupo::numero(), array( 'mensaje' => $clave ) );
+				Notices::add( 'success', __( 'The message is back to the original text.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
+			}
+			$this->redirect( $volver );
+		}
+		// El cuerpo es HTML del editor: no se pasa por sanitize_text_field; Personalizacion::guardar() lo limpia.
+		$r = Personalizacion::guardar( $clave, $this->post( 'asunto' ), wp_unslash( $_POST['cuerpo'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce comprobado arriba; el HTML lo limpia Personalizacion::limpiar_cuerpo().
+		if ( is_wp_error( $r ) ) {
+			Notices::add( 'error', $r->get_error_message() );
+		} else {
+			Logger::log( 'email_personalizacion_guardada', 'grupo', Grupo::numero(), array( 'mensaje' => $clave ) );
+			Notices::add( 'success', __( 'Message saved: from now on this email goes out with your text.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
+		}
+		$this->redirect( $volver );
+	}
+
 	public function handle_post(): void {
 		if ( ! current_user_can( self::CAP_EDITAR ) ) {
 			wp_die( esc_html__( 'You do not have permission to change the group\'s details.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), 403 );
+		}
+		$accion = sanitize_key( $this->post( 'asde_action' ) );
+		if ( in_array( $accion, array( 'guardar_email_personalizado', 'restaurar_email_personalizado' ), true ) ) {
+			$this->guardar_email( $accion );
+			return;
 		}
 		check_admin_referer( 'asde_grupo_datos' );
 		$numero = Grupo::numero();
