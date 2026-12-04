@@ -89,6 +89,8 @@ $crear = static function ( string $login, array $roles ) use ( &$ids, $grupo ): 
 };
 $u_teso  = $crear( 'prueba-f5-teso', array( Roles::SCOUTER, Roles::TESORERIA ) );
 $u_coord = $crear( 'prueba-f5-coord', array( Roles::SCOUTER, Roles::COORDINACION ) );
+// Coordinación es superusuario (2026-12-04) y también marca pagados los pedidos; estas pruebas necesitan a quien no es Tesorería: se le quita ese permiso a este usuario.
+get_userdata( $u_coord )->add_cap( 'asde_tienda_pago', false );
 $u_sc    = $crear( 'prueba-f5-sc', array( Roles::SCOUTER ) );
 $u_fam   = $crear( 'prueba-f5-fam', array( Roles::TUTOR ) );
 $como    = static function ( int $uid ): void {

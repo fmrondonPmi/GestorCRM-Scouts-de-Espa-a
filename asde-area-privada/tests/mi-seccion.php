@@ -90,6 +90,8 @@ $crear = static function ( string $login, string $rol, array $meta = array() ) u
 };
 $u_sc    = $crear( 'prueba-seg-sc', Roles::SCOUTER, array( Usuarios::META_SOCIO => '990090', Usuarios::META_SECCION => 'scouts' ) );
 $u_coord = $crear( 'prueba-seg-coord', Roles::COORDINACION, array( Usuarios::META_SOCIO => '990091' ) );
+// Coordinación es superusuario (2026-12-04) y revisa como un scouter; estas pruebas necesitan a alguien que solo ve: se le quita el permiso de revisar a este usuario.
+get_userdata( $u_coord )->add_cap( MiSeccionView::CAP_EDITAR, false );
 $u_secre = $crear( 'prueba-seg-secre', Roles::SECRETARIA, array( Usuarios::META_SOCIO => '990092' ) );
 $u_fam   = $crear( 'prueba-seg-fam', Roles::TUTOR, array( Usuarios::META_REPRESENTADO => '990041' ) );
 
@@ -124,7 +126,8 @@ try {
 	$como( $u_sc );
 	$ok( current_user_can( MiSeccionView::CAP ) && current_user_can( MiSeccionView::CAP_EDITAR ), 'un scouter ve y revisa' );
 	$como( $u_coord );
-	$ok( current_user_can( MiSeccionView::CAP ) && ! current_user_can( MiSeccionView::CAP_EDITAR ), 'Coordinación solo ve' );
+	$ok( current_user_can( MiSeccionView::CAP ) && ! current_user_can( MiSeccionView::CAP_EDITAR ), 'quien solo tiene «ver» no revisa' );
+	$ok( get_role( Roles::COORDINACION )->has_cap( MiSeccionView::CAP_EDITAR ), 'el rol Coordinación (superusuario) sí puede revisar' );
 	$como( $u_secre );
 	$ok( ! current_user_can( MiSeccionView::CAP ), 'Secretaría no entra' );
 	$como( $u_fam );

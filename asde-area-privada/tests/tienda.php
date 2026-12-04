@@ -125,6 +125,8 @@ $u_pol     = $crear( 'prueba-uni-pol', array( Roles::PARTICIPANTE ), array( Usua
 $u_teso    = $crear( 'prueba-uni-teso', array( Roles::SCOUTER, Roles::TESORERIA ), array( Usuarios::META_SOCIO => '990024', Usuarios::META_SECCION => 'rovers' ) );
 $u_scouter = $crear( 'prueba-uni-scouter', array( Roles::SCOUTER ), array( Usuarios::META_SOCIO => '990025', Usuarios::META_SECCION => 'lobatos' ) );
 $u_coord   = $crear( 'prueba-uni-coord', array( Roles::SCOUTER, Roles::COORDINACION ), array( Usuarios::META_SOCIO => '990026', Usuarios::META_SECCION => 'rovers' ) );
+// Coordinación es superusuario (2026-12-04) y también marca pagados los pedidos; esta prueba necesita a quien no es Tesorería: se le quita ese permiso a este usuario.
+get_userdata( $u_coord )->add_cap( 'asde_tienda_pago', false );
 $u_fam2    = $crear( 'prueba-uni-fam2', array( Roles::TUTOR ), array( Usuarios::META_REPRESENTADO => '990027' ) );
 
 // Configuración de prueba (la del grupo se restaura al final).

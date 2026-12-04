@@ -117,6 +117,8 @@ $u_fam   = $crear( 'prueba-tp-fam', array( Roles::TUTOR ), array( Usuarios::META
 $u_fam2  = $crear( 'prueba-tp-fam2', array( Roles::TUTOR ), array( Usuarios::META_REPRESENTADO => '990027' ) );
 $u_teso  = $crear( 'prueba-tp-teso', array( Roles::SCOUTER, Roles::TESORERIA ), array( Usuarios::META_SOCIO => '990024', Usuarios::META_SECCION => 'rovers' ) );
 $u_coord = $crear( 'prueba-tp-coord', array( Roles::SCOUTER, Roles::COORDINACION ), array( Usuarios::META_SOCIO => '990024', Usuarios::META_SECCION => 'rovers' ) );
+// Coordinación es superusuario (2026-12-04) y también marca pagados los pedidos; esta prueba necesita a quien no es Tesorería: se le quita ese permiso a este usuario.
+get_userdata( $u_coord )->add_cap( 'asde_tienda_pago', false );
 $u_secre = $crear( 'prueba-tp-secre', array( Roles::SCOUTER, Roles::SECRETARIA ), array( Usuarios::META_SOCIO => '990024', Usuarios::META_SECCION => 'rovers' ) );
 
 $como = static function ( int $uid ): Ambito {
