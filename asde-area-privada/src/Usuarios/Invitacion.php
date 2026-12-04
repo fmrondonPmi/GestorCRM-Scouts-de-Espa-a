@@ -109,8 +109,9 @@ final class Invitacion {
 		);
 
 		// Si el grupo ha personalizado este mensaje (Datos del grupo → Personalización de emails), sale el suyo.
-		$propio = Personalizacion::componer(
-			$bienvenida ? 'bienvenida' : ( self::RESET === $tipo ? 'recuperar' : 'invitacion' ),
+		$clave_propia = $bienvenida ? 'bienvenida' : ( self::RESET === $tipo ? 'recuperar' : 'invitacion' );
+		$propio       = Personalizacion::componer(
+			$clave_propia,
 			array(
 				'saludo'       => Contacto::saludo( $user, $repo ) ? sprintf( /* translators: %s: text */ __( 'Hello, %s:', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), Contacto::saludo( $user, $repo ) ) : __( 'Hello:', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
 				'nombre'       => Contacto::saludo( $user, $repo ),
@@ -122,8 +123,9 @@ final class Invitacion {
 			)
 		);
 		if ( $propio ) {
-			$asunto = $propio['asunto'];
-			$html   = $propio['html'];
+			$asunto          = $propio['asunto'];
+			$html            = $propio['html'];
+			$datos['propio'] = $clave_propia; // El registro de emails reconstruye el mensaje del grupo, no el de siempre.
 		}
 
 		$error = RegistroEmails::enviar( $email, $asunto, $html );

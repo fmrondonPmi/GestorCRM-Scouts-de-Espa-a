@@ -214,6 +214,14 @@ try {
 	$ok( 'Asunto propio' === ( Personalizacion::guardadas( $n )['rechazo']['asunto'] ?? '' ), 'un asunto vacío no pisa lo guardado' );
 	$r = $enviar( $u_coord, array( 'asde_action' => 'restaurar_email_personalizado', 'clave' => 'rechazo' ) );
 	$ok( 0 === strpos( $r, 'redirect:' ) && array() === Personalizacion::guardadas( $n ), 'Coordinación restaura el texto de siempre' );
+	echo "== Parte G · Cuerpo sin párrafo inicial y vista del registro ==
+";
+	$ok( '<p>Hola</p><p>x</p>' === Personalizacion::limpiar_cuerpo( 'Hola<p>x</p>' ), 'el texto suelto del principio va en su párrafo sin anidar otros' );
+	$ok( '<p>Hola</p>' === Personalizacion::limpiar_cuerpo( 'Hola' ), 'un texto sin bloques va en un solo párrafo' );
+	Personalizacion::guardar( 'invitacion', 'Asunto {grupo}', '<p>Texto de registro {usuario} {enlace}</p>' );
+	$v = Personalizacion::previsualizar_con( 'invitacion', array( 'usuario' => 'eva', 'grupo' => 'Grupo Y', 'enlace_url' => '#', 'enlace_boton' => 'Entrar' ) );
+	$ok( $v && str_contains( $v['html'], 'Texto de registro eva' ) && 'Asunto Grupo Y' === $v['asunto'], 'el registro de emails puede reconstruir el mensaje del grupo con datos reales' );
+	Personalizacion::restaurar( 'invitacion' );
 	remove_filter( 'wp_redirect', $redirigir, 1 );
 	remove_filter( 'wp_die_handler', $morir, 999 );
 } catch ( Throwable $e ) {

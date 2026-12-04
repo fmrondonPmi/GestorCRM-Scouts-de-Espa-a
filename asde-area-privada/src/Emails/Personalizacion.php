@@ -146,7 +146,12 @@ final class Personalizacion {
 		// Los navegadores envuelven a veces el texto en <div>: wp_kses ya los quita; lo suelto va en un párrafo.
 		$html = trim( (string) preg_replace( '/(<p><\/p>|<p>\s*<br\s*\/?>\s*<\/p>)+$/i', '', $html ) );
 		if ( '' !== $html && ! preg_match( '/^\s*<(p|ul|ol|h2)\b/i', $html ) ) {
-			$html = '<p>' . $html . '</p>';
+			// El texto suelto del principio va en su párrafo; lo que sigue (ya con bloques) se deja como está.
+			if ( preg_match( '/^(.*?)(<(?:p|ul|ol|h2)\b.*)$/is', $html, $m ) ) {
+				$html = '<p>' . trim( $m[1] ) . '</p>' . $m[2];
+			} else {
+				$html = '<p>' . $html . '</p>';
+			}
 		}
 		return $html;
 	}
@@ -266,7 +271,6 @@ final class Personalizacion {
 		if ( null === $m ) {
 			return null;
 		}
-		$g     = self::guardadas()[ $clave ] ?? null;
 		$grupo = Grupo::nombre();
 		$vars  = array(
 			'saludo'       => sprintf( /* translators: %s: text */ __( 'Hello, %s:', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), 'Ana' ),
@@ -279,6 +283,22 @@ final class Personalizacion {
 			'enlace_url'   => '#',
 			'enlace_boton' => $m['boton'],
 		);
+		return self::previsualizar_con( $clave, $vars );
+	}
+
+	/**
+	 * Como previsualizar() pero con los datos que se le den (el registro de emails los pone reales).
+	 *
+	 * @param array<string, string> $vars Valores de las variables.
+	 * @return array{asunto:string, html:string}|null
+	 */
+	public static function previsualizar_con( string $clave, array $vars ): ?array {
+		$m = self::catalogo()[ $clave ] ?? null;
+		if ( null === $m ) {
+			return null;
+		}
+		$g      = self::guardadas()[ $clave ] ?? null;
+		$grupo  = (string) ( $vars['grupo'] ?? Grupo::nombre() );
 		$cuerpo = self::sustituir( self::limpiar_cuerpo( $g['cuerpo'] ?? $m['cuerpo'] ), $vars, true );
 		return array(
 			'asunto' => trim( (string) preg_replace( '/\s+/', ' ', self::sustituir( $g['asunto'] ?? $m['asunto'], $vars, false ) ) ),

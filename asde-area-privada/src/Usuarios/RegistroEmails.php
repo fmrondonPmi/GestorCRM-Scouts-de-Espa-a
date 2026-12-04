@@ -4,6 +4,7 @@ namespace AsdeBalears\AreaPrivada\Usuarios;
 use AsdeBalears\AreaPrivada\Domain\Grupo;
 use AsdeBalears\AreaPrivada\Domain\GrupoInvitaciones;
 use AsdeBalears\AreaPrivada\Domain\Organizacion;
+use AsdeBalears\AreaPrivada\Emails\Personalizacion;
 use AsdeBalears\AreaPrivada\Frontend\Pages;
 use AsdeBalears\AreaPrivada\Frontend\TemplateLoader;
 use AsdeBalears\AreaPrivada\Idiomas\Idioma;
@@ -304,6 +305,25 @@ final class RegistroEmails {
 		}
 		$autor = ! empty( $datos['autor_id'] ) ? get_userdata( (int) $datos['autor_id'] ) : null;
 		$tipo  = in_array( $fila['tipo'], array( Invitacion::ALTA, Invitacion::RESET ), true ) ? $fila['tipo'] : Invitacion::ALTA;
+		// Si salió con el texto personalizado del grupo, la vista previa lo enseña (con el texto que tenga ahora).
+		if ( ! empty( $datos['propio'] ) ) {
+			$propio = Personalizacion::previsualizar_con(
+				(string) $datos['propio'],
+				array(
+					'saludo'       => $user && Contacto::saludo( $user ) ? sprintf( /* translators: %s: text */ __( 'Hello, %s:', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), Contacto::saludo( $user ) ) : __( 'Hello:', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+					'nombre'       => $user ? Contacto::saludo( $user ) : '',
+					'usuario'      => (string) $fila['login'],
+					'roles'        => implode( ', ', array_map( 'strval', (array) ( $datos['roles'] ?? array() ) ) ),
+					'dias'         => (string) (int) ( $datos['dias'] ?? Invitacion::DIAS ),
+					'grupo'        => (string) ( $datos['grupo'] ?? '' ),
+					'enlace_url'   => Pages::url( 'activar', array( 'u' => (int) $fila['user_id'], 't' => 'ENLACE-PERSONAL-NO-GUARDADO' ) ),
+					'enlace_boton' => Invitacion::RESET === $tipo ? __( 'Choose a new password', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) : __( 'Activate my account', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+				)
+			);
+			if ( $propio ) {
+				return $propio['html'];
+			}
+		}
 		return TemplateLoader::render(
 			'email/invitacion',
 			array(

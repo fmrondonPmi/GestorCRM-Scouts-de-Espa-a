@@ -1,4 +1,4 @@
-# 67 · Personalización de emails del grupo (v0.64.24)
+# 67 · Personalización de emails del grupo (v0.64.25)
 
 Pestaña **«Personalización de emails»** en *Datos del grupo* (solo con el permiso `asde_grupo_datos`, es decir, Coordinación).
 

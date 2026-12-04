@@ -3476,7 +3476,7 @@ dialog.asde-modal.asde-modal--email {
 	padding: 0 8px;
 	border: 1px solid var(--asde-tint-line);
 	border-radius: 4px;
-	background: #fff;
+	background: var(--asde-surface);
 	color: inherit;
 	cursor: pointer;
 }
@@ -3497,7 +3497,7 @@ dialog.asde-modal.asde-modal--email {
 	padding: 12px 14px;
 	border: 1px solid var(--asde-tint-line);
 	border-radius: 0 0 6px 6px;
-	background: #fff;
+	background: var(--asde-surface);
 	line-height: 1.6;
 }
 .asde-editor__area:focus {
@@ -3508,7 +3508,7 @@ dialog.asde-modal.asde-modal--email {
 	margin: 0 0 12px;
 }
 
-/* v0.64.24 · Personalización de emails: visualizar el mensaje en una ventana. */
+/* v0.64.25 · Personalización de emails: visualizar el mensaje en una ventana. */
 dialog.asde-modal--email-vista {
 	width: min(680px, calc(100vw - 24px));
 }
@@ -3522,5 +3522,5 @@ dialog.asde-modal--email-vista {
 	height: min(560px, 62vh);
 	border: 1px solid var(--asde-tint-line);
 	border-radius: 6px;
-	background: #fff;
+	background: var(--asde-surface);
 }

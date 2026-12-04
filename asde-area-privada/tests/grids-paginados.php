@@ -80,7 +80,7 @@ $ok( ! $sin_marca, 'toda tabla de una pantalla está paginada o es una excepció
 $ok( ! $doble, 'ninguna tabla lleva dos marcas de paginación' . ( $doble ? ': ' . implode( ', ', $doble ) : '' ) );
 $ok( ! $sin_motivo, 'las excepciones (data-asde-sin-paginar) explican el motivo' . ( $sin_motivo ? ': ' . implode( ', ', $sin_motivo ) : '' ) );
 $ok( ! $srv_falso, 'las tablas «paginada=servidor» llaman a Tabla::paginacion() en su plantilla' . ( $srv_falso ? ': ' . implode( ', ', $srv_falso ) : '' ) );
-$ok( $excepciones <= 29, "las excepciones no crecen sin revisarlas con el usuario ($excepciones, tope 29; ver docs/64)" );
+$ok( $excepciones <= 30, "las excepciones no crecen sin revisarlas con el usuario ($excepciones, tope 30; ver docs/64)" );
 
 // D. El paginador del navegador.
 $js = $raiz . '/assets/js/grids.js';

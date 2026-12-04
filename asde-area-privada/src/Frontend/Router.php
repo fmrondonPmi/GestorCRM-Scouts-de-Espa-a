@@ -136,7 +136,7 @@ final class Router {
 		header( 'X-Frame-Options: SAMEORIGIN' );
 		header( 'X-Content-Type-Options: nosniff' );
 		header( 'Referrer-Policy: strict-origin-when-cross-origin' );
-		header( 'Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()' );
+		header( 'Permissions-Policy: camera=(), microphone=(), geolocation=()' );
 		if ( is_ssl() ) {
 			header( 'Strict-Transport-Security: max-age=31536000' );
 		}

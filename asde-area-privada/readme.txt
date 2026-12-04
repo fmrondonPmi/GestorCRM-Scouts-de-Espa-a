@@ -3,7 +3,7 @@ Tags: scouts, crm, members, treasury, private area
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.64.24
+Stable tag: 0.64.25
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -62,7 +62,10 @@ In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 
 == Changelog ==
 
-= 0.64.24 =
+= 0.64.25 =
+* The Coordination role is now the superuser of the private area: it has the permissions of every other role (except the read-only and multi-group ones of the Office) and still cannot enter the WordPress back office.
+* Security: XML-RPC is turned off by default (filter `asde_ap_desactivar_xmlrpc` to keep it, e.g. for Jetpack or the WordPress app), security headers on the private area pages, and SSL certificates are verified in the site's own requests when the environment is `production`.
+* Email log: the preview of a sent invitation shows the group's customized text when there is one.
 * Group details: new "Email customization" tab. The Coordination team can choose a message (invitation, welcome after an approved request, password recovery, rejected request) and rewrite its subject and text in a simple visual editor (bold, italic, underline, lists, links and data fields such as the group name). The text is cleaned when saved and the message can go back to the original text. The email keeps the group's header and colours.
 
 = 0.64.22 =
@@ -256,7 +259,7 @@ In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 
 == Upgrade Notice ==
 
-= 0.64.24 =
+= 0.64.25 =
 Customize the access emails from Group details. No database changes (one option per group).
 
 = 0.64.22 =
