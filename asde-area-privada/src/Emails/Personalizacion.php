@@ -255,4 +255,40 @@ final class Personalizacion {
 			),
 		);
 	}
+
+	/**
+	 * Cómo se vería el mensaje (el personalizado o, si no lo hay, el de siempre) con datos de ejemplo.
+	 *
+	 * @return array{asunto:string, html:string}|null
+	 */
+	public static function previsualizar( string $clave ): ?array {
+		$m = self::catalogo()[ $clave ] ?? null;
+		if ( null === $m ) {
+			return null;
+		}
+		$g     = self::guardadas()[ $clave ] ?? null;
+		$grupo = Grupo::nombre();
+		$vars  = array(
+			'saludo'       => sprintf( /* translators: %s: text */ __( 'Hello, %s:', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), 'Ana' ),
+			'nombre'       => 'Ana',
+			'grupo'        => $grupo,
+			'usuario'      => 'ana.garcia',
+			'roles'        => 'Scouter',
+			'dias'         => '7',
+			'contacto'     => 'grupo@example.org',
+			'enlace_url'   => '#',
+			'enlace_boton' => $m['boton'],
+		);
+		$cuerpo = self::sustituir( self::limpiar_cuerpo( $g['cuerpo'] ?? $m['cuerpo'] ), $vars, true );
+		return array(
+			'asunto' => trim( (string) preg_replace( '/\s+/', ' ', self::sustituir( $g['asunto'] ?? $m['asunto'], $vars, false ) ) ),
+			'html'   => TemplateLoader::render(
+				'email/personalizado',
+				array(
+					'grupo'  => $grupo,
+					'cuerpo' => $cuerpo,
+				)
+			),
+		);
+	}
 }

@@ -3,7 +3,7 @@
 Pestaña **«Personalización de emails»** en *Datos del grupo* (solo con el permiso `asde_grupo_datos`, es decir, Coordinación).
 
 ## Qué hace
-- Lista los mensajes personalizables con su asunto y si salen **«Texto original»** o **«Personalizado»**.
+- Lista los mensajes personalizables con su asunto con el botón **«Personalizar»** y, a su derecha, **«Visualizar»**: abre en una ventana la vista previa del email (marco aislado, datos de ejemplo; el personalizado o, si no hay, el original).
 - «Personalizar» abre una ventana (`<dialog>`): cabecera con **dónde se envía**, **asunto** y el **texto** en un editor visual propio (`assets/js/editor-email.js`: negrita, cursiva, subrayado, listas, enlace, deshacer/rehacer y un desplegable «Insertar datos…»). **No hay vista de código**: el HTML va a un `<textarea hidden>` al enviar.
 - «Volver al texto original» borra la personalización.
 

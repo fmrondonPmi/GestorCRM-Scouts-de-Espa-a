@@ -20,6 +20,31 @@
 	}
 
 	ready( function () {
+		// Visualizar: el email tal como saldría, con datos de ejemplo, en una ventana (marco aislado, sin scripts).
+		var vista = document.querySelector( '[data-asde-email-vista]' );
+		if ( vista && 'function' === typeof vista.showModal ) {
+			var marco = vista.querySelector( '[data-asde-email-vista-marco]' );
+			Array.prototype.forEach.call( document.querySelectorAll( '[data-asde-email-ver]' ), function ( b ) {
+				b.addEventListener( 'click', function () {
+					var d = null;
+					try {
+						d = JSON.parse( b.getAttribute( 'data-asde-email-ver' ) );
+					} catch ( e ) {
+						return;
+					}
+					vista.querySelector( '[data-asde-email-vista-titulo]' ).textContent = d.etiqueta;
+					vista.querySelector( '[data-asde-email-vista-asunto]' ).textContent = d.asunto;
+					marco.srcdoc = d.html;
+					vista.showModal();
+				} );
+			} );
+			Array.prototype.forEach.call( vista.querySelectorAll( '[data-asde-cerrar]' ), function ( b ) {
+				b.addEventListener( 'click', function () {
+					vista.close();
+				} );
+			} );
+		}
+
 		var dialogo = document.querySelector( '[data-asde-email-modal]' );
 		if ( ! dialogo || 'function' !== typeof dialogo.showModal ) {
 			return;

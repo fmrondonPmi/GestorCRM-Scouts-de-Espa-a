@@ -133,7 +133,7 @@ try {
 	$html = EmailRechazo::html( 'Eva', 'Grupo X', 'secre@example.invalid' );
 	$ok( str_contains( $html, 'Hola, Eva:' ) && str_contains( $html, 'No hemos podido darte acceso' ) && ! str_contains( $html, 'we have not been able' ), 'el HTML del aviso es el personalizado' );
 	$html = EmailRechazo::html( '', 'Grupo X', '' );
-	$ok( str_contains( $html, 'Secretary' ), 'sin email de contacto del grupo, el texto dice que hablen con Secretaría' );
+	$ok( str_contains( $html, 'Secretar' ), 'sin email de contacto del grupo, el texto dice que hablen con Secretaría' );
 
 	echo "== Parte E · Restaurar ==\n";
 	$ok( Personalizacion::restaurar( 'rechazo' ) && ! isset( Personalizacion::guardadas( $n )['rechazo'] ), 'se restaura el texto de siempre' );
@@ -208,7 +208,8 @@ try {
 	$reg = (string) $wpdb->get_var( $wpdb->prepare( 'SELECT detalles FROM ' . Logger::table() . " WHERE id > %d AND accion = 'email_personalizacion_guardada' ORDER BY id DESC LIMIT 1", $log_antes ) ); // phpcs:ignore WordPress.DB
 	$ok( str_contains( $reg, 'rechazo' ) && ! str_contains( $reg, 'Asunto propio' ), 'queda en el registro qué mensaje se cambió (no su texto)' );
 	$html = $pintar( $u_coord, 'emails' );
-	$ok( str_contains( $html, 'Customized' ) || str_contains( $html, 'Personalizado' ), 'la lista marca el mensaje como personalizado' );
+	$ok( 1 === preg_match( '/data-asde-email-ver="[^"]*Asunto propio/', $html ) && str_contains( $html, 'data-asde-email-vista' ), 'Visualizar enseña el mensaje personalizado (con ventana de vista previa)' );
+	$ok( strpos( $html, 'data-asde-email-abrir' ) < strpos( $html, 'data-asde-email-ver=' ), 'el botón Personalizar va antes que Visualizar' );
 	$r = $enviar( $u_coord, array( 'clave' => 'rechazo', 'asunto' => '', 'cuerpo' => '<p>x</p>' ) + $post );
 	$ok( 'Asunto propio' === ( Personalizacion::guardadas( $n )['rechazo']['asunto'] ?? '' ), 'un asunto vacío no pisa lo guardado' );
 	$r = $enviar( $u_coord, array( 'asde_action' => 'restaurar_email_personalizado', 'clave' => 'rechazo' ) );

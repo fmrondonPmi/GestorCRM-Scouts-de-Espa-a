@@ -6,6 +6,8 @@
  * @var string   $url      Dirección de Datos del grupo
  */
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound, WordPress.WP.GlobalVariablesOverride.Prohibited -- Plantilla: TemplateLoader::render() la incluye dentro de una función; sus variables son locales.
+use AsdeBalears\AreaPrivada\Emails\Personalizacion;
+
 defined( 'ABSPATH' ) || exit;
 
 ?>
@@ -18,8 +20,8 @@ defined( 'ABSPATH' ) || exit;
 			<tr>
 				<th scope="col"><?php esc_html_e( 'Message', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 				<th scope="col"><?php esc_html_e( 'Subject', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
-				<th scope="col"><?php esc_html_e( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 				<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span></th>
+				<th scope="col"><?php esc_html_e( 'Visualize', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 			</tr>
 		</thead>
 		<tbody>
@@ -35,17 +37,29 @@ defined( 'ABSPATH' ) || exit;
 					'variables'     => $m['variables'],
 				);
 				?>
+				<?php $vista = Personalizacion::previsualizar( $m['clave'] ); ?>
 				<tr>
 					<th scope="row"><?php echo esc_html( $m['etiqueta'] ); ?></th>
 					<td data-label="<?php echo esc_attr( esc_attr__( 'Subject', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo esc_html( $m['asunto_actual'] ); ?></td>
-					<td data-label="<?php echo esc_attr( esc_attr__( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo $m['personalizado'] ? esc_html__( 'Customized', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) : esc_html__( 'Original text', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></td>
 					<td><button type="button" class="button" data-asde-email-abrir="<?php echo esc_attr( (string) wp_json_encode( $datos ) ); ?>"><?php esc_html_e( 'Customize', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button></td>
+					<td><button type="button" class="button asde-button-secundario" data-asde-email-ver="<?php echo esc_attr( (string) wp_json_encode( array( 'etiqueta' => $m['etiqueta'], 'asunto' => (string) ( $vista['asunto'] ?? '' ), 'html' => (string) ( $vista['html'] ?? '' ) ) ) ); ?>"><?php esc_html_e( 'Visualize', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button></td>
 				</tr>
 			<?php endforeach; ?>
 		</tbody>
 	</table>
 	<p class="asde-help"><?php esc_html_e( 'The customized text goes out the same in every language.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></p>
 </section>
+
+<dialog class="asde-modal asde-modal--email-vista" aria-labelledby="asde-email-vista-titulo" data-asde-email-vista>
+	<div class="asde-modal__barra">
+		<span class="asde-modal__titulo" id="asde-email-vista-titulo" data-asde-email-vista-titulo></span>
+		<button type="button" class="asde-modal__cerrar" data-asde-cerrar aria-label="<?php echo esc_attr( esc_attr__( 'Close', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">&times;</button>
+	</div>
+	<div class="asde-email-vista__cuerpo">
+		<p class="asde-email-vista__asunto"><strong><?php esc_html_e( 'Subject', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?>:</strong> <span data-asde-email-vista-asunto></span></p>
+		<iframe class="asde-email-vista__marco" sandbox="" title="<?php echo esc_attr( esc_attr__( 'Email preview', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-asde-email-vista-marco></iframe>
+	</div>
+</dialog>
 
 <dialog class="asde-modal asde-modal--email" aria-labelledby="asde-email-titulo" data-asde-email-modal>
 	<form method="post" action="<?php echo esc_url( add_query_arg( 'pestana', 'emails', $url ) ); ?>" class="asde-form asde-email-form" data-asde-email-form>

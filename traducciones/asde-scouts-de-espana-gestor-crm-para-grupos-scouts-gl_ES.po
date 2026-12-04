@@ -2161,7 +2161,7 @@ msgstr "Enderezo"
 msgid "Address (street and number)"
 msgstr "Enderezo (rúa e número)"
 
-#: templates/grupo/emails.php:72
+#: templates/grupo/emails.php:86
 msgid "Address of the link (https://…):"
 msgstr "Enderezo da ligazón (https://…):"
 
@@ -2950,7 +2950,7 @@ msgstr "Volver á lista"
 msgid "Back to the menu"
 msgstr "Volver ao menú"
 
-#: templates/grupo/emails.php:86
+#: templates/grupo/emails.php:100
 msgid "Back to the original text"
 msgstr "Volver ao texto orixinal"
 
@@ -3147,7 +3147,7 @@ msgstr "Bizum ao %1$s, indicando como concepto o nº de pedido %2$s."
 msgid "Bizum to the group's phone, stating order no. %s as the description."
 msgstr "Bizum ao teléfono do grupo, indicando como concepto o nº de pedido %s."
 
-#: templates/grupo/emails.php:67
+#: templates/grupo/emails.php:81
 msgid "Bold"
 msgstr "Negriña"
 
@@ -3265,7 +3265,7 @@ msgstr "Orzamentos"
 msgid "Budgets ·"
 msgstr "Orzamentos ·"
 
-#: templates/grupo/emails.php:70
+#: templates/grupo/emails.php:84
 msgid "Bulleted list"
 msgstr "Lista con viñetas"
 
@@ -3875,7 +3875,7 @@ msgstr "Elixe un día do evento e unha comida."
 msgid "Choose a member without a family…"
 msgstr "Escolle un socio sen familia…"
 
-#: templates/grupo/emails.php:14
+#: templates/grupo/emails.php:16
 msgid "Choose a message and write it your way: the subject and the text. The header with the group's name and colours is always added. Messages you do not change go out as always."
 msgstr "Escolle unha mensaxe e escríbea á túa maneira: o asunto e o texto. A cabeceira co nome e as cores do grupo engádese sempre. As mensaxes que non cambies saen como sempre."
 
@@ -4183,7 +4183,7 @@ msgstr "Clase"
 msgid "Clear filters"
 msgstr "Quitar filtros"
 
-#: src/Idiomas/TextosJs.php:21 templates/comun/tarea.php:30 templates/grupo/emails.php:56
+#: src/Idiomas/TextosJs.php:21 templates/comun/tarea.php:30 templates/grupo/emails.php:56 templates/grupo/emails.php:70
 msgid "Close"
 msgstr "Pechar"
 
@@ -4749,13 +4749,9 @@ msgstr "Usuario actual"
 msgid "Current web access"
 msgstr "Acceso web actual"
 
-#: templates/grupo/emails.php:42
+#: templates/grupo/emails.php:44
 msgid "Customize"
 msgstr "Personalizar"
-
-#: templates/grupo/emails.php:41
-msgid "Customized"
-msgstr "Personalizado"
 
 #: templates/tesoreria/federacion.php:111
 msgid "Cut-off age for youth members (years)"
@@ -5490,7 +5486,7 @@ msgstr "Ovos"
 msgid "Email"
 msgstr "Email"
 
-#: templates/grupo/emails.php:13 templates/grupo/pestanas.php:13
+#: templates/grupo/emails.php:15 templates/grupo/pestanas.php:13
 msgid "Email customization"
 msgstr "Personalización dos correos"
 
@@ -5519,6 +5515,10 @@ msgstr "Email dunha solicitude de acceso"
 #: templates/alta/detalle.php:363
 msgid "Email of the other guardian"
 msgstr "Email do outro titor/a"
+
+#: templates/grupo/emails.php:60
+msgid "Email preview"
+msgstr "Vista previa do correo"
 
 #. translators: %s: text
 #: src/Frontend/Views/ListaEsperaView.php:204
@@ -7399,7 +7399,7 @@ msgid "Hello,"
 msgstr "Ola,"
 
 #. translators: %s: text
-#: src/Usuarios/EmailRechazo.php:46 src/Usuarios/Invitacion.php:115 templates/email/baja.php:40 templates/email/compra-material.php:33
+#: src/Emails/Personalizacion.php:272 src/Usuarios/EmailRechazo.php:46 src/Usuarios/Invitacion.php:115 templates/email/baja.php:40
 #, php-format
 msgid "Hello, %s:"
 msgstr "Ola, %s:"
@@ -8123,11 +8123,11 @@ msgstr "Ingredientes (para %d racións)"
 msgid "Ingredients not yet reviewed"
 msgstr "Ingredientes sen revisar"
 
-#: templates/grupo/emails.php:76
+#: templates/grupo/emails.php:90
 msgid "Insert a data field"
 msgstr "Inserir un dato"
 
-#: templates/grupo/emails.php:77
+#: templates/grupo/emails.php:91
 msgid "Insert data…"
 msgstr "Inserir datos…"
 
@@ -8636,7 +8636,7 @@ msgstr "Pedíronse artigos sen prezo: o importe proposto usa os prezos de hoxe"
 msgid "It will be generated when access is given."
 msgstr "Xerarase ao darlle acceso."
 
-#: templates/grupo/emails.php:68
+#: templates/grupo/emails.php:82
 msgid "Italic"
 msgstr "Cursiva"
 
@@ -8970,7 +8970,7 @@ msgstr "Liña %d: movemento (22) fóra dunha conta."
 msgid "Line %d: transaction with an invalid date, amount or debit/credit key."
 msgstr "Liña %d: movemento con data, importe ou clave debe/haber non válidos."
 
-#: templates/grupo/emails.php:72 templates/tesoreria/banco-asociar.php:83 templates/tesoreria/banco.php:290 templates/tesoreria/caja-banco.php:58
+#: templates/grupo/emails.php:86 templates/tesoreria/banco-asociar.php:83 templates/tesoreria/banco.php:290 templates/tesoreria/caja-banco.php:58
 msgid "Link"
 msgstr "Asociar"
 
@@ -9542,7 +9542,7 @@ msgstr "Alérxenos do menú"
 msgid "Menu cost"
 msgstr "Custo do menú"
 
-#: templates/grupo/emails.php:19 templates/grupo/emails.php:65 templates/lista-espera/detalle.php:106
+#: templates/grupo/emails.php:21 templates/grupo/emails.php:79 templates/lista-espera/detalle.php:106
 msgid "Message"
 msgstr "Mensaxe"
 
@@ -10448,7 +10448,7 @@ msgstr "Agora no CRM"
 msgid "Number"
 msgstr "Número"
 
-#: templates/grupo/emails.php:71
+#: templates/grupo/emails.php:85
 msgid "Numbered list"
 msgstr "Lista numerada"
 
@@ -10898,10 +10898,6 @@ msgstr "Os pedidos de socios e familias que se fan na tenda e non se pagan: lém
 #: src/Admin/OrganizacionPage.php:188
 msgid "Organisation"
 msgstr "Organización"
-
-#: templates/grupo/emails.php:41
-msgid "Original text"
-msgstr "Texto orixinal"
 
 #: src/Eventos/GastosTable.php:60 src/Idiomas/Guardados.php:227 src/Informes/Catalogo.php:185 src/Menus/RecetasTable.php:28
 msgid "Other"
@@ -12288,7 +12284,7 @@ msgstr "Recorrente"
 msgid "Recurrent (RCUR)"
 msgstr "Recorrente (RCUR)"
 
-#: templates/grupo/emails.php:75
+#: templates/grupo/emails.php:89
 msgid "Redo"
 msgstr "Refacer"
 
@@ -12560,7 +12556,7 @@ msgstr "Eliminar a %s da web? Deixa de saír en Persoas, sae da súa familia e a
 msgid "Remove from the website"
 msgstr "Eliminar da web"
 
-#: templates/grupo/emails.php:73 templates/tesoreria/banco.php:300
+#: templates/grupo/emails.php:87 templates/tesoreria/banco.php:300
 msgid "Remove link"
 msgstr "Quitar a asociación"
 
@@ -13137,7 +13133,7 @@ msgstr "Gardar os cambios no CRM"
 msgid "Save federation cost"
 msgstr "Gardar custo federativo"
 
-#: templates/grupo/emails.php:85
+#: templates/grupo/emails.php:99
 msgid "Save message"
 msgstr "Gardar a mensaxe"
 
@@ -14319,7 +14315,7 @@ msgstr "Detida: %s; quedou 1 sen corrixir."
 msgid "Strawberry"
 msgstr "Amorodo"
 
-#: templates/grupo/emails.php:20 templates/grupo/emails.php:40 templates/grupo/emails.php:61 templates/lista-espera/detalle.php:105
+#: templates/grupo/emails.php:22 templates/grupo/emails.php:43 templates/grupo/emails.php:59 templates/grupo/emails.php:75
 msgid "Subject"
 msgstr "Asunto"
 
@@ -14533,7 +14529,7 @@ msgstr "Probar a conexión"
 msgid "Tested on %s"
 msgstr "Probado o %s"
 
-#: templates/grupo/emails.php:66
+#: templates/grupo/emails.php:80
 msgid "Text formatting"
 msgstr "Formato do texto"
 
@@ -15461,7 +15457,7 @@ msgstr "Péchase a membresía actual co motivo «cambio de sección» e ábrese 
 msgid "The current one (%s)"
 msgstr "A actual (%s)"
 
-#: templates/grupo/emails.php:47
+#: templates/grupo/emails.php:50
 msgid "The customized text goes out the same in every language."
 msgstr "O texto personalizado sae igual en todos os idiomas."
 
@@ -16716,7 +16712,7 @@ msgstr "A data de baixa non pode ser posterior a hoxe."
 msgid "The withdrawal date is the day they stop being in the group: from that day they no longer count as a member."
 msgstr "A data de baixa é o día en que deixa de estar no grupo: desde ese día xa non conta como socio/a."
 
-#: templates/grupo/emails.php:82
+#: templates/grupo/emails.php:96
 msgid "The words between braces, such as {grupo}, are replaced with the real data when the email is sent. Choose them from “Insert data…”."
 msgstr "As palabras entre chaves, como {grupo}, substitúense polos datos reais ao enviar o correo. Escóllaas en «Inserir datos…»."
 
@@ -18214,11 +18210,11 @@ msgstr "Por debaixo de %d anos fai falta o titor/a 1: nome, apelidos e email."
 msgid "Under %d years old"
 msgstr "Menores de %d anos"
 
-#: templates/grupo/emails.php:69
+#: templates/grupo/emails.php:83
 msgid "Underline"
 msgstr "Subliñado"
 
-#: templates/grupo/emails.php:74 templates/tesoreria/banco.php:311 templates/tienda/detalle.php:86 templates/tienda/detalle.php:164
+#: templates/grupo/emails.php:88 templates/tesoreria/banco.php:311 templates/tienda/detalle.php:86 templates/tienda/detalle.php:164
 msgid "Undo"
 msgstr "Desfacer"
 
@@ -18599,6 +18595,10 @@ msgstr "Visibilidade: «todos» ou «socios». O prezo, con coma ou punto para o
 #: templates/tienda/productos.php:54 templates/tienda/productos.php:74
 msgid "Visible to"
 msgstr "Visible para"
+
+#: templates/grupo/emails.php:24 templates/grupo/emails.php:45
+msgid "Visualize"
+msgstr "Visualizar"
 
 #: src/Informes/Catalogo.php:154
 msgid "Voluntarily"
@@ -18992,7 +18992,7 @@ msgstr "A onde vai"
 msgid "Where it is kept, status, who it has been lent to…"
 msgstr "Onde se garda, estado, a quen se lle prestou…"
 
-#: templates/grupo/emails.php:59
+#: templates/grupo/emails.php:73
 msgid "Where it is sent:"
 msgstr "Onde se envía:"
 

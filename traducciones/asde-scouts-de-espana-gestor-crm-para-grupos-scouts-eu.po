@@ -2161,7 +2161,7 @@ msgstr "Helbidea"
 msgid "Address (street and number)"
 msgstr "Helbidea (kalea eta zenbakia)"
 
-#: templates/grupo/emails.php:72
+#: templates/grupo/emails.php:86
 msgid "Address of the link (https://…):"
 msgstr "Estekaren helbidea (https://…):"
 
@@ -2950,7 +2950,7 @@ msgstr "Zerrendara itzuli"
 msgid "Back to the menu"
 msgstr "Itzuli menura"
 
-#: templates/grupo/emails.php:86
+#: templates/grupo/emails.php:100
 msgid "Back to the original text"
 msgstr "Itzuli jatorrizko testura"
 
@@ -3147,7 +3147,7 @@ msgstr "Bizuma %1$s zenbakira, kontzeptu gisa %2$s eskaera-zenbakia adieraziz."
 msgid "Bizum to the group's phone, stating order no. %s as the description."
 msgstr "Bizuma taldearen telefonora, kontzeptu gisa %s eskaera-zenbakia adieraziz."
 
-#: templates/grupo/emails.php:67
+#: templates/grupo/emails.php:81
 msgid "Bold"
 msgstr "Letra lodia"
 
@@ -3265,7 +3265,7 @@ msgstr "Aurrekontuak"
 msgid "Budgets ·"
 msgstr "Aurrekontuak ·"
 
-#: templates/grupo/emails.php:70
+#: templates/grupo/emails.php:84
 msgid "Bulleted list"
 msgstr "Buletdun zerrenda"
 
@@ -3875,7 +3875,7 @@ msgstr "Aukeratu ekitaldiaren egun bat eta otordu bat."
 msgid "Choose a member without a family…"
 msgstr "Aukeratu familiarik gabeko bazkide bat…"
 
-#: templates/grupo/emails.php:14
+#: templates/grupo/emails.php:16
 msgid "Choose a message and write it your way: the subject and the text. The header with the group's name and colours is always added. Messages you do not change go out as always."
 msgstr "Aukeratu mezu bat eta idatzi zure erara: gaia eta testua. Taldearen izena eta koloreak dituen goiburua beti gehitzen da. Aldatzen ez dituzun mezuak ohi bezala irteten dira."
 
@@ -4183,7 +4183,7 @@ msgstr "Mota-klasea"
 msgid "Clear filters"
 msgstr "Kendu iragazkiak"
 
-#: src/Idiomas/TextosJs.php:21 templates/comun/tarea.php:30 templates/grupo/emails.php:56
+#: src/Idiomas/TextosJs.php:21 templates/comun/tarea.php:30 templates/grupo/emails.php:56 templates/grupo/emails.php:70
 msgid "Close"
 msgstr "Itxi"
 
@@ -4749,13 +4749,9 @@ msgstr "Uneko erabiltzailea"
 msgid "Current web access"
 msgstr "Uneko web-sarbidea"
 
-#: templates/grupo/emails.php:42
+#: templates/grupo/emails.php:44
 msgid "Customize"
 msgstr "Pertsonalizatu"
-
-#: templates/grupo/emails.php:41
-msgid "Customized"
-msgstr "Pertsonalizatua"
 
 #: templates/tesoreria/federacion.php:111
 msgid "Cut-off age for youth members (years)"
@@ -5490,7 +5486,7 @@ msgstr "Arrautzak"
 msgid "Email"
 msgstr "Emaila"
 
-#: templates/grupo/emails.php:13 templates/grupo/pestanas.php:13
+#: templates/grupo/emails.php:15 templates/grupo/pestanas.php:13
 msgid "Email customization"
 msgstr "Posta elektronikoen pertsonalizazioa"
 
@@ -5519,6 +5515,10 @@ msgstr "Sarbide-eskaera baten emaila"
 #: templates/alta/detalle.php:363
 msgid "Email of the other guardian"
 msgstr "Beste tutorearen emaila"
+
+#: templates/grupo/emails.php:60
+msgid "Email preview"
+msgstr "Posta elektronikoaren aurrebista"
 
 #. translators: %s: text
 #: src/Frontend/Views/ListaEsperaView.php:204
@@ -7399,7 +7399,7 @@ msgid "Hello,"
 msgstr "Kaixo,"
 
 #. translators: %s: text
-#: src/Usuarios/EmailRechazo.php:46 src/Usuarios/Invitacion.php:115 templates/email/baja.php:40 templates/email/compra-material.php:33
+#: src/Emails/Personalizacion.php:272 src/Usuarios/EmailRechazo.php:46 src/Usuarios/Invitacion.php:115 templates/email/baja.php:40
 #, php-format
 msgid "Hello, %s:"
 msgstr "Kaixo, %s:"
@@ -8123,11 +8123,11 @@ msgstr "Osagaiak (%d zatirentzat)"
 msgid "Ingredients not yet reviewed"
 msgstr "Berrikusi gabeko osagaiak"
 
-#: templates/grupo/emails.php:76
+#: templates/grupo/emails.php:90
 msgid "Insert a data field"
 msgstr "Txertatu datu bat"
 
-#: templates/grupo/emails.php:77
+#: templates/grupo/emails.php:91
 msgid "Insert data…"
 msgstr "Txertatu datuak…"
 
@@ -8636,7 +8636,7 @@ msgstr "Prezio gabeko artikuluekin eskatu zen: proposatutako zenbatekoak gaurko 
 msgid "It will be generated when access is given."
 msgstr "Sarbidea ematean sortuko da."
 
-#: templates/grupo/emails.php:68
+#: templates/grupo/emails.php:82
 msgid "Italic"
 msgstr "Etzana"
 
@@ -8970,7 +8970,7 @@ msgstr "%d. lerroa: mugimendua (22) kontu batetik kanpo."
 msgid "Line %d: transaction with an invalid date, amount or debit/credit key."
 msgstr "%d. lerroa: data, zenbateko edo zor/saldo gako baliogabeak dituen mugimendua."
 
-#: templates/grupo/emails.php:72 templates/tesoreria/banco-asociar.php:83 templates/tesoreria/banco.php:290 templates/tesoreria/caja-banco.php:58
+#: templates/grupo/emails.php:86 templates/tesoreria/banco-asociar.php:83 templates/tesoreria/banco.php:290 templates/tesoreria/caja-banco.php:58
 msgid "Link"
 msgstr "Lotu"
 
@@ -9542,7 +9542,7 @@ msgstr "Menuaren alergenoak"
 msgid "Menu cost"
 msgstr "Menuaren kostua"
 
-#: templates/grupo/emails.php:19 templates/grupo/emails.php:65 templates/lista-espera/detalle.php:106
+#: templates/grupo/emails.php:21 templates/grupo/emails.php:79 templates/lista-espera/detalle.php:106
 msgid "Message"
 msgstr "Mezua"
 
@@ -10448,7 +10448,7 @@ msgstr "Orain CRMan"
 msgid "Number"
 msgstr "Zenbakia"
 
-#: templates/grupo/emails.php:71
+#: templates/grupo/emails.php:85
 msgid "Numbered list"
 msgstr "Zenbakidun zerrenda"
 
@@ -10898,10 +10898,6 @@ msgstr "Dendan egiten diren eta ordaintzen ez diren bazkideen eta familien eskae
 #: src/Admin/OrganizacionPage.php:188
 msgid "Organisation"
 msgstr "Erakundea"
-
-#: templates/grupo/emails.php:41
-msgid "Original text"
-msgstr "Jatorrizko testua"
 
 #: src/Eventos/GastosTable.php:60 src/Idiomas/Guardados.php:227 src/Informes/Catalogo.php:185 src/Menus/RecetasTable.php:28
 msgid "Other"
@@ -12288,7 +12284,7 @@ msgstr "Errepikakorra"
 msgid "Recurrent (RCUR)"
 msgstr "Errepikakorra (RCUR)"
 
-#: templates/grupo/emails.php:75
+#: templates/grupo/emails.php:89
 msgid "Redo"
 msgstr "Berregin"
 
@@ -12560,7 +12556,7 @@ msgstr "%s webetik ezabatu? Pertsonak atalean ez da gehiago agertuko, bere famil
 msgid "Remove from the website"
 msgstr "Ezabatu webetik"
 
-#: templates/grupo/emails.php:73 templates/tesoreria/banco.php:300
+#: templates/grupo/emails.php:87 templates/tesoreria/banco.php:300
 msgid "Remove link"
 msgstr "Kendu lotura"
 
@@ -13137,7 +13133,7 @@ msgstr "Gorde aldaketak CRMan"
 msgid "Save federation cost"
 msgstr "Gorde kostu federatiboa"
 
-#: templates/grupo/emails.php:85
+#: templates/grupo/emails.php:99
 msgid "Save message"
 msgstr "Gorde mezua"
 
@@ -14319,7 +14315,7 @@ msgstr "Gelditua: %s; 1 zuzendu gabe geratu da."
 msgid "Strawberry"
 msgstr "Marrubia"
 
-#: templates/grupo/emails.php:20 templates/grupo/emails.php:40 templates/grupo/emails.php:61 templates/lista-espera/detalle.php:105
+#: templates/grupo/emails.php:22 templates/grupo/emails.php:43 templates/grupo/emails.php:59 templates/grupo/emails.php:75
 msgid "Subject"
 msgstr "Gaia"
 
@@ -14533,7 +14529,7 @@ msgstr "Probatu konexioa"
 msgid "Tested on %s"
 msgstr "Probatua: %s"
 
-#: templates/grupo/emails.php:66
+#: templates/grupo/emails.php:80
 msgid "Text formatting"
 msgstr "Testuaren formatua"
 
@@ -15461,7 +15457,7 @@ msgstr "Uneko kidetza «atal-aldaketa» arrazoiarekin ixten da eta beste bat ire
 msgid "The current one (%s)"
 msgstr "Oraingoa (%s)"
 
-#: templates/grupo/emails.php:47
+#: templates/grupo/emails.php:50
 msgid "The customized text goes out the same in every language."
 msgstr "Pertsonalizatutako testua berdin irteten da hizkuntza guztietan."
 
@@ -16716,7 +16712,7 @@ msgstr "Baja-data ezin da gaur baino geroagokoa izan."
 msgid "The withdrawal date is the day they stop being in the group: from that day they no longer count as a member."
 msgstr "Baja-data taldean egoteari uzten dion eguna da: egun horretatik aurrera ez da bazkidetzat hartzen."
 
-#: templates/grupo/emails.php:82
+#: templates/grupo/emails.php:96
 msgid "The words between braces, such as {grupo}, are replaced with the real data when the email is sent. Choose them from “Insert data…”."
 msgstr "Giltza artean dauden hitzak, adibidez {grupo}, benetako datuekin ordezkatzen dira posta elektronikoa bidaltzean. Aukeratu itzazu «Txertatu datuak…» aukeratik."
 
@@ -18214,11 +18210,11 @@ msgstr "%d urtetik behera 1. tutorea behar da: izena, abizenak eta emaila."
 msgid "Under %d years old"
 msgstr "%d urtetik beherakoak"
 
-#: templates/grupo/emails.php:69
+#: templates/grupo/emails.php:83
 msgid "Underline"
 msgstr "Azpimarratua"
 
-#: templates/grupo/emails.php:74 templates/tesoreria/banco.php:311 templates/tienda/detalle.php:86 templates/tienda/detalle.php:164
+#: templates/grupo/emails.php:88 templates/tesoreria/banco.php:311 templates/tienda/detalle.php:86 templates/tienda/detalle.php:164
 msgid "Undo"
 msgstr "Desegin"
 
@@ -18599,6 +18595,10 @@ msgstr "Ikusgarritasuna: «denak» edo «bazkideak». Prezioa, koma edo puntuare
 #: templates/tienda/productos.php:54 templates/tienda/productos.php:74
 msgid "Visible to"
 msgstr "Nori ikusgai"
+
+#: templates/grupo/emails.php:24 templates/grupo/emails.php:45
+msgid "Visualize"
+msgstr "Ikusi"
 
 #: src/Informes/Catalogo.php:154
 msgid "Voluntarily"
@@ -18992,7 +18992,7 @@ msgstr "Nora doa"
 msgid "Where it is kept, status, who it has been lent to…"
 msgstr "Non gordetzen den, egoera, nori utzi zaion…"
 
-#: templates/grupo/emails.php:59
+#: templates/grupo/emails.php:73
 msgid "Where it is sent:"
 msgstr "Non bidaltzen den:"
 
