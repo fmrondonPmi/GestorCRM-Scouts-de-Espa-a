@@ -309,3 +309,10 @@ Solo cambia el texto de la tienda (`uniformes-gestion`, fila «Pago»): con «In
 ## Versión 4.15 · buscador y preselección en el pago con ingreso (v0.64.22, 2026-11-20)
 
 Solo texto (`uniformes-gestion`, fila «Pago»): buscador, ingreso que cita el pedido marcado y en negrita, y formas de pago limitadas a las activas. Sin capturas nuevas. Ayuda del plugin regenerada.
+
+## Versión 4.16 · personalización de emails y Coordinación superusuario (v0.64.25, 2026-12-04)
+
+- **Coordinación:** apartado nuevo `grupo-emails` («Personalizar los emails del grupo», tras «Datos del grupo») con tres capturas: `140-grupo-emails` (lista con Personalizar y Visualizar), `141-grupo-emails-personalizar` (ventana con el editor) y `142-grupo-emails-visualizar` (vista previa). Se fotografían con `manual-capturas.sh 140… 141… 142…` (el script de volcado añade `grupo-emails`; `manual-envolver.php` copia `editor-email.js` y hace clic en el botón para abrir cada ventana).
+- **Coordinación (perfil):** `coordinacion-perfil` explica que Coordinación tiene todos los permisos del área privada y no entra al panel de WordPress.
+- Solo en castellano: los manuales en catalán, euskera y gallego no incluyen «Datos del grupo».
+- Fecha del manual: diciembre de 2026. La ayuda del plugin (`ayuda/`) se ha regenerado.

@@ -1981,7 +1981,7 @@ msgstr "Ekintza"
 msgid "Actions"
 msgstr "Ekintzak"
 
-#: src/Emails/Personalizacion.php:66 src/Usuarios/Invitacion.php:121 templates/activar/formulario.php:48 templates/email/invitacion.php:69
+#: src/Emails/Personalizacion.php:66 src/Usuarios/Invitacion.php:122 src/Usuarios/RegistroEmails.php:320 templates/activar/formulario.php:48
 msgid "Activate my account"
 msgstr "Aktibatu nire kontua"
 
@@ -3879,7 +3879,7 @@ msgstr "Aukeratu familiarik gabeko bazkide bat…"
 msgid "Choose a message and write it your way: the subject and the text. The header with the group's name and colours is always added. Messages you do not change go out as always."
 msgstr "Aukeratu mezu bat eta idatzi zure erara: gaia eta testua. Taldearen izena eta koloreak dituen goiburua beti gehitzen da. Aldatzen ez dituzun mezuak ohi bezala irteten dira."
 
-#: src/Emails/Personalizacion.php:79 src/Emails/Personalizacion.php:91 src/Usuarios/Invitacion.php:121 templates/activar/formulario.php:18
+#: src/Emails/Personalizacion.php:79 src/Emails/Personalizacion.php:91 src/Usuarios/Invitacion.php:122 src/Usuarios/RegistroEmails.php:320
 msgid "Choose a new password"
 msgstr "Aukeratu pasahitz berri bat"
 
@@ -5820,7 +5820,7 @@ msgstr "Materiala ekitaldiaren zerrendatik kendu da."
 msgid "Equipment reserved for the event."
 msgstr "Materiala ekitaldirako erreserbatu da."
 
-#: src/Inventario/ListaPdf.php:49 src/Usuarios/RegistroEmails.php:80
+#: src/Inventario/ListaPdf.php:49 src/Usuarios/RegistroEmails.php:81
 msgid "Equipment shopping list"
 msgstr "Material-erosketako zerrenda"
 
@@ -5840,7 +5840,7 @@ msgstr "Errorea"
 msgid "Error saving the transactions: nothing has been imported."
 msgstr "Errorea mugimenduak gordetzean: ez da ezer inportatu."
 
-#: src/Usuarios/RegistroEmails.php:37
+#: src/Usuarios/RegistroEmails.php:38
 msgid "Error sending"
 msgstr "Errorea bidaltzean"
 
@@ -5986,7 +5986,7 @@ msgstr "Ekitaldiaren taldea (aukerakoa: geroago osa dezakezu)."
 msgid "Event:"
 msgstr "Ekitaldia:"
 
-#: src/Domain/Modulos.php:59 src/Frontend/Menu.php:77 src/Idiomas/Guardados.php:150 src/Usuarios/RegistroEmails.php:85
+#: src/Domain/Modulos.php:59 src/Frontend/Menu.php:77 src/Idiomas/Guardados.php:150 src/Usuarios/RegistroEmails.php:86
 msgid "Events"
 msgstr "Ekitaldiak"
 
@@ -7182,7 +7182,7 @@ msgstr "Taldearen kuota · txanda"
 msgid "Group funds"
 msgstr "Taldearen kutxa"
 
-#: src/Usuarios/RegistroEmails.php:87
+#: src/Usuarios/RegistroEmails.php:88
 msgid "Group invitation"
 msgstr "Taldearen gonbidapena"
 
@@ -7214,7 +7214,7 @@ msgstr "Taldearen eskaera"
 msgid "Group recipes"
 msgstr "Taldearen errezetak"
 
-#: src/Idiomas/Guardados.php:63 src/Usuarios/RegistroEmails.php:88 templates/alta-grupo/formulario.php:19 templates/alta-grupo/neutra.php:8
+#: src/Idiomas/Guardados.php:63 src/Usuarios/RegistroEmails.php:89 templates/alta-grupo/formulario.php:19 templates/alta-grupo/neutra.php:8
 msgid "Group registration"
 msgstr "Taldearen alta"
 
@@ -7399,12 +7399,12 @@ msgid "Hello,"
 msgstr "Kaixo,"
 
 #. translators: %s: text
-#: src/Emails/Personalizacion.php:272 src/Usuarios/EmailRechazo.php:46 src/Usuarios/Invitacion.php:115 templates/email/baja.php:40
+#: src/Emails/Personalizacion.php:276 src/Usuarios/EmailRechazo.php:46 src/Usuarios/Invitacion.php:116 src/Usuarios/RegistroEmails.php:313
 #, php-format
 msgid "Hello, %s:"
 msgstr "Kaixo, %s:"
 
-#: src/Usuarios/EmailRechazo.php:46 src/Usuarios/Invitacion.php:115 templates/email/alta-grupo-resultado.php:29 templates/email/baja.php:40
+#: src/Usuarios/EmailRechazo.php:46 src/Usuarios/Invitacion.php:116 src/Usuarios/RegistroEmails.php:313 templates/email/alta-grupo-resultado.php:29
 msgid "Hello:"
 msgstr "Kaixo:"
 
@@ -8063,7 +8063,7 @@ msgstr "Aurrekontuko partida gabeko diru-sarrerak"
 msgid "Incomplete details"
 msgstr "Datu osatugabeak"
 
-#: src/Auth/AccessHooks.php:77 src/Idiomas/Guardados.php:225
+#: src/Auth/AccessHooks.php:82 src/Idiomas/Guardados.php:225
 msgid "Incorrect member number or email, password or group."
 msgstr "Bazkide-zenbakia edo emaila, pasahitza edo taldea okerrak dira."
 
@@ -8241,7 +8241,7 @@ msgstr "Erabiltzaile baliogabea."
 msgid "Inventory"
 msgstr "Inbentarioa"
 
-#: src/Usuarios/RegistroEmails.php:76
+#: src/Usuarios/RegistroEmails.php:77
 msgid "Invitation"
 msgstr "Gonbidapena"
 
@@ -9489,17 +9489,17 @@ msgid "Members"
 msgstr "Bazkideak"
 
 #. translators: %s: URL of the recovery page
-#: src/Auth/AccessHooks.php:139
+#: src/Auth/AccessHooks.php:144
 #, php-format
 msgid "Members and families can recover their password from <a href=\"%s\">this page</a>."
 msgstr "Bazkideek eta familiek <a href=\"%s\">orri honetatik</a> berreskuratzen dute pasahitza."
 
-#: src/Auth/AccessHooks.php:94
+#: src/Auth/AccessHooks.php:99
 msgid "Members and families sign in from \"Member access\" in the website menu."
 msgstr "Bazkideek eta familiek webeko menuko \"Acceso socios\" ataletik sartzen dira."
 
 #. translators: %s: URL of the sign-in screen
-#: src/Auth/AccessHooks.php:91
+#: src/Auth/AccessHooks.php:96
 #, php-format
 msgid "Members and families sign in from <a href=\"%s\">Member access</a> in the website menu."
 msgstr "Bazkideek eta familiek webeko menuko <a href=\"%s\">Acceso socios</a> ataletik sartzen dira."
@@ -10028,7 +10028,7 @@ msgstr "Platerik gabe"
 msgid "No document"
 msgstr "Dokumenturik gabe"
 
-#: src/Usuarios/RegistroEmails.php:38
+#: src/Usuarios/RegistroEmails.php:39
 msgid "No email in the CRM"
 msgstr "CRMan emailik gabe"
 
@@ -12264,7 +12264,7 @@ msgstr "Berreskuratu"
 msgid "Recover in the inventory"
 msgstr "Berreskuratu inbentarioan"
 
-#: src/Idiomas/Guardados.php:267 src/Usuarios/RegistroEmails.php:77 templates/recuperar/formulario.php:15
+#: src/Idiomas/Guardados.php:267 src/Usuarios/RegistroEmails.php:78 templates/recuperar/formulario.php:15
 msgid "Recover password"
 msgstr "Berreskuratu pasahitza"
 
@@ -12462,7 +12462,7 @@ msgstr "Itzuli %s"
 msgid "Reimbursed on %1$s (%2$s)"
 msgstr "Itzulia %1$s(e)an (%2$s)"
 
-#: src/Usuarios/RegistroEmails.php:82 templates/email/reintegro.php:31 templates/reintegros/index.php:29 templates/reintegros/index.php:105
+#: src/Usuarios/RegistroEmails.php:83 templates/email/reintegro.php:31 templates/reintegros/index.php:29 templates/reintegros/index.php:105
 msgid "Reimbursement"
 msgstr "Itzulketa"
 
@@ -12710,7 +12710,7 @@ msgstr "Eskaera onartu da: <strong>%1$s</strong> kontua. Gonbidapena, ongi etorr
 msgid "Request reimbursement of an expense"
 msgstr "Gastu baten diru-itzulketa eskatu"
 
-#: src/Usuarios/RegistroEmails.php:78
+#: src/Usuarios/RegistroEmails.php:79
 msgid "Request rejected"
 msgstr "Eskaera ukatua"
 
@@ -13057,7 +13057,7 @@ msgstr "Exekutatu <a href=\"%s\">atzeko planoko zereginen diagnostikoa</a> (Lite
 msgid "Rye"
 msgstr "Zekalea"
 
-#: src/Eventos/MovimientosTable.php:37 src/Tesoreria/MovimientosTable.php:31 src/Usuarios/RegistroEmails.php:79 templates/email/sepa.php:34
+#: src/Eventos/MovimientosTable.php:37 src/Tesoreria/MovimientosTable.php:31 src/Usuarios/RegistroEmails.php:80 templates/email/sepa.php:34
 msgid "SEPA direct debit"
 msgstr "SEPA helbideratzea"
 
@@ -13649,7 +13649,7 @@ msgstr[1] "%d pertsonari bidaltzeak huts egin du."
 msgid "Sensitive"
 msgstr "Sentikorra"
 
-#: src/Usuarios/RegistroEmails.php:36 templates/usuarios/emails.php:35
+#: src/Usuarios/RegistroEmails.php:37 templates/usuarios/emails.php:35
 msgid "Sent"
 msgstr "Bidalia"
 
@@ -13811,7 +13811,7 @@ msgstr "Erosketa-zerrenda"
 msgid "Shopping list %s"
 msgstr "%s erosketa-zerrenda"
 
-#: src/Usuarios/RegistroEmails.php:81
+#: src/Usuarios/RegistroEmails.php:82
 msgid "Shopping list reviewed"
 msgstr "Berrikusitako erosketa-zerrenda"
 
@@ -14689,11 +14689,11 @@ msgstr "Talde hori ez dago."
 msgid "That group no. is already registered or pending review. If it is yours, talk to the office."
 msgstr "Taldearen zenbaki hori alta emanda dago edo berrikusteke dago. Zuena bada, hitz egin bulegoarekin."
 
-#: src/Tienda/ConciliacionBanco.php:101 src/Tienda/ConciliacionBanco.php:204
+#: src/Tienda/ConciliacionBanco.php:101 src/Tienda/ConciliacionBanco.php:207
 msgid "That income is already reviewed or does not correspond to this order."
 msgstr "Sarrera hau berrikusita dago jada edo ez dagokio eskaera honi."
 
-#: src/Tienda/ConciliacionBanco.php:178 src/Tienda/ConciliacionBanco.php:296 src/Tienda/ConciliacionBanco.php:308 templates/tesoreria/banco-pedido.php:33
+#: src/Tienda/ConciliacionBanco.php:178 src/Tienda/ConciliacionBanco.php:299 src/Tienda/ConciliacionBanco.php:316 templates/tesoreria/banco-pedido.php:33
 msgid "That income is already reviewed or does not exist."
 msgstr "Sarrera hori jada berrikusita dago edo ez da existitzen."
 
@@ -14733,7 +14733,7 @@ msgstr "Bazkide hori adinez nagusia da jada: pertsona berak eskatzen du sarbidea
 msgid "That membership does not belong to this person."
 msgstr "Kidetza hori ez da pertsona honena."
 
-#: src/Emails/Personalizacion.php:158
+#: src/Emails/Personalizacion.php:163
 msgid "That message does not exist."
 msgstr "Mezu hori ez dago."
 
@@ -14757,7 +14757,7 @@ msgstr "Eskaera horrek ez du kobratzeko ezer."
 msgid "That order is already marked as received."
 msgstr "Eskaera hori jada jasotzat markatuta dago."
 
-#: src/Tienda/ConciliacionBanco.php:98 src/Tienda/ConciliacionBanco.php:175 src/Tienda/ConciliacionBanco.php:200 templates/tesoreria/banco-pedido-ingreso.php:34
+#: src/Tienda/ConciliacionBanco.php:98 src/Tienda/ConciliacionBanco.php:175 src/Tienda/ConciliacionBanco.php:203 templates/tesoreria/banco-pedido-ingreso.php:34
 msgid "That order is already paid or cancelled."
 msgstr "Eskaera hori ordainduta edo ezeztatuta dago jada."
 
@@ -15311,7 +15311,7 @@ msgstr "Bankua ez dago aktibo zure taldean."
 msgid "The bank is only seen by the Secretary's office, Coordination and Treasury."
 msgstr "Bankua Idazkaritzak, Koordinazioak eta Diruzaintzak soilik ikusten dute."
 
-#: src/Tienda/ConciliacionBanco.php:90 src/Tienda/ConciliacionBanco.php:167 src/Tienda/ConciliacionBanco.php:292
+#: src/Tienda/ConciliacionBanco.php:90 src/Tienda/ConciliacionBanco.php:167 src/Tienda/ConciliacionBanco.php:295
 msgid "The bank is only used by Treasury and whoever manages the Treasury settings, with the Bank module on."
 msgstr "Bankua Diruzaintzak eta Diruzaintzaren konfigurazioa daramana soilik erabil dezakete, Banku modulua aktibo dagoenean."
 
@@ -15355,7 +15355,7 @@ msgstr "Aurrekontua oraindik prestatu eta Diruzaintzari bidali behar zaio onirit
 msgid "The budget, if families pay, and Treasury's validation"
 msgstr "Aurrekontua, familiek ordaintzen badute, eta Diruzaintzaren balidazioa"
 
-#: src/Tienda/ConciliacionBanco.php:304
+#: src/Tienda/ConciliacionBanco.php:307
 msgid "The card payments no longer match that deposit. Check the list."
 msgstr "Datafonoko kobrantzak jada ez datoz bat sarrera horrekin. Berrikusi zerrenda."
 
@@ -16110,7 +16110,7 @@ msgstr "%1$s(r)en bazkide-zenbaki lokalak CRMan (\"%2$s\") ez du formatu baliozk
 msgid "The local member number on this record is"
 msgstr "Fitxa honen bazkide-zenbaki lokala"
 
-#: src/Usuarios/RegistroEmails.php:135
+#: src/Usuarios/RegistroEmails.php:136
 msgid "The mail server did not accept the email."
 msgstr "Posta-zerbitzariak ez du emaila onartu."
 
@@ -16160,11 +16160,11 @@ msgstr "Menuak ez du kostua oraindik: idatzi osagaien kostua eta gehitu platerak
 msgid "The message is back to the original text."
 msgstr "Mezua jatorrizko testura itzuli da."
 
-#: src/Emails/Personalizacion.php:169
+#: src/Emails/Personalizacion.php:174
 msgid "The message is too long."
 msgstr "Mezua luzeegia da."
 
-#: src/Emails/Personalizacion.php:172
+#: src/Emails/Personalizacion.php:177
 msgid "The message must include the button with the link ({enlace}) or its address ({url}): without it the person could not sign in."
 msgstr "Mezuak esteka duen botoia ({enlace}) edo haren helbidea ({url}) izan behar du: hori gabe pertsonak ezin izango luke sartu."
 
@@ -18290,7 +18290,7 @@ msgstr "Ekintza ezezaguna."
 msgid "Unknown email address."
 msgstr "Email ezezaguna."
 
-#: src/Usuarios/RegistroEmails.php:130
+#: src/Usuarios/RegistroEmails.php:131
 msgid "Unknown error"
 msgstr "Errore ezezaguna"
 
@@ -18616,7 +18616,7 @@ msgstr "WP administratzailea"
 msgid "Waiting"
 msgstr "Zain"
 
-#: src/Domain/Modulos.php:55 src/Frontend/Menu.php:96 src/Idiomas/Guardados.php:191 src/Usuarios/RegistroEmails.php:84
+#: src/Domain/Modulos.php:55 src/Frontend/Menu.php:96 src/Idiomas/Guardados.php:191 src/Usuarios/RegistroEmails.php:85
 msgid "Waiting list"
 msgstr "Itxaron-zerrenda"
 
@@ -19243,7 +19243,7 @@ msgstr "Baja-data"
 msgid "Withdrawal marked as seen."
 msgstr "Baja ikusitzat markatu da."
 
-#: src/Usuarios/RegistroEmails.php:83
+#: src/Usuarios/RegistroEmails.php:84
 msgid "Withdrawal notice"
 msgstr "Baja-abisua"
 
@@ -19281,7 +19281,7 @@ msgstr "Lanegun bat, gutxienez"
 msgid "Write a camp post on the group website"
 msgstr "Kanpaldiari buruzko mezu bat idatzi taldearen webgunean"
 
-#: src/Emails/Personalizacion.php:163
+#: src/Emails/Personalizacion.php:168
 msgid "Write a subject."
 msgstr "Idatzi gai bat."
 
@@ -19293,7 +19293,7 @@ msgstr "Idatzi zenbat bakarrik (izenik gabe)."
 msgid "Write the letter and photocopy it"
 msgstr "Gutuna idatzi eta fotokopiatu"
 
-#: src/Emails/Personalizacion.php:166
+#: src/Emails/Personalizacion.php:171
 msgid "Write the message."
 msgstr "Idatzi mezua."
 
@@ -19529,6 +19529,10 @@ msgstr "Ezin diozu pertsona horri izena eman."
 msgid "You cannot tick off this event's tasks."
 msgstr "Ezin dituzu ekitaldi honen zereginak markatu."
 
+#: src/Tienda/ConciliacionBanco.php:194 src/Tienda/ConciliacionBanco.php:311
+msgid "You cannot validate the payment of an order you placed yourself: another person from Treasury has to do it."
+msgstr "Ezin duzu zuk egindako eskaera baten ordainketa balidatu: Diruzaintzako beste pertsona batek egin behar du."
+
 #: src/Eventos/Inscripciones.php:400
 msgid "You cannot withdraw people from this event."
 msgstr "Ezin duzu ekitaldi honetan baja eman."
@@ -19705,7 +19709,7 @@ msgstr "Zure NANa edo AIZa"
 msgid "Your account cannot sign direct debit authorisations."
 msgstr "Zure kontuak ezin ditu helbideratze-baimenak sinatu."
 
-#: src/Fichas/PermisosFicha.php:115 src/Frontend/Router.php:239
+#: src/Fichas/PermisosFicha.php:115 src/Frontend/Router.php:254
 msgid "Your account is read-only: nothing can be changed."
 msgstr "Zure kontua irakurtzeko soilik da: ezin da ezer aldatu."
 
@@ -19769,7 +19773,7 @@ msgstr "Zure taldearen eta CRMaren arteko konexioa ez dago konfiguratuta edo ezi
 msgid "Your group's connection to the CRM is not set up or could not be checked. An administrator can review it in wp-admin → Scout Groups."
 msgstr "Zure taldearen eta CRMaren arteko konexioa ez dago konfiguratuta edo ezin izan da egiaztatu. Administratzaile batek wp-admin → Grupos Scouts atalean berrikus dezake."
 
-#: src/Auth/AccessHooks.php:114
+#: src/Auth/AccessHooks.php:119
 msgid "Your membership cannot be checked in the group's CRM right now. Try again in a few minutes."
 msgstr "Orain ezin da zure bazkidetza egiaztatu taldearen CRMan. Saiatu berriro minutu batzuk barru."
 
@@ -19777,7 +19781,7 @@ msgstr "Orain ezin da zure bazkidetza egiaztatu taldearen CRMan. Saiatu berriro 
 msgid "Your membership is not active in the group's CRM. Contact the Secretary's office."
 msgstr "Zure kidetza ez dago aktibo taldearen CRMan. Jarri harremanetan Idazkaritzarekin."
 
-#: src/Frontend/Router.php:209
+#: src/Frontend/Router.php:224
 msgid "Your office account can only view People, Reports and Users."
 msgstr "Zure bulego-kontuak Pertsonak, Txostenak eta Erabiltzaileak soilik kontsulta ditzake."
 
@@ -21020,7 +21024,7 @@ msgstr "baja: %s"
 msgid "years). \"Adults\" includes support scouters and volunteers. Only members with an active membership count."
 msgstr "urte). «Helduak» atalean scouterrak eta laguntza-boluntarioak daude. Kidetza aktiboa duten bazkideak soilik zenbatzen dira."
 
-#: src/Usuarios/RegistroEmails.php:300
+#: src/Usuarios/RegistroEmails.php:301
 msgid "your group"
 msgstr "zure taldea"
 

@@ -1981,7 +1981,7 @@ msgstr "Acción"
 msgid "Actions"
 msgstr "Accións"
 
-#: src/Emails/Personalizacion.php:66 src/Usuarios/Invitacion.php:121 templates/activar/formulario.php:48 templates/email/invitacion.php:69
+#: src/Emails/Personalizacion.php:66 src/Usuarios/Invitacion.php:122 src/Usuarios/RegistroEmails.php:320 templates/activar/formulario.php:48
 msgid "Activate my account"
 msgstr "Activar a miña conta"
 
@@ -3879,7 +3879,7 @@ msgstr "Escolle un socio sen familia…"
 msgid "Choose a message and write it your way: the subject and the text. The header with the group's name and colours is always added. Messages you do not change go out as always."
 msgstr "Escolle unha mensaxe e escríbea á túa maneira: o asunto e o texto. A cabeceira co nome e as cores do grupo engádese sempre. As mensaxes que non cambies saen como sempre."
 
-#: src/Emails/Personalizacion.php:79 src/Emails/Personalizacion.php:91 src/Usuarios/Invitacion.php:121 templates/activar/formulario.php:18
+#: src/Emails/Personalizacion.php:79 src/Emails/Personalizacion.php:91 src/Usuarios/Invitacion.php:122 src/Usuarios/RegistroEmails.php:320
 msgid "Choose a new password"
 msgstr "Escolle un contrasinal novo"
 
@@ -5820,7 +5820,7 @@ msgstr "Material quitado da lista do evento."
 msgid "Equipment reserved for the event."
 msgstr "Material reservado para o evento."
 
-#: src/Inventario/ListaPdf.php:49 src/Usuarios/RegistroEmails.php:80
+#: src/Inventario/ListaPdf.php:49 src/Usuarios/RegistroEmails.php:81
 msgid "Equipment shopping list"
 msgstr "Lista da compra de material"
 
@@ -5840,7 +5840,7 @@ msgstr "Erro"
 msgid "Error saving the transactions: nothing has been imported."
 msgstr "Erro ao gardar os movementos: non se importou nada."
 
-#: src/Usuarios/RegistroEmails.php:37
+#: src/Usuarios/RegistroEmails.php:38
 msgid "Error sending"
 msgstr "Erro ao enviar"
 
@@ -5986,7 +5986,7 @@ msgstr "Equipo do evento (opcional: podes completalo máis tarde)."
 msgid "Event:"
 msgstr "Evento:"
 
-#: src/Domain/Modulos.php:59 src/Frontend/Menu.php:77 src/Idiomas/Guardados.php:150 src/Usuarios/RegistroEmails.php:85
+#: src/Domain/Modulos.php:59 src/Frontend/Menu.php:77 src/Idiomas/Guardados.php:150 src/Usuarios/RegistroEmails.php:86
 msgid "Events"
 msgstr "Eventos"
 
@@ -7182,7 +7182,7 @@ msgstr "Cota do grupo · rolda"
 msgid "Group funds"
 msgstr "Caixa do grupo"
 
-#: src/Usuarios/RegistroEmails.php:87
+#: src/Usuarios/RegistroEmails.php:88
 msgid "Group invitation"
 msgstr "Convite de grupo"
 
@@ -7214,7 +7214,7 @@ msgstr "Pedido do grupo"
 msgid "Group recipes"
 msgstr "Receitas do grupo"
 
-#: src/Idiomas/Guardados.php:63 src/Usuarios/RegistroEmails.php:88 templates/alta-grupo/formulario.php:19 templates/alta-grupo/neutra.php:8
+#: src/Idiomas/Guardados.php:63 src/Usuarios/RegistroEmails.php:89 templates/alta-grupo/formulario.php:19 templates/alta-grupo/neutra.php:8
 msgid "Group registration"
 msgstr "Alta de grupo"
 
@@ -7399,12 +7399,12 @@ msgid "Hello,"
 msgstr "Ola,"
 
 #. translators: %s: text
-#: src/Emails/Personalizacion.php:272 src/Usuarios/EmailRechazo.php:46 src/Usuarios/Invitacion.php:115 templates/email/baja.php:40
+#: src/Emails/Personalizacion.php:276 src/Usuarios/EmailRechazo.php:46 src/Usuarios/Invitacion.php:116 src/Usuarios/RegistroEmails.php:313
 #, php-format
 msgid "Hello, %s:"
 msgstr "Ola, %s:"
 
-#: src/Usuarios/EmailRechazo.php:46 src/Usuarios/Invitacion.php:115 templates/email/alta-grupo-resultado.php:29 templates/email/baja.php:40
+#: src/Usuarios/EmailRechazo.php:46 src/Usuarios/Invitacion.php:116 src/Usuarios/RegistroEmails.php:313 templates/email/alta-grupo-resultado.php:29
 msgid "Hello:"
 msgstr "Ola:"
 
@@ -8063,7 +8063,7 @@ msgstr "Ingresos sen partida do orzamento"
 msgid "Incomplete details"
 msgstr "Datos incompletos"
 
-#: src/Auth/AccessHooks.php:77 src/Idiomas/Guardados.php:225
+#: src/Auth/AccessHooks.php:82 src/Idiomas/Guardados.php:225
 msgid "Incorrect member number or email, password or group."
 msgstr "Número de socio/a ou email, contrasinal ou grupo incorrectos."
 
@@ -8241,7 +8241,7 @@ msgstr "Usuario non válido."
 msgid "Inventory"
 msgstr "Inventario"
 
-#: src/Usuarios/RegistroEmails.php:76
+#: src/Usuarios/RegistroEmails.php:77
 msgid "Invitation"
 msgstr "Invitación"
 
@@ -9489,17 +9489,17 @@ msgid "Members"
 msgstr "Socios"
 
 #. translators: %s: URL of the recovery page
-#: src/Auth/AccessHooks.php:139
+#: src/Auth/AccessHooks.php:144
 #, php-format
 msgid "Members and families can recover their password from <a href=\"%s\">this page</a>."
 msgstr "Os socios e as familias recuperan o contrasinal desde <a href=\"%s\">esta páxina</a>."
 
-#: src/Auth/AccessHooks.php:94
+#: src/Auth/AccessHooks.php:99
 msgid "Members and families sign in from \"Member access\" in the website menu."
 msgstr "Os socios e as familias entran desde \"Acceso socios\", no menú da web."
 
 #. translators: %s: URL of the sign-in screen
-#: src/Auth/AccessHooks.php:91
+#: src/Auth/AccessHooks.php:96
 #, php-format
 msgid "Members and families sign in from <a href=\"%s\">Member access</a> in the website menu."
 msgstr "Os socios e as familias entran desde <a href=\"%s\">Acceso socios</a>, no menú da web."
@@ -10028,7 +10028,7 @@ msgstr "Sen pratos"
 msgid "No document"
 msgstr "Sen documento"
 
-#: src/Usuarios/RegistroEmails.php:38
+#: src/Usuarios/RegistroEmails.php:39
 msgid "No email in the CRM"
 msgstr "Sen email no CRM"
 
@@ -12264,7 +12264,7 @@ msgstr "Recuperar"
 msgid "Recover in the inventory"
 msgstr "Recuperar no inventario"
 
-#: src/Idiomas/Guardados.php:267 src/Usuarios/RegistroEmails.php:77 templates/recuperar/formulario.php:15
+#: src/Idiomas/Guardados.php:267 src/Usuarios/RegistroEmails.php:78 templates/recuperar/formulario.php:15
 msgid "Recover password"
 msgstr "Recuperar contrasinal"
 
@@ -12462,7 +12462,7 @@ msgstr "Reembolsar %s"
 msgid "Reimbursed on %1$s (%2$s)"
 msgstr "Reembolsado o %1$s (%2$s)"
 
-#: src/Usuarios/RegistroEmails.php:82 templates/email/reintegro.php:31 templates/reintegros/index.php:29 templates/reintegros/index.php:105
+#: src/Usuarios/RegistroEmails.php:83 templates/email/reintegro.php:31 templates/reintegros/index.php:29 templates/reintegros/index.php:105
 msgid "Reimbursement"
 msgstr "Reintegro"
 
@@ -12710,7 +12710,7 @@ msgstr "Solicitude aprobada: conta <strong>%1$s</strong>. Enviouse a invitación
 msgid "Request reimbursement of an expense"
 msgstr "Pedir o reintegro dun gasto"
 
-#: src/Usuarios/RegistroEmails.php:78
+#: src/Usuarios/RegistroEmails.php:79
 msgid "Request rejected"
 msgstr "Solicitude rexeitada"
 
@@ -13057,7 +13057,7 @@ msgstr "Executa o <a href=\"%s\">diagnóstico das tarefas en segundo plano</a> (
 msgid "Rye"
 msgstr "Centeo"
 
-#: src/Eventos/MovimientosTable.php:37 src/Tesoreria/MovimientosTable.php:31 src/Usuarios/RegistroEmails.php:79 templates/email/sepa.php:34
+#: src/Eventos/MovimientosTable.php:37 src/Tesoreria/MovimientosTable.php:31 src/Usuarios/RegistroEmails.php:80 templates/email/sepa.php:34
 msgid "SEPA direct debit"
 msgstr "Domiciliación SEPA"
 
@@ -13649,7 +13649,7 @@ msgstr[1] "Fallou o envío a %d."
 msgid "Sensitive"
 msgstr "Sensible"
 
-#: src/Usuarios/RegistroEmails.php:36 templates/usuarios/emails.php:35
+#: src/Usuarios/RegistroEmails.php:37 templates/usuarios/emails.php:35
 msgid "Sent"
 msgstr "Enviado"
 
@@ -13811,7 +13811,7 @@ msgstr "Lista da compra"
 msgid "Shopping list %s"
 msgstr "Lista da compra %s"
 
-#: src/Usuarios/RegistroEmails.php:81
+#: src/Usuarios/RegistroEmails.php:82
 msgid "Shopping list reviewed"
 msgstr "Lista da compra revisada"
 
@@ -14689,11 +14689,11 @@ msgstr "Ese grupo non existe."
 msgid "That group no. is already registered or pending review. If it is yours, talk to the office."
 msgstr "Ese nº de grupo xa está dado de alta ou pendente de revisar. Se é o voso, falade coa oficina."
 
-#: src/Tienda/ConciliacionBanco.php:101 src/Tienda/ConciliacionBanco.php:204
+#: src/Tienda/ConciliacionBanco.php:101 src/Tienda/ConciliacionBanco.php:207
 msgid "That income is already reviewed or does not correspond to this order."
 msgstr "Ese ingreso xa está revisado ou non corresponde a este pedido."
 
-#: src/Tienda/ConciliacionBanco.php:178 src/Tienda/ConciliacionBanco.php:296 src/Tienda/ConciliacionBanco.php:308 templates/tesoreria/banco-pedido.php:33
+#: src/Tienda/ConciliacionBanco.php:178 src/Tienda/ConciliacionBanco.php:299 src/Tienda/ConciliacionBanco.php:316 templates/tesoreria/banco-pedido.php:33
 msgid "That income is already reviewed or does not exist."
 msgstr "Ese ingreso xa está revisado ou non existe."
 
@@ -14733,7 +14733,7 @@ msgstr "Ese socio/a xa é maior de idade: pide o acceso a propia persoa. Marcám
 msgid "That membership does not belong to this person."
 msgstr "Esa membresía non é desta persoa."
 
-#: src/Emails/Personalizacion.php:158
+#: src/Emails/Personalizacion.php:163
 msgid "That message does not exist."
 msgstr "Esa mensaxe non existe."
 
@@ -14757,7 +14757,7 @@ msgstr "Ese pedido non ten nada que cobrar."
 msgid "That order is already marked as received."
 msgstr "Ese pedido xa está marcado como recibido."
 
-#: src/Tienda/ConciliacionBanco.php:98 src/Tienda/ConciliacionBanco.php:175 src/Tienda/ConciliacionBanco.php:200 templates/tesoreria/banco-pedido-ingreso.php:34
+#: src/Tienda/ConciliacionBanco.php:98 src/Tienda/ConciliacionBanco.php:175 src/Tienda/ConciliacionBanco.php:203 templates/tesoreria/banco-pedido-ingreso.php:34
 msgid "That order is already paid or cancelled."
 msgstr "Ese pedido xa está pagado ou cancelado."
 
@@ -15311,7 +15311,7 @@ msgstr "O banco non está activo no teu grupo."
 msgid "The bank is only seen by the Secretary's office, Coordination and Treasury."
 msgstr "O banco só o ven Secretaría, Coordinación e Tesouraría."
 
-#: src/Tienda/ConciliacionBanco.php:90 src/Tienda/ConciliacionBanco.php:167 src/Tienda/ConciliacionBanco.php:292
+#: src/Tienda/ConciliacionBanco.php:90 src/Tienda/ConciliacionBanco.php:167 src/Tienda/ConciliacionBanco.php:295
 msgid "The bank is only used by Treasury and whoever manages the Treasury settings, with the Bank module on."
 msgstr "O banco só o usan Tesouraría e quen leve a configuración de Tesouraría, co módulo Banco activo."
 
@@ -15355,7 +15355,7 @@ msgstr "Aínda hai que preparar o orzamento e envialo a Tesouraría para o seu v
 msgid "The budget, if families pay, and Treasury's validation"
 msgstr "O orzamento, se pagan as familias, e a validación de Tesouraría"
 
-#: src/Tienda/ConciliacionBanco.php:304
+#: src/Tienda/ConciliacionBanco.php:307
 msgid "The card payments no longer match that deposit. Check the list."
 msgstr "Os cobros con datáfono xa non cadran con ese ingreso. Revisa a lista."
 
@@ -16110,7 +16110,7 @@ msgstr "O nº de socio local de %1$s no CRM (\"%2$s\") non ten un formato válid
 msgid "The local member number on this record is"
 msgstr "O nº de socio/a local desta ficha está"
 
-#: src/Usuarios/RegistroEmails.php:135
+#: src/Usuarios/RegistroEmails.php:136
 msgid "The mail server did not accept the email."
 msgstr "O servidor de correo non aceptou o email."
 
@@ -16160,11 +16160,11 @@ msgstr "O menú aínda non ten custo: anota o custo dos ingredientes e engade pr
 msgid "The message is back to the original text."
 msgstr "A mensaxe volve ao seu texto orixinal."
 
-#: src/Emails/Personalizacion.php:169
+#: src/Emails/Personalizacion.php:174
 msgid "The message is too long."
 msgstr "A mensaxe é demasiado longa."
 
-#: src/Emails/Personalizacion.php:172
+#: src/Emails/Personalizacion.php:177
 msgid "The message must include the button with the link ({enlace}) or its address ({url}): without it the person could not sign in."
 msgstr "A mensaxe ten que incluír o botón coa ligazón ({enlace}) ou o seu enderezo ({url}): sen el a persoa non podería entrar."
 
@@ -18290,7 +18290,7 @@ msgstr "Acción descoñecida."
 msgid "Unknown email address."
 msgstr "Email descoñecido."
 
-#: src/Usuarios/RegistroEmails.php:130
+#: src/Usuarios/RegistroEmails.php:131
 msgid "Unknown error"
 msgstr "Erro descoñecido"
 
@@ -18616,7 +18616,7 @@ msgstr "Administrador/a WP"
 msgid "Waiting"
 msgstr "En espera"
 
-#: src/Domain/Modulos.php:55 src/Frontend/Menu.php:96 src/Idiomas/Guardados.php:191 src/Usuarios/RegistroEmails.php:84
+#: src/Domain/Modulos.php:55 src/Frontend/Menu.php:96 src/Idiomas/Guardados.php:191 src/Usuarios/RegistroEmails.php:85
 msgid "Waiting list"
 msgstr "Lista de espera"
 
@@ -19243,7 +19243,7 @@ msgstr "Data de baixa"
 msgid "Withdrawal marked as seen."
 msgstr "Baixa marcada como vista."
 
-#: src/Usuarios/RegistroEmails.php:83
+#: src/Usuarios/RegistroEmails.php:84
 msgid "Withdrawal notice"
 msgstr "Aviso de baixa"
 
@@ -19281,7 +19281,7 @@ msgstr "Día laborable, como pronto o"
 msgid "Write a camp post on the group website"
 msgstr "Escribir un post da acampada na web do grupo"
 
-#: src/Emails/Personalizacion.php:163
+#: src/Emails/Personalizacion.php:168
 msgid "Write a subject."
 msgstr "Escribe un asunto."
 
@@ -19293,7 +19293,7 @@ msgstr "Escribe só cantos (sen nomes)."
 msgid "Write the letter and photocopy it"
 msgstr "Redactar a carta e fotocopiala"
 
-#: src/Emails/Personalizacion.php:166
+#: src/Emails/Personalizacion.php:171
 msgid "Write the message."
 msgstr "Escribe a mensaxe."
 
@@ -19529,6 +19529,10 @@ msgstr "Non podes inscribir a esa persoa."
 msgid "You cannot tick off this event's tasks."
 msgstr "Non podes marcar tarefas deste evento."
 
+#: src/Tienda/ConciliacionBanco.php:194 src/Tienda/ConciliacionBanco.php:311
+msgid "You cannot validate the payment of an order you placed yourself: another person from Treasury has to do it."
+msgstr "Non podes validar o pagamento dun pedido que fixeches ti: ten que facelo outra persoa de Tesouraría."
+
 #: src/Eventos/Inscripciones.php:400
 msgid "You cannot withdraw people from this event."
 msgstr "Non podes dar de baixa neste evento."
@@ -19705,7 +19709,7 @@ msgstr "O teu DNI ou NIE"
 msgid "Your account cannot sign direct debit authorisations."
 msgstr "A túa conta non pode asinar autorizacións de domiciliación."
 
-#: src/Fichas/PermisosFicha.php:115 src/Frontend/Router.php:239
+#: src/Fichas/PermisosFicha.php:115 src/Frontend/Router.php:254
 msgid "Your account is read-only: nothing can be changed."
 msgstr "A túa conta é de só lectura: non se pode cambiar nada."
 
@@ -19769,7 +19773,7 @@ msgstr "A conexión do teu grupo co CRM non está configurada ou non se puido co
 msgid "Your group's connection to the CRM is not set up or could not be checked. An administrator can review it in wp-admin → Scout Groups."
 msgstr "A conexión do teu grupo co CRM non está configurada ou non se puido comprobar. Un administrador pode revisala en wp-admin → Grupos Scouts."
 
-#: src/Auth/AccessHooks.php:114
+#: src/Auth/AccessHooks.php:119
 msgid "Your membership cannot be checked in the group's CRM right now. Try again in a few minutes."
 msgstr "Agora non se pode comprobar a túa pertenza no CRM do grupo. Téntao de novo dentro duns minutos."
 
@@ -19777,7 +19781,7 @@ msgstr "Agora non se pode comprobar a túa pertenza no CRM do grupo. Téntao de 
 msgid "Your membership is not active in the group's CRM. Contact the Secretary's office."
 msgstr "A túa membresía non está activa no CRM do grupo. Contacta coa Secretaría."
 
-#: src/Frontend/Router.php:209
+#: src/Frontend/Router.php:224
 msgid "Your office account can only view People, Reports and Users."
 msgstr "A túa conta da oficina só pode consultar Persoas, Informes e Usuarios."
 
@@ -21020,7 +21024,7 @@ msgstr "baixa o %s"
 msgid "years). \"Adults\" includes support scouters and volunteers. Only members with an active membership count."
 msgstr "anos). «Adultos» inclúe scouters e voluntariado de apoio. Só contan os socios con membresía activa."
 
-#: src/Usuarios/RegistroEmails.php:300
+#: src/Usuarios/RegistroEmails.php:301
 msgid "your group"
 msgstr "o teu grupo"
 

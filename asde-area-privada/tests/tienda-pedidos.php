@@ -196,6 +196,9 @@ $cfg['bizum'] = '600123456';
 Config::guardar( $cfg, $grupo['numero'] );
 
 try {
+	// Quien hizo un pedido no puede validar su pago (otra persona de Tesorería o Coordinación lo hace).
+	$como( $u_teso );
+	$ok( ! Servicio::puede_pagar( array( 'cancelado_en' => null, 'creado_por' => $u_teso ) ) && Servicio::puede_pagar( array( 'cancelado_en' => null, 'creado_por' => $u_fam ) ), 'Tesorería no marca pagado un pedido que hizo ella misma, pero sí el de otra persona' );
 	echo "== Parte A · Qué ve cada cuenta y qué cuesta ==\n";
 	$nombres = static fn( array $cat ) => array_column( array_column( $cat, 'producto' ), 'nombre' );
 	$socio   = $nombres( Servicio::catalogo( true ) );

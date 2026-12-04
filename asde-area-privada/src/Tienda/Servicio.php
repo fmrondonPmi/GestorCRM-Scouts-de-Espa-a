@@ -507,8 +507,9 @@ final class Servicio {
 		return ! $p['adulto'] && (bool) array_intersect( $p['secciones'], $a->secciones_scouter() );
 	}
 
+	/** Marcar pagado: quien tiene el permiso, salvo en un pedido que hizo él mismo (otra persona tiene que validarlo). */
 	public static function puede_pagar( array $p ): bool {
-		return current_user_can( self::CAP_PAGO ) && null === $p['cancelado_en'];
+		return current_user_can( self::CAP_PAGO ) && null === $p['cancelado_en'] && ! self::lo_pidio( $p );
 	}
 
 	public static function puede_pedir( array $p ): bool {
