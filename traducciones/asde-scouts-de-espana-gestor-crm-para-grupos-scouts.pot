@@ -1284,7 +1284,7 @@ msgstr ""
 msgid "(2 minutes, with an app such as Google Authenticator)."
 msgstr ""
 
-#: templates/tienda/detalle.php:151
+#: templates/tienda/detalle.php:160
 msgid "(Coordination)"
 msgstr ""
 
@@ -1336,7 +1336,7 @@ msgstr ""
 msgid "(choose what each one corresponds to)"
 msgstr ""
 
-#: templates/tienda/detalle.php:195
+#: templates/tienda/detalle.php:204
 msgid "(confirmed by the member or their family)"
 msgstr ""
 
@@ -1421,7 +1421,7 @@ msgstr ""
 msgid "(says yes, but does not say to what)"
 msgstr ""
 
-#: templates/tienda/detalle.php:177
+#: templates/tienda/detalle.php:186
 msgid "(the group)"
 msgstr ""
 
@@ -1493,7 +1493,7 @@ msgstr ""
 msgid ", \"Cuaderno 19.14\"), families are notified of each charge and the collections are recorded."
 msgstr ""
 
-#: templates/tienda/detalle.php:141
+#: templates/tienda/detalle.php:150
 msgid ", and some still have no price: enter what was collected"
 msgstr ""
 
@@ -1657,6 +1657,10 @@ msgstr ""
 #: templates/email/baja.php:42
 #, php-format
 msgid "<strong>%1$s</strong> (member no. %2$s) has been withdrawn in the CRM as of <strong>%3$s</strong>."
+msgstr ""
+
+#: src/Emails/Personalizacion.php:73
+msgid "<strong>Welcome to the private area of {grupo}!</strong>"
 msgstr ""
 
 #: templates/tienda/producto.php:67
@@ -1853,6 +1857,10 @@ msgstr ""
 msgid "Access request"
 msgstr ""
 
+#: src/Emails/Personalizacion.php:94
+msgid "Access request rejected"
+msgstr ""
+
 #: src/Domain/Modulos.php:53 src/Idiomas/Guardados.php:292 templates/area/inicio.php:170 templates/solicitudes/listado.php:25
 msgid "Access requests"
 msgstr ""
@@ -1971,7 +1979,7 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#: templates/activar/formulario.php:48 templates/email/invitacion.php:69
+#: src/Emails/Personalizacion.php:66 src/Usuarios/Invitacion.php:121 templates/activar/formulario.php:48 templates/email/invitacion.php:69
 msgid "Activate my account"
 msgstr ""
 
@@ -2149,6 +2157,14 @@ msgstr ""
 
 #: templates/grupo/datos.php:48 templates/pagos/sepa-formulario.php:36
 msgid "Address (street and number)"
+msgstr ""
+
+#: templates/grupo/emails.php:72
+msgid "Address of the link (https://…):"
+msgstr ""
+
+#: src/Emails/Personalizacion.php:50
+msgid "Address of the personal link, as text"
 msgstr ""
 
 #: src/Accesos/Auditoria.php:30
@@ -2932,6 +2948,10 @@ msgstr ""
 msgid "Back to the menu"
 msgstr ""
 
+#: templates/grupo/emails.php:86
+msgid "Back to the original text"
+msgstr ""
+
 #: templates/menus/importar.php:16 templates/menus/ingredientes.php:24 templates/menus/receta.php:33
 msgid "Back to the recipe book"
 msgstr ""
@@ -3005,7 +3025,7 @@ msgstr ""
 msgid "Bank deposits for family %s"
 msgstr ""
 
-#: templates/tienda/detalle.php:116
+#: templates/tienda/detalle.php:125
 msgid "Bank deposits not yet reconciled. Choose the one that pays this order, or leave none to enter the payment by hand. The ones with the order number or the same amount come first."
 msgstr ""
 
@@ -3125,6 +3145,10 @@ msgstr ""
 msgid "Bizum to the group's phone, stating order no. %s as the description."
 msgstr ""
 
+#: templates/grupo/emails.php:67
+msgid "Bold"
+msgstr ""
+
 #: src/Idiomas/Guardados.php:272
 msgid "Book the camp site"
 msgstr ""
@@ -3239,6 +3263,10 @@ msgstr ""
 msgid "Budgets ·"
 msgstr ""
 
+#: templates/grupo/emails.php:70
+msgid "Bulleted list"
+msgstr ""
+
 #: src/Frontend/Views/EventosView.php:553
 msgid "Bus item added to the budget."
 msgstr ""
@@ -3251,6 +3279,10 @@ msgstr ""
 #: src/Eventos/Servicio.php:587
 #, php-format
 msgid "Buses (%1$d × %2$s)"
+msgstr ""
+
+#: src/Emails/Personalizacion.php:49
+msgid "Button with the personal link"
 msgstr ""
 
 #: templates/inventario/lista.php:90
@@ -3423,7 +3455,7 @@ msgstr ""
 msgid "Cancel the list"
 msgstr ""
 
-#: templates/tienda/detalle.php:208 templates/tienda/detalle.php:218 templates/tienda/mis-pedidos.php:85 templates/tienda/publica.php:83
+#: templates/tienda/detalle.php:217 templates/tienda/detalle.php:227 templates/tienda/mis-pedidos.php:85 templates/tienda/publica.php:83
 msgid "Cancel the order"
 msgstr ""
 
@@ -3821,7 +3853,7 @@ msgstr ""
 msgid "Chocolate and cocoa"
 msgstr ""
 
-#: templates/tesoreria/banco.php:209 templates/tesoreria/familia-banco.php:98 templates/tienda/detalle.php:120
+#: templates/tesoreria/banco.php:209 templates/tesoreria/familia-banco.php:98 templates/tienda/detalle.php:129
 msgid "Choose"
 msgstr ""
 
@@ -3841,7 +3873,11 @@ msgstr ""
 msgid "Choose a member without a family…"
 msgstr ""
 
-#: templates/activar/formulario.php:18 templates/email/invitacion.php:69
+#: templates/grupo/emails.php:14
+msgid "Choose a message and write it your way: the subject and the text. The header with the group's name and colours is always added. Messages you do not change go out as always."
+msgstr ""
+
+#: src/Emails/Personalizacion.php:79 src/Emails/Personalizacion.php:91 src/Usuarios/Invitacion.php:121 templates/activar/formulario.php:18
 msgid "Choose a new password"
 msgstr ""
 
@@ -4145,7 +4181,7 @@ msgstr ""
 msgid "Clear filters"
 msgstr ""
 
-#: src/Idiomas/TextosJs.php:21 templates/comun/tarea.php:30
+#: src/Idiomas/TextosJs.php:21 templates/comun/tarea.php:30 templates/grupo/emails.php:56
 msgid "Close"
 msgstr ""
 
@@ -4314,13 +4350,13 @@ msgid "Confirmed"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: templates/tienda/detalle.php:197
+#: templates/tienda/detalle.php:206
 #, php-format
 msgid "Confirmed by %1$s on %2$s"
 msgstr ""
 
 #. translators: %2$s: text
-#: templates/tienda/detalle.php:197
+#: templates/tienda/detalle.php:206
 #, php-format
 msgid "Confirmed on %2$s"
 msgstr ""
@@ -4711,6 +4747,14 @@ msgstr ""
 msgid "Current web access"
 msgstr ""
 
+#: templates/grupo/emails.php:42
+msgid "Customize"
+msgstr ""
+
+#: templates/grupo/emails.php:41
+msgid "Customized"
+msgstr ""
+
 #: templates/tesoreria/federacion.php:111
 msgid "Cut-off age for youth members (years)"
 msgstr ""
@@ -4765,6 +4809,10 @@ msgstr ""
 
 #: templates/tesoreria/sepa.php:111
 msgid "Days of notice before each charge"
+msgstr ""
+
+#: src/Emails/Personalizacion.php:48
+msgid "Days the link lasts"
 msgstr ""
 
 #: templates/tienda/config.php:47
@@ -4936,11 +4984,11 @@ msgstr ""
 msgid "Deliver orders"
 msgstr ""
 
-#: src/Frontend/Views/TiendaGestionView.php:315 src/Tienda/PedidosTable.php:312 templates/tienda/detalle.php:177 templates/tienda/gestion.php:107
+#: src/Frontend/Views/TiendaGestionView.php:315 src/Tienda/PedidosTable.php:332 templates/tienda/detalle.php:186 templates/tienda/gestion.php:107
 msgid "Delivered"
 msgstr ""
 
-#: src/Tienda/PedidosTable.php:87
+#: src/Tienda/PedidosTable.php:107
 msgid "Delivered, unconfirmed"
 msgstr ""
 
@@ -5028,7 +5076,7 @@ msgstr ""
 msgid "Description or serial no."
 msgstr ""
 
-#: templates/tesoreria/banco-asociar.php:52 templates/tesoreria/banco-pedido-ingreso.php:49 templates/tesoreria/banco.php:150
+#: templates/tesoreria/banco-asociar.php:52 templates/tesoreria/banco-pedido-ingreso.php:49 templates/tesoreria/banco.php:150 templates/tienda/detalle.php:124
 msgid "Description, payer or reference"
 msgstr ""
 
@@ -5440,6 +5488,10 @@ msgstr ""
 msgid "Email"
 msgstr ""
 
+#: templates/grupo/emails.php:13 templates/grupo/pestanas.php:13
+msgid "Email customization"
+msgstr ""
+
 #: templates/alta/detalle.php:220
 msgid "Email for the invitation (also works for signing in)"
 msgstr ""
@@ -5572,7 +5624,7 @@ msgstr ""
 msgid "Enter how many people are travelling, the places on each bus and what one costs."
 msgstr ""
 
-#: templates/tienda/detalle.php:137
+#: templates/tienda/detalle.php:146
 msgid "Enter it by hand instead"
 msgstr ""
 
@@ -6538,6 +6590,10 @@ msgstr ""
 msgid "First name and surname, member number, email or ID number"
 msgstr ""
 
+#: src/Emails/Personalizacion.php:44
+msgid "First name of the person"
+msgstr ""
+
 #: src/Idiomas/TextosJs.php:40 templates/comun/paginacion.php:30
 msgid "First page"
 msgstr ""
@@ -6768,6 +6824,10 @@ msgstr ""
 #: templates/email/invitacion.php:43
 #, php-format
 msgid "From now on the account <strong>%s</strong> signs in with this email address (or with that username)."
+msgstr ""
+
+#: src/Emails/Personalizacion.php:75
+msgid "From now on the account <strong>{usuario}</strong> signs in with this email address (or with that username). Press the button to choose your password:"
 msgstr ""
 
 #: templates/email/baja.php:57
@@ -7040,6 +7100,10 @@ msgstr ""
 msgid "Grated cheese"
 msgstr ""
 
+#: src/Emails/Personalizacion.php:43
+msgid "Greeting (“Hello, Ana:” or “Hello:”)"
+msgstr ""
+
 #: src/Admin/DuplicadosPage.php:84 src/Admin/GruposAltasPage.php:160 src/Admin/ModulosPage.php:106 src/Presupuestos/Servicio.php:50
 msgid "Group"
 msgstr ""
@@ -7078,7 +7142,7 @@ msgstr ""
 msgid "Group cash box"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:258
+#: src/Admin/SettingsPage.php:258 src/Emails/Personalizacion.php:101
 msgid "Group contact email"
 msgstr ""
 
@@ -7086,7 +7150,7 @@ msgstr ""
 msgid "Group details"
 msgstr ""
 
-#: src/Frontend/Views/DatosGrupoView.php:84
+#: src/Frontend/Views/DatosGrupoView.php:147
 msgid "Group details saved."
 msgstr ""
 
@@ -7132,7 +7196,7 @@ msgstr ""
 msgid "Group mug"
 msgstr ""
 
-#: templates/alta-grupo/formulario.php:41 templates/grupo/datos.php:28 templates/grupo/datos.php:44
+#: src/Emails/Personalizacion.php:45 templates/alta-grupo/formulario.php:41 templates/grupo/datos.php:28 templates/grupo/datos.php:44
 msgid "Group name"
 msgstr ""
 
@@ -7333,12 +7397,12 @@ msgid "Hello,"
 msgstr ""
 
 #. translators: %s: text
-#: templates/email/baja.php:40 templates/email/compra-material.php:33 templates/email/compra-revisada.php:35 templates/email/evento-tarea.php:36
+#: src/Usuarios/EmailRechazo.php:46 src/Usuarios/Invitacion.php:115 templates/email/baja.php:40 templates/email/compra-material.php:33
 #, php-format
 msgid "Hello, %s:"
 msgstr ""
 
-#: templates/email/alta-grupo-resultado.php:29 templates/email/baja.php:40 templates/email/compra-material.php:33 templates/email/compra-revisada.php:35
+#: src/Usuarios/EmailRechazo.php:46 src/Usuarios/Invitacion.php:115 templates/email/alta-grupo-resultado.php:29 templates/email/baja.php:40
 msgid "Hello:"
 msgstr ""
 
@@ -7408,7 +7472,7 @@ msgstr ""
 msgid "Honey"
 msgstr ""
 
-#: templates/lista-espera/detalle.php:114 templates/tienda/detalle.php:97
+#: templates/lista-espera/detalle.php:114 templates/tienda/detalle.php:109
 msgid "How"
 msgstr ""
 
@@ -7702,7 +7766,7 @@ msgstr ""
 msgid "If you did not request these links, you can ignore this email."
 msgstr ""
 
-#: templates/email/solicitud-rechazada.php:37
+#: src/Emails/Personalizacion.php:100 templates/email/solicitud-rechazada.php:37
 msgid "If you did not request this access, you can ignore this email."
 msgstr ""
 
@@ -7865,7 +7929,7 @@ msgstr ""
 msgid "In production it is recommended to set in wp-config.php:"
 msgstr ""
 
-#: src/Eventos/EventosTable.php:41 src/Tienda/PedidosTable.php:83
+#: src/Eventos/EventosTable.php:41 src/Tienda/PedidosTable.php:103
 msgid "In progress"
 msgstr ""
 
@@ -7889,7 +7953,7 @@ msgstr ""
 msgid "In the menu of %1$s (%2$s) there are dishes that contain an allergen of someone attending the event and nobody has yet confirmed what will be done."
 msgstr ""
 
-#: src/Tienda/PedidosTable.php:311 templates/tienda/gestion.php:106 templates/tienda/gestion.php:150
+#: src/Tienda/PedidosTable.php:331 templates/tienda/gestion.php:106 templates/tienda/gestion.php:150
 msgid "In the order"
 msgstr ""
 
@@ -7929,7 +7993,7 @@ msgstr ""
 msgid "Include %s in the order"
 msgstr ""
 
-#: templates/tienda/detalle.php:164 templates/tienda/gestion.php:99
+#: templates/tienda/detalle.php:173 templates/tienda/gestion.php:99
 msgid "Include in the order"
 msgstr ""
 
@@ -7937,7 +8001,7 @@ msgstr ""
 msgid "Include the ticked ones in the order"
 msgstr ""
 
-#: templates/tienda/detalle.php:151
+#: templates/tienda/detalle.php:160
 msgid "Included in the group's order"
 msgstr ""
 
@@ -7997,7 +8061,7 @@ msgstr ""
 msgid "Incomplete details"
 msgstr ""
 
-#: src/Auth/AccessHooks.php:82 src/Idiomas/Guardados.php:225
+#: src/Auth/AccessHooks.php:77 src/Idiomas/Guardados.php:225
 msgid "Incorrect member number or email, password or group."
 msgstr ""
 
@@ -8055,6 +8119,14 @@ msgstr ""
 
 #: templates/eventos/menu.php:84 templates/menus/recetas.php:44
 msgid "Ingredients not yet reviewed"
+msgstr ""
+
+#: templates/grupo/emails.php:76
+msgid "Insert a data field"
+msgstr ""
+
+#: templates/grupo/emails.php:77
+msgid "Insert data…"
 msgstr ""
 
 #: templates/seguridad/pagina.php:27
@@ -8193,6 +8265,10 @@ msgstr ""
 msgid "Invitation resent to user %1$s: sent to %2$s, the email in the CRM."
 msgstr ""
 
+#: src/Emails/Personalizacion.php:56
+msgid "Invitation to the private area"
+msgstr ""
+
 #: src/Eventos/EventosTable.php:63
 msgid "Invitation: everyone is expected and each family answers yes or no"
 msgstr ""
@@ -8318,6 +8394,22 @@ msgstr ""
 msgid "It first needs: %s."
 msgstr ""
 
+#: src/Emails/Personalizacion.php:83
+msgid "It goes to the person who asks to recover their password from “Recover password” on the sign-in page, or to whom the group sends a new link."
+msgstr ""
+
+#: src/Emails/Personalizacion.php:57
+msgid "It goes to the person who has just been given access, from “Give access” (Secretary's office or Coordination). The email is the one in their CRM record."
+msgstr ""
+
+#: src/Emails/Personalizacion.php:70
+msgid "It goes to whoever asked for access when the group approves the request (“Access requests”). It carries the link to choose their password."
+msgstr ""
+
+#: src/Emails/Personalizacion.php:95
+msgid "It goes to whoever asked for access when the group rejects their request. It goes to the email they wrote in the request. The reason noted by the reviewer is never sent."
+msgstr ""
+
 #: templates/eventos/formulario.php:172
 msgid "It has a cost for families (the price comes from the budget, which Treasury validates)"
 msgstr ""
@@ -8344,11 +8436,11 @@ msgstr ""
 msgid "It has direct debit authorisations: it cannot be deleted."
 msgstr ""
 
-#: templates/tienda/detalle.php:182
+#: templates/tienda/detalle.php:191
 msgid "It has not arrived from the supplier yet: it can be delivered when Coordination marks its order as received."
 msgstr ""
 
-#: src/Frontend/Views/DatosGrupoView.php:69
+#: src/Frontend/Views/DatosGrupoView.php:132
 msgid "It has not been saved: to change the province, tick the confirmation box (CRM member numbers with the previous province will no longer be recognised as the group's)."
 msgstr ""
 
@@ -8424,7 +8516,7 @@ msgstr ""
 msgid "It is not a fee: mark it as reviewed with its type."
 msgstr ""
 
-#: templates/tienda/detalle.php:186
+#: templates/tienda/detalle.php:195
 msgid "It is not in any group order."
 msgstr ""
 
@@ -8534,12 +8626,16 @@ msgstr ""
 msgid "It was left unfinished. Try again: it will continue where it stopped, without creating another record. Reason: "
 msgstr ""
 
-#: templates/tienda/detalle.php:141
+#: templates/tienda/detalle.php:150
 msgid "It was ordered with items that have no price: the proposed amount uses today's prices"
 msgstr ""
 
 #: templates/alta/detalle.php:80
 msgid "It will be generated when access is given."
+msgstr ""
+
+#: templates/grupo/emails.php:68
+msgid "Italic"
 msgstr ""
 
 #: src/Eventos/Cuentas.php:545 src/Frontend/Views/CajaView.php:122 src/Frontend/Views/LibroMayorView.php:86 src/Frontend/Views/LibroMayorView.php:108
@@ -8872,7 +8968,7 @@ msgstr ""
 msgid "Line %d: transaction with an invalid date, amount or debit/credit key."
 msgstr ""
 
-#: templates/tesoreria/banco-asociar.php:83 templates/tesoreria/banco.php:290 templates/tesoreria/caja-banco.php:58
+#: templates/grupo/emails.php:72 templates/tesoreria/banco-asociar.php:83 templates/tesoreria/banco.php:290 templates/tesoreria/caja-banco.php:58
 msgid "Link"
 msgstr ""
 
@@ -9168,7 +9264,7 @@ msgstr ""
 msgid "Mark as bought"
 msgstr ""
 
-#: templates/tienda/detalle.php:184
+#: templates/tienda/detalle.php:193
 msgid "Mark as delivered"
 msgstr ""
 
@@ -9238,7 +9334,7 @@ msgstr ""
 msgid "Mark the paper one as received"
 msgstr ""
 
-#: templates/tienda/detalle.php:184 templates/tienda/gestion.php:178
+#: templates/tienda/detalle.php:193 templates/tienda/gestion.php:178
 msgid "Mark this order as delivered? The member or their family will be notified and asked to confirm it."
 msgstr ""
 
@@ -9391,17 +9487,17 @@ msgid "Members"
 msgstr ""
 
 #. translators: %s: URL of the recovery page
-#: src/Auth/AccessHooks.php:144
+#: src/Auth/AccessHooks.php:139
 #, php-format
 msgid "Members and families can recover their password from <a href=\"%s\">this page</a>."
 msgstr ""
 
-#: src/Auth/AccessHooks.php:99
+#: src/Auth/AccessHooks.php:94
 msgid "Members and families sign in from \"Member access\" in the website menu."
 msgstr ""
 
 #. translators: %s: URL of the sign-in screen
-#: src/Auth/AccessHooks.php:96
+#: src/Auth/AccessHooks.php:91
 #, php-format
 msgid "Members and families sign in from <a href=\"%s\">Member access</a> in the website menu."
 msgstr ""
@@ -9444,8 +9540,12 @@ msgstr ""
 msgid "Menu cost"
 msgstr ""
 
-#: templates/lista-espera/detalle.php:106
+#: templates/grupo/emails.php:19 templates/grupo/emails.php:65 templates/lista-espera/detalle.php:106
 msgid "Message"
+msgstr ""
+
+#: src/Frontend/Views/DatosGrupoView.php:101
+msgid "Message saved: from now on this email goes out with your text."
 msgstr ""
 
 #: src/Frontend/Views/TiendaGestionView.php:315
@@ -9624,7 +9724,7 @@ msgstr ""
 msgid "Name of the new type"
 msgstr ""
 
-#: templates/tienda/detalle.php:163 templates/tienda/gestion.php:171
+#: templates/tienda/detalle.php:172 templates/tienda/gestion.php:171
 msgid "Name of the supplier order"
 msgstr ""
 
@@ -10346,6 +10446,10 @@ msgstr ""
 msgid "Number"
 msgstr ""
 
+#: templates/grupo/emails.php:71
+msgid "Numbered list"
+msgstr ""
+
 #: templates/grupo/datos.php:79
 msgid "Numbers that already existed without the leading 0 (e.g. 76840390) remain valid as they are; new ones are generated with the full province."
 msgstr ""
@@ -10648,7 +10752,7 @@ msgid "Order %1$s paid (%2$s)"
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/TiendaGestionView.php:510 src/Tienda/Proveedor.php:145 templates/tienda/detalle.php:163 templates/tienda/gestion.php:171
+#: src/Frontend/Views/TiendaGestionView.php:510 src/Tienda/Proveedor.php:145 templates/tienda/detalle.php:172 templates/tienda/gestion.php:171
 #, php-format
 msgid "Order %s"
 msgstr ""
@@ -10791,6 +10895,10 @@ msgstr ""
 
 #: src/Admin/OrganizacionPage.php:188
 msgid "Organisation"
+msgstr ""
+
+#: templates/grupo/emails.php:41
+msgid "Original text"
 msgstr ""
 
 #: src/Eventos/GastosTable.php:60 src/Idiomas/Guardados.php:227 src/Informes/Catalogo.php:185 src/Menus/RecetasTable.php:28
@@ -11119,7 +11227,7 @@ msgstr ""
 msgid "Payment missing"
 msgstr ""
 
-#: templates/tienda/detalle.php:167
+#: templates/tienda/detalle.php:176
 msgid "Payment not yet recorded."
 msgstr ""
 
@@ -11254,15 +11362,15 @@ msgstr ""
 msgid "Pending collections"
 msgstr ""
 
-#: templates/tienda/detalle.php:199
+#: templates/tienda/detalle.php:208
 msgid "Pending confirmation in their private area ("
 msgstr ""
 
-#: src/Tienda/PedidosTable.php:86
+#: src/Tienda/PedidosTable.php:106
 msgid "Pending delivery"
 msgstr ""
 
-#: src/Tienda/PedidosTable.php:85
+#: src/Tienda/PedidosTable.php:105
 msgid "Pending inclusion in the order"
 msgstr ""
 
@@ -11270,7 +11378,7 @@ msgstr ""
 msgid "Pending payment"
 msgstr ""
 
-#: src/Tienda/PedidosTable.php:84
+#: src/Tienda/PedidosTable.php:104
 msgid "Pending payments"
 msgstr ""
 
@@ -11576,7 +11684,7 @@ msgstr ""
 msgid "Presentation"
 msgstr ""
 
-#: templates/email/invitacion.php:47
+#: src/Emails/Personalizacion.php:87 templates/email/invitacion.php:47
 msgid "Press the button to choose it:"
 msgstr ""
 
@@ -11940,7 +12048,7 @@ msgstr ""
 msgid "Receipt (photo of the ticket or invoice, or PDF; up to 5 MB)"
 msgstr ""
 
-#: src/Admin/GruposAltasPage.php:160 src/Frontend/Views/TiendaGestionView.php:315 src/Tienda/PedidosTable.php:88 src/Tienda/PedidosTable.php:313
+#: src/Admin/GruposAltasPage.php:160 src/Frontend/Views/TiendaGestionView.php:315 src/Tienda/PedidosTable.php:108 src/Tienda/PedidosTable.php:333
 msgid "Received"
 msgstr ""
 
@@ -12162,6 +12270,10 @@ msgstr ""
 msgid "Recover password"
 msgstr ""
 
+#: src/Emails/Personalizacion.php:82
+msgid "Recover the password"
+msgstr ""
+
 #: templates/tienda/producto.php:158
 msgid "Recover the product"
 msgstr ""
@@ -12172,6 +12284,10 @@ msgstr ""
 
 #: templates/tesoreria/sepa.php:55
 msgid "Recurrent (RCUR)"
+msgstr ""
+
+#: templates/grupo/emails.php:75
+msgid "Redo"
 msgstr ""
 
 #: templates/tesoreria/banco.php:220 templates/tesoreria/familia-banco.php:84
@@ -12188,7 +12304,7 @@ msgstr ""
 msgid "Reference %s in the description"
 msgstr ""
 
-#: templates/reintegros/index.php:82 templates/tienda/detalle.php:106
+#: templates/reintegros/index.php:82 templates/tienda/detalle.php:118
 msgid "Reference (optional)"
 msgstr ""
 
@@ -12442,7 +12558,7 @@ msgstr ""
 msgid "Remove from the website"
 msgstr ""
 
-#: templates/tesoreria/banco.php:300
+#: templates/grupo/emails.php:73 templates/tesoreria/banco.php:300
 msgid "Remove link"
 msgstr ""
 
@@ -12470,7 +12586,7 @@ msgstr ""
 msgid "Remove this member from the family?"
 msgstr ""
 
-#: templates/tienda/detalle.php:155
+#: templates/tienda/detalle.php:164
 msgid "Remove this order from the group's order?"
 msgstr ""
 
@@ -12628,7 +12744,7 @@ msgstr ""
 msgid "Request your access"
 msgstr ""
 
-#: src/Tienda/PedidosTable.php:309 templates/tienda/mis-pedidos.php:44 templates/tienda/publica.php:61
+#: src/Tienda/PedidosTable.php:329 templates/tienda/mis-pedidos.php:44 templates/tienda/publica.php:61
 msgid "Requested"
 msgstr ""
 
@@ -12854,6 +12970,10 @@ msgstr ""
 msgid "Role or roles"
 msgstr ""
 
+#: src/Emails/Personalizacion.php:47
+msgid "Role or roles given"
+msgstr ""
+
 #: src/Frontend/Views/AccesosView.php:307
 msgid "Role restored to the default permissions."
 msgstr ""
@@ -13013,6 +13133,10 @@ msgstr ""
 
 #: templates/tesoreria/federacion.php:139
 msgid "Save federation cost"
+msgstr ""
+
+#: templates/grupo/emails.php:85
+msgid "Save message"
 msgstr ""
 
 #: templates/activar/formulario.php:48
@@ -14193,7 +14317,7 @@ msgstr ""
 msgid "Strawberry"
 msgstr ""
 
-#: templates/lista-espera/detalle.php:105 templates/usuarios/email.php:28 templates/usuarios/emails.php:27 templates/usuarios/emails.php:100
+#: templates/grupo/emails.php:20 templates/grupo/emails.php:40 templates/grupo/emails.php:61 templates/lista-espera/detalle.php:105
 msgid "Subject"
 msgstr ""
 
@@ -14407,6 +14531,10 @@ msgstr ""
 msgid "Tested on %s"
 msgstr ""
 
+#: templates/grupo/emails.php:66
+msgid "Text formatting"
+msgstr ""
+
 #: templates/lista-espera/listado.php:111
 msgid "Text of the declaration box"
 msgstr ""
@@ -14605,6 +14733,10 @@ msgstr ""
 
 #: src/Crm/Escritura.php:173
 msgid "That membership does not belong to this person."
+msgstr ""
+
+#: src/Emails/Personalizacion.php:158
+msgid "That message does not exist."
 msgstr ""
 
 #: src/Frontend/Views/TiendaPublicaView.php:193
@@ -14956,7 +15088,7 @@ msgid "The CRM is not responding: try again later."
 msgstr ""
 
 #. translators: %s: text
-#: src/Usuarios/Invitacion.php:76
+#: src/Usuarios/Invitacion.php:77
 #, php-format
 msgid "The CRM record has no email in the chosen field (%s), or the CRM did not respond."
 msgstr ""
@@ -15123,7 +15255,7 @@ msgstr ""
 msgid "The amount must be greater than 0."
 msgstr ""
 
-#: templates/tesoreria/banco-pedido-ingreso.php:71 templates/tesoreria/banco-pedido.php:71 templates/tienda/detalle.php:114
+#: templates/tesoreria/banco-pedido-ingreso.php:71 templates/tesoreria/banco-pedido.php:71 templates/tienda/detalle.php:100 templates/tienda/detalle.php:122
 msgid "The amount of the deposit is not the amount of the order. Mark the order as paid with this deposit anyway?"
 msgstr ""
 
@@ -15325,6 +15457,10 @@ msgstr ""
 #: templates/informes/editor.php:124
 #, php-format
 msgid "The current one (%s)"
+msgstr ""
+
+#: templates/grupo/emails.php:47
+msgid "The customized text goes out the same in every language."
 msgstr ""
 
 #. translators: 1: text, 2: text, 3: text
@@ -15766,7 +15902,7 @@ msgstr ""
 msgid "The group number must have up to 3 digits (e.g. 684)."
 msgstr ""
 
-#: src/Frontend/Views/DatosGrupoView.php:30
+#: src/Frontend/Views/DatosGrupoView.php:31
 msgid "The group was not found."
 msgstr ""
 
@@ -15932,6 +16068,10 @@ msgstr ""
 msgid "The link is personal, single-use and expires in 24 hours."
 msgstr ""
 
+#: src/Emails/Personalizacion.php:64 src/Emails/Personalizacion.php:77 src/Emails/Personalizacion.php:89
+msgid "The link is personal, single-use and expires in {dias} days. If you were not expecting this email, you can ignore it."
+msgstr ""
+
 #. translators: %d: number
 #: templates/email/invitacion-grupo.php:31
 #, php-format
@@ -16016,6 +16156,18 @@ msgstr ""
 
 #: src/Menus/MenuEvento.php:234
 msgid "The menu has no cost yet: record the cost of the ingredients and add dishes."
+msgstr ""
+
+#: src/Frontend/Views/DatosGrupoView.php:91
+msgid "The message is back to the original text."
+msgstr ""
+
+#: src/Emails/Personalizacion.php:169
+msgid "The message is too long."
+msgstr ""
+
+#: src/Emails/Personalizacion.php:172
+msgid "The message must include the button with the link ({enlace}) or its address ({url}): without it the person could not sign in."
 msgstr ""
 
 #: src/Eventos/Servicio.php:263
@@ -16316,7 +16468,7 @@ msgstr ""
 msgid "The request does not have a valid email address."
 msgstr ""
 
-#: src/Domain/GrupoAltas.php:137 src/Usuarios/EmailRechazo.php:68
+#: src/Domain/GrupoAltas.php:137 src/Usuarios/EmailRechazo.php:90
 msgid "The request has no valid email address to notify."
 msgstr ""
 
@@ -16508,7 +16660,7 @@ msgstr ""
 msgid "The user could not be created: "
 msgstr ""
 
-#: src/Usuarios/Invitacion.php:77
+#: src/Usuarios/Invitacion.php:78
 msgid "The user does not have a CRM email linked."
 msgstr ""
 
@@ -16560,6 +16712,10 @@ msgstr ""
 
 #: templates/fichas/membresia.php:127
 msgid "The withdrawal date is the day they stop being in the group: from that day they no longer count as a member."
+msgstr ""
+
+#: templates/grupo/emails.php:82
+msgid "The words between braces, such as {grupo}, are replaced with the real data when the email is sent. Choose them from “Insert data…”."
 msgstr ""
 
 #. translators: 1: number, 2: number
@@ -17358,6 +17514,10 @@ msgstr ""
 msgid "This is a pre-registration: your family will have to sign the authorisation from their account (or hand it in on paper)."
 msgstr ""
 
+#: src/Emails/Personalizacion.php:99
+msgid "This is usually because some detail does not match the member's record or because the record is not up to date. If you think this is a mistake, or want to try again, contact us at {contacto}, with the member's name and your relationship to them (mother, father, guardian or the member themselves)."
+msgstr ""
+
 #: templates/email/solicitud-rechazada.php:31
 msgid "This is usually because some detail does not match the member's record or because the record is not up to date. If you think this is a mistake, or want to try again, contact us:"
 msgstr ""
@@ -17580,7 +17740,7 @@ msgstr ""
 msgid "To activate another account, sign out first."
 msgstr ""
 
-#: templates/email/invitacion.php:66
+#: src/Emails/Personalizacion.php:62 templates/email/invitacion.php:66
 msgid "To activate your account and choose your password, press the button:"
 msgstr ""
 
@@ -18052,7 +18212,11 @@ msgstr ""
 msgid "Under %d years old"
 msgstr ""
 
-#: templates/tesoreria/banco.php:311 templates/tienda/detalle.php:86 templates/tienda/detalle.php:155 templates/tienda/detalle.php:180
+#: templates/grupo/emails.php:69
+msgid "Underline"
+msgstr ""
+
+#: templates/grupo/emails.php:74 templates/tesoreria/banco.php:311 templates/tienda/detalle.php:86 templates/tienda/detalle.php:164
 msgid "Undo"
 msgstr ""
 
@@ -18060,7 +18224,7 @@ msgstr ""
 msgid "Undo the approval"
 msgstr ""
 
-#: templates/tienda/detalle.php:180 templates/tienda/gestion.php:186
+#: templates/tienda/detalle.php:189 templates/tienda/gestion.php:186
 msgid "Undo the delivery? The member's confirmation is also deleted, if there was one."
 msgstr ""
 
@@ -18076,7 +18240,7 @@ msgstr ""
 msgid "Unidad"
 msgstr ""
 
-#: src/Idiomas/Guardados.php:311 src/Tienda/ImportadorProductos.php:262 templates/pagos/mis-pagos.php:131 templates/tienda/detalle.php:199
+#: src/Idiomas/Guardados.php:311 src/Tienda/ImportadorProductos.php:262 templates/pagos/mis-pagos.php:131 templates/tienda/detalle.php:208
 msgid "Uniform"
 msgstr ""
 
@@ -18204,7 +18368,7 @@ msgstr ""
 msgid "Use in each group a CRM user dedicated to the website, which sees only its own group. With edit permission on Contacts, the private area allows editing records; with a read-only role, everything is shown read-only."
 msgstr ""
 
-#: templates/tienda/detalle.php:129
+#: templates/tienda/detalle.php:138
 msgid "Use this deposit"
 msgstr ""
 
@@ -18218,6 +18382,10 @@ msgstr ""
 
 #: templates/alta/detalle.php:129 templates/usuarios/email.php:23 templates/usuarios/emails.php:25 templates/usuarios/emails.php:93
 msgid "Username"
+msgstr ""
+
+#: src/Emails/Personalizacion.php:46
+msgid "Username to sign in"
 msgstr ""
 
 #: src/Frontend/Menu.php:105 src/Idiomas/Guardados.php:312 templates/area/inicio.php:190
@@ -18262,7 +18430,7 @@ msgstr ""
 msgid "Validate budgets and keep the accounts"
 msgstr ""
 
-#: templates/tienda/detalle.php:107
+#: templates/tienda/detalle.php:119
 msgid "Validate the payment"
 msgstr ""
 
@@ -18508,7 +18676,7 @@ msgstr ""
 msgid "We have checked your access request and it has been approved. From the private area you can view and keep up to date your details and your family's."
 msgstr ""
 
-#: templates/email/invitacion.php:40
+#: src/Emails/Personalizacion.php:74 templates/email/invitacion.php:40
 msgid "We have checked your access request and it has been approved. From the private area you can view and keep your details up to date."
 msgstr ""
 
@@ -18516,6 +18684,10 @@ msgstr ""
 #: templates/email/invitacion.php:46
 #, php-format
 msgid "We have received a request to choose a new password for the user <strong>%s</strong> (with which you can also sign in using this email address)."
+msgstr ""
+
+#: src/Emails/Personalizacion.php:86
+msgid "We have received a request to choose a new password for the user <strong>{usuario}</strong> (with which you can also sign in using this email address)."
 msgstr ""
 
 #. translators: 1: text, 2: text
@@ -18540,6 +18712,10 @@ msgstr ""
 #: templates/email/solicitud-rechazada.php:30
 #, php-format
 msgid "We have reviewed your request for access to the private area of <strong>%s</strong> and, with the details you sent us, <strong>we have not been able to give you access</strong>."
+msgstr ""
+
+#: src/Emails/Personalizacion.php:98
+msgid "We have reviewed your request for access to the private area of <strong>{grupo}</strong> and, with the details you sent us, <strong>we have not been able to give you access</strong>."
 msgstr ""
 
 #. translators: %s: text
@@ -18620,6 +18796,10 @@ msgstr ""
 
 #: src/Admin/OrganizacionPage.php:202
 msgid "Website:"
+msgstr ""
+
+#: src/Emails/Personalizacion.php:69
+msgid "Welcome after an approved request"
 msgstr ""
 
 #: templates/area/inicio.php:30
@@ -18810,6 +18990,10 @@ msgstr ""
 msgid "Where it is kept, status, who it has been lent to…"
 msgstr ""
 
+#: templates/grupo/emails.php:59
+msgid "Where it is sent:"
+msgstr ""
+
 #: src/Informes/Catalogo.php:115
 msgid "Which medication?"
 msgstr ""
@@ -18891,7 +19075,7 @@ msgid "Whoever is on the team can manage the event. The team does not pay: its c
 msgstr ""
 
 #. translators: %s: text
-#: templates/tienda/detalle.php:94
+#: templates/tienda/detalle.php:106
 #, php-format
 msgid "Whoever ordered chose to pay with: %s."
 msgstr ""
@@ -19095,12 +19279,20 @@ msgstr ""
 msgid "Write a camp post on the group website"
 msgstr ""
 
+#: src/Emails/Personalizacion.php:163
+msgid "Write a subject."
+msgstr ""
+
 #: templates/eventos/asistente.php:191
 msgid "Write only how many (no names)."
 msgstr ""
 
 #: src/Idiomas/Guardados.php:268
 msgid "Write the letter and photocopy it"
+msgstr ""
+
+#: src/Emails/Personalizacion.php:166
+msgid "Write the message."
 msgstr ""
 
 #. translators: %s: text
@@ -19387,7 +19579,7 @@ msgstr ""
 msgid "You do not have permission to change the direct debits."
 msgstr ""
 
-#: src/Frontend/Views/DatosGrupoView.php:50
+#: src/Frontend/Views/DatosGrupoView.php:108
 msgid "You do not have permission to change the group's details."
 msgstr ""
 
@@ -19437,6 +19629,10 @@ msgstr ""
 #: templates/email/invitacion.php:59
 #, php-format
 msgid "You have been given access to the private area of %s."
+msgstr ""
+
+#: src/Emails/Personalizacion.php:60
+msgid "You have been given access to the private area of <strong>{grupo}</strong> as <strong>{roles}</strong>."
 msgstr ""
 
 #: src/Frontend/Views/PersonasView.php:353
@@ -19507,7 +19703,7 @@ msgstr ""
 msgid "Your account cannot sign direct debit authorisations."
 msgstr ""
 
-#: src/Fichas/PermisosFicha.php:115 src/Frontend/Router.php:254
+#: src/Fichas/PermisosFicha.php:115 src/Frontend/Router.php:239
 msgid "Your account is read-only: nothing can be changed."
 msgstr ""
 
@@ -19571,7 +19767,7 @@ msgstr ""
 msgid "Your group's connection to the CRM is not set up or could not be checked. An administrator can review it in wp-admin → Scout Groups."
 msgstr ""
 
-#: src/Auth/AccessHooks.php:119
+#: src/Auth/AccessHooks.php:114
 msgid "Your membership cannot be checked in the group's CRM right now. Try again in a few minutes."
 msgstr ""
 
@@ -19579,7 +19775,7 @@ msgstr ""
 msgid "Your membership is not active in the group's CRM. Contact the Secretary's office."
 msgstr ""
 
-#: src/Frontend/Router.php:224
+#: src/Frontend/Router.php:209
 msgid "Your office account can only view People, Reports and Users."
 msgstr ""
 
@@ -19619,6 +19815,10 @@ msgstr ""
 
 #: templates/email/invitacion.php:63
 msgid "Your username to sign in is:"
+msgstr ""
+
+#: src/Emails/Personalizacion.php:61
+msgid "Your username to sign in is: <strong>{usuario}</strong>. You can also sign in by typing this email address instead of the username."
 msgstr ""
 
 #: templates/area/inicio.php:32
@@ -19784,19 +19984,19 @@ msgid "[%s] About the registration of your group"
 msgstr ""
 
 #. translators: %s: text
-#: src/Usuarios/EmailRechazo.php:41
+#: src/Usuarios/EmailRechazo.php:59
 #, php-format
 msgid "[%s] About your request for access to the private area"
 msgstr ""
 
 #. translators: %s: text
-#: src/Usuarios/Invitacion.php:54
+#: src/Usuarios/Invitacion.php:55
 #, php-format
 msgid "[%s] Activate your access to the private area"
 msgstr ""
 
 #. translators: %s: text
-#: src/Usuarios/Invitacion.php:53
+#: src/Usuarios/Invitacion.php:54
 #, php-format
 msgid "[%s] Choose a new password"
 msgstr ""
@@ -19832,13 +20032,13 @@ msgid "[%s] Sign-up on the waiting list received"
 msgstr ""
 
 #. translators: %s: text
-#: src/Usuarios/Invitacion.php:54
+#: src/Usuarios/Invitacion.php:55
 #, php-format
 msgid "[%s] Welcome to the private area: activate your access"
 msgstr ""
 
 #. translators: %s: text
-#: src/Usuarios/Invitacion.php:53
+#: src/Usuarios/Invitacion.php:54
 #, php-format
 msgid "[%s] Welcome to the private area: choose your password"
 msgstr ""
@@ -19865,6 +20065,22 @@ msgstr ""
 #: src/ListaEspera/Avisos.php:191
 #, php-format
 msgid "[%s] Your waiting list links"
+msgstr ""
+
+#: src/Emails/Personalizacion.php:96
+msgid "[{grupo}] About your request for access to the private area"
+msgstr ""
+
+#: src/Emails/Personalizacion.php:58
+msgid "[{grupo}] Activate your access to the private area"
+msgstr ""
+
+#: src/Emails/Personalizacion.php:84
+msgid "[{grupo}] Choose a new password"
+msgstr ""
+
+#: src/Emails/Personalizacion.php:71
+msgid "[{grupo}] Welcome to the private area: choose your password"
 msgstr ""
 
 #: templates/area/inicio.php:108
@@ -19959,7 +20175,7 @@ msgid "brought forward from %s"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: templates/tienda/detalle.php:154 templates/tienda/detalle.php:179
+#: templates/tienda/detalle.php:163 templates/tienda/detalle.php:188
 #, php-format
 msgid "by %1$s on %2$s"
 msgstr ""
@@ -20362,7 +20578,7 @@ msgid "on %1$s at %2$s"
 msgstr ""
 
 #. translators: %2$s: text
-#: templates/tienda/detalle.php:154 templates/tienda/detalle.php:179
+#: templates/tienda/detalle.php:163 templates/tienda/detalle.php:188
 #, php-format
 msgid "on %2$s"
 msgstr ""
@@ -20804,6 +21020,10 @@ msgstr ""
 
 #: src/Usuarios/RegistroEmails.php:300
 msgid "your group"
+msgstr ""
+
+#: src/Usuarios/EmailRechazo.php:49
+msgid "your group's Secretary's office"
 msgstr ""
 
 #: templates/tesoreria/control.php:54

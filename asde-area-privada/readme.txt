@@ -3,7 +3,7 @@ Tags: scouts, crm, members, treasury, private area
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.64.22
+Stable tag: 0.64.23
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -61,6 +61,9 @@ Only when a person with permission asks for it (editing a record, fixing a membe
 In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 
 == Changelog ==
+
+= 0.64.23 =
+* Group details: new "Email customization" tab. The Coordination team can choose a message (invitation, welcome after an approved request, password recovery, rejected request) and rewrite its subject and text in a simple visual editor (bold, italic, underline, lists, links and data fields such as the group name). The text is cleaned when saved and the message can go back to the original text. The email keeps the group's header and colours.
 
 = 0.64.22 =
 * Shop orders: the deposit list now has a search box, the deposit that quotes the order number comes preselected and in bold (the date and amount are filled in), and the payment methods offered are only the ones active in the shop settings.
@@ -252,6 +255,9 @@ In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 * The changelog of versions 0.42.0 and earlier is in changelog.txt, in the plugin folder.
 
 == Upgrade Notice ==
+
+= 0.64.23 =
+Customize the access emails from Group details. No database changes (one option per group).
 
 = 0.64.22 =
 Deposit search and preselection when validating an order payment; only active payment methods offered. No database changes.
