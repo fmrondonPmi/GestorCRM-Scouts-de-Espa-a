@@ -161,7 +161,16 @@ try {
 	$ok( str_contains( $h, 'value="lobatos"' ) && ! str_contains( $h, 'value="scouts"' ) && ! str_contains( $h, 'name="ambito" value="grupo"' ), 'un scouter solo ve sus secciones y no elige el alcance' );
 	$ok( str_contains( $h, 'name="director"' ) && str_contains( $h, 'Eva Asistente Coll' ) && ! str_contains( $h, 'Leo Asistente Ruiz' ), 'el equipo se elige entre los adultos del grupo (no entre los menores)' );
 	$ok( preg_match( '/value="acampada"[^>]*data-coste="1"/', $h ) && preg_match( '/value="salida"[^>]*data-coste="0"/', $h ), 'cada tipo lleva si nace con coste (el JS marca la casilla al elegirlo)' );
+	// Los eventos que ya hubiera en el grupo (el Local tiene los de la simulación) se apartan un momento: se devuelven en el finally.
+	$apartados = (array) $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM %i WHERE id <= %d AND grupo = %s', EventosTable::table(), $ev_antes, (string) $grupo['numero'] ) ); // phpcs:ignore WordPress.DB
+	foreach ( $apartados as $id_apartado ) {
+		$wpdb->update( EventosTable::table(), array( 'grupo' => '000' ), array( 'id' => (int) $id_apartado ) );
+	}
+	$h = $pintar( array( 'nuevo' => '1' ) );
 	$ok( ! str_contains( $h, 'asde-asistente__copiar' ), 'sin eventos anteriores no se ofrece copiar' );
+	foreach ( $apartados as $id_apartado ) {
+		$wpdb->update( EventosTable::table(), array( 'grupo' => (string) $grupo['numero'] ), array( 'id' => (int) $id_apartado ) );
+	}
 	$ok( str_contains( $h, 'data-inicial="1"' ) && str_contains( $h, '<button type="button" data-ir="1"' ), 'empieza en el paso 1 y los pasos de arriba son botones (se manejan con teclado)' );
 	$como( $u_coord );
 	$h = $pintar( array( 'nuevo' => '1' ) );
@@ -268,6 +277,9 @@ try {
 } finally {
 	// ---------------------------------------------------------------------------
 	// Limpieza: todo lo creado fuera; lo tocado, como estaba.
+	if ( ! empty( $apartados ) ) {
+		$wpdb->query( $wpdb->prepare( 'UPDATE %i SET grupo = %s WHERE grupo = %s AND id <= %d', EventosTable::table(), (string) $grupo['numero'], '000', $ev_antes ) ); // phpcs:ignore WordPress.DB
+	}
 	remove_filter( 'wp_redirect', $redirigir, 1 );
 	remove_filter( 'send_auth_cookies', '__return_false' );
 	remove_filter( 'pre_wp_mail', '__return_true' );

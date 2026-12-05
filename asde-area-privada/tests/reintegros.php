@@ -326,7 +326,7 @@ try {
 	$wpdb->update( EventosTable::table(), array( 'cerrado_en' => null ), array( 'id' => $evento ) );
 	$como( $u_sc );
 	$wpdb->update( EventosTable::table(), array( 'cerrado_en' => current_time( 'mysql', true ) ), array( 'id' => $evento ) );
-	$ok( array() === Servicio::eventos(), 'cerrado el evento, ya no se puede asociar un reintegro nuevo' );
+	$ok( ! isset( Servicio::eventos()[ $evento ] ), 'cerrado el evento, ya no se puede asociar un reintegro nuevo' );
 	$wpdb->update( EventosTable::table(), array( 'cerrado_en' => null ), array( 'id' => $evento ) );
 
 	echo "\n== Parte H · Justificante, aislamiento y auditoría ==\n";
