@@ -4,8 +4,6 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
 Stable tag: 0.64.25
-
-Stable tag: 0.64.23
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 

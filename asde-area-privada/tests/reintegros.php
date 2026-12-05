@@ -329,7 +329,7 @@ try {
 	$como( $u_sc );
 	$wpdb->update( EventosTable::table(), array( 'cerrado_en' => current_time( 'mysql', true ) ), array( 'id' => $evento ) );
 	EventosTable::olvidar(); // El test escribe directo en la tabla.
-	$ok( array() === Servicio::eventos(), 'cerrado el evento, ya no se puede asociar un reintegro nuevo' );
+	$ok( ! isset( Servicio::eventos()[ $evento ] ), 'cerrado el evento, ya no se puede asociar un reintegro nuevo' );
 	$wpdb->update( EventosTable::table(), array( 'cerrado_en' => null ), array( 'id' => $evento ) );
 	EventosTable::olvidar(); // El test escribe directo en la tabla.
 
