@@ -309,14 +309,22 @@
 	var abrirPagina = null;
 	var actual = '';
 	var cambiado = false;
+	// v0.64.24: flechas «anterior / siguiente» entre los enlaces de una lista (data-asde-modal-nav): las direcciones
+	// de los que se veían al abrir (los que el filtro no esconde), en el orden de la página. null = sin flechas.
+	var navegacion = null;
+	var anterior = null;
+	var siguiente = null;
+	var sucio = false;
 
 	function crear() {
 		dialogo = document.createElement( 'dialog' );
 		dialogo.className = 'asde-modal';
 		dialogo.setAttribute( 'aria-labelledby', 'asde-modal-titulo' );
 		dialogo.innerHTML = '<div class="asde-modal__barra">'
+			+ '<button type="button" class="asde-modal__flecha asde-modal__anterior" aria-label="' + asdeEsc( asdeT( 'Previous' ) ) + '" title="' + asdeEsc( asdeT( 'Previous' ) ) + '" hidden>‹</button>'
 			+ '<span class="asde-modal__titulo" id="asde-modal-titulo"></span>'
 			+ '<a class="asde-modal__pagina" href="#">' + asdeT( 'Open on its page' ) + '</a>'
+			+ '<button type="button" class="asde-modal__flecha asde-modal__siguiente" aria-label="' + asdeEsc( asdeT( 'Next' ) ) + '" title="' + asdeEsc( asdeT( 'Next' ) ) + '" hidden>›</button>'
 			+ '<button type="button" class="asde-modal__cerrar" aria-label="' + asdeEsc( asdeT( 'Close' ) ) + '">×</button>'
 			+ '</div><div class="asde-modal__cuerpo" tabindex="-1"></div>';
 		// Junto al contenido del área (no al final de <body>): así hereda los colores y
@@ -327,6 +335,17 @@
 		titulo = dialogo.querySelector( '.asde-modal__titulo' );
 		abrirPagina = dialogo.querySelector( '.asde-modal__pagina' );
 		dialogo.querySelector( '.asde-modal__cerrar' ).addEventListener( 'click', cerrar );
+		anterior = dialogo.querySelector( '.asde-modal__anterior' );
+		siguiente = dialogo.querySelector( '.asde-modal__siguiente' );
+		anterior.addEventListener( 'click', function () {
+			pasar( -1 );
+		} );
+		siguiente.addEventListener( 'click', function () {
+			pasar( 1 );
+		} );
+		cuerpo.addEventListener( 'input', function () {
+			sucio = true;
+		} );
 		dialogo.addEventListener( 'cancel', function ( e ) {
 			e.preventDefault(); // Esc: se cierra igual, pero pasando por cerrar().
 			cerrar();
@@ -345,8 +364,49 @@
 		cuerpo.addEventListener( 'submit', enviarDentro );
 	}
 
+	/** Posición de la dirección en la navegación (se compara sin «#apartado» y sin el dominio), o -1. */
+	function posicion( url ) {
+		if ( ! navegacion ) {
+			return -1;
+		}
+		var clave = function ( u ) {
+			try {
+				var d = new window.URL( u, window.location.href );
+				return d.pathname + d.search;
+			} catch ( err ) {
+				return u;
+			}
+		};
+		var buscada = clave( url );
+		for ( var i = 0; i < navegacion.length; i++ ) {
+			if ( clave( navegacion[ i ] ) === buscada ) {
+				return i;
+			}
+		}
+		return -1;
+	}
+
+	function flechas() {
+		var i = posicion( actual );
+		anterior.hidden = siguiente.hidden = i < 0;
+		anterior.disabled = i <= 0;
+		siguiente.disabled = i < 0 || i >= navegacion.length - 1;
+	}
+
+	function pasar( paso ) {
+		var i = posicion( actual );
+		if ( i < 0 || ! navegacion[ i + paso ] ) {
+			return;
+		}
+		if ( sucio && ! window.confirm( asdeT( 'You have unsaved changes. Leave without saving them?' ) ) ) {
+			return;
+		}
+		cargar( navegacion[ i + paso ] );
+	}
+
 	function cerrar() {
 		dialogo.close();
+		navegacion = null;
 		cuerpo.innerHTML = '';
 		if ( cambiado ) {
 			cambiado = false;
@@ -361,8 +421,10 @@
 
 	function pintar( url, html ) {
 		actual = url;
+		sucio = false;
 		cuerpo.innerHTML = html;
 		cuerpo.removeAttribute( 'aria-busy' );
+		flechas();
 		abrirPagina.href = url;
 		var h = cuerpo.querySelector( 'h2, h3' );
 		titulo.textContent = h ? h.textContent.trim() : '';
@@ -450,6 +512,17 @@
 		if ( dialogo && dialogo.open && dialogo.contains( a ) ) {
 			cargar( a.href );
 		} else {
+			// Con data-asde-modal-nav, las flechas pasan por los enlaces de su grupo que se ven ahora.
+			var grupo = a.getAttribute( 'data-asde-modal-nav' );
+			navegacion = null;
+			if ( grupo ) {
+				navegacion = Array.prototype.filter.call( document.querySelectorAll( 'a[data-asde-modal-nav]' ), function ( x ) {
+					var fila = x.closest( 'tr' );
+					return x.getAttribute( 'data-asde-modal-nav' ) === grupo && ! ( fila && fila.hidden );
+				} ).map( function ( x ) {
+					return x.href;
+				} );
+			}
 			abrir( a.href );
 		}
 	}, true );

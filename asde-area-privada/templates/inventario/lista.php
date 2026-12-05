@@ -97,7 +97,8 @@ $buscar = $normal( trim( $q ) );
 								<?php endif; ?>
 							</td>
 							<td data-label="<?php echo esc_attr( esc_attr__( 'Description', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
-								<a href="<?php echo esc_url( add_query_arg( 'material', $m['id'], $url ) ); ?>"><?php echo esc_html( $m['descripcion'] ); ?></a>
+								<?php // v0.64.24: se abre en la ventana emergente, con flechas para pasar al anterior y al siguiente de la lista (area.js). ?>
+								<a href="<?php echo esc_url( add_query_arg( 'material', $m['id'], $url ) ); ?>" data-asde-modal data-asde-modal-nav="inventario"><?php echo esc_html( $m['descripcion'] ); ?></a>
 								<?php if ( ! $activo ) : ?>
 									<span class="asde-badge asde-badge--uniforme-cancelado"><?php esc_html_e( 'Written off', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
 								<?php endif; ?>

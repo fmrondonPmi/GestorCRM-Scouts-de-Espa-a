@@ -134,7 +134,7 @@ msgid "\"%1$s\" is \"%2$s\""
 msgstr "«%1$s» está como «%2$s»"
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:313
+#: src/Frontend/Views/InventarioView.php:322
 #, php-format
 msgid "\"%s\" added to the inventory."
 msgstr "«%s» añadido al inventario."
@@ -170,7 +170,7 @@ msgid "\"%s\" is an income type and this transaction is an expense."
 msgstr "«%s» es un tipo de ingreso y este movimiento es un gasto."
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:283
+#: src/Frontend/Views/InventarioView.php:292
 #, php-format
 msgid "\"%s\" is back in the inventory."
 msgstr "«%s» vuelve a estar en el inventario."
@@ -194,7 +194,7 @@ msgid "\"%s\" must be a number."
 msgstr "«%s» tiene que ser un número."
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:308 src/Frontend/Views/TiendaProductosView.php:389
+#: src/Frontend/Views/InventarioView.php:317 src/Frontend/Views/TiendaProductosView.php:389
 #, php-format
 msgid "\"%s\" saved."
 msgstr "«%s» guardado."
@@ -206,7 +206,7 @@ msgid "\"%s\" still needs to be filled in."
 msgstr "Falta rellenar «%s»."
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:275
+#: src/Frontend/Views/InventarioView.php:284
 #, php-format
 msgid "\"%s\" written off. You can recover it from \"Also show the written-off ones\"."
 msgstr "«%s» dado de baja. Lo puedes recuperar desde «Ver también los dados de baja»."
@@ -797,7 +797,7 @@ msgstr[0] "%d material"
 msgstr[1] "%d materiales"
 
 #. translators: %d: number
-#: src/Frontend/Views/InventarioView.php:240
+#: src/Frontend/Views/InventarioView.php:241
 #, php-format
 msgid "%d item of equipment is no longer sold in the shop."
 msgid_plural "%d items of equipment are no longer sold in the shop."
@@ -805,7 +805,7 @@ msgstr[0] "%d material ya no se vende en la tienda."
 msgstr[1] "%d materiales ya no se venden en la tienda."
 
 #. translators: %d: number
-#: src/Frontend/Views/InventarioView.php:238
+#: src/Frontend/Views/InventarioView.php:239
 #, php-format
 msgid "%d item of equipment is now sold in the shop."
 msgid_plural "%d items of equipment are now sold in the shop."
@@ -813,7 +813,7 @@ msgstr[0] "%d material se vende ahora en la tienda."
 msgstr[1] "%d materiales se venden ahora en la tienda."
 
 #. translators: %d: number
-#: src/Frontend/Views/InventarioView.php:236
+#: src/Frontend/Views/InventarioView.php:237
 #, php-format
 msgid "%d item of equipment written off. You can recover it from \"Also show the written-off ones\"."
 msgid_plural "%d items of equipment written off. You can recover them from \"Also show the written-off ones\"."
@@ -1241,7 +1241,7 @@ msgid "%s results"
 msgstr "%s resultados"
 
 #. translators: %s: text
-#: src/Idiomas/Guardados.php:42 src/Idiomas/TextosJs.php:63
+#: src/Idiomas/Guardados.php:42 src/Idiomas/TextosJs.php:66
 #, php-format
 msgid "%s transactions ticked"
 msgstr "%s movimientos marcados"
@@ -1511,7 +1511,7 @@ msgstr "* Fuera de la edad habitual de la sección (se puede ajustar a la madure
 msgid "+ New report"
 msgstr "+ Nuevo informe"
 
-#: src/Frontend/Views/InventarioComprasView.php:342 src/Idiomas/TextosJs.php:58
+#: src/Frontend/Views/InventarioComprasView.php:342 src/Idiomas/TextosJs.php:61
 msgid "+ no price"
 msgstr "+ sin precio"
 
@@ -1595,7 +1595,7 @@ msgstr "1 material marcado"
 msgid "1 result"
 msgstr "1 resultado"
 
-#: src/Idiomas/Guardados.php:44 src/Idiomas/TextosJs.php:62
+#: src/Idiomas/Guardados.php:44 src/Idiomas/TextosJs.php:65
 msgid "1 transaction ticked"
 msgstr "1 movimiento marcado"
 
@@ -3979,7 +3979,7 @@ msgstr "Elegir roles y dar acceso"
 msgid "Choose someone from the event team (with an account on the website)."
 msgstr "Elige a alguien del equipo del evento (con cuenta en la web)."
 
-#: src/Frontend/Views/InventarioView.php:157 src/Frontend/Views/RecetasView.php:289 src/Frontend/Views/TiendaProductosView.php:190
+#: src/Frontend/Views/InventarioView.php:158 src/Frontend/Views/RecetasView.php:289 src/Frontend/Views/TiendaProductosView.php:190
 msgid "Choose the CSV file you want to import."
 msgstr "Elige el fichero CSV que quieres importar."
 
@@ -4216,7 +4216,7 @@ msgid "Collapse all"
 msgstr "Contraer todo"
 
 #. translators: %s: text
-#: src/Idiomas/Guardados.php:111 src/Idiomas/TextosJs.php:59
+#: src/Idiomas/Guardados.php:111 src/Idiomas/TextosJs.php:62
 #, php-format
 msgid "Collapse or expand \"%s\""
 msgstr "Contraer o expandir «%s»"
@@ -4571,7 +4571,7 @@ msgstr "Crear un enlace nuevo"
 msgid "Create a new type"
 msgstr "Crear un tipo nuevo"
 
-#: templates/inventario/lista.php:129
+#: templates/inventario/lista.php:130
 msgid "Create a shopping list with the ticked items"
 msgstr "Crear una lista de compra con los marcados"
 
@@ -6463,7 +6463,7 @@ msgid "Female"
 msgstr "Femenino"
 
 #. translators: %d: number
-#: templates/inventario/lista.php:111
+#: templates/inventario/lista.php:112
 #, php-format
 msgid "Fewer than %d units"
 msgstr "Menos de %d unidades"
@@ -9806,6 +9806,10 @@ msgstr "Usuario nuevo"
 msgid "New value"
 msgstr "Nuevo valor"
 
+#: src/Idiomas/TextosJs.php:56
+msgid "Next"
+msgstr "Siguiente"
+
 #: templates/pagos/sepa.php:41
 msgid "Next charge:"
 msgstr "Próximo cargo:"
@@ -9960,7 +9964,7 @@ msgstr "Sin email en el CRM"
 msgid "No email notice has been sent."
 msgstr "No se ha enviado ningún aviso por email."
 
-#: templates/inventario/lista.php:123
+#: templates/inventario/lista.php:124
 msgid "No equipment matches the filter."
 msgstr "Ningún material coincide con el filtro."
 
@@ -10296,7 +10300,7 @@ msgstr "Observaciones para el equipo"
 msgid "Notes:"
 msgstr "Observaciones:"
 
-#: src/Frontend/Views/InventarioView.php:172
+#: src/Frontend/Views/InventarioView.php:173
 msgid "Nothing has been imported."
 msgstr "No se ha importado nada."
 
@@ -10308,7 +10312,7 @@ msgstr "No se ha cargado nada."
 msgid "Nothing has been reserved for this event yet."
 msgstr "Todavía no se ha reservado nada para este evento."
 
-#: src/Frontend/Views/InventarioView.php:234
+#: src/Frontend/Views/InventarioView.php:235
 msgid "Nothing has changed: the ticked equipment was already like that or is written off."
 msgstr "No ha cambiado nada: el material marcado ya estaba así o está dado de baja."
 
@@ -11622,6 +11626,10 @@ msgstr "Vista previa"
 msgid "Preview:"
 msgstr "Vista previa:"
 
+#: src/Idiomas/TextosJs.php:55
+msgid "Previous"
+msgstr "Anterior"
+
 #: src/Idiomas/TextosJs.php:41 templates/comun/paginacion.php:31
 msgid "Previous page"
 msgstr "Página anterior"
@@ -11678,7 +11686,7 @@ msgstr "Precio por confirmar"
 msgid "Price: %s"
 msgstr "Precio: %s"
 
-#: src/Idiomas/TextosJs.php:60 templates/eventos/calendario.php:66 templates/eventos/cuentas.php:82 templates/eventos/material.php:28
+#: src/Idiomas/TextosJs.php:63 templates/eventos/calendario.php:66 templates/eventos/cuentas.php:82 templates/eventos/material.php:28
 msgid "Print"
 msgstr "Imprimir"
 
@@ -11686,7 +11694,7 @@ msgstr "Imprimir"
 msgid "Print or save as PDF"
 msgstr "Imprimir o guardar como PDF"
 
-#: src/Idiomas/Guardados.php:326 src/Idiomas/TextosJs.php:61
+#: src/Idiomas/Guardados.php:326 src/Idiomas/TextosJs.php:64
 msgid "Print version"
 msgstr "Versión para imprimir"
 
@@ -11936,7 +11944,7 @@ msgstr "Motivo de la anulación"
 msgid "Reason for the diet"
 msgstr "Motivo del régimen"
 
-#: src/Frontend/Views/InventarioView.php:130 src/Frontend/Views/TiendaProductosView.php:163
+#: src/Frontend/Views/InventarioView.php:131 src/Frontend/Views/TiendaProductosView.php:163
 msgid "Reason for the error"
 msgstr "Motivo del error"
 
@@ -12938,7 +12946,7 @@ msgstr "Ruta o travesía"
 msgid "Rovers"
 msgstr "Rovers"
 
-#: src/Frontend/Views/InventarioView.php:130 src/Frontend/Views/TiendaProductosView.php:163 templates/inventario/importar.php:45 templates/inventario/importar.php:53
+#: src/Frontend/Views/InventarioView.php:131 src/Frontend/Views/TiendaProductosView.php:163 templates/inventario/importar.php:45 templates/inventario/importar.php:53
 msgid "Row"
 msgstr "Fila"
 
@@ -13488,7 +13496,7 @@ msgstr "Ver qué cambiaría"
 msgid "See who has access to the group's area."
 msgstr "Consulta quién tiene acceso al área del grupo."
 
-#: templates/inventario/lista.php:130
+#: templates/inventario/lista.php:131
 msgid "Sell in the shop"
 msgstr "Vender en la tienda"
 
@@ -13603,7 +13611,7 @@ msgstr "Separado por punto y coma o por comas, de hasta %1$d MB y %2$d filas."
 msgid "Sequence"
 msgstr "Secuencia"
 
-#: src/Inventario/Importador.php:41 src/Inventario/ListaPdf.php:68 templates/inventario/lista.php:80 templates/inventario/lista.php:118
+#: src/Inventario/Importador.php:41 src/Inventario/ListaPdf.php:68 templates/inventario/lista.php:80 templates/inventario/lista.php:119
 msgid "Serial no."
 msgstr "Nº de serie"
 
@@ -14199,7 +14207,7 @@ msgstr "Las existencias tienen que ser un número entero de 0 a %d (o «ilimitad
 msgid "Stop"
 msgstr "Detener"
 
-#: templates/inventario/lista.php:131
+#: templates/inventario/lista.php:132
 msgid "Stop selling in the shop"
 msgstr "Dejar de vender en la tienda"
 
@@ -14541,7 +14549,7 @@ msgstr "Ese material todavía no ha salido."
 msgid "That equipment is no longer in the inventory."
 msgstr "Ese material ya no está en el inventario."
 
-#: src/Frontend/Views/InventarioView.php:34 src/Frontend/Views/InventarioView.php:267
+#: src/Frontend/Views/InventarioView.php:34 src/Frontend/Views/InventarioView.php:276
 msgid "That equipment is not in the group's inventory."
 msgstr "Ese material no está en el inventario del grupo."
 
@@ -15627,7 +15635,7 @@ msgid "The file carries the families' accounts unencrypted: keep it only as long
 msgstr "El fichero lleva las cuentas de las familias sin cifrar: guárdalo solo el tiempo necesario y bórralo del ordenador después de subirlo al banco."
 
 #. translators: %d: number
-#: src/Frontend/Views/InventarioView.php:163 src/Frontend/Views/TiendaProductosView.php:196
+#: src/Frontend/Views/InventarioView.php:164 src/Frontend/Views/TiendaProductosView.php:196
 #, php-format
 msgid "The file could not be uploaded. It must be a CSV of up to %d MB."
 msgstr "El fichero no se ha podido subir. Tiene que ser un CSV de hasta %d MB."
@@ -15688,7 +15696,7 @@ msgstr "El fichero es demasiado grande (máximo 5 MB)."
 msgid "The file is too large."
 msgstr "El fichero es demasiado grande."
 
-#: src/Frontend/Views/InventarioView.php:167 src/Frontend/Views/TiendaProductosView.php:200
+#: src/Frontend/Views/InventarioView.php:168 src/Frontend/Views/TiendaProductosView.php:200
 msgid "The file must be a CSV (.csv). From Excel: \"Save as\" → \"CSV (semicolon delimited)\"."
 msgstr "El fichero tiene que ser un CSV (.csv). Desde Excel: «Guardar como» → «CSV (delimitado por punto y coma)»."
 
@@ -16528,7 +16536,7 @@ msgstr[1] "El tipo «%1$s» lo usan %2$d materiales: cámbialos de tipo antes de
 msgid "The type \"%s\" does not exist."
 msgstr "El tipo «%s» no existe."
 
-#: src/Idiomas/Guardados.php:222 src/Idiomas/TextosJs.php:65
+#: src/Idiomas/Guardados.php:222 src/Idiomas/TextosJs.php:68
 msgid "The type could not be created. Try again."
 msgstr "No se ha podido crear el tipo. Vuelve a intentarlo."
 
@@ -17566,11 +17574,11 @@ msgstr "Marcar todo el material mostrado"
 msgid "Tick all the pending ones on this page"
 msgstr "Marcar todos los pendientes de esta página"
 
-#: src/Frontend/Views/InventarioView.php:209 src/Idiomas/TextosJs.php:55
+#: src/Frontend/Views/InventarioView.php:210 src/Idiomas/TextosJs.php:58
 msgid "Tick at least one item of equipment first."
 msgstr "Marca antes al menos un material."
 
-#: src/Idiomas/TextosJs.php:64 templates/tesoreria/banco.php:185
+#: src/Idiomas/TextosJs.php:67 templates/tesoreria/banco.php:185
 msgid "Tick in the list the transactions that are not fees."
 msgstr "Marca en la lista los movimientos que no son cuotas."
 
@@ -17597,7 +17605,7 @@ msgid "Tick the columns. They will appear in this order."
 msgstr "Marca las columnas. Aparecerán en este orden."
 
 #. translators: %d: number
-#: templates/inventario/lista.php:135
+#: templates/inventario/lista.php:136
 #, php-format
 msgid "Tick the equipment that needs to be bought (what is not yet in the inventory can be written on the list). If there are already %d units or more of any item, we will ask whether more really need to be bought. The list must be approved by Treasury before it is printed."
 msgstr "Marca el material que hay que comprar (lo que todavía no está en el inventario lo podrás escribir en la lista). Si de alguno ya hay %d unidades o más, te preguntaremos si de verdad hace falta comprar más. La lista la tiene que aprobar Tesorería antes de imprimirla."
@@ -19141,17 +19149,17 @@ msgstr "Día laborable, como pronto el"
 msgid "Write a camp post on the group website"
 msgstr "Escribir un post de la acampada en la web de grupo"
 
-#: templates/inventario/lista.php:132
+#: templates/inventario/lista.php:133
 msgid "Write off"
 msgstr "Dar de baja"
 
 #. translators: %s: text
-#: src/Idiomas/TextosJs.php:57
+#: src/Idiomas/TextosJs.php:60
 #, php-format
 msgid "Write off the %s ticked items of equipment?"
 msgstr "¿Dar de baja los %s materiales marcados?"
 
-#: src/Idiomas/TextosJs.php:56
+#: src/Idiomas/TextosJs.php:59
 msgid "Write off the 1 ticked item of equipment?"
 msgstr "¿Dar de baja el material marcado?"
 
@@ -19173,7 +19181,7 @@ msgstr "Escribe a %s, con el nombre del socio/a y tu relación con él o ella (m
 msgid "Written"
 msgstr "Escrito"
 
-#: templates/inventario/lista.php:102
+#: templates/inventario/lista.php:103
 msgid "Written off"
 msgstr "De baja"
 
@@ -19203,7 +19211,7 @@ msgstr "Año %s"
 msgid "Year in the section"
 msgstr "Año en la sección"
 
-#: src/Inventario/Importador.php:40 templates/inventario/lista.php:79 templates/inventario/lista.php:117
+#: src/Inventario/Importador.php:40 templates/inventario/lista.php:79 templates/inventario/lista.php:118
 msgid "Year of purchase"
 msgstr "Año de compra"
 
@@ -19475,7 +19483,7 @@ msgstr "No tienes permiso para reabrir este presupuesto."
 msgid "You do not have permission to request reimbursements."
 msgstr "No tienes permiso para pedir reintegros."
 
-#: src/Frontend/Views/InventarioTiposView.php:43 src/Frontend/Views/InventarioView.php:113 src/Frontend/Views/TiendaProductosView.php:146 src/Frontend/Views/UsuariosView.php:107
+#: src/Frontend/Views/InventarioTiposView.php:43 src/Frontend/Views/InventarioView.php:114 src/Frontend/Views/TiendaProductosView.php:146 src/Frontend/Views/UsuariosView.php:107
 msgid "You do not have permission to see this."
 msgstr "No tienes permiso para ver esto."
 
@@ -19550,6 +19558,10 @@ msgstr "Tienes la verificación en dos pasos"
 #: src/Frontend/Views/AccesoView.php:161
 msgid "You have two-step verification turned on: enter the 6-digit code from your app and type the password again."
 msgstr "Tienes activada la verificación en dos pasos: escribe el código de 6 cifras de tu app y vuelve a escribir la contraseña."
+
+#: src/Idiomas/TextosJs.php:57
+msgid "You have unsaved changes. Leave without saving them?"
+msgstr "Tienes cambios sin guardar. ¿Salir sin guardarlos?"
 
 #: templates/fichas/cambios.php:116
 msgid "You proposed them: someone else reviews them."

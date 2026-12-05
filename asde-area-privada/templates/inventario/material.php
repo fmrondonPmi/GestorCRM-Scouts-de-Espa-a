@@ -32,7 +32,7 @@ $activo = ! $m || null === $m['baja_en'];
 $modelo = Config::modelo_de( $valor( 'modelo', $m['modelo'] ?? '' ), $cfg );
 $talla  = $valor( 'talla', $m['talla'] ?? '' );
 ?>
-<p class="asde-back"><a href="<?php echo esc_url( $url_lista ); ?>"><?php esc_html_e( '← Inventory', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></a></p>
+<p class="asde-back asde-solo-pagina"><a href="<?php echo esc_url( $url_lista ); ?>"><?php esc_html_e( '← Inventory', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></a></p>
 
 <section class="asde-card" data-asde-plegable="inventario-material">
 	<h2 class="asde-card__title"><?php echo $m ? esc_html( $m['descripcion'] ) : esc_html( __( 'Add equipment', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?></h2>

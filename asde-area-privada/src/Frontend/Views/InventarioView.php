@@ -33,7 +33,8 @@ final class InventarioView extends InventarioBaseView {
 			if ( $id && ! $m ) {
 				return $this->denegado( __( 'That equipment is not in the group\'s inventory.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
 			}
-			return $this->layout( 'inventario', $this->subnav( 'inventario' ) . $this->formulario( $m ) );
+			// v0.64.24: el material se abre en la ventana emergente (sin las pestañas) o en su página.
+				return $this->layout( 'inventario', ( self::es_modal() ? '' : $this->subnav( 'inventario' ) ) . $this->formulario( $m ) );
 		}
 
 		$bajas      = '1' === $this->get( 'bajas' );
@@ -242,6 +243,14 @@ final class InventarioView extends InventarioBaseView {
 		$this->redirect( $lista );
 	}
 
+	/**
+	 * A dónde se vuelve después de guardar o dar de baja un material (v0.64.24): desde la ventana emergente, al mismo
+	 * material (con su aviso), para seguir pasando de uno a otro; desde su página, a la lista.
+	 */
+	private function volver_de_material( int $id, string $lista ): string {
+		return ( $id && self::es_modal() ) ? $this->url( 'inventario', array( 'material' => (string) $id ) ) : $lista;
+	}
+
 	/** Lo escrito en el formulario cuando no se pudo guardar (para no tener que repetirlo). */
 	private function borrador(): array {
 		$clave = 'asde_ap_inv_material_' . get_current_user_id();
@@ -274,7 +283,7 @@ final class InventarioView extends InventarioBaseView {
 				Logger::log( 'inventario_material_baja', 'inventario', (string) $id );
 				Notices::add( 'success', esc_html( sprintf( /* translators: %s: text */ __( '"%s" written off. You can recover it from "Also show the written-off ones".', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $m['descripcion'] ) ) );
 			}
-			$this->redirect( $lista );
+			$this->redirect( $this->volver_de_material( $id, $lista ) );
 		}
 		if ( 'material_recuperar' === $accion && $m ) {
 			if ( null !== $m['baja_en'] && MaterialesTable::recuperar( $id ) ) {
@@ -312,6 +321,6 @@ final class InventarioView extends InventarioBaseView {
 			Logger::log( 'inventario_material_creado', 'inventario', (string) $id );
 			Notices::add( 'success', esc_html( sprintf( /* translators: %s: text */ __( '"%s" added to the inventory.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $datos['descripcion'] ) ) );
 		}
-		$this->redirect( '1' === $this->post( 'otro' ) ? $this->url( 'inventario', array( 'nuevo' => '1' ) ) : $lista );
+		$this->redirect( '1' === $this->post( 'otro' ) ? $this->url( 'inventario', array( 'nuevo' => '1' ) ) : $this->volver_de_material( $id, $lista ) );
 	}
 }
