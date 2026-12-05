@@ -316,3 +316,8 @@ Solo texto (`uniformes-gestion`, fila «Pago»): buscador, ingreso que cita el p
 - **Coordinación (perfil):** `coordinacion-perfil` explica que Coordinación tiene todos los permisos del área privada y no entra al panel de WordPress.
 - Solo en castellano: los manuales en catalán, euskera y gallego no incluyen «Datos del grupo».
 - Fecha del manual: diciembre de 2026. La ayuda del plugin (`ayuda/`) se ha regenerado.
+
+## Versión 4.17 · una sola versión con todo lo pendiente (v0.66.0, 2026-12-05)
+
+- Eventos · menú: el botón «Imprimir lista de la compra» saca una hoja con los ingredientes y sus cantidades, sin costes (`manual/fuentes/eventos.html`).
+- Se juntan en la v0.66.0 las ramas pendientes: tienda (pedir al proveedor sin esperar al pago), inventario (ordenar, exportar a Excel, marcar y actuar en bloque, unidades reservadas, talla de camisa), banco (buscar por nº de socio), «Mi sección» en «Mi espacio» y rendimiento; los manuales de esas ramas ya iban en ellas.

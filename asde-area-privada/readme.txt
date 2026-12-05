@@ -3,7 +3,7 @@ Tags: scouts, crm, members, treasury, private area
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.64.25
+Stable tag: 0.66.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -62,6 +62,15 @@ In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 
 == Changelog ==
 
+= 0.66.0 =
+* Event menu: the shopping list has a "Print shopping list" button that prints only that list (event, day, every ingredient with its quantity, no costs). The page "Print" button now also prints all the ingredients, not only the first page.
+* Shop: new option to order from the supplier without waiting for payment (customers pay on delivery); the order list can be sorted by clicking each column title.
+* Inventory: sort by columns, quantity filter and export to Excel; tick all the equipment and act on the ticked items (write off, sell / stop selling in the shop); an item opens in a pop-up window with arrows to the previous and next one; "Reserved units" per item; the uniform shirt size is picked from a list with stock.
+* Bank: the family search of "Mark as reviewed" also finds by member number.
+* Faster pages: event team accounts, upcoming SEPA debits and the event list are read once per request.
+* My section: it appears under "My space" with a section selector; Secretary's office and Coordination see it when they have a section assigned.
+* Tests no longer depend on events that already exist in the group. New docs: Google sign-in plan and full-administrator profile (plans only, no code).
+
 = 0.64.25 =
 * The Coordination role is now the superuser of the private area: it has the permissions of every other role (except the read-only and multi-group ones of the Office) and still cannot enter the WordPress back office.
 * Security: XML-RPC is turned off by default (filter `asde_ap_desactivar_xmlrpc` to keep it, e.g. for Jetpack or the WordPress app), security headers on the private area pages, and SSL certificates are verified in the site's own requests when the environment is `production`.
@@ -71,9 +80,6 @@ In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 = 0.64.23 =
 * My section: it now appears under "My space" for scouters, and Coordination and Secretary's office see it too when they have a section assigned. With more than one section, a selector at the top switches between them.
 * Faster pages: the event team accounts, the upcoming SEPA debits of all families and the event list are read once per request instead of once per person, family or call.
-* Inventory: tick all the equipment from the list header and act on the ticked items (write off, sell / stop selling in the shop).
-* Inventory: an item opens in a pop-up window with arrows to go to the previous and the next one in the list.
-* Inventory: "Reserved units" per item (for example the sample shirt kept aside): they are not sold in the shop, lent to events, assigned to uniform orders or counted as available.
 
 = 0.64.22 =
 * Shop orders: the deposit list now has a search box, the deposit that quotes the order number comes preselected and in bold (the date and amount are filled in), and the payment methods offered are only the ones active in the shop settings.
@@ -265,6 +271,9 @@ In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 * The changelog of versions 0.42.0 and earlier is in changelog.txt, in the plugin folder.
 
 == Upgrade Notice ==
+
+= 0.66.0 =
+Print the shopping list of an event menu; order shop items from the supplier without waiting for payment; inventory with sorting, Excel export, mass actions and reserved units; faster pages. No database changes.
 
 = 0.64.25 =
 Customize the access emails from Group details. No database changes (one option per group).
