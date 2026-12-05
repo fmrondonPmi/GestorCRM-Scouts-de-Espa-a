@@ -317,13 +317,15 @@ $hay_aviso = static fn( string $k ): bool => isset( $confirmaciones[ $k ] );
 	<?php endif; ?>
 </section>
 
-<section class="asde-card" data-asde-inicio="abierto">
+<section class="asde-card asde-compra" data-asde-inicio="abierto">
 	<header class="asde-card__header asde-card__header--split">
 		<h3 class="asde-card__title"><?php esc_html_e( 'Shopping list', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></h3>
 		<span class="asde-actions asde-solo-pantalla">
+			<button type="button" class="button asde-button-secundario" data-asde-imprimir-tarjeta><?php esc_html_e( 'Print shopping list', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
 			<a class="no-transition" href="<?php echo esc_url( $url_csv ); ?>" data-asde-descarga><?php esc_html_e( 'Download CSV', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></a>
 		</span>
 	</header>
+	<p class="asde-solo-impresion asde-compra__titulo"><?php echo esc_html( sprintf( /* translators: 1: event name, 2: day or the whole event */ __( 'Shopping list · %1$s · %2$s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), (string) $e['nombre'], '' !== $dia ? $fecha( $dia ) : __( 'The whole event', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) ); ?></p>
 	<form method="get" action="<?php echo esc_url( $url ); ?>" class="asde-filter asde-filter--una-linea asde-solo-pantalla">
 		<input type="hidden" name="evento" value="<?php echo (int) $e['id']; ?>">
 		<input type="hidden" name="pestana" value="menu">
@@ -340,20 +342,20 @@ $hay_aviso = static fn( string $k ): bool => isset( $confirmaciones[ $k ] );
 		<p><?php esc_html_e( 'There is nothing to buy yet: add dishes to the menu.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></p>
 	<?php else : ?>
 		<table class="asde-table" data-asde-paginar>
-			<thead><tr><th scope="col"><?php esc_html_e( 'Ingredient', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><th scope="col"><?php esc_html_e( 'Quantity', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><th scope="col" class="asde-num"><?php esc_html_e( 'Cost', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th></tr></thead>
+			<thead><tr><th scope="col"><?php esc_html_e( 'Ingredient', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><th scope="col"><?php esc_html_e( 'Quantity', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><th scope="col" class="asde-num asde-compra__coste"><?php esc_html_e( 'Cost', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th></tr></thead>
 			<tbody>
 				<?php foreach ( $compra['filas'] as $f ) : ?>
 					<tr>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Ingredient', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo esc_html( $f['nombre'] ); ?></td>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Quantity', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo esc_html( $f['texto'] ); ?></td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Cost', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num"><?php echo wp_kses( null === $f['coste'] ? '<span class="asde-muted">—</span>' : esc_html( Calculadora::euros( $f['coste'] ) ), asde_html_permitido() ); ?></td>
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Cost', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num asde-compra__coste"><?php echo wp_kses( null === $f['coste'] ? '<span class="asde-muted">—</span>' : esc_html( Calculadora::euros( $f['coste'] ) ), asde_html_permitido() ); ?></td>
 					</tr>
 				<?php endforeach; ?>
 			</tbody>
-			<tfoot><tr><th scope="row" colspan="2"><?php esc_html_e( 'Total', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><td class="asde-num"><?php echo esc_html( Calculadora::euros( $compra['total'] ) ); ?></td></tr></tfoot>
+			<tfoot class="asde-compra__coste"><tr><th scope="row" colspan="2"><?php esc_html_e( 'Total', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><td class="asde-num"><?php echo esc_html( Calculadora::euros( $compra['total'] ) ); ?></td></tr></tfoot>
 		</table>
 		<?php if ( $compra['sin_coste'] ) : ?>
-			<p class="asde-help"><?php echo esc_html( sprintf( /* translators: %s: text */ __( 'No cost recorded (they do not add up): %s.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), implode( ', ', $compra['sin_coste'] ) ) ); ?></p>
+			<p class="asde-help asde-compra__coste"><?php echo esc_html( sprintf( /* translators: %s: text */ __( 'No cost recorded (they do not add up): %s.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), implode( ', ', $compra['sin_coste'] ) ) ); ?></p>
 		<?php endif; ?>
 	<?php endif; ?>
 </section>

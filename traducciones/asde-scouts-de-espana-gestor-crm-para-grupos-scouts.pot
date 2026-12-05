@@ -1241,7 +1241,7 @@ msgid "%s no longer appears on the website. Nothing has changed in the CRM."
 msgstr ""
 
 #. translators: %s: text
-#: templates/eventos/menu.php:368
+#: templates/eventos/menu.php:370
 #, php-format
 msgid "%s per diner"
 msgstr ""
@@ -4557,7 +4557,7 @@ msgstr ""
 msgid "Correction started in the background: %d records. You can keep using the website normally; progress is shown in the box above."
 msgstr ""
 
-#: src/Menus/MenuEvento.php:247 templates/eventos/menu.php:343 templates/eventos/menu.php:349
+#: src/Menus/MenuEvento.php:247 templates/eventos/menu.php:345 templates/eventos/menu.php:351
 msgid "Cost"
 msgstr ""
 
@@ -5296,7 +5296,7 @@ msgstr ""
 msgid "Done: we keep your data until %s."
 msgstr ""
 
-#: templates/eventos/cuentas.php:83 templates/eventos/menu.php:324 templates/tienda/gestion.php:53
+#: templates/eventos/cuentas.php:83 templates/eventos/menu.php:325 templates/tienda/gestion.php:53
 msgid "Download CSV"
 msgstr ""
 
@@ -6684,7 +6684,7 @@ msgstr ""
 msgid "Foods with intolerance"
 msgstr ""
 
-#: templates/eventos/menu.php:330
+#: templates/eventos/menu.php:332
 msgid "For"
 msgstr ""
 
@@ -8123,7 +8123,7 @@ msgstr ""
 msgid "Inflows"
 msgstr ""
 
-#: src/Idiomas/Guardados.php:174 src/Menus/MenuEvento.php:247 templates/eventos/menu.php:343 templates/eventos/menu.php:347
+#: src/Idiomas/Guardados.php:174 src/Menus/MenuEvento.php:247 templates/eventos/menu.php:345 templates/eventos/menu.php:349
 msgid "Ingredient"
 msgstr ""
 
@@ -8504,7 +8504,7 @@ msgstr ""
 msgid "It is a generic text: the reason noted when rejecting the request is for the group only and is not sent."
 msgstr ""
 
-#: templates/eventos/menu.php:376
+#: templates/eventos/menu.php:378
 msgid "It is added as a \"Food\" expense item in the budget. It never changes by itself: if the menu changes, remove the item and propose another."
 msgstr ""
 
@@ -9574,7 +9574,7 @@ msgstr ""
 msgid "Menu allergens"
 msgstr ""
 
-#: templates/eventos/menu.php:362
+#: templates/eventos/menu.php:364
 msgid "Menu cost"
 msgstr ""
 
@@ -10043,7 +10043,7 @@ msgid "No cost for families."
 msgstr ""
 
 #. translators: %s: text
-#: templates/eventos/menu.php:356
+#: templates/eventos/menu.php:358
 #, php-format
 msgid "No cost recorded (they do not add up): %s."
 msgstr ""
@@ -11818,6 +11818,10 @@ msgstr ""
 msgid "Print or save as PDF"
 msgstr ""
 
+#: templates/eventos/menu.php:324
+msgid "Print shopping list"
+msgstr ""
+
 #: src/Idiomas/Guardados.php:326 src/Idiomas/TextosJs.php:64
 msgid "Print version"
 msgstr ""
@@ -11892,7 +11896,7 @@ msgstr ""
 msgid "Propose a change to the next stage"
 msgstr ""
 
-#: templates/eventos/menu.php:377
+#: templates/eventos/menu.php:379
 msgid "Propose as a Food item"
 msgstr ""
 
@@ -13881,6 +13885,12 @@ msgstr ""
 
 #: src/Usuarios/RegistroEmails.php:82
 msgid "Shopping list reviewed"
+msgstr ""
+
+#. translators: 1: event name, 2: day or the whole event
+#: templates/eventos/menu.php:328
+#, php-format
+msgid "Shopping list · %1$s · %2$s"
 msgstr ""
 
 #: src/Frontend/Views/InventarioBaseView.php:20
@@ -16220,7 +16230,7 @@ msgstr ""
 msgid "The menu and the shopping list"
 msgstr ""
 
-#: templates/eventos/menu.php:364
+#: templates/eventos/menu.php:366
 msgid "The menu has no cost yet. Record the cost of the ingredients in the recipe book and add dishes."
 msgstr ""
 
@@ -16770,7 +16780,7 @@ msgstr ""
 msgid "The website cannot check that this credential is read-only: confirm it with the office in the CRM."
 msgstr ""
 
-#: templates/eventos/menu.php:332
+#: templates/eventos/menu.php:328 templates/eventos/menu.php:334
 msgid "The whole event"
 msgstr ""
 
@@ -17289,7 +17299,7 @@ msgstr ""
 msgid "There is nothing paid pending to order yet."
 msgstr ""
 
-#: templates/eventos/menu.php:340
+#: templates/eventos/menu.php:342
 msgid "There is nothing to buy yet: add dishes to the menu."
 msgstr ""
 
@@ -18564,7 +18574,7 @@ msgstr ""
 msgid "Verification code"
 msgstr ""
 
-#: src/Admin/GruposAltasPage.php:167 templates/eventos/agenda.php:60 templates/eventos/menu.php:337 templates/fichas/cambios.php:210
+#: src/Admin/GruposAltasPage.php:167 templates/eventos/agenda.php:60 templates/eventos/menu.php:339 templates/fichas/cambios.php:210
 msgid "View"
 msgstr ""
 

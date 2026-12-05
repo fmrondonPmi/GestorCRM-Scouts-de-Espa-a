@@ -245,6 +245,19 @@ try {
 	echo "\n== Parte G · Pestaña y formularios ==\n";
 	$h = $pintar( array( 'evento' => (string) $e['id'], 'pestana' => 'menu' ) );
 	$ok( str_contains( $h, 'Menú del evento' ) && str_contains( $h, 'Lista de la compra' ) && str_contains( $h, 'Lentejas estofadas' ) && str_contains( $h, 'Descargar CSV' ) && str_contains( $h, 'menu_anadir' ), 'quien gestiona ve el menú, la lista de la compra y los formularios' );
+	// Imprimir la lista de la compra: botón propio, todos los ingredientes con su cantidad y nada de costes en la hoja.
+	$ini_c = strpos( $h, 'asde-card asde-compra' );
+	$cuadro = false === $ini_c ? '' : (string) substr( $h, $ini_c, (int) strpos( $h, '</section>', $ini_c ) - $ini_c );
+	$filas_c = MenuEvento::compra( $e )['filas'];
+	$ok( '' !== $cuadro && str_contains( $cuadro, 'data-asde-imprimir-tarjeta' ) && str_contains( $cuadro, 'Imprimir la lista de la compra' ), 'el cuadro de la lista de la compra tiene su botón para imprimir' );
+	$ok( count( $filas_c ) > 0 && count( $filas_c ) === preg_match_all( '#<tr>\s*<td data-label="Ingrediente"#', $cuadro ), 'la lista imprimible lleva una fila por ingrediente (' . count( $filas_c ) . ')' );
+	$todo_c = true;
+	foreach ( $filas_c as $f_c ) {
+		$todo_c = $todo_c && str_contains( $cuadro, esc_html( $f_c['nombre'] ) ) && str_contains( $cuadro, esc_html( $f_c['texto'] ) );
+	}
+	$ok( $todo_c, 'cada ingrediente sale con su cantidad' );
+	$ok( substr_count( $cuadro, 'asde-compra__coste' ) === count( $filas_c ) + 2 + ( MenuEvento::compra( $e )['sin_coste'] ? 1 : 0 ) && str_contains( $cuadro, 'asde-compra__titulo' ), 'el coste (columna, total y aviso) lleva la marca que lo oculta al imprimir, y la hoja lleva su título' );
+	$ok( str_contains( (string) file_get_contents( dirname( __DIR__ ) . '/assets/css/area-privada.css' ), '.asde-compra tr.asde-grid-oculta { display: table-row !important; }' ), 'al imprimir se enseñan las filas de todas las páginas de la tabla' );
 	$ok( str_contains( $h, 'Contiene: Gluten' ), 'cada plato enseña los alérgenos de la receta' );
 	$ok( ! str_contains( $h, 'Hugo' ) && ! preg_match( '/alergia|intolerancia/i', $h ) , 'no sale nada de salud de personas' );
 	$a_sco = $como( $u_sco );
