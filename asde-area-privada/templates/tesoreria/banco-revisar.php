@@ -8,6 +8,7 @@
  * @var array<int, array> $tipos       Tipos del grupo
  * @var array<int, string> $eventos     Eventos a los que se puede asociar (id => nombre; vacío si el módulo está apagado)
  * @var array<int, string> $familias    Familias a las que se puede asociar (id => etiqueta)
+ * @var array<int, string> $socios      Nº de socio de los miembros de cada familia (id => «123 456»), para que el buscador también los encuentre
  * @var string            $url
  * @var string            $volver      Listado del que se viene
  * @var int               $conciliados Elegidos que no se pueden revisar (conciliados con una familia)
@@ -123,7 +124,7 @@ $opciones = static function ( float $importe, ?int $elegido ) use ( $tipos ): st
 										<select id="asde-familia-<?php echo (int) $m['id']; ?>" name="familia[<?php echo (int) $m['id']; ?>]" class="asde-combobox" data-min="3" data-placeholder="<?php echo esc_attr( esc_attr__( 'Family: no. or surname (3 letters)…', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
 										<option value=""><?php esc_html_e( 'None', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
 										<?php foreach ( $familias as $fid => $etiqueta ) : ?>
-											<option value="<?php echo (int) $fid; ?>" <?php selected( (int) ( $m['familia_id'] ?? 0 ), (int) $fid ); ?>><?php echo esc_html( $etiqueta ); ?></option>
+											<option value="<?php echo (int) $fid; ?>" data-buscar="<?php echo esc_attr( $socios[ $fid ] ?? '' ); ?>" <?php selected( (int) ( $m['familia_id'] ?? 0 ), (int) $fid ); ?>><?php echo esc_html( $etiqueta ); ?></option>
 										<?php endforeach; ?>
 									</select>
 								</td>
