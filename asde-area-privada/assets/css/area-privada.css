@@ -3555,11 +3555,13 @@ dialog.asde-modal--email-vista {
 	border: 1px solid var(--asde-tint-line);
 	border-radius: 6px;
 	background: var(--asde-surface);
+}
+
 /* v0.64.24: flechas «anterior» (arriba a la izquierda) y «siguiente» (arriba a la derecha) de la ventana emergente. */
 .asde-modal__flecha {
 	border: 1px solid var(--asde-tint-line);
 	border-radius: 6px;
-	background: #fff;
+	background: var(--asde-surface);
 	color: var(--asde-primary);
 	font-size: 24px;
 	line-height: 1;

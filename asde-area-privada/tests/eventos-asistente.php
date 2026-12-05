@@ -166,11 +166,13 @@ try {
 	foreach ( $apartados as $id_apartado ) {
 		$wpdb->update( EventosTable::table(), array( 'grupo' => '000' ), array( 'id' => (int) $id_apartado ) );
 	}
+	EventosTable::olvidar(); // El test escribe directo en la tabla.
 	$h = $pintar( array( 'nuevo' => '1' ) );
 	$ok( ! str_contains( $h, 'asde-asistente__copiar' ), 'sin eventos anteriores no se ofrece copiar' );
 	foreach ( $apartados as $id_apartado ) {
 		$wpdb->update( EventosTable::table(), array( 'grupo' => (string) $grupo['numero'] ), array( 'id' => (int) $id_apartado ) );
 	}
+	EventosTable::olvidar(); // El test escribe directo en la tabla.
 	$ok( str_contains( $h, 'data-inicial="1"' ) && str_contains( $h, '<button type="button" data-ir="1"' ), 'empieza en el paso 1 y los pasos de arriba son botones (se manejan con teclado)' );
 	$como( $u_coord );
 	$h = $pintar( array( 'nuevo' => '1' ) );
@@ -279,6 +281,7 @@ try {
 	// Limpieza: todo lo creado fuera; lo tocado, como estaba.
 	if ( ! empty( $apartados ) ) {
 		$wpdb->query( $wpdb->prepare( 'UPDATE %i SET grupo = %s WHERE grupo = %s AND id <= %d', EventosTable::table(), (string) $grupo['numero'], '000', $ev_antes ) ); // phpcs:ignore WordPress.DB
+		EventosTable::olvidar();
 	}
 	remove_filter( 'wp_redirect', $redirigir, 1 );
 	remove_filter( 'send_auth_cookies', '__return_false' );
