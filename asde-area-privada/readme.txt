@@ -4,6 +4,8 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
 Stable tag: 0.64.25
+
+Stable tag: 0.64.23
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -67,6 +69,10 @@ In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 * Security: XML-RPC is turned off by default (filter `asde_ap_desactivar_xmlrpc` to keep it, e.g. for Jetpack or the WordPress app), security headers on the private area pages, and SSL certificates are verified in the site's own requests when the environment is `production`.
 * Email log: the preview of a sent invitation shows the group's customized text when there is one.
 * Group details: new "Email customization" tab. The Coordination team can choose a message (invitation, welcome after an approved request, password recovery, rejected request) and rewrite its subject and text in a simple visual editor (bold, italic, underline, lists, links and data fields such as the group name). The text is cleaned when saved and the message can go back to the original text. The email keeps the group's header and colours.
+
+= 0.64.23 =
+* My section: it now appears under "My space" for scouters, and Coordination and Secretary's office see it too when they have a section assigned. With more than one section, a selector at the top switches between them.
+* Faster pages: the event team accounts, the upcoming SEPA debits of all families and the event list are read once per request instead of once per person, family or call.
 
 = 0.64.22 =
 * Shop orders: the deposit list now has a search box, the deposit that quotes the order number comes preselected and in bold (the date and amount are filled in), and the payment methods offered are only the ones active in the shop settings.
@@ -261,6 +267,9 @@ In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 
 = 0.64.25 =
 Customize the access emails from Group details. No database changes (one option per group).
+
+= 0.64.23 =
+My section in "My space" with a section selector, and fewer database queries. Secretary's office gets read-only access to My section (needs a section assigned). No database changes.
 
 = 0.64.22 =
 Deposit search and preselection when validating an order payment; only active payment methods offered. No database changes.
