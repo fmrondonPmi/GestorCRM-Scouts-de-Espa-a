@@ -223,14 +223,17 @@
 	var camisa = document.querySelector( '[data-asde-inv-camisa]' );
 	if ( select && camisa ) {
 		var modelo = camisa.querySelector( 'select[name="modelo"]' );
-		var talla = camisa.querySelector( 'select[name="talla"]' );
+		var tallas_radio = camisa.querySelectorAll( 'input[name="talla"]' );
 		var desc = document.getElementById( 'asde-inv-desc' );
 		var asterisco = document.querySelector( '[data-asde-inv-no-camisa]' );
 		var mostrar = function () {
 			var es = '0' !== camisa.getAttribute( 'data-asde-inv-camisa' ) && select.value === camisa.getAttribute( 'data-asde-inv-camisa' );
 			camisa.hidden = ! es;
 			modelo.required = es;
-			talla.required = es;
+			// Un grupo de radios: basta marcar «required» en uno para que se exija elegir una talla.
+			Array.prototype.forEach.call( tallas_radio, function ( r ) {
+				r.required = es;
+			} );
 			if ( desc ) {
 				desc.required = ! es;
 			}
@@ -238,16 +241,19 @@
 				asterisco.hidden = es;
 			}
 		};
+		// La lista de tallas enseña solo las del modelo elegido; las de otro modelo se desmarcan y se desactivan
+		// (así no se envían ni estorban al comprobar el formulario).
 		var tallas = function () {
-			Array.prototype.forEach.call( talla.querySelectorAll( 'optgroup' ), function ( g ) {
-				var suyo = g.getAttribute( 'data-modelo' ) === modelo.value;
-				g.hidden = ! suyo;
-				g.disabled = ! suyo;
+			Array.prototype.forEach.call( camisa.querySelectorAll( '.asde-inv-tallas__lista' ), function ( ul ) {
+				var suyo = ul.getAttribute( 'data-modelo' ) === modelo.value;
+				ul.hidden = ! suyo;
+				Array.prototype.forEach.call( ul.querySelectorAll( 'input[name="talla"]' ), function ( r ) {
+					r.disabled = ! suyo;
+					if ( ! suyo ) {
+						r.checked = false;
+					}
+				} );
 			} );
-			var elegida = talla.options[ talla.selectedIndex ];
-			if ( elegida && elegida.parentNode.disabled ) {
-				talla.value = '';
-			}
 		};
 		select.addEventListener( 'change', mostrar );
 		modelo.addEventListener( 'change', tallas );

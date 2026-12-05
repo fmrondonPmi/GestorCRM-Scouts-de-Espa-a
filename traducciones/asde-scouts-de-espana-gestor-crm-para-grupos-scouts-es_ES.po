@@ -10,7 +10,7 @@ msgstr ""
 "X-Domain: asde-scouts-de-espana-gestor-crm-para-grupos-scouts\n"
 
 #. translators: %d: number
-#: src/Frontend/Views/BancoView.php:736
+#: src/Frontend/Views/BancoView.php:738
 #, php-format
 msgid " (%d were already imported and have been ignored)"
 msgstr " (%d ya estaban importados y se han ignorado)"
@@ -134,7 +134,7 @@ msgid "\"%1$s\" is \"%2$s\""
 msgstr "«%1$s» está como «%2$s»"
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:265
+#: src/Frontend/Views/InventarioView.php:268
 #, php-format
 msgid "\"%s\" added to the inventory."
 msgstr "«%s» añadido al inventario."
@@ -170,7 +170,7 @@ msgid "\"%s\" is an income type and this transaction is an expense."
 msgstr "«%s» es un tipo de ingreso y este movimiento es un gasto."
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:235
+#: src/Frontend/Views/InventarioView.php:238
 #, php-format
 msgid "\"%s\" is back in the inventory."
 msgstr "«%s» vuelve a estar en el inventario."
@@ -194,7 +194,7 @@ msgid "\"%s\" must be a number."
 msgstr "«%s» tiene que ser un número."
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:260 src/Frontend/Views/TiendaProductosView.php:389
+#: src/Frontend/Views/InventarioView.php:263 src/Frontend/Views/TiendaProductosView.php:389
 #, php-format
 msgid "\"%s\" saved."
 msgstr "«%s» guardado."
@@ -206,7 +206,7 @@ msgid "\"%s\" still needs to be filled in."
 msgstr "Falta rellenar «%s»."
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:227
+#: src/Frontend/Views/InventarioView.php:230
 #, php-format
 msgid "\"%s\" written off. You can recover it from \"Also show the written-off ones\"."
 msgstr "«%s» dado de baja. Lo puedes recuperar desde «Ver también los dados de baja»."
@@ -266,7 +266,7 @@ msgid "%1$d expected out of %2$d places"
 msgstr "%1$d previstos de %2$d plazas"
 
 #. translators: 1: number, 2: number
-#: templates/tesoreria/banco-revisar.php:144
+#: templates/tesoreria/banco-revisar.php:145
 #, php-format
 msgid "%1$d expenses and %2$d income."
 msgstr "%1$d gastos y %2$d ingresos."
@@ -278,7 +278,7 @@ msgid "%1$d monitors are needed besides the director (%2$d support monitors for 
 msgstr "Hacen falta %1$d monitores además del director/a (%2$d de apoyo por dependencia) y hay %3$d."
 
 #. translators: 1: year, 2: total years
-#: templates/mi-seccion/listado.php:76
+#: templates/mi-seccion/listado.php:77
 #, php-format
 msgid "%1$d of %2$d"
 msgstr "%1$d de %2$d"
@@ -607,7 +607,7 @@ msgstr[0] "%d hijo/a"
 msgstr[1] "%d hijos/as"
 
 #. translators: %d: number
-#: templates/tesoreria/banco-revisar.php:47
+#: templates/tesoreria/banco-revisar.php:48
 #, php-format
 msgid "%d chosen transaction is already reconciled with a family and does not appear here: to change it, undo the reconciliation first."
 msgid_plural "%d chosen transactions are already reconciled with a family and do not appear here: to change them, undo the reconciliation first."
@@ -659,7 +659,7 @@ msgstr[0] "%d eliminado"
 msgstr[1] "%d eliminados"
 
 #. translators: %d: number
-#: src/Frontend/Views/BancoView.php:565
+#: src/Frontend/Views/BancoView.php:567
 #, php-format
 msgid "%d deposit assigned."
 msgid_plural "%d deposits assigned."
@@ -675,7 +675,7 @@ msgstr[0] "%d ingreso por conciliar"
 msgstr[1] "%d ingresos por conciliar"
 
 #. translators: %d: number
-#: src/Frontend/Views/BancoView.php:568
+#: src/Frontend/Views/BancoView.php:570
 #, php-format
 msgid "%d deposit was already reviewed and has not been touched."
 msgid_plural "%d deposits were already reviewed and have not been touched."
@@ -683,7 +683,7 @@ msgstr[0] "%d ingreso ya estaba revisado y no se ha tocado."
 msgstr[1] "%d ingresos ya estaban revisados y no se han tocado."
 
 #. translators: %d: number
-#: src/Frontend/Views/BancoView.php:499
+#: src/Frontend/Views/BancoView.php:501
 #, php-format
 msgid "%d deposits reconciled by their family reference."
 msgstr "%d ingresos conciliados por su referencia de familia."
@@ -771,6 +771,14 @@ msgid "%d history entry"
 msgid_plural "%d history entries"
 msgstr[0] "%d anotación"
 msgstr[1] "%d anotaciones"
+
+#. translators: %d: number of units
+#: templates/inventario/material.php:92
+#, php-format
+msgid "%d in the inventory"
+msgid_plural "%d in the inventory"
+msgstr[0] "%d en el inventario"
+msgstr[1] "%d en el inventario"
 
 #. translators: %d: number
 #: templates/area/inicio.php:92
@@ -899,7 +907,7 @@ msgstr[0] "%d participante"
 msgstr[1] "%d participantes"
 
 #. translators: %d: number
-#: templates/email/menu-alergenos.php:48 templates/eventos/menu.php:231 templates/eventos/menu.php:268 templates/mi-seccion/listado.php:33
+#: templates/email/menu-alergenos.php:48 templates/eventos/menu.php:231 templates/eventos/menu.php:268 templates/mi-seccion/listado.php:43
 #, php-format
 msgid "%d person"
 msgid_plural "%d people"
@@ -1005,7 +1013,7 @@ msgstr[0] "%d hijo"
 msgstr[1] "%d hijos"
 
 #. translators: %d: number of people
-#: templates/mi-seccion/listado.php:35
+#: templates/mi-seccion/listado.php:45
 #, php-format
 msgid "%d stage changes proposed"
 msgstr "%d cambios de etapa propuestos"
@@ -1059,7 +1067,7 @@ msgstr[0] "%d por devolver"
 msgstr[1] "%d por devolver"
 
 #. translators: %d: number of people
-#: templates/mi-seccion/listado.php:34
+#: templates/mi-seccion/listado.php:44
 #, php-format
 msgid "%d to review"
 msgstr "%d por revisar"
@@ -1073,7 +1081,7 @@ msgstr[0] "%d movimiento"
 msgstr[1] "%d movimientos"
 
 #. translators: %d: number
-#: src/Frontend/Views/BancoView.php:532
+#: src/Frontend/Views/BancoView.php:534
 #, php-format
 msgid "%d transaction marked as reviewed."
 msgid_plural "%d transactions marked as reviewed."
@@ -1479,7 +1487,7 @@ msgstr "). Al guardar los cambios la solicitud se da por resuelta; el email de s
 msgid "): they will sign in with this email and will receive a link to choose a password."
 msgstr "): pasará a entrar con este email y le llegará un enlace para elegir contraseña."
 
-#: templates/mi-seccion/listado.php:98
+#: templates/mi-seccion/listado.php:99
 msgid "* Outside the usual age range of the section (it can be adjusted to each person's maturity)."
 msgstr "* Fuera de la edad habitual de la sección (se puede ajustar a la madurez de cada persona)."
 
@@ -1811,7 +1819,7 @@ msgstr "ASDE Scouts de España · Gestor CRM para Grupos Scouts"
 msgid "Accept"
 msgstr "Aceptar"
 
-#: src/Frontend/Menu.php:108
+#: src/Frontend/Menu.php:113
 msgid "Access"
 msgstr "Accesos"
 
@@ -1949,7 +1957,7 @@ msgstr "Cuenta: <strong>%s</strong>"
 msgid "Accounts"
 msgstr "Cuentas"
 
-#: src/Eventos/EventosTable.php:44
+#: src/Eventos/EventosTable.php:47
 msgid "Accounts closed"
 msgstr "Cuentas cerradas"
 
@@ -2017,7 +2025,7 @@ msgstr "Tipo de actividad"
 msgid "Activity types"
 msgstr "Tipos de actividad"
 
-#: src/Eventos/Cuentas.php:545 templates/eventos/cuentas.php:94 templates/eventos/cuentas.php:102
+#: src/Eventos/Cuentas.php:548 templates/eventos/cuentas.php:94 templates/eventos/cuentas.php:102
 msgid "Actual"
 msgstr "Real"
 
@@ -2055,7 +2063,7 @@ msgstr "Añadir una tarea"
 msgid "Add an item"
 msgstr "Añadir una partida"
 
-#: templates/inventario/material.php:124
+#: templates/inventario/material.php:138
 msgid "Add and create another"
 msgstr "Añadir y crear otro"
 
@@ -2127,7 +2135,7 @@ msgstr "Sumar las existencias a las que ya hay (si no, las existencias del fiche
 msgid "Add to the family account"
 msgstr "Añadir a la cuenta familiar"
 
-#: templates/inventario/material.php:122
+#: templates/inventario/material.php:136
 msgid "Add to the inventory"
 msgstr "Añadir al inventario"
 
@@ -2237,7 +2245,7 @@ msgstr "Anticipo liquidado, con una diferencia de %s."
 msgid "Advance settled."
 msgstr "Anticipo liquidado."
 
-#: src/Eventos/Cuentas.php:221
+#: src/Eventos/Cuentas.php:224
 msgid "Advances are given by Treasury."
 msgstr "Los anticipos los da Tesorería."
 
@@ -2273,7 +2281,7 @@ msgstr "Edad hasta"
 msgid "Agenda"
 msgstr "Agenda"
 
-#: src/Eventos/EventosTable.php:75 src/Frontend/Views/PersonasView.php:47 src/Frontend/Views/TesoreriaView.php:36 src/Informes/Catalogo.php:44
+#: src/Eventos/EventosTable.php:78 src/Frontend/Views/PersonasView.php:47 src/Frontend/Views/TesoreriaView.php:36 src/Informes/Catalogo.php:44
 msgid "All"
 msgstr "Todos"
 
@@ -2378,7 +2386,7 @@ msgstr "Ya tiene este rol."
 msgid "Already have an account?"
 msgstr "¿Ya tienes cuenta?"
 
-#: src/Eventos/EventosTable.php:72
+#: src/Eventos/EventosTable.php:75
 msgid "Already held"
 msgstr "Ya celebrados"
 
@@ -2408,7 +2416,7 @@ msgstr "Ya está en la ficha:"
 msgid "Already registered in your group: no other record or membership needs to be created."
 msgstr "Ya está dada de alta en tu grupo: no hay que crear otra ficha ni otra membresía."
 
-#: templates/tesoreria/banco-revisar.php:96
+#: templates/tesoreria/banco-revisar.php:97
 msgid "Already reviewed: its type is changed."
 msgstr "Ya revisado: se le cambia el tipo."
 
@@ -2736,7 +2744,7 @@ msgstr "Pedir presupuesto a los autobuses y prereservar"
 msgid "Asks for"
 msgstr "Pide"
 
-#: templates/mi-seccion/listado.php:68 templates/mi-seccion/listado.php:87
+#: templates/mi-seccion/listado.php:69 templates/mi-seccion/listado.php:88
 msgid "Aspects"
 msgstr "Aspectos"
 
@@ -2830,7 +2838,7 @@ msgstr "En el local, estantería 2"
 msgid "At the start"
 msgstr "Al principio"
 
-#: src/Eventos/Cuentas.php:72
+#: src/Eventos/Cuentas.php:75
 msgid "Attach the receipt for the expense (a photo of the ticket or invoice, or the PDF)."
 msgstr "Adjunta el justificante del gasto (una foto del tique o la factura, o el PDF)."
 
@@ -2852,7 +2860,7 @@ msgstr "Autorización %s anulada."
 msgid "Authorisation and payment missing"
 msgstr "Falta la autorización y el pago"
 
-#: src/Frontend/Views/MisPagosView.php:322
+#: src/Frontend/Views/MisPagosView.php:324
 msgid "Authorisation cancelled. From now on nothing will be charged by direct debit to that account."
 msgstr "Autorización anulada. A partir de ahora no se cobrará nada por domiciliación en esa cuenta."
 
@@ -2873,7 +2881,7 @@ msgid "Authorisation reference: <strong>%s</strong>"
 msgstr "Referencia de la autorización: <strong>%s</strong>"
 
 #. translators: %s: text
-#: src/Frontend/Views/MisPagosView.php:310
+#: src/Frontend/Views/MisPagosView.php:312
 #, php-format
 msgid "Authorisation saved: reference <strong>%s</strong>. We have sent you a confirmation email and we will notify you before each charge."
 msgstr "Autorización guardada: referencia <strong>%s</strong>. Te hemos enviado un email de confirmación y te avisaremos antes de cada cargo."
@@ -3185,7 +3193,7 @@ msgstr "Desayuno"
 msgid "Budget"
 msgstr "Presupuesto"
 
-#: src/Eventos/EventosTable.php:39
+#: src/Eventos/EventosTable.php:42
 msgid "Budget approved"
 msgstr "Presupuesto con visto bueno"
 
@@ -3219,7 +3227,7 @@ msgstr "Presupuesto de cada sección y del grupo"
 msgid "Budget of event %s approved: the price of each section will be fixed when the event is published."
 msgstr "Presupuesto del evento %s con visto bueno: el precio de cada sección quedará fijo al publicar el evento."
 
-#: src/Eventos/EventosTable.php:38
+#: src/Eventos/EventosTable.php:41
 msgid "Budget pending Treasury"
 msgstr "Presupuesto pendiente de Tesorería"
 
@@ -3481,7 +3489,7 @@ msgstr "Anular para cambiarlo"
 msgid "Cancellations · entry corrections"
 msgstr "Anulaciones · correcciones de asiento"
 
-#: src/Eventos/EventosTable.php:43 src/Eventos/EventosTable.php:74 src/Fichas/Cambios.php:38 src/Idiomas/Guardados.php:68
+#: src/Eventos/EventosTable.php:46 src/Eventos/EventosTable.php:77 src/Fichas/Cambios.php:38 src/Idiomas/Guardados.php:68
 msgid "Cancelled"
 msgstr "Cancelado"
 
@@ -3677,7 +3685,7 @@ msgstr "Cámbialo solo si las eñes o los acentos salen mal en la vista previa."
 msgid "Change pending approval: \""
 msgstr "Cambio pendiente de aprobación: «"
 
-#: templates/mi-seccion/listado.php:81
+#: templates/mi-seccion/listado.php:82
 msgid "Change proposed"
 msgstr "Cambio propuesto"
 
@@ -3987,11 +3995,11 @@ msgstr "Elige una de las cuentas de la lista."
 msgid "Choose roles and give access"
 msgstr "Elegir roles y dar acceso"
 
-#: src/Eventos/Cuentas.php:227
+#: src/Eventos/Cuentas.php:230
 msgid "Choose someone from the event team (with an account on the website)."
 msgstr "Elige a alguien del equipo del evento (con cuenta en la web)."
 
-#: src/Frontend/Views/InventarioView.php:157 src/Frontend/Views/RecetasView.php:289 src/Frontend/Views/TiendaProductosView.php:190
+#: src/Frontend/Views/InventarioView.php:160 src/Frontend/Views/RecetasView.php:289 src/Frontend/Views/TiendaProductosView.php:190
 msgid "Choose the CSV file you want to import."
 msgstr "Elige el fichero CSV que quieres importar."
 
@@ -3999,7 +4007,7 @@ msgstr "Elige el fichero CSV que quieres importar."
 msgid "Choose the activity type."
 msgstr "Elige el tipo de actividad."
 
-#: src/Eventos/Cuentas.php:624
+#: src/Eventos/Cuentas.php:627
 msgid "Choose the advance it was paid with (one given and not yet settled)."
 msgstr "Elige el anticipo con el que se pagó (uno entregado y sin liquidar)."
 
@@ -4007,7 +4015,7 @@ msgstr "Elige el anticipo con el que se pagó (uno entregado y sin liquidar)."
 msgid "Choose the bank transaction that corresponds to this transfer: that way the general ledger does not count it as an expense or income. Those of the same amount come first."
 msgstr "Elige el movimiento del banco que corresponde a este traspaso: así el libro mayor no lo cuenta como gasto ni como ingreso. Primero salen los del mismo importe."
 
-#: src/Frontend/Views/BancoView.php:652
+#: src/Frontend/Views/BancoView.php:654
 msgid "Choose the bank transactions file."
 msgstr "Elige el fichero de movimientos del banco."
 
@@ -4059,7 +4067,7 @@ msgstr "Elige el pedido que paga este ingreso: queda marcado como pagado con la 
 msgid "Choose the other guardian's email (if the record does not have it, add it in the CRM)."
 msgstr "Elige el email del otro tutor/a (si la ficha no lo tiene, añádelo en el CRM)."
 
-#: src/Eventos/Cobros.php:327 src/Eventos/Cuentas.php:666
+#: src/Eventos/Cobros.php:327 src/Eventos/Cuentas.php:669
 msgid "Choose the payment method."
 msgstr "Elige la forma de pago."
 
@@ -4103,7 +4111,7 @@ msgstr "Elegir el movimiento del %1$s de %2$s"
 msgid "Choose the type of each field."
 msgstr "Elige el tipo de cada campo."
 
-#: templates/tesoreria/banco-revisar.php:29
+#: templates/tesoreria/banco-revisar.php:30
 msgid "Choose the type…"
 msgstr "Elige el tipo…"
 
@@ -4139,11 +4147,11 @@ msgstr "Elige qué número es el usuario de acceso."
 msgid "Choose which parts of the private area each group uses. What is turned off stops appearing in the menu, on the home page and in its screens for all accounts of that group, including administrators while they work on it. Nothing is deleted: when you turn it on again, everything is as it was."
 msgstr "Elige qué partes del área privada usa cada grupo. Lo que se desactiva deja de salir en el menú, en el inicio y en sus pantallas para todas las cuentas de ese grupo, también para los administradores mientras trabajan en él. No se borra nada: al activarlo de nuevo, todo está como estaba."
 
-#: src/Eventos/Cuentas.php:618
+#: src/Eventos/Cuentas.php:621
 msgid "Choose who must be reimbursed for the expense (someone from the team with an account on the website)."
 msgstr "Elige a quién hay que reembolsarle el gasto (alguien del equipo con cuenta en la web)."
 
-#: src/Eventos/Cuentas.php:610
+#: src/Eventos/Cuentas.php:613
 msgid "Choose who paid the expense."
 msgstr "Elige quién pagó el gasto."
 
@@ -4175,7 +4183,7 @@ msgstr "Cítricos"
 msgid "Clan"
 msgstr "Clan"
 
-#: templates/tesoreria/banco-revisar.php:159 templates/tesoreria/banco-tipos.php:40 templates/tesoreria/banco-tipos.php:75
+#: templates/tesoreria/banco-revisar.php:160 templates/tesoreria/banco-tipos.php:40 templates/tesoreria/banco-tipos.php:75
 msgid "Class"
 msgstr "Clase"
 
@@ -4251,7 +4259,7 @@ msgstr "Cobrado"
 msgid "Collected %1$s · used %2$s · left %3$s"
 msgstr "Recaudado %1$s · usado %2$s · queda %3$s"
 
-#: src/Eventos/Cuentas.php:554 templates/eventos/cuentas.php:110
+#: src/Eventos/Cuentas.php:557 templates/eventos/cuentas.php:110
 msgid "Collected from families"
 msgstr "Cobrado a las familias"
 
@@ -4579,7 +4587,7 @@ msgstr "Crear familia con los marcados"
 msgid "Create a new link"
 msgstr "Crear un enlace nuevo"
 
-#: templates/tesoreria/banco-revisar.php:105
+#: templates/tesoreria/banco-revisar.php:106
 msgid "Create a new type"
 msgstr "Crear un tipo nuevo"
 
@@ -4639,11 +4647,11 @@ msgstr "Crear el pedido al proveedor"
 msgid "Create the template"
 msgstr "Crear la plantilla"
 
-#: templates/tesoreria/banco-revisar.php:54
+#: templates/tesoreria/banco-revisar.php:55
 msgid "Create them first"
 msgstr "Créalos primero"
 
-#: templates/inventario/tipos.php:26 templates/tesoreria/banco-revisar.php:168 templates/tesoreria/banco-tipos.php:42
+#: templates/inventario/tipos.php:26 templates/tesoreria/banco-revisar.php:169 templates/tesoreria/banco-tipos.php:42
 msgid "Create type"
 msgstr "Crear tipo"
 
@@ -4656,7 +4664,7 @@ msgid "Created on"
 msgstr "Creada el"
 
 #. translators: 1: text, 2: text
-#: src/Inventario/ListaPdf.php:53 templates/inventario/compra.php:38 templates/inventario/material.php:131
+#: src/Inventario/ListaPdf.php:53 templates/inventario/compra.php:38 templates/inventario/material.php:145
 #, php-format
 msgid "Created on %1$s by %2$s."
 msgstr "Creada el %1$s por %2$s."
@@ -5034,7 +5042,7 @@ msgstr "Ingreso en cuenta"
 msgid "Deposit or transfer"
 msgstr "Ingreso o transferencia"
 
-#: src/Frontend/Views/BancoView.php:485
+#: src/Frontend/Views/BancoView.php:487
 msgid "Deposit reconciled: the payment has been recorded in the family's payment control."
 msgstr "Ingreso conciliado: se ha registrado el pago en el control de pagos de la familia."
 
@@ -5308,7 +5316,7 @@ msgid_plural "Downloaded %d times."
 msgstr[0] "Descargada %d vez."
 msgstr[1] "Descargada %d veces."
 
-#: src/Eventos/EventosTable.php:37 src/Presupuestos/EstadosTable.php:24
+#: src/Eventos/EventosTable.php:40 src/Presupuestos/EstadosTable.php:24
 msgid "Draft"
 msgstr "Borrador"
 
@@ -5318,7 +5326,7 @@ msgstr "Borrador"
 msgid "Draft %s deleted."
 msgstr "Borrador %s borrado."
 
-#: src/Eventos/EventosTable.php:73
+#: src/Eventos/EventosTable.php:76
 msgid "Drafts"
 msgstr "Borradores"
 
@@ -5548,11 +5556,11 @@ msgstr "Fondo de emergencia"
 msgid "Emergency fund margin (%)"
 msgstr "Margen del fondo de emergencia (%)"
 
-#: src/Eventos/Cuentas.php:559
+#: src/Eventos/Cuentas.php:562
 msgid "Emergency fund: collected"
 msgstr "Fondo de emergencia: recaudado"
 
-#: src/Eventos/Cuentas.php:560
+#: src/Eventos/Cuentas.php:563
 msgid "Emergency fund: used"
 msgstr "Fondo de emergencia: usado"
 
@@ -5602,7 +5610,7 @@ msgstr "Escribe un email válido: ahí te llegará la invitación."
 msgid "Enter a valid phone number (at least 9 digits)."
 msgstr "Escribe un teléfono válido (al menos 9 cifras)."
 
-#: src/Eventos/Cobros.php:324 src/Eventos/Cuentas.php:662 src/Reintegros/Servicio.php:107
+#: src/Eventos/Cobros.php:324 src/Eventos/Cuentas.php:665 src/Reintegros/Servicio.php:107
 msgid "Enter an amount greater than zero."
 msgstr "Escribe un importe mayor que cero."
 
@@ -5654,7 +5662,7 @@ msgstr "Escribe el concepto y un importe mayor que cero."
 msgid "Enter the description of the equipment."
 msgstr "Escribe la descripción del material."
 
-#: src/Caja/Servicio.php:163 src/Eventos/Cuentas.php:589
+#: src/Caja/Servicio.php:163 src/Eventos/Cuentas.php:592
 msgid "Enter the description."
 msgstr "Escribe el concepto."
 
@@ -5710,11 +5718,11 @@ msgstr "Escribe el motivo para anular el apunte."
 msgid "Enter the reason for reopening it."
 msgstr "Escribe el motivo para reabrirlo."
 
-#: src/Eventos/Cuentas.php:520
+#: src/Eventos/Cuentas.php:523
 msgid "Enter the reason for reopening the accounts."
 msgstr "Escribe el motivo para reabrir las cuentas."
 
-#: src/Eventos/Cuentas.php:204
+#: src/Eventos/Cuentas.php:207
 msgid "Enter the reason for the cancellation."
 msgstr "Escribe el motivo de la anulación."
 
@@ -5722,7 +5730,7 @@ msgstr "Escribe el motivo de la anulación."
 msgid "Enter the reason for the refund."
 msgstr "Escribe el motivo de la devolución."
 
-#: src/Eventos/Cuentas.php:152
+#: src/Eventos/Cuentas.php:155
 msgid "Enter the reason for the rejection."
 msgstr "Escribe el motivo del rechazo."
 
@@ -5888,7 +5896,7 @@ msgstr "Total estimado: %s"
 msgid "Evaluate the camp"
 msgstr "Evaluar la acampada"
 
-#: src/Eventos/Cuentas.php:542 src/Frontend/Views/BancoView.php:384 templates/email/reintegro.php:39 templates/eventos/agenda.php:69
+#: src/Eventos/Cuentas.php:545 src/Frontend/Views/BancoView.php:384 templates/email/reintegro.php:39 templates/eventos/agenda.php:69
 msgid "Event"
 msgstr "Evento"
 
@@ -6106,7 +6114,7 @@ msgstr "Recaudación prevista"
 msgid "Expected team members"
 msgstr "Personas del equipo previstas"
 
-#: src/Eventos/Cuentas.php:548 src/Tesoreria/Banco/TiposMovimiento.php:27 templates/eventos/presupuesto.php:114 templates/tesoreria/presupuesto-seccion.php:205
+#: src/Eventos/Cuentas.php:551 src/Tesoreria/Banco/TiposMovimiento.php:27 templates/eventos/presupuesto.php:114 templates/tesoreria/presupuesto-seccion.php:205
 msgid "Expense"
 msgstr "Gasto"
 
@@ -6152,7 +6160,7 @@ msgstr "Gasto validado."
 msgid "Expense withdrawn."
 msgstr "Gasto retirado."
 
-#: src/Eventos/Cuentas.php:558 templates/eventos/cuentas.php:118 templates/tesoreria/presupuesto-seccion.php:80 templates/tesoreria/presupuestos.php:123
+#: src/Eventos/Cuentas.php:561 templates/eventos/cuentas.php:118 templates/tesoreria/presupuesto-seccion.php:80 templates/tesoreria/presupuestos.php:123
 msgid "Expenses"
 msgstr "Gastos"
 
@@ -6164,7 +6172,7 @@ msgstr "Gastos e ingresos"
 msgid "Expenses only"
 msgstr "Solo gastos"
 
-#: src/Eventos/Cuentas.php:404
+#: src/Eventos/Cuentas.php:407
 msgid "Expenses with no budget item"
 msgstr "Gastos sin partida del presupuesto"
 
@@ -6182,7 +6190,7 @@ msgstr "Caduca"
 msgid "Expires on %s"
 msgstr "Caduca el %s"
 
-#: src/Eventos/EventosTable.php:54
+#: src/Eventos/EventosTable.php:57
 msgid "External (organised by another entity)"
 msgstr "Externo (lo organiza otra entidad)"
 
@@ -6381,7 +6389,7 @@ msgstr "Familia de %s"
 msgid "Family removed."
 msgstr "Familia eliminada."
 
-#: templates/tesoreria/banco-asignar.php:96 templates/tesoreria/banco-revisar.php:123 templates/tesoreria/banco.php:257
+#: templates/tesoreria/banco-asignar.php:96 templates/tesoreria/banco-revisar.php:124 templates/tesoreria/banco.php:257
 msgid "Family: no. or surname (3 letters)…"
 msgstr "Familia: nº o apellido (3 letras)…"
 
@@ -6676,7 +6684,7 @@ msgstr "Para campamentos y actividades con comida."
 msgid "For each repeated number, it will be kept by whoever signs in to the website with it (or whoever has an active membership, or the oldest Scouts de España no.); the rest will receive the next free number, saved in the CRM. It is done in the background. Continue?"
 msgstr "En cada número repetido lo conservará quien entra en la web con él (o quien tiene membresía activa, o el nº de Scouts de España más antiguo); el resto recibirá el siguiente número libre, guardado en el CRM. Se hace en segundo plano. ¿Continuar?"
 
-#: templates/inventario/material.php:141
+#: templates/inventario/material.php:155
 msgid "For equipment that has been broken, lost or given away. It is not deleted: it stops appearing in the inventory and can be recovered."
 msgstr "Para el material que se ha roto, perdido o regalado. No se borra: deja de salir en el inventario y se puede recuperar."
 
@@ -6696,7 +6704,7 @@ msgstr "Por ejemplo: Salida de día"
 msgid "For example: in cash at the meeting place on Saturdays, or by deposit into account ES00 0000… stating the order no."
 msgstr "Por ejemplo: en efectivo en el local los sábados, o por ingreso en la cuenta ES00 0000… indicando el nº de pedido."
 
-#: templates/tesoreria/banco-revisar.php:137
+#: templates/tesoreria/banco-revisar.php:138
 msgid "For example: invoice 2026/031 from the sports shop"
 msgstr "Por ejemplo: factura 2026/031 de la tienda de deportes"
 
@@ -6724,7 +6732,7 @@ msgstr "Para quien vuelve al grupo: la membresía nueva va en su ficha de siempr
 msgid "For someone who did not have it yet (for example, a minor who has just got it). Before saving it, it is checked whether it is already on another record in your group or in another Scouts de España group or organisation."
 msgstr "Para quien aún no lo tenía (por ejemplo, un menor que lo acaba de sacar). Antes de guardarlo se comprueba si ya está en otra ficha de tu grupo o en otro grupo u organización de Scouts de España."
 
-#: templates/tesoreria/banco-revisar.php:56
+#: templates/tesoreria/banco-revisar.php:57
 msgid "For transactions that are not families' fees: expenses (equipment, transport, fees…) or income (donations, grants…). The type is used to know what money is spent on and where it comes from."
 msgstr "Para los movimientos que no son cuotas de las familias: gastos (material, transporte, comisiones…) o ingresos (donativos, subvenciones…). El tipo sirve para saber en qué se gasta y de dónde entra el dinero."
 
@@ -6776,7 +6784,7 @@ msgstr "Campos propios del formulario"
 msgid "Format"
 msgstr "Formato"
 
-#: src/Frontend/Views/BancoView.php:660
+#: src/Frontend/Views/BancoView.php:662
 msgid "Format not supported: upload the Norma 43 file (.n43, .q43, .aeb, .txt) or a CSV."
 msgstr "Formato no admitido: sube el fichero Norma 43 (.n43, .q43, .aeb, .txt) o un CSV."
 
@@ -7148,7 +7156,7 @@ msgstr "Caja del grupo"
 msgid "Group contact email"
 msgstr "Email de contacto del grupo"
 
-#: src/Frontend/Menu.php:115 src/Frontend/Menu.php:117 src/Frontend/Menu.php:119 src/Idiomas/Guardados.php:123
+#: src/Frontend/Menu.php:120 src/Frontend/Menu.php:122 src/Frontend/Menu.php:124 src/Idiomas/Guardados.php:123
 msgid "Group details"
 msgstr "Datos del grupo"
 
@@ -7186,7 +7194,7 @@ msgstr "Arcas del grupo"
 msgid "Group invitation"
 msgstr "Invitación de grupo"
 
-#: src/Frontend/Menu.php:131 templates/area/inicio.php:216
+#: src/Frontend/Menu.php:136 templates/area/inicio.php:216
 msgid "Group management"
 msgstr "Gestión del grupo"
 
@@ -7226,7 +7234,7 @@ msgstr "Altas de grupos"
 msgid "Group's CRM user"
 msgstr "Usuario del CRM del grupo"
 
-#: src/Eventos/EventosTable.php:53
+#: src/Eventos/EventosTable.php:56
 msgid "Group-wide (all sections)"
 msgstr "De grupo (todas las secciones)"
 
@@ -7390,7 +7398,7 @@ msgstr "Nº tarjeta sanitaria"
 msgid "Health data: special category (GDPR). Use it only for the activity and do not share it outside the team."
 msgstr "Datos de salud: categoría especial (RGPD). Úsalos solo para la actividad y no los compartas fuera del equipo."
 
-#: src/Eventos/EventosTable.php:42
+#: src/Eventos/EventosTable.php:45
 msgid "Held"
 msgstr "Celebrado"
 
@@ -7462,7 +7470,7 @@ msgstr "Titular:"
 msgid "Holder: %s"
 msgstr "Titular: %s"
 
-#: src/Frontend/Menu.php:140 src/Idiomas/Guardados.php:175 templates/comun/nav.php:30
+#: src/Frontend/Menu.php:145 src/Idiomas/Guardados.php:175 templates/comun/nav.php:30
 msgid "Home"
 msgstr "Inicio"
 
@@ -7883,7 +7891,7 @@ msgid "Import transactions"
 msgstr "Importar movimientos"
 
 #. translators: 1: number, 2: text
-#: src/Frontend/Views/BancoView.php:736
+#: src/Frontend/Views/BancoView.php:738
 #, php-format
 msgid "Imported %1$d new transactions%2$s. The file has not been saved."
 msgstr "Importados %1$d movimientos nuevos%2$s. El fichero no se ha guardado."
@@ -7931,7 +7939,7 @@ msgstr "En físico (a Tesorería)"
 msgid "In production it is recommended to set in wp-config.php:"
 msgstr "En producción se recomienda fijar en wp-config.php:"
 
-#: src/Eventos/EventosTable.php:41 src/Tienda/PedidosTable.php:103
+#: src/Eventos/EventosTable.php:44 src/Tienda/PedidosTable.php:103
 msgid "In progress"
 msgstr "En curso"
 
@@ -8015,7 +8023,7 @@ msgstr "Incluye datos de salud"
 msgid "Including in the group's order is done by Coordination."
 msgstr "Incluir en el pedido del grupo lo hace Coordinación."
 
-#: src/Eventos/Cuentas.php:548 src/Tesoreria/Banco/TiposMovimiento.php:28 templates/eventos/cuentas.php:100 templates/eventos/cuentas.php:184
+#: src/Eventos/Cuentas.php:551 src/Tesoreria/Banco/TiposMovimiento.php:28 templates/eventos/cuentas.php:100 templates/eventos/cuentas.php:184
 msgid "Income"
 msgstr "Ingresos"
 
@@ -8033,7 +8041,7 @@ msgstr "Ingreso (subvención, aportación del grupo)"
 msgid "Income and expenses"
 msgstr "Ingresos y gastos"
 
-#: src/Eventos/Cuentas.php:100
+#: src/Eventos/Cuentas.php:103
 msgid "Income is recorded by Treasury."
 msgstr "Los ingresos los apunta Tesorería."
 
@@ -8055,7 +8063,7 @@ msgstr "Ingreso apuntado."
 msgid "Income type for event payments"
 msgstr "Tipo de ingreso para los pagos de evento"
 
-#: src/Eventos/Cuentas.php:404
+#: src/Eventos/Cuentas.php:407
 msgid "Income with no budget item"
 msgstr "Ingresos sin partida del presupuesto"
 
@@ -8271,7 +8279,7 @@ msgstr "Invitación reenviada al usuario %1$s: enviada a %2$s, el email del CRM.
 msgid "Invitation to the private area"
 msgstr "Invitación al área privada"
 
-#: src/Eventos/EventosTable.php:63
+#: src/Eventos/EventosTable.php:66
 msgid "Invitation: everyone is expected and each family answers yes or no"
 msgstr "Convocatoria: se espera a todos y cada familia responde sí o no"
 
@@ -8476,7 +8484,7 @@ msgstr "Se añade como una partida de gasto «Alimentación» en el presupuesto.
 msgid "It is an example recipe from the library: it cannot be changed. Copy it to your group to edit it."
 msgstr "Es una receta de ejemplo de la biblioteca: no se puede cambiar. Cópiala a tu grupo para editarla."
 
-#: templates/tesoreria/banco-revisar.php:70
+#: templates/tesoreria/banco-revisar.php:71
 msgid "It is applied to those it fits (an expense type, only on expenses). Afterwards you can change each one's."
 msgstr "Se pone en los que encaje (un tipo de gasto, solo en los gastos). Después puedes cambiar el de cada uno."
 
@@ -8590,7 +8598,7 @@ msgstr "Es tu rol: no puedes añadirte permisos"
 msgid "It leaves the CRM memberships."
 msgstr "Sale de las membresías del CRM."
 
-#: src/Frontend/Views/BancoView.php:664
+#: src/Frontend/Views/BancoView.php:666
 msgid "It looks like an Excel file or another binary format. Download it from the bank as Norma 43 or as CSV."
 msgstr "Parece un fichero Excel u otro formato binario. Descárgalo del banco como Norma 43 o como CSV."
 
@@ -8640,7 +8648,7 @@ msgstr "Se generará al darle acceso."
 msgid "Italic"
 msgstr "Cursiva"
 
-#: src/Eventos/Cuentas.php:545 src/Frontend/Views/CajaView.php:122 src/Frontend/Views/LibroMayorView.php:86 src/Frontend/Views/LibroMayorView.php:108
+#: src/Eventos/Cuentas.php:548 src/Frontend/Views/CajaView.php:122 src/Frontend/Views/LibroMayorView.php:86 src/Frontend/Views/LibroMayorView.php:108
 msgid "Item"
 msgstr "Partida"
 
@@ -8769,7 +8777,7 @@ msgid "Last cash count"
 msgstr "Último arqueo"
 
 #. translators: 1: text, 2: text
-#: templates/inventario/material.php:132
+#: templates/inventario/material.php:146
 #, php-format
 msgid "Last change on %1$s by %2$s."
 msgstr "Último cambio el %1$s por %2$s."
@@ -8788,7 +8796,7 @@ msgstr "Última página"
 msgid "Last proposed"
 msgstr "Último propuesto"
 
-#: templates/mi-seccion/listado.php:67 templates/mi-seccion/listado.php:84
+#: templates/mi-seccion/listado.php:68 templates/mi-seccion/listado.php:85
 msgid "Last review"
 msgstr "Última revisión"
 
@@ -8978,7 +8986,7 @@ msgstr "Asociar"
 msgid "Link in the website menu (text; empty = no link)"
 msgstr "Enlace en el menú de la web (texto; vacío = sin enlace)"
 
-#: src/Frontend/Views/BancoView.php:601 src/Frontend/Views/CajaView.php:182
+#: src/Frontend/Views/BancoView.php:603 src/Frontend/Views/CajaView.php:182
 msgid "Link removed."
 msgstr "Asociación quitada."
 
@@ -9006,7 +9014,7 @@ msgstr "Movimientos del banco asociados"
 msgid "Linked transactions"
 msgstr "Movimientos asociados"
 
-#: src/Frontend/Views/BancoView.php:554
+#: src/Frontend/Views/BancoView.php:556
 msgid "Linked transactions."
 msgstr "Movimientos asociados."
 
@@ -9230,7 +9238,7 @@ msgstr "Gestionar el material de los eventos"
 msgid "Manage families"
 msgstr "Gestionar familias"
 
-#: templates/tesoreria/banco-revisar.php:145
+#: templates/tesoreria/banco-revisar.php:146
 msgid "Manage the expense and income types"
 msgstr "Gestionar los tipos de gasto e ingreso"
 
@@ -9290,7 +9298,7 @@ msgstr "Marcar como pendiente"
 msgid "Mark as received"
 msgstr "Marcar como recibido"
 
-#: templates/tesoreria/banco-revisar.php:26
+#: templates/tesoreria/banco-revisar.php:27
 msgid "Mark as reviewed"
 msgstr "Marcar como revisado"
 
@@ -9686,7 +9694,7 @@ msgstr "Mis datos"
 msgid "My events"
 msgstr "Mis eventos"
 
-#: src/Frontend/Menu.php:43 src/Frontend/Menu.php:125
+#: src/Frontend/Menu.php:43 src/Frontend/Menu.php:130
 msgid "My family"
 msgstr "Mi familia"
 
@@ -9702,11 +9710,11 @@ msgstr "Mis pagos"
 msgid "My reimbursements"
 msgstr "Mis reintegros"
 
-#: src/Domain/Modulos.php:57 src/Frontend/Menu.php:99 templates/mi-seccion/listado.php:30
+#: src/Domain/Modulos.php:57 src/Frontend/Menu.php:101 src/Frontend/Menu.php:103 templates/mi-seccion/listado.php:40
 msgid "My section"
 msgstr "Mi sección"
 
-#: src/Frontend/Menu.php:125
+#: src/Frontend/Menu.php:130
 msgid "My space"
 msgstr "Mi espacio"
 
@@ -9718,11 +9726,11 @@ msgstr "Nombre"
 msgid "Name and class"
 msgstr "Nombre y clase"
 
-#: templates/inventario/material.php:114
+#: templates/inventario/material.php:128
 msgid "Name in the shop (size, colour…)"
 msgstr "Nombre en la tienda (talla, color…)"
 
-#: templates/inventario/tipos.php:24 templates/inventario/tipos.php:25 templates/tesoreria/banco-revisar.php:155 templates/tesoreria/banco-tipos.php:38
+#: templates/inventario/tipos.php:24 templates/inventario/tipos.php:25 templates/tesoreria/banco-revisar.php:156 templates/tesoreria/banco-tipos.php:38
 msgid "Name of the new type"
 msgstr "Nombre del tipo nuevo"
 
@@ -9764,7 +9772,7 @@ msgstr "Pañoleta"
 msgid "Net"
 msgstr "Neto"
 
-#: templates/mi-seccion/listado.php:85
+#: templates/mi-seccion/listado.php:86
 msgid "Never"
 msgstr "Nunca"
 
@@ -9870,7 +9878,7 @@ msgstr "Tarea nueva"
 msgid "New template"
 msgstr "Nueva plantilla"
 
-#: templates/eventos/config.php:62 templates/tesoreria/banco-revisar.php:151
+#: templates/eventos/config.php:62 templates/tesoreria/banco-revisar.php:152
 msgid "New type"
 msgstr "Nuevo tipo"
 
@@ -10202,7 +10210,7 @@ msgstr "Nadie del equipo de apoyo tiene cuenta: imprime la hoja y entrégala."
 msgid "Nobody matches \"%s\""
 msgstr "Nadie coincide con «%s»"
 
-#: templates/mi-seccion/listado.php:59
+#: templates/mi-seccion/listado.php:60
 msgid "Nobody matches this filter."
 msgstr "Nadie coincide con este filtro."
 
@@ -10214,7 +10222,7 @@ msgstr "Nadie la revisó en 90 días: rechazada automáticamente."
 msgid "Non-binary"
 msgstr "No binario"
 
-#: templates/informes/editor.php:61 templates/tesoreria/banco-revisar.php:112 templates/tesoreria/banco-revisar.php:124
+#: templates/informes/editor.php:61 templates/tesoreria/banco-revisar.php:113 templates/tesoreria/banco-revisar.php:125
 msgid "None"
 msgstr "Ninguna"
 
@@ -10225,6 +10233,10 @@ msgstr "Ninguno elegido"
 #: src/Admin/OrganizacionPage.php:320
 msgid "None has been saved yet."
 msgstr "Todavía no hay ninguna guardada."
+
+#: templates/inventario/material.php:94
+msgid "None in stock"
+msgstr "Sin existencias"
 
 #: templates/eventos/menu.php:217
 msgid "None of the menu's allergens affects anyone according to the records."
@@ -10330,7 +10342,7 @@ msgstr "Todavía no"
 msgid "Note"
 msgstr "Nota"
 
-#: templates/lista-espera/detalle.php:120 templates/lista-espera/detalle.php:138 templates/tesoreria/banco-revisar.php:136 templates/tesoreria/familia.php:171
+#: templates/lista-espera/detalle.php:120 templates/lista-espera/detalle.php:138 templates/tesoreria/banco-revisar.php:137 templates/tesoreria/familia.php:171
 msgid "Note (optional)"
 msgstr "Nota (opcional)"
 
@@ -10356,7 +10368,7 @@ msgstr "Nota:"
 msgid "Note: %s"
 msgstr "Nota: %s"
 
-#: src/Inventario/Importador.php:42 templates/eventos/calendario.php:186 templates/inventario/material.php:118 templates/lista-espera/detalle.php:84
+#: src/Inventario/Importador.php:42 templates/eventos/calendario.php:186 templates/inventario/material.php:132 templates/lista-espera/detalle.php:84
 msgid "Notes"
 msgstr "Notas"
 
@@ -10372,7 +10384,7 @@ msgstr "Observaciones para el equipo"
 msgid "Notes:"
 msgstr "Observaciones:"
 
-#: src/Frontend/Views/InventarioView.php:172
+#: src/Frontend/Views/InventarioView.php:175
 msgid "Nothing has been imported."
 msgstr "No se ha importado nada."
 
@@ -10656,7 +10668,7 @@ msgstr "Solo salen los eventos con la inscripción abierta en los que esta famil
 msgid "Only families who have not signed up yet"
 msgstr "Solo las familias que aún no se han inscrito"
 
-#: templates/inventario/material.php:92
+#: templates/inventario/material.php:106
 msgid "Only for the type \"Uniform shirt\": uniform management assigns these shirts to orders and deducts them from here. If you don't write the description, it is filled in automatically."
 msgstr "Solo para el tipo «Camisa uniforme»: la gestión de uniformes asigna estas camisas a los pedidos y las descuenta de aquí. Si no escribes la descripción, se pone sola."
 
@@ -10696,7 +10708,7 @@ msgstr "Abrir en otra pestaña"
 msgid "Open on its page"
 msgstr "Abrir en su página"
 
-#: src/Eventos/EventosTable.php:62
+#: src/Eventos/EventosTable.php:65
 msgid "Open sign-up: families sign up whoever wants to go"
 msgstr "Inscripción abierta: las familias apuntan a quien quiera ir"
 
@@ -10815,7 +10827,7 @@ msgstr "Pedido cancelado."
 msgid "Order management"
 msgstr "Gestión de pedidos"
 
-#: src/Frontend/Views/BancoView.php:587
+#: src/Frontend/Views/BancoView.php:589
 msgid "Order marked as paid with this deposit."
 msgstr "Pedido marcado como pagado con este ingreso."
 
@@ -10927,7 +10939,7 @@ msgstr "Otros gastos"
 msgid "Other guardian"
 msgstr "Otro tutor/a"
 
-#: src/Eventos/Cuentas.php:557 src/Presupuestos/Servicio.php:147 src/Tesoreria/Banco/TiposMovimiento.php:50 templates/eventos/cuentas.php:117
+#: src/Eventos/Cuentas.php:560 src/Presupuestos/Servicio.php:147 src/Tesoreria/Banco/TiposMovimiento.php:50 templates/eventos/cuentas.php:117
 msgid "Other income"
 msgstr "Otros ingresos"
 
@@ -11352,7 +11364,7 @@ msgstr "Pendiente del visto bueno de Tesorería: esta lista todavía no se puede
 msgid "Pending approval"
 msgstr "Pendiente de aprobación"
 
-#: src/Eventos/Cuentas.php:556 templates/eventos/cuentas.php:116
+#: src/Eventos/Cuentas.php:559 templates/eventos/cuentas.php:116
 msgid "Pending collection"
 msgstr "Pendiente de cobro"
 
@@ -11582,7 +11594,7 @@ msgstr "Prevé un socorrista o las medidas de seguridad acuática."
 msgid "Plan extra support monitors because of the dependency."
 msgstr "Prevé monitores de apoyo adicionales por la dependencia."
 
-#: src/Eventos/Cuentas.php:545 templates/eventos/cuentas.php:93 templates/eventos/cuentas.php:101
+#: src/Eventos/Cuentas.php:548 templates/eventos/cuentas.php:93 templates/eventos/cuentas.php:101
 msgid "Planned"
 msgstr "Previsto"
 
@@ -11740,7 +11752,7 @@ msgstr "Precio por acampado y día × acampados (educandos + scouters) × días.
 msgid "Price per unit"
 msgstr "Precio por unidad"
 
-#: templates/inventario/material.php:100 templates/inventario/nueva.php:49 templates/inventario/nueva.php:77 templates/inventario/nueva.php:96
+#: templates/inventario/material.php:114 templates/inventario/nueva.php:49 templates/inventario/nueva.php:77 templates/inventario/nueva.php:96
 msgid "Price per unit (€)"
 msgstr "Precio por unidad (€)"
 
@@ -11874,7 +11886,7 @@ msgstr "Publicar el evento"
 msgid "Publish the event? The scouters of the invited sections will see it."
 msgstr "¿Publicar el evento? Lo verán los scouters de las secciones convocadas."
 
-#: src/Eventos/EventosTable.php:40
+#: src/Eventos/EventosTable.php:43
 msgid "Published"
 msgstr "Publicado"
 
@@ -11996,7 +12008,7 @@ msgstr "Motivo (si no cuadra)"
 msgid "Reason (if you reject them)"
 msgstr "Motivo (si los rechazas)"
 
-#: templates/inventario/compra.php:154 templates/inventario/material.php:147
+#: templates/inventario/compra.php:154 templates/inventario/material.php:161
 msgid "Reason (optional)"
 msgstr "Motivo (opcional)"
 
@@ -12012,7 +12024,7 @@ msgstr "Motivo de la anulación"
 msgid "Reason for the diet"
 msgstr "Motivo del régimen"
 
-#: src/Frontend/Views/InventarioView.php:130 src/Frontend/Views/TiendaProductosView.php:163
+#: src/Frontend/Views/InventarioView.php:133 src/Frontend/Views/TiendaProductosView.php:163
 msgid "Reason for the error"
 msgstr "Motivo del error"
 
@@ -12260,7 +12272,7 @@ msgstr "Las fichas se leen del CRM cada pocos minutos para que las páginas vaya
 msgid "Recover"
 msgstr "Recuperar"
 
-#: templates/inventario/material.php:155
+#: templates/inventario/material.php:169
 msgid "Recover in the inventory"
 msgstr "Recuperar en el inventario"
 
@@ -12364,7 +12376,7 @@ msgstr "Devolución · %s"
 msgid "Refunded (€)"
 msgstr "Devuelto (€)"
 
-#: src/Eventos/Cuentas.php:555
+#: src/Eventos/Cuentas.php:558
 msgid "Refunded to families"
 msgstr "Devuelto a las familias"
 
@@ -12652,7 +12664,7 @@ msgstr "Informe «%s» borrado."
 msgid "Report \"%s\" saved."
 msgstr "Informe «%s» guardado."
 
-#: src/Eventos/Cuentas.php:543
+#: src/Eventos/Cuentas.php:546
 msgid "Report date"
 msgstr "Fecha del informe"
 
@@ -12705,6 +12717,10 @@ msgstr "Pide el acceso a la Secretaría de tu grupo, con el nombre del socio/a y
 #, php-format
 msgid "Request approved: account <strong>%1$s</strong>. The invitation, with the welcome, has been sent to %2$s.%3$s"
 msgstr "Solicitud aprobada: cuenta <strong>%1$s</strong>. Se ha enviado la invitación, con la bienvenida, a %2$s.%3$s"
+
+#: templates/inventario/material.php:96 templates/inventario/material.php:98
+msgid "Request from the supplier"
+msgstr "Pedir al proveedor"
 
 #: src/Idiomas/Guardados.php:237
 msgid "Request reimbursement of an expense"
@@ -12846,7 +12862,7 @@ msgstr "Acceso restringido"
 msgid "Result"
 msgstr "Resultado"
 
-#: src/Eventos/Cuentas.php:561
+#: src/Eventos/Cuentas.php:564
 msgid "Result (borne by the group)"
 msgstr "Resultado (lo asume el grupo)"
 
@@ -12902,7 +12918,7 @@ msgstr "Revisar (%d)"
 msgid "Review and create the draft"
 msgstr "Revisar y crear el borrador"
 
-#: src/Frontend/Views/MiSeccionView.php:126
+#: src/Frontend/Views/MiSeccionView.php:138
 msgid "Review saved."
 msgstr "Revisión guardada."
 
@@ -13026,7 +13042,7 @@ msgstr "Ruta o travesía"
 msgid "Rovers"
 msgstr "Rovers"
 
-#: src/Frontend/Views/InventarioView.php:130 src/Frontend/Views/TiendaProductosView.php:163 templates/inventario/importar.php:45 templates/inventario/importar.php:53
+#: src/Frontend/Views/InventarioView.php:133 src/Frontend/Views/TiendaProductosView.php:163 templates/inventario/importar.php:45 templates/inventario/importar.php:53
 msgid "Row"
 msgstr "Fila"
 
@@ -13044,7 +13060,7 @@ msgstr "Filas que no se han importado"
 msgid "Rows that were not loaded"
 msgstr "Filas que no se han cargado"
 
-#: templates/inventario/material.php:116
+#: templates/inventario/material.php:130
 msgid "Rows with the same description form one shop product, each as a size or variant. The shop's stock is the quantity of this row; the price and who it is sold to are set in \"Shop inventory\"."
 msgstr "Las filas con la misma descripción forman un producto de la tienda, con cada una como talla o variante. Las existencias de la tienda son la cantidad de esta fila; el precio y a quién se vende se ponen en «Inventario de la tienda»."
 
@@ -13101,7 +13117,7 @@ msgstr "Sal"
 msgid "Same payer as an already reconciled payment"
 msgstr "Mismo ordenante que un pago ya conciliado"
 
-#: templates/eventos/calendario.php:189 templates/eventos/config.php:159 templates/eventos/config.php:190 templates/inventario/material.php:122
+#: templates/eventos/calendario.php:189 templates/eventos/config.php:159 templates/eventos/config.php:190 templates/inventario/material.php:136
 msgid "Save"
 msgstr "Guardar"
 
@@ -13444,7 +13460,7 @@ msgstr "Sección"
 msgid "Section (if only one)"
 msgstr "Sección (si es solo de una)"
 
-#: src/Eventos/EventosTable.php:52
+#: src/Eventos/EventosTable.php:55
 msgid "Section (one or several)"
 msgstr "De sección (una o varias)"
 
@@ -14031,11 +14047,11 @@ msgstr "Se apuntó"
 msgid "Signed up more than once with a different email"
 msgstr "Apuntada más de una vez con distinto email"
 
-#: src/Idiomas/Guardados.php:335 src/Tienda/VariantesTable.php:226 templates/inventario/material.php:114
+#: src/Idiomas/Guardados.php:335 src/Tienda/VariantesTable.php:226 templates/inventario/material.php:128
 msgid "Single"
 msgstr "Única"
 
-#: src/Frontend/Views/TiendaGestionView.php:315 templates/inventario/material.php:79 templates/tienda/lineas.php:70
+#: src/Frontend/Views/TiendaGestionView.php:315 templates/inventario/material.php:81 templates/tienda/lineas.php:70
 msgid "Size"
 msgstr "Talla"
 
@@ -14051,7 +14067,7 @@ msgstr "Talla o modelo"
 msgid "Sliced cheese"
 msgstr "Queso en lonchas"
 
-#: templates/inventario/material.php:113
+#: templates/inventario/material.php:127
 msgid "Sold in the shop"
 msgstr "Se vende en la tienda"
 
@@ -14139,7 +14155,7 @@ msgstr "Reparto de las cuotas entre el grupo y las secciones y presupuesto de ca
 msgid "Squid and octopus"
 msgstr "Calamar y pulpo"
 
-#: templates/mi-seccion/listado.php:48 templates/mi-seccion/listado.php:66 templates/mi-seccion/listado.php:78
+#: templates/mi-seccion/listado.php:49 templates/mi-seccion/listado.php:67 templates/mi-seccion/listado.php:79
 msgid "Stage"
 msgstr "Etapa"
 
@@ -14549,11 +14565,11 @@ msgstr "¡Gracias! Queda confirmado que lo has recibido."
 msgid "Thank you."
 msgstr "Gracias."
 
-#: src/Eventos/Cuentas.php:295
+#: src/Eventos/Cuentas.php:298
 msgid "That advance cannot be cancelled."
 msgstr "Ese anticipo no se puede anular."
 
-#: src/Eventos/Cuentas.php:247
+#: src/Eventos/Cuentas.php:250
 msgid "That advance is not pending settlement."
 msgstr "Ese anticipo no está por liquidar."
 
@@ -14561,7 +14577,7 @@ msgstr "Ese anticipo no está por liquidar."
 msgid "That authorisation could not be cancelled."
 msgstr "No se ha podido anular esa autorización."
 
-#: src/Frontend/Views/MisPagosView.php:324
+#: src/Frontend/Views/MisPagosView.php:326
 msgid "That authorisation was already cancelled."
 msgstr "Esa autorización ya estaba anulada."
 
@@ -14629,7 +14645,7 @@ msgstr "Ese material todavía no ha salido."
 msgid "That equipment is no longer in the inventory."
 msgstr "Ese material ya no está en el inventario."
 
-#: src/Frontend/Views/InventarioView.php:34 src/Frontend/Views/InventarioView.php:219
+#: src/Frontend/Views/InventarioView.php:34 src/Frontend/Views/InventarioView.php:222
 msgid "That equipment is not in the group's inventory."
 msgstr "Ese material no está en el inventario del grupo."
 
@@ -14649,7 +14665,7 @@ msgstr "Ese evento no está disponible. Elige otro o déjalo sin evento."
 msgid "That event is not open for sign-ups or this family has nothing pending in it."
 msgstr "Ese evento no está abierto a inscripciones o esta familia no tiene nada pendiente en él."
 
-#: src/Eventos/Cuentas.php:118
+#: src/Eventos/Cuentas.php:121
 msgid "That expense can no longer be withdrawn."
 msgstr "Ese gasto ya no se puede retirar."
 
@@ -14657,11 +14673,11 @@ msgstr "Ese gasto ya no se puede retirar."
 msgid "That expense does not exist."
 msgstr "Ese gasto no existe."
 
-#: src/Eventos/Cuentas.php:175
+#: src/Eventos/Cuentas.php:178
 msgid "That expense is not pending reimbursement."
 msgstr "Ese gasto no está pendiente de reembolso."
 
-#: src/Eventos/Cuentas.php:134 src/Eventos/Cuentas.php:149
+#: src/Eventos/Cuentas.php:137 src/Eventos/Cuentas.php:152
 msgid "That expense is not pending review."
 msgstr "Ese gasto no está por revisar."
 
@@ -14673,7 +14689,7 @@ msgstr "Esa familia no existe."
 msgid "That family has nothing pending in this event."
 msgstr "Esa familia no tiene nada pendiente en este evento."
 
-#: src/Frontend/Views/MisPagosView.php:266 src/Sepa/Mandatos.php:132
+#: src/Frontend/Views/MisPagosView.php:268 src/Sepa/Mandatos.php:132
 msgid "That family is not yours."
 msgstr "Esa familia no es la tuya."
 
@@ -14881,7 +14897,7 @@ msgstr "Esa plantilla no existe o no tiene tareas."
 msgid "That template does not exist."
 msgstr "Esa plantilla no existe."
 
-#: src/Eventos/Cobros.php:209 src/Eventos/Cuentas.php:201
+#: src/Eventos/Cobros.php:209 src/Eventos/Cuentas.php:204
 msgid "That transaction cannot be cancelled."
 msgstr "Ese movimiento no se puede anular."
 
@@ -15185,23 +15201,23 @@ msgstr "La cuenta de su ficha del CRM no es la autorizada (o no está): tiene qu
 msgid "The account where the bank deposits what is collected. It is stored encrypted."
 msgstr "La cuenta donde el banco ingresa lo cobrado. Se guarda cifrado."
 
-#: src/Eventos/Cuentas.php:450
+#: src/Eventos/Cuentas.php:453
 msgid "The accounts are already closed."
 msgstr "Las cuentas ya están cerradas."
 
-#: src/Eventos/Cuentas.php:447
+#: src/Eventos/Cuentas.php:450
 msgid "The accounts are closed by Treasury."
 msgstr "Las cuentas las cierra Tesorería."
 
-#: src/Eventos/Cuentas.php:513
+#: src/Eventos/Cuentas.php:516
 msgid "The accounts are reopened by Treasury."
 msgstr "Las cuentas las reabre Tesorería."
 
-#: src/Eventos/Cuentas.php:489
+#: src/Eventos/Cuentas.php:492
 msgid "The accounts could not be closed. Try again."
 msgstr "No se han podido cerrar las cuentas. Inténtalo de nuevo."
 
-#: src/Eventos/Cuentas.php:523
+#: src/Eventos/Cuentas.php:526
 msgid "The accounts could not be reopened. Try again."
 msgstr "No se han podido reabrir las cuentas. Inténtalo de nuevo."
 
@@ -15229,7 +15245,7 @@ msgstr "La activación se envía al email de tu ficha del grupo. Este solo se us
 msgid "The activity director is missing."
 msgstr "Falta el director/a de la actividad."
 
-#: src/Eventos/Cuentas.php:302
+#: src/Eventos/Cuentas.php:305
 msgid "The advance has expenses: settle it."
 msgstr "El anticipo tiene gastos: liquídalo."
 
@@ -15261,7 +15277,7 @@ msgstr "El importe del ingreso no es el del pedido. ¿Marcar el pedido como paga
 msgid "The amount of the deposit is not the amount of the order: confirm it to continue."
 msgstr "El importe del ingreso no es el del pedido: confírmalo para continuar."
 
-#: src/Eventos/Cuentas.php:253
+#: src/Eventos/Cuentas.php:256
 msgid "The amount returned cannot be negative."
 msgstr "Lo devuelto no puede ser negativo."
 
@@ -15493,7 +15509,7 @@ msgstr "Hace falta la fecha y el importe (o el cargo y el abono). La elección s
 msgid "The date cannot be earlier than the cash box's opening balance (%s)."
 msgstr "La fecha no puede ser anterior al saldo inicial de la caja (%s)."
 
-#: src/Eventos/Cuentas.php:656
+#: src/Eventos/Cuentas.php:659
 msgid "The date cannot be later than today."
 msgstr "La fecha no puede ser posterior a hoy."
 
@@ -15611,7 +15627,7 @@ msgstr "El evento no puede acabar antes de empezar."
 msgid "The event could not be saved."
 msgstr "No se ha podido guardar el evento."
 
-#: src/Eventos/Cuentas.php:455
+#: src/Eventos/Cuentas.php:458
 msgid "The event has not finished yet."
 msgstr "El evento todavía no ha terminado."
 
@@ -15644,7 +15660,7 @@ msgid "The expected participants of each section are used to calculate the price
 msgstr "Los participantes previstos de cada sección sirven para calcular el precio y la ratio de monitores. Las plazas son el máximo (0 = sin límite)."
 
 #. translators: 1: text, 2: text, 3: text
-#: src/Eventos/Cuentas.php:266
+#: src/Eventos/Cuentas.php:269
 #, php-format
 msgid "The expenses (%1$s) and what was returned (%2$s) do not add up to the advance (%3$s): write a note with the reason for the difference."
 msgstr "Los gastos (%1$s) y lo devuelto (%2$s) no suman el anticipo (%3$s): escribe una nota con el motivo de la diferencia."
@@ -15723,7 +15739,7 @@ msgid "The file carries the families' accounts unencrypted: keep it only as long
 msgstr "El fichero lleva las cuentas de las familias sin cifrar: guárdalo solo el tiempo necesario y bórralo del ordenador después de subirlo al banco."
 
 #. translators: %d: number
-#: src/Frontend/Views/InventarioView.php:163 src/Frontend/Views/TiendaProductosView.php:196
+#: src/Frontend/Views/InventarioView.php:166 src/Frontend/Views/TiendaProductosView.php:196
 #, php-format
 msgid "The file could not be uploaded. It must be a CSV of up to %d MB."
 msgstr "El fichero no se ha podido subir. Tiene que ser un CSV de hasta %d MB."
@@ -15776,15 +15792,15 @@ msgstr "El fichero no es un CSV (parece una hoja de Excel u otro formato). Guár
 msgid "The file is too large (at most %d MB)."
 msgstr "El fichero es demasiado grande (como mucho %d MB)."
 
-#: src/Frontend/Views/BancoView.php:657
+#: src/Frontend/Views/BancoView.php:659
 msgid "The file is too large (maximum 5 MB)."
 msgstr "El fichero es demasiado grande (máximo 5 MB)."
 
-#: src/Frontend/Views/BancoView.php:652
+#: src/Frontend/Views/BancoView.php:654
 msgid "The file is too large."
 msgstr "El fichero es demasiado grande."
 
-#: src/Frontend/Views/InventarioView.php:167 src/Frontend/Views/TiendaProductosView.php:200
+#: src/Frontend/Views/InventarioView.php:170 src/Frontend/Views/TiendaProductosView.php:200
 msgid "The file must be a CSV (.csv). From Excel: \"Save as\" → \"CSV (semicolon delimited)\"."
 msgstr "El fichero tiene que ser un CSV (.csv). Desde Excel: «Guardar como» → «CSV (delimitado por punto y coma)»."
 
@@ -15882,7 +15898,7 @@ msgstr "El grupo lo ha marcado como entregado: confírmalo cuando lo tengas."
 msgid "The group has no contact email: the notice will tell them to talk to the Secretary's office. It is set in wp-admin → Scout Groups."
 msgstr "El grupo no tiene email de contacto: el aviso le dirá que hable con la Secretaría. Se configura en wp-admin → Grupos Scouts."
 
-#: src/Frontend/Views/MisPagosView.php:272 src/Sepa/Mandatos.php:194
+#: src/Frontend/Views/MisPagosView.php:274 src/Sepa/Mandatos.php:194
 msgid "The group has not yet enabled SEPA direct debits."
 msgstr "El grupo aún no tiene activadas las domiciliaciones SEPA."
 
@@ -16334,7 +16350,7 @@ msgstr "Las plazas de Scouters y de Voluntariado de apoyo son las personas del e
 msgid "The postcode must have 5 digits."
 msgstr "El código postal tiene que tener 5 cifras."
 
-#: src/Frontend/Views/BancoView.php:87 src/Frontend/Views/BancoView.php:684 src/Frontend/Views/BancoView.php:710
+#: src/Frontend/Views/BancoView.php:87 src/Frontend/Views/BancoView.php:686 src/Frontend/Views/BancoView.php:712
 msgid "The preview has expired. Upload the file again."
 msgstr "La vista previa ha caducado. Vuelve a subir el fichero."
 
@@ -16378,7 +16394,7 @@ msgstr "Se puede anotar el precio de uno o de dos autobuses."
 msgid "The price, with a comma or point for the decimals (12,50). The year of purchase, with four digits or blank."
 msgstr "El precio, con coma o punto para los decimales (12,50). El año de compra, con cuatro cifras o en blanco."
 
-#: templates/mi-seccion/listado.php:31
+#: templates/mi-seccion/listado.php:41
 msgid "The programme asks for a review at least every quarter. The stage describes where each person is; it is not a prize and people are not compared."
 msgstr "El programa pide una revisión al menos cada trimestre. La etapa describe dónde está cada persona; no es un premio y no se compara a las personas."
 
@@ -16486,7 +16502,7 @@ msgstr "Se envía el mismo email que cuando se publicó el evento. Cada email qu
 msgid "The same person with another email"
 msgstr "La misma persona con otro email"
 
-#: templates/tesoreria/banco-revisar.php:63
+#: templates/tesoreria/banco-revisar.php:64
 msgid "The same type for all"
 msgstr "El mismo tipo para todos"
 
@@ -16792,19 +16808,19 @@ msgid "There are %1$d · other events %2$d"
 msgstr "Hay %1$d · otros eventos %2$d"
 
 #. translators: %d: number
-#: src/Eventos/Cuentas.php:467
+#: src/Eventos/Cuentas.php:470
 #, php-format
 msgid "There are %d advance(s) to settle."
 msgstr "Hay %d anticipo(s) por liquidar."
 
 #. translators: %d: number
-#: src/Eventos/Cuentas.php:459 templates/eventos/cuentas.php:156
+#: src/Eventos/Cuentas.php:462 templates/eventos/cuentas.php:156
 #, php-format
 msgid "There are %d expense(s) to review."
 msgstr "Hay %d gasto(s) por revisar."
 
 #. translators: %d: number
-#: src/Eventos/Cuentas.php:463
+#: src/Eventos/Cuentas.php:466
 #, php-format
 msgid "There are %d reimbursement(s) pending."
 msgstr "Hay %d reembolso(s) pendiente(s)."
@@ -16825,7 +16841,7 @@ msgstr "Ya hay %1$s unidades de «%2$s» en el inventario. ¿Seguro que hace fal
 msgid "There are authorisations signed before version 0.33 that store the account on the website. Move them to the CRM records: since then the website no longer stores any account."
 msgstr "Hay autorizaciones firmadas antes de la versión 0.33 que guardan la cuenta en la web. Pásalas a las fichas del CRM: desde entonces la web ya no guarda ninguna cuenta."
 
-#: src/Eventos/Cuentas.php:257
+#: src/Eventos/Cuentas.php:260
 msgid "There are expenses of this advance to review: validate or reject them before settling it."
 msgstr "Hay gastos de este anticipo por revisar: valídalos o recházalos antes de liquidarlo."
 
@@ -16849,7 +16865,7 @@ msgstr "No hay apuntes en este periodo."
 msgid "There are no events with these filters."
 msgstr "No hay eventos con estos filtros."
 
-#: templates/tesoreria/banco-revisar.php:54
+#: templates/tesoreria/banco-revisar.php:55
 msgid "There are no expense or income types yet."
 msgstr "Todavía no hay tipos de gasto ni de ingreso."
 
@@ -17015,7 +17031,7 @@ msgid_plural "There are %d group registrations to review."
 msgstr[0] "Hay %d alta de grupo por revisar."
 msgstr[1] "Hay %d altas de grupo por revisar."
 
-#: src/Eventos/Cuentas.php:470
+#: src/Eventos/Cuentas.php:473
 msgid "There is a SEPA batch for the event whose collections have not been recorded."
 msgstr "Hay una remesa SEPA del evento sin registrar sus cobros."
 
@@ -17173,7 +17189,7 @@ msgstr "No hay que crear otra ficha: si vuelve al grupo, solo necesita una membr
 msgid "There is no organisation code any more: the local member no. is province (2 digits, with its leading 0) + group no. + 4 digits, and each group chooses its province in \"Group details\" (private area)."
 msgstr "Ya no hay un código de la organización: el nº de socio/a local es provincia (2 cifras, con su 0 inicial) + nº de grupo + 4 cifras, y cada grupo elige su provincia en «Datos del grupo» (área privada)."
 
-#: templates/tesoreria/banco-revisar.php:51
+#: templates/tesoreria/banco-revisar.php:52
 msgid "There is no transaction to mark. Choose from the list those that are not fees."
 msgstr "No hay ningún movimiento que marcar. Elige en el listado los que no son cuotas."
 
@@ -17460,11 +17476,11 @@ msgstr "Este evento todavía no tiene tareas."
 msgid "This event is not for their section or age."
 msgstr "Este evento no es para su sección o su edad."
 
-#: src/Eventos/Cobros.php:318 src/Eventos/Cuentas.php:670 src/Frontend/Views/EventosView.php:507
+#: src/Eventos/Cobros.php:318 src/Eventos/Cuentas.php:673 src/Frontend/Views/EventosView.php:507
 msgid "This event's accounts are closed: they can no longer be changed."
 msgstr "Las cuentas de este evento están cerradas: ya no se pueden cambiar."
 
-#: src/Eventos/Cuentas.php:516
+#: src/Eventos/Cuentas.php:519
 msgid "This event's accounts are not closed."
 msgstr "Las cuentas de este evento no están cerradas."
 
@@ -17496,7 +17512,7 @@ msgstr "Esta familia ya tiene las %1$d cuentas de tutor/a (%2$s). Para cambiar e
 msgid "This field cannot be edited from the website."
 msgstr "Este campo no se puede editar desde la web."
 
-#: src/Frontend/Views/BancoView.php:714
+#: src/Frontend/Views/BancoView.php:716
 msgid "This file has errors and cannot be imported."
 msgstr "Este fichero tiene errores y no se puede importar."
 
@@ -17690,7 +17706,7 @@ msgstr "Marca en la lista los movimientos que no son cuotas."
 msgid "Tick the box to confirm that you want to delete your data."
 msgstr "Marca la casilla para confirmar que quieres borrar tus datos."
 
-#: src/Frontend/Views/MisPagosView.php:289
+#: src/Frontend/Views/MisPagosView.php:291
 msgid "Tick the box to sign the authorisation."
 msgstr "Marca la casilla para firmar la autorización."
 
@@ -17968,7 +17984,7 @@ msgstr "Movimiento anulado."
 msgid "Transaction data not valid."
 msgstr "Datos del movimiento no válidos."
 
-#: src/Frontend/Views/BancoView.php:509
+#: src/Frontend/Views/BancoView.php:511
 msgid "Transaction pending again (if it had a payment, it has been cancelled)."
 msgstr "Movimiento de nuevo pendiente (si tenía un pago, se ha anulado)."
 
@@ -18046,7 +18062,7 @@ msgstr "Los traspasos con el banco los hace Tesorería."
 msgid "Transport"
 msgstr "Transporte"
 
-#: src/Domain/Modulos.php:47 src/Frontend/Menu.php:102 src/Idiomas/Guardados.php:297 templates/area/inicio.php:185
+#: src/Domain/Modulos.php:47 src/Frontend/Menu.php:107 src/Idiomas/Guardados.php:297 templates/area/inicio.php:185
 msgid "Treasury"
 msgstr "Tesorería"
 
@@ -18138,7 +18154,7 @@ msgstr "La verificación en dos pasos protege los datos del grupo: además de tu
 msgid "Two-step verification."
 msgstr "Verificación en dos pasos."
 
-#: src/Eventos/Cuentas.php:545 src/Idiomas/Guardados.php:299 src/Inventario/Importador.php:37 src/Inventario/ListaPdf.php:67
+#: src/Eventos/Cuentas.php:548 src/Idiomas/Guardados.php:299 src/Inventario/Importador.php:37 src/Inventario/ListaPdf.php:67
 msgid "Type"
 msgstr "Tipo"
 
@@ -18160,11 +18176,11 @@ msgstr "Tipo «%s» creado."
 msgid "Type \"%s\" deleted."
 msgstr "Tipo «%s» borrado."
 
-#: src/Frontend/Views/BancoView.php:633
+#: src/Frontend/Views/BancoView.php:635
 msgid "Type created."
 msgstr "Tipo creado."
 
-#: src/Frontend/Views/BancoView.php:633
+#: src/Frontend/Views/BancoView.php:635
 msgid "Type deleted."
 msgstr "Tipo borrado."
 
@@ -18176,7 +18192,7 @@ msgstr "Tipo de régimen"
 msgid "Type of expense or income"
 msgstr "Tipo de gasto o ingreso"
 
-#: src/Frontend/Views/BancoView.php:633
+#: src/Frontend/Views/BancoView.php:635
 msgid "Type saved."
 msgstr "Tipo guardado."
 
@@ -18282,7 +18298,7 @@ msgstr "Unidades devueltas"
 msgid "Units to buy, line %d"
 msgstr "Unidades a comprar, línea %d"
 
-#: src/Frontend/Views/AltaUsuariosView.php:197 src/Frontend/Views/BancoView.php:640 src/Frontend/Views/CajaView.php:188 src/Frontend/Views/EventosView.php:502
+#: src/Frontend/Views/AltaUsuariosView.php:197 src/Frontend/Views/BancoView.php:642 src/Frontend/Views/CajaView.php:188 src/Frontend/Views/EventosView.php:502
 msgid "Unknown action."
 msgstr "Acción desconocida."
 
@@ -18334,7 +18350,7 @@ msgstr "Hasta 5 gastos."
 msgid "Up to date"
 msgstr "Al día"
 
-#: src/Eventos/EventosTable.php:71
+#: src/Eventos/EventosTable.php:74
 msgid "Upcoming and ongoing"
 msgstr "Próximos y en curso"
 
@@ -18386,7 +18402,7 @@ msgstr "Usuario"
 msgid "Username to sign in"
 msgstr "Usuario para entrar"
 
-#: src/Frontend/Menu.php:105 src/Idiomas/Guardados.php:312 templates/area/inicio.php:190
+#: src/Frontend/Menu.php:110 src/Idiomas/Guardados.php:312 templates/area/inicio.php:190
 msgid "Users"
 msgstr "Usuarios"
 
@@ -18988,7 +19004,7 @@ msgstr "De dónde le viene"
 msgid "Where it goes"
 msgstr "A dónde va"
 
-#: templates/inventario/material.php:119
+#: templates/inventario/material.php:133
 msgid "Where it is kept, status, who it has been lent to…"
 msgstr "Dónde se guarda, estado, a quién se ha prestado…"
 
@@ -19333,7 +19349,7 @@ msgstr "Año %1$d de %2$d"
 msgid "Year %s"
 msgstr "Año %s"
 
-#: templates/mi-seccion/listado.php:65 templates/mi-seccion/listado.php:75
+#: templates/mi-seccion/listado.php:66 templates/mi-seccion/listado.php:76
 msgid "Year in the section"
 msgstr "Año en la sección"
 
@@ -19341,7 +19357,7 @@ msgstr "Año en la sección"
 msgid "Year of purchase"
 msgstr "Año de compra"
 
-#: templates/inventario/material.php:104
+#: templates/inventario/material.php:118
 msgid "Year of purchase (optional)"
 msgstr "Año de compra (opcional)"
 
@@ -19429,7 +19445,7 @@ msgstr "No puedes añadir «%1$s» al rol %2$s: es el tuyo y sería darte el per
 msgid "You cannot approve this reimbursement (Treasury approves it, and nobody approves their own)."
 msgstr "No puedes aprobar este reintegro (lo aprueba Tesorería, y nadie aprueba el suyo)."
 
-#: src/Frontend/Views/MisPagosView.php:320
+#: src/Frontend/Views/MisPagosView.php:322
 msgid "You cannot cancel that authorisation."
 msgstr "No puedes anular esa autorización."
 
@@ -19493,7 +19509,7 @@ msgstr "No puedes hacer un pedido para esa persona."
 msgid "You cannot publish this event."
 msgstr "No puedes publicar este evento."
 
-#: src/Eventos/Cuentas.php:62
+#: src/Eventos/Cuentas.php:65
 msgid "You cannot record expenses in this event."
 msgstr "No puedes apuntar gastos en este evento."
 
@@ -19537,7 +19553,7 @@ msgstr "No puedes validar el pago de un pedido que hiciste tú: tiene que hacerl
 msgid "You cannot withdraw people from this event."
 msgstr "No puedes dar de baja en este evento."
 
-#: src/Frontend/Views/MisPagosView.php:232
+#: src/Frontend/Views/MisPagosView.php:234
 msgid "You do not have access to that authorisation."
 msgstr "No tienes acceso a esa autorización."
 
@@ -19613,7 +19629,7 @@ msgstr "No tienes permiso para reabrir este presupuesto."
 msgid "You do not have permission to request reimbursements."
 msgstr "No tienes permiso para pedir reintegros."
 
-#: src/Frontend/Views/InventarioTiposView.php:43 src/Frontend/Views/InventarioView.php:113 src/Frontend/Views/TiendaProductosView.php:146 src/Frontend/Views/UsuariosView.php:107
+#: src/Frontend/Views/InventarioTiposView.php:43 src/Frontend/Views/InventarioView.php:116 src/Frontend/Views/TiendaProductosView.php:146 src/Frontend/Views/UsuariosView.php:107
 msgid "You do not have permission to see this."
 msgstr "No tienes permiso para ver esto."
 
@@ -19661,11 +19677,11 @@ msgstr "No tienes ninguna sección asignada para preparar su presupuesto."
 msgid "You have no sections assigned (or they do not match those of the report). Ask the Secretary's office to check your registration."
 msgstr "No tienes secciones asignadas (o no coinciden con las del informe). Pide a Secretaría que revise tu alta."
 
-#: src/Frontend/Views/BancoView.php:574
+#: src/Frontend/Views/BancoView.php:576
 msgid "You have not chosen any deposit."
 msgstr "No has elegido ningún ingreso."
 
-#: src/Frontend/Views/BancoView.php:538
+#: src/Frontend/Views/BancoView.php:540
 msgid "You have not chosen any transaction."
 msgstr "No has elegido ningún movimiento."
 

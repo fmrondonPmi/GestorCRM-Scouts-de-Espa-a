@@ -75,20 +75,34 @@ $talla  = $valor( 'talla', $m['talla'] ?? '' );
 						<?php endforeach; ?>
 					</select>
 				</p>
-				<p>
-					<label for="asde-inv-talla"><?php esc_html_e( 'Size', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?> <span class="asde-obligatorio" aria-hidden="true">*</span></label>
-					<select id="asde-inv-talla" name="talla">
-						<option value=""><?php esc_html_e( 'Choose…', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
-						<?php foreach ( $cfg['modelos'] as $id_modelo => $mod ) : ?>
-							<optgroup label="<?php echo esc_attr( Config::nombre_modelo( $cfg, (string) $id_modelo ) ); ?>" data-modelo="<?php echo esc_attr( (string) $id_modelo ); ?>">
-								<?php foreach ( $mod['tallas'] as $t ) : ?>
-									<option value="<?php echo esc_attr( $t ); ?>" <?php selected( $modelo === (string) $id_modelo && $talla === $t ); ?>><?php echo esc_html( $t ); ?></option>
-								<?php endforeach; ?>
-							</optgroup>
-						<?php endforeach; ?>
-					</select>
-				</p>
 			</div>
+			<?php // v0.62: la talla se elige de una lista con lo que hay en el inventario (o «solicitar al proveedor» si no queda ninguna). Sin JavaScript se ven las de todos los modelos; inventario.js enseña solo las del modelo elegido. ?>
+			<fieldset class="asde-inv-tallas">
+				<legend><?php esc_html_e( 'Size', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?> <span class="asde-obligatorio" aria-hidden="true">*</span></legend>
+				<?php foreach ( $cfg['modelos'] as $id_modelo => $mod ) : ?>
+					<ul class="asde-inv-tallas__lista" data-modelo="<?php echo esc_attr( (string) $id_modelo ); ?>" aria-label="<?php echo esc_attr( Config::nombre_modelo( $cfg, (string) $id_modelo ) ); ?>">
+						<?php foreach ( $mod['tallas'] as $t ) : ?>
+							<?php $hay = (int) ( $existencias[ (string) $id_modelo ][ $t ] ?? 0 ); ?>
+							<li>
+								<label class="asde-choice">
+									<input type="radio" name="talla" value="<?php echo esc_attr( $t ); ?>" data-modelo="<?php echo esc_attr( (string) $id_modelo ); ?>" <?php checked( $modelo === (string) $id_modelo && $talla === $t ); ?>>
+									<span><strong><?php echo esc_html( $t ); ?></strong></span>
+								</label>
+								<?php if ( $hay > 0 ) : ?>
+									<span class="asde-badge asde-badge--inv-hay"><?php echo esc_html( sprintf( /* translators: %d: number of units */ _n( '%d in the inventory', '%d in the inventory', $hay, 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $hay ) ); ?></span>
+								<?php else : ?>
+									<span class="asde-muted"><?php esc_html_e( 'None in stock', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
+									<?php if ( '' !== $url_proveedor ) : ?>
+										· <a href="<?php echo esc_url( $url_proveedor ); ?>"><?php esc_html_e( 'Request from the supplier', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></a>
+									<?php else : ?>
+										· <span class="asde-muted"><?php esc_html_e( 'Request from the supplier', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
+									<?php endif; ?>
+								<?php endif; ?>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endforeach; ?>
+			</fieldset>
 			<p class="asde-help"><?php esc_html_e( 'Only for the type "Uniform shirt": uniform management assigns these shirts to orders and deducts them from here. If you don\'t write the description, it is filled in automatically.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></p>
 		</div>
 		<div class="asde-form__columnas">

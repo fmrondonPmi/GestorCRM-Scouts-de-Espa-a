@@ -10,7 +10,7 @@ msgstr ""
 "X-Domain: asde-scouts-de-espana-gestor-crm-para-grupos-scouts\n"
 
 #. translators: %d: number
-#: src/Frontend/Views/BancoView.php:736
+#: src/Frontend/Views/BancoView.php:738
 #, php-format
 msgid " (%d were already imported and have been ignored)"
 msgstr " (%d jada inportatuta zeuden eta alde batera utzi dira)"
@@ -134,7 +134,7 @@ msgid "\"%1$s\" is \"%2$s\""
 msgstr "«%1$s» «%2$s» egoeran dago"
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:265
+#: src/Frontend/Views/InventarioView.php:268
 #, php-format
 msgid "\"%s\" added to the inventory."
 msgstr "«%s» inbentariora gehitu da."
@@ -170,7 +170,7 @@ msgid "\"%s\" is an income type and this transaction is an expense."
 msgstr "«%s» diru-sarrera mota bat da eta mugimendu hau gastu bat da."
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:235
+#: src/Frontend/Views/InventarioView.php:238
 #, php-format
 msgid "\"%s\" is back in the inventory."
 msgstr "«%s» inbentarioan dago berriro."
@@ -194,7 +194,7 @@ msgid "\"%s\" must be a number."
 msgstr "«%s» zenbaki bat izan behar da."
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:260 src/Frontend/Views/TiendaProductosView.php:389
+#: src/Frontend/Views/InventarioView.php:263 src/Frontend/Views/TiendaProductosView.php:389
 #, php-format
 msgid "\"%s\" saved."
 msgstr "«%s» gorde da."
@@ -206,7 +206,7 @@ msgid "\"%s\" still needs to be filled in."
 msgstr "Falta da «%s» betetzea."
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:227
+#: src/Frontend/Views/InventarioView.php:230
 #, php-format
 msgid "\"%s\" written off. You can recover it from \"Also show the written-off ones\"."
 msgstr "«%s» materialari baja eman zaio. «Ikusi baja emandakoak ere» aukeratik berreskura dezakezu."
@@ -266,7 +266,7 @@ msgid "%1$d expected out of %2$d places"
 msgstr "%1$d aurreikusita, %2$d plazatik"
 
 #. translators: 1: number, 2: number
-#: templates/tesoreria/banco-revisar.php:144
+#: templates/tesoreria/banco-revisar.php:145
 #, php-format
 msgid "%1$d expenses and %2$d income."
 msgstr "%1$d gastu eta %2$d diru-sarrera."
@@ -278,7 +278,7 @@ msgid "%1$d monitors are needed besides the director (%2$d support monitors for 
 msgstr "%1$d begirale behar dira zuzendariaz gain (%2$d laguntzakoak mendekotasunagatik), eta %3$d daude."
 
 #. translators: 1: year, 2: total years
-#: templates/mi-seccion/listado.php:76
+#: templates/mi-seccion/listado.php:77
 #, php-format
 msgid "%1$d of %2$d"
 msgstr "%2$d guztietatik %1$d"
@@ -607,7 +607,7 @@ msgstr[0] "%d seme-alaba"
 msgstr[1] "%d seme-alaba"
 
 #. translators: %d: number
-#: templates/tesoreria/banco-revisar.php:47
+#: templates/tesoreria/banco-revisar.php:48
 #, php-format
 msgid "%d chosen transaction is already reconciled with a family and does not appear here: to change it, undo the reconciliation first."
 msgid_plural "%d chosen transactions are already reconciled with a family and do not appear here: to change them, undo the reconciliation first."
@@ -659,7 +659,7 @@ msgstr[0] "%d ezabatuta"
 msgstr[1] "%d ezabatuta"
 
 #. translators: %d: number
-#: src/Frontend/Views/BancoView.php:565
+#: src/Frontend/Views/BancoView.php:567
 #, php-format
 msgid "%d deposit assigned."
 msgid_plural "%d deposits assigned."
@@ -675,7 +675,7 @@ msgstr[0] "%d diru-sarrera bateratzeko"
 msgstr[1] "%d diru-sarrera bateratzeko"
 
 #. translators: %d: number
-#: src/Frontend/Views/BancoView.php:568
+#: src/Frontend/Views/BancoView.php:570
 #, php-format
 msgid "%d deposit was already reviewed and has not been touched."
 msgid_plural "%d deposits were already reviewed and have not been touched."
@@ -683,7 +683,7 @@ msgstr[0] "%d sarrera jada berrikusita zegoen eta ez da ukitu."
 msgstr[1] "%d sarrera jada berrikusita zeuden eta ez dira ukitu."
 
 #. translators: %d: number
-#: src/Frontend/Views/BancoView.php:499
+#: src/Frontend/Views/BancoView.php:501
 #, php-format
 msgid "%d deposits reconciled by their family reference."
 msgstr "%d sarrera bateratu dira familia-erreferentziaren bidez."
@@ -771,6 +771,14 @@ msgid "%d history entry"
 msgid_plural "%d history entries"
 msgstr[0] "%d idazpen"
 msgstr[1] "%d idazpen"
+
+#. translators: %d: number of units
+#: templates/inventario/material.php:92
+#, php-format
+msgid "%d in the inventory"
+msgid_plural "%d in the inventory"
+msgstr[0] "%d inbentarioan"
+msgstr[1] "%d inbentarioan"
 
 #. translators: %d: number
 #: templates/area/inicio.php:92
@@ -899,7 +907,7 @@ msgstr[0] "%d partaide"
 msgstr[1] "%d partaide"
 
 #. translators: %d: number
-#: templates/email/menu-alergenos.php:48 templates/eventos/menu.php:231 templates/eventos/menu.php:268 templates/mi-seccion/listado.php:33
+#: templates/email/menu-alergenos.php:48 templates/eventos/menu.php:231 templates/eventos/menu.php:268 templates/mi-seccion/listado.php:43
 #, php-format
 msgid "%d person"
 msgid_plural "%d people"
@@ -1005,7 +1013,7 @@ msgstr[0] "%d seme-alaba"
 msgstr[1] "%d seme-alaba"
 
 #. translators: %d: number of people
-#: templates/mi-seccion/listado.php:35
+#: templates/mi-seccion/listado.php:45
 #, php-format
 msgid "%d stage changes proposed"
 msgstr "%d etapa-aldaketa proposatuta"
@@ -1059,7 +1067,7 @@ msgstr[0] "%d itzultzeko"
 msgstr[1] "%d itzultzeko"
 
 #. translators: %d: number of people
-#: templates/mi-seccion/listado.php:34
+#: templates/mi-seccion/listado.php:44
 #, php-format
 msgid "%d to review"
 msgstr "%d berrikusteko"
@@ -1073,7 +1081,7 @@ msgstr[0] "%d mugimendu"
 msgstr[1] "%d mugimendu"
 
 #. translators: %d: number
-#: src/Frontend/Views/BancoView.php:532
+#: src/Frontend/Views/BancoView.php:534
 #, php-format
 msgid "%d transaction marked as reviewed."
 msgid_plural "%d transactions marked as reviewed."
@@ -1479,7 +1487,7 @@ msgstr "). Aldaketak gordetzean eskaera ebatzitzat ematen da; bere kontuaren ema
 msgid "): they will sign in with this email and will receive a link to choose a password."
 msgstr "): email honekin sartzen hasiko da eta pasahitza aukeratzeko esteka bat iritsiko zaio."
 
-#: templates/mi-seccion/listado.php:98
+#: templates/mi-seccion/listado.php:99
 msgid "* Outside the usual age range of the section (it can be adjusted to each person's maturity)."
 msgstr "* Sekzioaren ohiko adin-tartetik kanpo (pertsona bakoitzaren heldutasunera egokitu daiteke)."
 
@@ -1811,7 +1819,7 @@ msgstr "ASDE Scouts de España · CRM Kudeatzailea Scout Taldeentzat"
 msgid "Accept"
 msgstr "Onartu"
 
-#: src/Frontend/Menu.php:108
+#: src/Frontend/Menu.php:113
 msgid "Access"
 msgstr "Sarbideak"
 
@@ -1949,7 +1957,7 @@ msgstr "Kontua: <strong>%s</strong>"
 msgid "Accounts"
 msgstr "Kontuak"
 
-#: src/Eventos/EventosTable.php:44
+#: src/Eventos/EventosTable.php:47
 msgid "Accounts closed"
 msgstr "Kontuak itxita"
 
@@ -2017,7 +2025,7 @@ msgstr "Jarduera mota"
 msgid "Activity types"
 msgstr "Jarduera motak"
 
-#: src/Eventos/Cuentas.php:545 templates/eventos/cuentas.php:94 templates/eventos/cuentas.php:102
+#: src/Eventos/Cuentas.php:548 templates/eventos/cuentas.php:94 templates/eventos/cuentas.php:102
 msgid "Actual"
 msgstr "Erreala"
 
@@ -2055,7 +2063,7 @@ msgstr "Gehitu zeregin bat"
 msgid "Add an item"
 msgstr "Gehitu partida bat"
 
-#: templates/inventario/material.php:124
+#: templates/inventario/material.php:138
 msgid "Add and create another"
 msgstr "Gehitu eta sortu beste bat"
 
@@ -2127,7 +2135,7 @@ msgstr "Gehitu izakinak lehendik daudenei (bestela fitxategiko izakinek oraingoa
 msgid "Add to the family account"
 msgstr "Gehitu familia-kontuan"
 
-#: templates/inventario/material.php:122
+#: templates/inventario/material.php:136
 msgid "Add to the inventory"
 msgstr "Gehitu inbentariora"
 
@@ -2237,7 +2245,7 @@ msgstr "Aurrerakina likidatuta. Aldea: %s."
 msgid "Advance settled."
 msgstr "Aurrerakina likidatuta."
 
-#: src/Eventos/Cuentas.php:221
+#: src/Eventos/Cuentas.php:224
 msgid "Advances are given by Treasury."
 msgstr "Aurrerakinak Diruzaintzak ematen ditu."
 
@@ -2273,7 +2281,7 @@ msgstr "Adina honaino"
 msgid "Agenda"
 msgstr "Agenda"
 
-#: src/Eventos/EventosTable.php:75 src/Frontend/Views/PersonasView.php:47 src/Frontend/Views/TesoreriaView.php:36 src/Informes/Catalogo.php:44
+#: src/Eventos/EventosTable.php:78 src/Frontend/Views/PersonasView.php:47 src/Frontend/Views/TesoreriaView.php:36 src/Informes/Catalogo.php:44
 msgid "All"
 msgstr "Guztiak"
 
@@ -2378,7 +2386,7 @@ msgstr "Rol hau badu jada."
 msgid "Already have an account?"
 msgstr "Badaukazu kontua?"
 
-#: src/Eventos/EventosTable.php:72
+#: src/Eventos/EventosTable.php:75
 msgid "Already held"
 msgstr "Eginak"
 
@@ -2408,7 +2416,7 @@ msgstr "Fitxan dago jada:"
 msgid "Already registered in your group: no other record or membership needs to be created."
 msgstr "Alta emanda du dagoeneko zure taldean: ez da beste fitxarik ezta beste kidetzarik sortu behar."
 
-#: templates/tesoreria/banco-revisar.php:96
+#: templates/tesoreria/banco-revisar.php:97
 msgid "Already reviewed: its type is changed."
 msgstr "Berrikusita dago jada: mota aldatzen zaio."
 
@@ -2736,7 +2744,7 @@ msgstr "Autobusei aurrekontua eskatu eta aurrez erreserbatu"
 msgid "Asks for"
 msgstr "Eskatzen du"
 
-#: templates/mi-seccion/listado.php:68 templates/mi-seccion/listado.php:87
+#: templates/mi-seccion/listado.php:69 templates/mi-seccion/listado.php:88
 msgid "Aspects"
 msgstr "Alderdiak"
 
@@ -2830,7 +2838,7 @@ msgstr "Lokalean, 2. apala"
 msgid "At the start"
 msgstr "Hasieran"
 
-#: src/Eventos/Cuentas.php:72
+#: src/Eventos/Cuentas.php:75
 msgid "Attach the receipt for the expense (a photo of the ticket or invoice, or the PDF)."
 msgstr "Erantsi gastuaren egiaztagiria (tiketaren edo fakturaren argazki bat, edo PDFa)."
 
@@ -2852,7 +2860,7 @@ msgstr "%s baimena ezeztatu da."
 msgid "Authorisation and payment missing"
 msgstr "Baimena eta ordainketa falta dira"
 
-#: src/Frontend/Views/MisPagosView.php:322
+#: src/Frontend/Views/MisPagosView.php:324
 msgid "Authorisation cancelled. From now on nothing will be charged by direct debit to that account."
 msgstr "Baimena ezeztatu da. Hemendik aurrera ez da ezer kobratuko helbideratzearen bidez kontu horretan."
 
@@ -2873,7 +2881,7 @@ msgid "Authorisation reference: <strong>%s</strong>"
 msgstr "Baimenaren erreferentzia: <strong>%s</strong>"
 
 #. translators: %s: text
-#: src/Frontend/Views/MisPagosView.php:310
+#: src/Frontend/Views/MisPagosView.php:312
 #, php-format
 msgid "Authorisation saved: reference <strong>%s</strong>. We have sent you a confirmation email and we will notify you before each charge."
 msgstr "Baimena gorde da: erreferentzia <strong>%s</strong>. Berrespen-emaila bidali dizugu eta kargu bakoitzaren aurretik abisatuko dizugu."
@@ -3185,7 +3193,7 @@ msgstr "Gosaria"
 msgid "Budget"
 msgstr "Aurrekontua"
 
-#: src/Eventos/EventosTable.php:39
+#: src/Eventos/EventosTable.php:42
 msgid "Budget approved"
 msgstr "Aurrekontua onartuta"
 
@@ -3219,7 +3227,7 @@ msgstr "Atal bakoitzaren eta taldearen aurrekontua"
 msgid "Budget of event %s approved: the price of each section will be fixed when the event is published."
 msgstr "%s ekitaldiaren aurrekontua onartuta: sekzio bakoitzaren prezioa ekitaldia argitaratzean finkatuko da."
 
-#: src/Eventos/EventosTable.php:38
+#: src/Eventos/EventosTable.php:41
 msgid "Budget pending Treasury"
 msgstr "Aurrekontua Diruzaintzaren zain"
 
@@ -3481,7 +3489,7 @@ msgstr "Ezeztatu aldatzeko"
 msgid "Cancellations · entry corrections"
 msgstr "Ezeztapenak · idazpen-zuzenketak"
 
-#: src/Eventos/EventosTable.php:43 src/Eventos/EventosTable.php:74 src/Fichas/Cambios.php:38 src/Idiomas/Guardados.php:68
+#: src/Eventos/EventosTable.php:46 src/Eventos/EventosTable.php:77 src/Fichas/Cambios.php:38 src/Idiomas/Guardados.php:68
 msgid "Cancelled"
 msgstr "Ezeztatua"
 
@@ -3677,7 +3685,7 @@ msgstr "Aldatu soilik eñeak edo azentuak aurrebistan gaizki ateratzen badira."
 msgid "Change pending approval: \""
 msgstr "Onarpenaren zain dagoen aldaketa: «"
 
-#: templates/mi-seccion/listado.php:81
+#: templates/mi-seccion/listado.php:82
 msgid "Change proposed"
 msgstr "Proposatutako aldaketa"
 
@@ -3987,11 +3995,11 @@ msgstr "Aukeratu zerrendako konturen bat."
 msgid "Choose roles and give access"
 msgstr "Aukeratu rolak eta eman sarbidea"
 
-#: src/Eventos/Cuentas.php:227
+#: src/Eventos/Cuentas.php:230
 msgid "Choose someone from the event team (with an account on the website)."
 msgstr "Aukeratu ekitaldiaren taldeko norbait (webean kontua duena)."
 
-#: src/Frontend/Views/InventarioView.php:157 src/Frontend/Views/RecetasView.php:289 src/Frontend/Views/TiendaProductosView.php:190
+#: src/Frontend/Views/InventarioView.php:160 src/Frontend/Views/RecetasView.php:289 src/Frontend/Views/TiendaProductosView.php:190
 msgid "Choose the CSV file you want to import."
 msgstr "Aukeratu inportatu nahi duzun CSV fitxategia."
 
@@ -3999,7 +4007,7 @@ msgstr "Aukeratu inportatu nahi duzun CSV fitxategia."
 msgid "Choose the activity type."
 msgstr "Aukeratu jarduera mota."
 
-#: src/Eventos/Cuentas.php:624
+#: src/Eventos/Cuentas.php:627
 msgid "Choose the advance it was paid with (one given and not yet settled)."
 msgstr "Aukeratu zein aurrerakinekin ordaindu zen (entregatua eta likidatu gabea)."
 
@@ -4007,7 +4015,7 @@ msgstr "Aukeratu zein aurrerakinekin ordaindu zen (entregatua eta likidatu gabea
 msgid "Choose the bank transaction that corresponds to this transfer: that way the general ledger does not count it as an expense or income. Those of the same amount come first."
 msgstr "Aukeratu lekualdaketa honi dagokion bankuko mugimendua: horrela liburu nagusiak ez du gastutzat ez diru-sarreratzat zenbatzen. Lehenik zenbateko bera dutenak ageri dira."
 
-#: src/Frontend/Views/BancoView.php:652
+#: src/Frontend/Views/BancoView.php:654
 msgid "Choose the bank transactions file."
 msgstr "Aukeratu bankuko mugimenduen fitxategia."
 
@@ -4059,7 +4067,7 @@ msgstr "Aukeratu sarrera honek ordaintzen duen eskaera: ordainduta bezala markat
 msgid "Choose the other guardian's email (if the record does not have it, add it in the CRM)."
 msgstr "Aukeratu beste tutorearen emaila (fitxak ez badu, gehitu CRMan)."
 
-#: src/Eventos/Cobros.php:327 src/Eventos/Cuentas.php:666
+#: src/Eventos/Cobros.php:327 src/Eventos/Cuentas.php:669
 msgid "Choose the payment method."
 msgstr "Aukeratu ordainketa-modua."
 
@@ -4103,7 +4111,7 @@ msgstr "Aukeratu %1$s(e)ko %2$s(e)ko mugimendua"
 msgid "Choose the type of each field."
 msgstr "Aukeratu eremu bakoitzaren mota."
 
-#: templates/tesoreria/banco-revisar.php:29
+#: templates/tesoreria/banco-revisar.php:30
 msgid "Choose the type…"
 msgstr "Aukeratu mota…"
 
@@ -4139,11 +4147,11 @@ msgstr "Aukeratu zein zenbaki den sarbide-erabiltzailea."
 msgid "Choose which parts of the private area each group uses. What is turned off stops appearing in the menu, on the home page and in its screens for all accounts of that group, including administrators while they work on it. Nothing is deleted: when you turn it on again, everything is as it was."
 msgstr "Aukeratu eremu pribatuaren zer atal erabiltzen duen talde bakoitzak. Desaktibatzen dena menuan, hasierako orrian eta bere pantailetan agertzeari uzten dio talde horretako kontu guztientzat, administratzaileak barne harekin lan egiten ari diren bitartean. Ez da ezer ezabatzen: berriro aktibatzean, dena lehen bezala dago."
 
-#: src/Eventos/Cuentas.php:618
+#: src/Eventos/Cuentas.php:621
 msgid "Choose who must be reimbursed for the expense (someone from the team with an account on the website)."
 msgstr "Aukeratu nori itzuli behar zaion gastua (webean kontua duen taldeko norbait)."
 
-#: src/Eventos/Cuentas.php:610
+#: src/Eventos/Cuentas.php:613
 msgid "Choose who paid the expense."
 msgstr "Aukeratu nork ordaindu zuen gastua."
 
@@ -4175,7 +4183,7 @@ msgstr "Zitrikoak"
 msgid "Clan"
 msgstr "Klana"
 
-#: templates/tesoreria/banco-revisar.php:159 templates/tesoreria/banco-tipos.php:40 templates/tesoreria/banco-tipos.php:75
+#: templates/tesoreria/banco-revisar.php:160 templates/tesoreria/banco-tipos.php:40 templates/tesoreria/banco-tipos.php:75
 msgid "Class"
 msgstr "Mota-klasea"
 
@@ -4251,7 +4259,7 @@ msgstr "Kobratua"
 msgid "Collected %1$s · used %2$s · left %3$s"
 msgstr "Bildutakoa %1$s · erabilitakoa %2$s · geratzen da %3$s"
 
-#: src/Eventos/Cuentas.php:554 templates/eventos/cuentas.php:110
+#: src/Eventos/Cuentas.php:557 templates/eventos/cuentas.php:110
 msgid "Collected from families"
 msgstr "Familiei kobratutakoa"
 
@@ -4579,7 +4587,7 @@ msgstr "Sortu familia markatuekin"
 msgid "Create a new link"
 msgstr "Sortu esteka berri bat"
 
-#: templates/tesoreria/banco-revisar.php:105
+#: templates/tesoreria/banco-revisar.php:106
 msgid "Create a new type"
 msgstr "Sortu mota berri bat"
 
@@ -4639,11 +4647,11 @@ msgstr "Sortu hornitzailearen eskaera"
 msgid "Create the template"
 msgstr "Sortu txantiloia"
 
-#: templates/tesoreria/banco-revisar.php:54
+#: templates/tesoreria/banco-revisar.php:55
 msgid "Create them first"
 msgstr "Sortu lehenik"
 
-#: templates/inventario/tipos.php:26 templates/tesoreria/banco-revisar.php:168 templates/tesoreria/banco-tipos.php:42
+#: templates/inventario/tipos.php:26 templates/tesoreria/banco-revisar.php:169 templates/tesoreria/banco-tipos.php:42
 msgid "Create type"
 msgstr "Sortu mota"
 
@@ -4656,7 +4664,7 @@ msgid "Created on"
 msgstr "Sortze-data:"
 
 #. translators: 1: text, 2: text
-#: src/Inventario/ListaPdf.php:53 templates/inventario/compra.php:38 templates/inventario/material.php:131
+#: src/Inventario/ListaPdf.php:53 templates/inventario/compra.php:38 templates/inventario/material.php:145
 #, php-format
 msgid "Created on %1$s by %2$s."
 msgstr "Sortze-data: %1$s. Egilea: %2$s."
@@ -5034,7 +5042,7 @@ msgstr "Kontuan sarrera"
 msgid "Deposit or transfer"
 msgstr "Diru-sarrera edo transferentzia"
 
-#: src/Frontend/Views/BancoView.php:485
+#: src/Frontend/Views/BancoView.php:487
 msgid "Deposit reconciled: the payment has been recorded in the family's payment control."
 msgstr "Sarrera bateratu da: ordainketa familiaren ordainketen kontrolean erregistratu da."
 
@@ -5308,7 +5316,7 @@ msgid_plural "Downloaded %d times."
 msgstr[0] "%d aldiz deskargatua."
 msgstr[1] "%d aldiz deskargatua."
 
-#: src/Eventos/EventosTable.php:37 src/Presupuestos/EstadosTable.php:24
+#: src/Eventos/EventosTable.php:40 src/Presupuestos/EstadosTable.php:24
 msgid "Draft"
 msgstr "Zirriborroa"
 
@@ -5318,7 +5326,7 @@ msgstr "Zirriborroa"
 msgid "Draft %s deleted."
 msgstr "%s zirriborroa ezabatuta."
 
-#: src/Eventos/EventosTable.php:73
+#: src/Eventos/EventosTable.php:76
 msgid "Drafts"
 msgstr "Zirriborroak"
 
@@ -5548,11 +5556,11 @@ msgstr "Larrialdi-funtsa"
 msgid "Emergency fund margin (%)"
 msgstr "Larrialdi-funtsaren marjina (%)"
 
-#: src/Eventos/Cuentas.php:559
+#: src/Eventos/Cuentas.php:562
 msgid "Emergency fund: collected"
 msgstr "Larrialdi-funtsa: bildutakoa"
 
-#: src/Eventos/Cuentas.php:560
+#: src/Eventos/Cuentas.php:563
 msgid "Emergency fund: used"
 msgstr "Larrialdi-funtsa: erabilitakoa"
 
@@ -5602,7 +5610,7 @@ msgstr "Idatzi baliozko email bat: bertara iritsiko zaizu gonbidapena."
 msgid "Enter a valid phone number (at least 9 digits)."
 msgstr "Idatzi baliozko telefono zenbaki bat (gutxienez 9 zifra)."
 
-#: src/Eventos/Cobros.php:324 src/Eventos/Cuentas.php:662 src/Reintegros/Servicio.php:107
+#: src/Eventos/Cobros.php:324 src/Eventos/Cuentas.php:665 src/Reintegros/Servicio.php:107
 msgid "Enter an amount greater than zero."
 msgstr "Idatzi zero baino handiagoa den zenbateko bat."
 
@@ -5654,7 +5662,7 @@ msgstr "Idatzi kontzeptua eta zero baino handiagoa den zenbatekoa."
 msgid "Enter the description of the equipment."
 msgstr "Idatzi materialaren deskribapena."
 
-#: src/Caja/Servicio.php:163 src/Eventos/Cuentas.php:589
+#: src/Caja/Servicio.php:163 src/Eventos/Cuentas.php:592
 msgid "Enter the description."
 msgstr "Idatzi kontzeptua."
 
@@ -5710,11 +5718,11 @@ msgstr "Idatzi idazpena ezeztatzeko arrazoia."
 msgid "Enter the reason for reopening it."
 msgstr "Idatzi berriro irekitzeko arrazoia."
 
-#: src/Eventos/Cuentas.php:520
+#: src/Eventos/Cuentas.php:523
 msgid "Enter the reason for reopening the accounts."
 msgstr "Idatzi kontuak berriro irekitzeko arrazoia."
 
-#: src/Eventos/Cuentas.php:204
+#: src/Eventos/Cuentas.php:207
 msgid "Enter the reason for the cancellation."
 msgstr "Idatzi ezeztatzearen arrazoia."
 
@@ -5722,7 +5730,7 @@ msgstr "Idatzi ezeztatzearen arrazoia."
 msgid "Enter the reason for the refund."
 msgstr "Idatzi itzulketaren arrazoia."
 
-#: src/Eventos/Cuentas.php:152
+#: src/Eventos/Cuentas.php:155
 msgid "Enter the reason for the rejection."
 msgstr "Idatzi ukatzearen arrazoia."
 
@@ -5888,7 +5896,7 @@ msgstr "Guztira (estimatua): %s"
 msgid "Evaluate the camp"
 msgstr "Kanpaldia ebaluatu"
 
-#: src/Eventos/Cuentas.php:542 src/Frontend/Views/BancoView.php:384 templates/email/reintegro.php:39 templates/eventos/agenda.php:69
+#: src/Eventos/Cuentas.php:545 src/Frontend/Views/BancoView.php:384 templates/email/reintegro.php:39 templates/eventos/agenda.php:69
 msgid "Event"
 msgstr "Ekitaldia"
 
@@ -6106,7 +6114,7 @@ msgstr "Aurreikusitako bilketa"
 msgid "Expected team members"
 msgstr "Taldeko aurreikusitako pertsonak"
 
-#: src/Eventos/Cuentas.php:548 src/Tesoreria/Banco/TiposMovimiento.php:27 templates/eventos/presupuesto.php:114 templates/tesoreria/presupuesto-seccion.php:205
+#: src/Eventos/Cuentas.php:551 src/Tesoreria/Banco/TiposMovimiento.php:27 templates/eventos/presupuesto.php:114 templates/tesoreria/presupuesto-seccion.php:205
 msgid "Expense"
 msgstr "Gastua"
 
@@ -6152,7 +6160,7 @@ msgstr "Gastua balioztatuta."
 msgid "Expense withdrawn."
 msgstr "Gastua kenduta."
 
-#: src/Eventos/Cuentas.php:558 templates/eventos/cuentas.php:118 templates/tesoreria/presupuesto-seccion.php:80 templates/tesoreria/presupuestos.php:123
+#: src/Eventos/Cuentas.php:561 templates/eventos/cuentas.php:118 templates/tesoreria/presupuesto-seccion.php:80 templates/tesoreria/presupuestos.php:123
 msgid "Expenses"
 msgstr "Gastuak"
 
@@ -6164,7 +6172,7 @@ msgstr "Gastuak eta diru-sarrerak"
 msgid "Expenses only"
 msgstr "Gastuak soilik"
 
-#: src/Eventos/Cuentas.php:404
+#: src/Eventos/Cuentas.php:407
 msgid "Expenses with no budget item"
 msgstr "Aurrekontuko partida gabeko gastuak"
 
@@ -6182,7 +6190,7 @@ msgstr "Iraungitzen da"
 msgid "Expires on %s"
 msgstr "%s(e)an iraungitzen da"
 
-#: src/Eventos/EventosTable.php:54
+#: src/Eventos/EventosTable.php:57
 msgid "External (organised by another entity)"
 msgstr "Kanpokoa (beste erakunde batek antolatzen du)"
 
@@ -6381,7 +6389,7 @@ msgstr "%s(r)en familia"
 msgid "Family removed."
 msgstr "Familia ezabatu da."
 
-#: templates/tesoreria/banco-asignar.php:96 templates/tesoreria/banco-revisar.php:123 templates/tesoreria/banco.php:257
+#: templates/tesoreria/banco-asignar.php:96 templates/tesoreria/banco-revisar.php:124 templates/tesoreria/banco.php:257
 msgid "Family: no. or surname (3 letters)…"
 msgstr "Familia: zk. edo abizena (3 letra)…"
 
@@ -6676,7 +6684,7 @@ msgstr "Kanpamenduetarako eta otorduak dituzten jardueretarako."
 msgid "For each repeated number, it will be kept by whoever signs in to the website with it (or whoever has an active membership, or the oldest Scouts de España no.); the rest will receive the next free number, saved in the CRM. It is done in the background. Continue?"
 msgstr "Errepikatutako zenbaki bakoitzean, webean zenbaki horrekin sartzen denak (edo kidetza aktiboa duenak, edo Scouts de Españako zenbaki zaharrenak) mantenduko du; gainerakoek hurrengo zenbaki librea jasoko dute, CRMan gordeta. Atzeko planoan egiten da. Jarraitu nahi duzu?"
 
-#: templates/inventario/material.php:141
+#: templates/inventario/material.php:155
 msgid "For equipment that has been broken, lost or given away. It is not deleted: it stops appearing in the inventory and can be recovered."
 msgstr "Hautsi, galdu edo oparitu den materialarentzat. Ez da ezabatzen: inbentarioan agertzeari uzten dio eta berreskura daiteke."
 
@@ -6696,7 +6704,7 @@ msgstr "Adibidez: Eguneko irteera"
 msgid "For example: in cash at the meeting place on Saturdays, or by deposit into account ES00 0000… stating the order no."
 msgstr "Adibidez: eskudirutan lokalean larunbatetan, edo ES00 0000… kontuan sarrera eginez eskaera-zenbakia adieraziz."
 
-#: templates/tesoreria/banco-revisar.php:137
+#: templates/tesoreria/banco-revisar.php:138
 msgid "For example: invoice 2026/031 from the sports shop"
 msgstr "Adibidez: kirol-dendako 2026/031 faktura"
 
@@ -6724,7 +6732,7 @@ msgstr "Taldera itzultzen denarentzat: kidetza berria betiko fitxan doa, bazkide
 msgid "For someone who did not have it yet (for example, a minor who has just got it). Before saving it, it is checked whether it is already on another record in your group or in another Scouts de España group or organisation."
 msgstr "Oraindik ez zuenarentzat (adibidez, atera berri duen adingabe batentzat). Gorde aurretik egiaztatzen da zure taldeko beste fitxa batean edo Scouts de Españako beste talde edo erakunde batean dagoen."
 
-#: templates/tesoreria/banco-revisar.php:56
+#: templates/tesoreria/banco-revisar.php:57
 msgid "For transactions that are not families' fees: expenses (equipment, transport, fees…) or income (donations, grants…). The type is used to know what money is spent on and where it comes from."
 msgstr "Familien kuotak ez diren mugimenduetarako: gastuak (materiala, garraioa, komisioak…) edo diru-sarrerak (dohaintzak, diru-laguntzak…). Motak balio du jakiteko zertan gastatzen den eta nondik sartzen den dirua."
 
@@ -6776,7 +6784,7 @@ msgstr "Inprimakiaren eremu propioak"
 msgid "Format"
 msgstr "Formatua"
 
-#: src/Frontend/Views/BancoView.php:660
+#: src/Frontend/Views/BancoView.php:662
 msgid "Format not supported: upload the Norma 43 file (.n43, .q43, .aeb, .txt) or a CSV."
 msgstr "Formatu ez onartua: igo 43 Arauaren fitxategia (.n43, .q43, .aeb, .txt) edo CSV bat."
 
@@ -7148,7 +7156,7 @@ msgstr "Taldearen kutxa"
 msgid "Group contact email"
 msgstr "Taldearen harremaneko posta elektronikoa"
 
-#: src/Frontend/Menu.php:115 src/Frontend/Menu.php:117 src/Frontend/Menu.php:119 src/Idiomas/Guardados.php:123
+#: src/Frontend/Menu.php:120 src/Frontend/Menu.php:122 src/Frontend/Menu.php:124 src/Idiomas/Guardados.php:123
 msgid "Group details"
 msgstr "Taldearen datuak"
 
@@ -7186,7 +7194,7 @@ msgstr "Taldearen kutxa"
 msgid "Group invitation"
 msgstr "Taldearen gonbidapena"
 
-#: src/Frontend/Menu.php:131 templates/area/inicio.php:216
+#: src/Frontend/Menu.php:136 templates/area/inicio.php:216
 msgid "Group management"
 msgstr "Taldearen kudeaketa"
 
@@ -7226,7 +7234,7 @@ msgstr "Talde-erregistroak"
 msgid "Group's CRM user"
 msgstr "Taldearen CRMko erabiltzailea"
 
-#: src/Eventos/EventosTable.php:53
+#: src/Eventos/EventosTable.php:56
 msgid "Group-wide (all sections)"
 msgstr "Taldekoa (atal guztiak)"
 
@@ -7390,7 +7398,7 @@ msgstr "Osasun-txartelaren zk."
 msgid "Health data: special category (GDPR). Use it only for the activity and do not share it outside the team."
 msgstr "Osasun-datuak: kategoria berezia (DBEO). Erabili jarduerarako soilik eta ez partekatu taldetik kanpo."
 
-#: src/Eventos/EventosTable.php:42
+#: src/Eventos/EventosTable.php:45
 msgid "Held"
 msgstr "Egina"
 
@@ -7462,7 +7470,7 @@ msgstr "Titularra:"
 msgid "Holder: %s"
 msgstr "Titularra: %s"
 
-#: src/Frontend/Menu.php:140 src/Idiomas/Guardados.php:175 templates/comun/nav.php:30
+#: src/Frontend/Menu.php:145 src/Idiomas/Guardados.php:175 templates/comun/nav.php:30
 msgid "Home"
 msgstr "Hasiera"
 
@@ -7883,7 +7891,7 @@ msgid "Import transactions"
 msgstr "Inportatu mugimenduak"
 
 #. translators: 1: number, 2: text
-#: src/Frontend/Views/BancoView.php:736
+#: src/Frontend/Views/BancoView.php:738
 #, php-format
 msgid "Imported %1$d new transactions%2$s. The file has not been saved."
 msgstr "%1$d mugimendu berri inportatu dira%2$s. Fitxategia ez da gorde."
@@ -7931,7 +7939,7 @@ msgstr "Eskuz (Diruzaintzari)"
 msgid "In production it is recommended to set in wp-config.php:"
 msgstr "Produkzioan wp-config.php fitxategian hau ezartzea gomendatzen da:"
 
-#: src/Eventos/EventosTable.php:41 src/Tienda/PedidosTable.php:103
+#: src/Eventos/EventosTable.php:44 src/Tienda/PedidosTable.php:103
 msgid "In progress"
 msgstr "Abian"
 
@@ -8015,7 +8023,7 @@ msgstr "Osasun-datuak barne hartzen ditu"
 msgid "Including in the group's order is done by Coordination."
 msgstr "Taldearen eskaeran sartzea Koordinazioak egiten du."
 
-#: src/Eventos/Cuentas.php:548 src/Tesoreria/Banco/TiposMovimiento.php:28 templates/eventos/cuentas.php:100 templates/eventos/cuentas.php:184
+#: src/Eventos/Cuentas.php:551 src/Tesoreria/Banco/TiposMovimiento.php:28 templates/eventos/cuentas.php:100 templates/eventos/cuentas.php:184
 msgid "Income"
 msgstr "Diru-sarrerak"
 
@@ -8033,7 +8041,7 @@ msgstr "Diru-sarrera (dirulaguntza, taldearen ekarpena)"
 msgid "Income and expenses"
 msgstr "Sarrerak eta gastuak"
 
-#: src/Eventos/Cuentas.php:100
+#: src/Eventos/Cuentas.php:103
 msgid "Income is recorded by Treasury."
 msgstr "Diru-sarrerak Diruzaintzak erregistratzen ditu."
 
@@ -8055,7 +8063,7 @@ msgstr "Diru-sarrera erregistratuta."
 msgid "Income type for event payments"
 msgstr "Ekitaldien ordainketen sarrera mota"
 
-#: src/Eventos/Cuentas.php:404
+#: src/Eventos/Cuentas.php:407
 msgid "Income with no budget item"
 msgstr "Aurrekontuko partida gabeko diru-sarrerak"
 
@@ -8271,7 +8279,7 @@ msgstr "Gonbidapena berriro bidali zaio %1$s erabiltzaileari: %2$s(r)i bidali za
 msgid "Invitation to the private area"
 msgstr "Eremu pribaturako gonbidapena"
 
-#: src/Eventos/EventosTable.php:63
+#: src/Eventos/EventosTable.php:66
 msgid "Invitation: everyone is expected and each family answers yes or no"
 msgstr "Deialdia: denak espero dira eta familia bakoitzak bai edo ez erantzuten du"
 
@@ -8476,7 +8484,7 @@ msgstr "Aurrekontuan «Elikadura» gastu-partida gisa gehitzen da. Ez da inoiz b
 msgid "It is an example recipe from the library: it cannot be changed. Copy it to your group to edit it."
 msgstr "Liburutegiko adibide-errezeta bat da: ezin da aldatu. Kopiatu zure taldera editatzeko."
 
-#: templates/tesoreria/banco-revisar.php:70
+#: templates/tesoreria/banco-revisar.php:71
 msgid "It is applied to those it fits (an expense type, only on expenses). Afterwards you can change each one's."
 msgstr "Egokitzen direnetan jartzen da (gastu mota bat, gastuetan bakarrik). Gero bakoitzarena alda dezakezu."
 
@@ -8590,7 +8598,7 @@ msgstr "Zure rola da: ezin dituzu baimenak gehitu"
 msgid "It leaves the CRM memberships."
 msgstr "CRMko kidetzetatik ateratzen da."
 
-#: src/Frontend/Views/BancoView.php:664
+#: src/Frontend/Views/BancoView.php:666
 msgid "It looks like an Excel file or another binary format. Download it from the bank as Norma 43 or as CSV."
 msgstr "Excel fitxategia edo beste formatu bitar bat dirudi. Deskargatu bankutik 43 Arau gisa edo CSV gisa."
 
@@ -8640,7 +8648,7 @@ msgstr "Sarbidea ematean sortuko da."
 msgid "Italic"
 msgstr "Etzana"
 
-#: src/Eventos/Cuentas.php:545 src/Frontend/Views/CajaView.php:122 src/Frontend/Views/LibroMayorView.php:86 src/Frontend/Views/LibroMayorView.php:108
+#: src/Eventos/Cuentas.php:548 src/Frontend/Views/CajaView.php:122 src/Frontend/Views/LibroMayorView.php:86 src/Frontend/Views/LibroMayorView.php:108
 msgid "Item"
 msgstr "Partida"
 
@@ -8769,7 +8777,7 @@ msgid "Last cash count"
 msgstr "Azken kutxa-zenbaketa"
 
 #. translators: 1: text, 2: text
-#: templates/inventario/material.php:132
+#: templates/inventario/material.php:146
 #, php-format
 msgid "Last change on %1$s by %2$s."
 msgstr "Azken aldaketa: %1$s. Nork: %2$s."
@@ -8788,7 +8796,7 @@ msgstr "Azken orria"
 msgid "Last proposed"
 msgstr "Azken proposatua"
 
-#: templates/mi-seccion/listado.php:67 templates/mi-seccion/listado.php:84
+#: templates/mi-seccion/listado.php:68 templates/mi-seccion/listado.php:85
 msgid "Last review"
 msgstr "Azken berrikuspena"
 
@@ -8978,7 +8986,7 @@ msgstr "Lotu"
 msgid "Link in the website menu (text; empty = no link)"
 msgstr "Webguneko menuko esteka (testua; hutsik = esteka gabe)"
 
-#: src/Frontend/Views/BancoView.php:601 src/Frontend/Views/CajaView.php:182
+#: src/Frontend/Views/BancoView.php:603 src/Frontend/Views/CajaView.php:182
 msgid "Link removed."
 msgstr "Lotura kendu da."
 
@@ -9006,7 +9014,7 @@ msgstr "Lotutako banku-mugimenduak"
 msgid "Linked transactions"
 msgstr "Lotutako mugimenduak"
 
-#: src/Frontend/Views/BancoView.php:554
+#: src/Frontend/Views/BancoView.php:556
 msgid "Linked transactions."
 msgstr "Mugimenduak lotu dira."
 
@@ -9230,7 +9238,7 @@ msgstr "Ekitaldietako materiala kudeatu"
 msgid "Manage families"
 msgstr "Kudeatu familiak"
 
-#: templates/tesoreria/banco-revisar.php:145
+#: templates/tesoreria/banco-revisar.php:146
 msgid "Manage the expense and income types"
 msgstr "Kudeatu gastu eta diru-sarrera motak"
 
@@ -9290,7 +9298,7 @@ msgstr "Markatu egiteke bezala"
 msgid "Mark as received"
 msgstr "Markatu jasotzat"
 
-#: templates/tesoreria/banco-revisar.php:26
+#: templates/tesoreria/banco-revisar.php:27
 msgid "Mark as reviewed"
 msgstr "Markatu berrikusita gisa"
 
@@ -9686,7 +9694,7 @@ msgstr "Nire datuak"
 msgid "My events"
 msgstr "Nire ekitaldiak"
 
-#: src/Frontend/Menu.php:43 src/Frontend/Menu.php:125
+#: src/Frontend/Menu.php:43 src/Frontend/Menu.php:130
 msgid "My family"
 msgstr "Nire familia"
 
@@ -9702,11 +9710,11 @@ msgstr "Nire ordainketak"
 msgid "My reimbursements"
 msgstr "Nire itzulketak"
 
-#: src/Domain/Modulos.php:57 src/Frontend/Menu.php:99 templates/mi-seccion/listado.php:30
+#: src/Domain/Modulos.php:57 src/Frontend/Menu.php:101 src/Frontend/Menu.php:103 templates/mi-seccion/listado.php:40
 msgid "My section"
 msgstr "Nire sekzioa"
 
-#: src/Frontend/Menu.php:125
+#: src/Frontend/Menu.php:130
 msgid "My space"
 msgstr "Nire espazioa"
 
@@ -9718,11 +9726,11 @@ msgstr "Izena"
 msgid "Name and class"
 msgstr "Izena eta klasea"
 
-#: templates/inventario/material.php:114
+#: templates/inventario/material.php:128
 msgid "Name in the shop (size, colour…)"
 msgstr "Izena dendan (tailla, kolorea…)"
 
-#: templates/inventario/tipos.php:24 templates/inventario/tipos.php:25 templates/tesoreria/banco-revisar.php:155 templates/tesoreria/banco-tipos.php:38
+#: templates/inventario/tipos.php:24 templates/inventario/tipos.php:25 templates/tesoreria/banco-revisar.php:156 templates/tesoreria/banco-tipos.php:38
 msgid "Name of the new type"
 msgstr "Mota berriaren izena"
 
@@ -9764,7 +9772,7 @@ msgstr "Zapia"
 msgid "Net"
 msgstr "Garbia"
 
-#: templates/mi-seccion/listado.php:85
+#: templates/mi-seccion/listado.php:86
 msgid "Never"
 msgstr "Inoiz ez"
 
@@ -9870,7 +9878,7 @@ msgstr "Zeregin berria"
 msgid "New template"
 msgstr "Txantiloi berria"
 
-#: templates/eventos/config.php:62 templates/tesoreria/banco-revisar.php:151
+#: templates/eventos/config.php:62 templates/tesoreria/banco-revisar.php:152
 msgid "New type"
 msgstr "Mota berria"
 
@@ -10202,7 +10210,7 @@ msgstr "Laguntza-taldeko inork ez du konturik: inprimatu orria eta entregatu."
 msgid "Nobody matches \"%s\""
 msgstr "Inork ez du «%s» bezalakorik"
 
-#: templates/mi-seccion/listado.php:59
+#: templates/mi-seccion/listado.php:60
 msgid "Nobody matches this filter."
 msgstr "Inor ez dator iragazki honekin bat."
 
@@ -10214,7 +10222,7 @@ msgstr "Inork ez zuen 90 egunetan berrikusi: automatikoki baztertua."
 msgid "Non-binary"
 msgstr "Binarioa ez dena"
 
-#: templates/informes/editor.php:61 templates/tesoreria/banco-revisar.php:112 templates/tesoreria/banco-revisar.php:124
+#: templates/informes/editor.php:61 templates/tesoreria/banco-revisar.php:113 templates/tesoreria/banco-revisar.php:125
 msgid "None"
 msgstr "Bat ere ez"
 
@@ -10225,6 +10233,10 @@ msgstr "Bat ere ez aukeratuta"
 #: src/Admin/OrganizacionPage.php:320
 msgid "None has been saved yet."
 msgstr "Oraindik ez da bat ere gorde."
+
+#: templates/inventario/material.php:94
+msgid "None in stock"
+msgstr "Stockik ez"
 
 #: templates/eventos/menu.php:217
 msgid "None of the menu's allergens affects anyone according to the records."
@@ -10330,7 +10342,7 @@ msgstr "Oraindik ez"
 msgid "Note"
 msgstr "Oharra"
 
-#: templates/lista-espera/detalle.php:120 templates/lista-espera/detalle.php:138 templates/tesoreria/banco-revisar.php:136 templates/tesoreria/familia.php:171
+#: templates/lista-espera/detalle.php:120 templates/lista-espera/detalle.php:138 templates/tesoreria/banco-revisar.php:137 templates/tesoreria/familia.php:171
 msgid "Note (optional)"
 msgstr "Oharra (aukerakoa)"
 
@@ -10356,7 +10368,7 @@ msgstr "Oharra:"
 msgid "Note: %s"
 msgstr "Oharra: %s"
 
-#: src/Inventario/Importador.php:42 templates/eventos/calendario.php:186 templates/inventario/material.php:118 templates/lista-espera/detalle.php:84
+#: src/Inventario/Importador.php:42 templates/eventos/calendario.php:186 templates/inventario/material.php:132 templates/lista-espera/detalle.php:84
 msgid "Notes"
 msgstr "Oharrak"
 
@@ -10372,7 +10384,7 @@ msgstr "Taldearentzako oharrak"
 msgid "Notes:"
 msgstr "Oharrak:"
 
-#: src/Frontend/Views/InventarioView.php:172
+#: src/Frontend/Views/InventarioView.php:175
 msgid "Nothing has been imported."
 msgstr "Ez da ezer inportatu."
 
@@ -10656,7 +10668,7 @@ msgstr "Izen-ematea irekita duten eta familia honek zerbait zain duen ekitaldiak
 msgid "Only families who have not signed up yet"
 msgstr "Oraindik izena eman ez duten familiak soilik"
 
-#: templates/inventario/material.php:92
+#: templates/inventario/material.php:106
 msgid "Only for the type \"Uniform shirt\": uniform management assigns these shirts to orders and deducts them from here. If you don't write the description, it is filled in automatically."
 msgstr "«Camisa uniforme» motarentzat soilik: uniformeen kudeaketak alkandora hauek eskaerei esleitzen dizkie eta hemendik kentzen ditu. Deskribapena idazten ez baduzu, berez ezartzen da."
 
@@ -10696,7 +10708,7 @@ msgstr "Ireki beste fitxa batean"
 msgid "Open on its page"
 msgstr "Ireki bere orrian"
 
-#: src/Eventos/EventosTable.php:62
+#: src/Eventos/EventosTable.php:65
 msgid "Open sign-up: families sign up whoever wants to go"
 msgstr "Izen-ematea irekita: familiek joan nahi duena apuntatzen dute"
 
@@ -10815,7 +10827,7 @@ msgstr "Eskaera ezeztatu da."
 msgid "Order management"
 msgstr "Eskaeren kudeaketa"
 
-#: src/Frontend/Views/BancoView.php:587
+#: src/Frontend/Views/BancoView.php:589
 msgid "Order marked as paid with this deposit."
 msgstr "Eskaera ordainduta bezala markatu da sarrera honekin."
 
@@ -10927,7 +10939,7 @@ msgstr "Beste gastu batzuk"
 msgid "Other guardian"
 msgstr "Beste tutore bat"
 
-#: src/Eventos/Cuentas.php:557 src/Presupuestos/Servicio.php:147 src/Tesoreria/Banco/TiposMovimiento.php:50 templates/eventos/cuentas.php:117
+#: src/Eventos/Cuentas.php:560 src/Presupuestos/Servicio.php:147 src/Tesoreria/Banco/TiposMovimiento.php:50 templates/eventos/cuentas.php:117
 msgid "Other income"
 msgstr "Beste diru-sarrera batzuk"
 
@@ -11352,7 +11364,7 @@ msgstr "Diruzaintzaren oniritziaren zain: zerrenda hau ezin da oraindik inprimat
 msgid "Pending approval"
 msgstr "Onarpenaren zain"
 
-#: src/Eventos/Cuentas.php:556 templates/eventos/cuentas.php:116
+#: src/Eventos/Cuentas.php:559 templates/eventos/cuentas.php:116
 msgid "Pending collection"
 msgstr "Kobratzeko zain"
 
@@ -11582,7 +11594,7 @@ msgstr "Aurreikusi sorosle bat edo uretako segurtasun-neurriak."
 msgid "Plan extra support monitors because of the dependency."
 msgstr "Aurreikusi laguntza-begirale gehigarriak mendekotasunagatik."
 
-#: src/Eventos/Cuentas.php:545 templates/eventos/cuentas.php:93 templates/eventos/cuentas.php:101
+#: src/Eventos/Cuentas.php:548 templates/eventos/cuentas.php:93 templates/eventos/cuentas.php:101
 msgid "Planned"
 msgstr "Aurreikusia"
 
@@ -11740,7 +11752,7 @@ msgstr "Kanpatuko eta eguneko prezioa × kanpatuak (hezigaiak + scouterrak) × e
 msgid "Price per unit"
 msgstr "Unitateko prezioa"
 
-#: templates/inventario/material.php:100 templates/inventario/nueva.php:49 templates/inventario/nueva.php:77 templates/inventario/nueva.php:96
+#: templates/inventario/material.php:114 templates/inventario/nueva.php:49 templates/inventario/nueva.php:77 templates/inventario/nueva.php:96
 msgid "Price per unit (€)"
 msgstr "Unitateko prezioa (€)"
 
@@ -11874,7 +11886,7 @@ msgstr "Argitaratu ekitaldia"
 msgid "Publish the event? The scouters of the invited sections will see it."
 msgstr "Ekitaldia argitaratu? Deitutako ataletako scouterrek ikusiko dute."
 
-#: src/Eventos/EventosTable.php:40
+#: src/Eventos/EventosTable.php:43
 msgid "Published"
 msgstr "Argitaratua"
 
@@ -11996,7 +12008,7 @@ msgstr "Arrazoia (bat ez badator)"
 msgid "Reason (if you reject them)"
 msgstr "Arrazoia (ukatzen badituzu)"
 
-#: templates/inventario/compra.php:154 templates/inventario/material.php:147
+#: templates/inventario/compra.php:154 templates/inventario/material.php:161
 msgid "Reason (optional)"
 msgstr "Arrazoia (aukerakoa)"
 
@@ -12012,7 +12024,7 @@ msgstr "Ezeztatzearen arrazoia"
 msgid "Reason for the diet"
 msgstr "Erregimenaren arrazoia"
 
-#: src/Frontend/Views/InventarioView.php:130 src/Frontend/Views/TiendaProductosView.php:163
+#: src/Frontend/Views/InventarioView.php:133 src/Frontend/Views/TiendaProductosView.php:163
 msgid "Reason for the error"
 msgstr "Errorearen arrazoia"
 
@@ -12260,7 +12272,7 @@ msgstr "Fitxak CRMtik irakurtzen dira minutu batzuetan behin, orriak azkar joan 
 msgid "Recover"
 msgstr "Berreskuratu"
 
-#: templates/inventario/material.php:155
+#: templates/inventario/material.php:169
 msgid "Recover in the inventory"
 msgstr "Berreskuratu inbentarioan"
 
@@ -12364,7 +12376,7 @@ msgstr "Itzulketa · %s"
 msgid "Refunded (€)"
 msgstr "Itzulia (€)"
 
-#: src/Eventos/Cuentas.php:555
+#: src/Eventos/Cuentas.php:558
 msgid "Refunded to families"
 msgstr "Familiei itzulitakoa"
 
@@ -12652,7 +12664,7 @@ msgstr "«%s» txostena ezabatu da."
 msgid "Report \"%s\" saved."
 msgstr "«%s» txostena gorde da."
 
-#: src/Eventos/Cuentas.php:543
+#: src/Eventos/Cuentas.php:546
 msgid "Report date"
 msgstr "Txostenaren data"
 
@@ -12705,6 +12717,10 @@ msgstr "Eskatu sarbidea zure taldeko Idazkaritzari, bazkidearen izenarekin eta b
 #, php-format
 msgid "Request approved: account <strong>%1$s</strong>. The invitation, with the welcome, has been sent to %2$s.%3$s"
 msgstr "Eskaera onartu da: <strong>%1$s</strong> kontua. Gonbidapena, ongi etorriarekin, %2$s(r)i bidali zaio.%3$s"
+
+#: templates/inventario/material.php:96 templates/inventario/material.php:98
+msgid "Request from the supplier"
+msgstr "Hornitzaileari eskatu"
 
 #: src/Idiomas/Guardados.php:237
 msgid "Request reimbursement of an expense"
@@ -12846,7 +12862,7 @@ msgstr "Sarbide mugatua"
 msgid "Result"
 msgstr "Emaitza"
 
-#: src/Eventos/Cuentas.php:561
+#: src/Eventos/Cuentas.php:564
 msgid "Result (borne by the group)"
 msgstr "Emaitza (taldeak bere gain hartzen du)"
 
@@ -12902,7 +12918,7 @@ msgstr "Berrikusi (%d)"
 msgid "Review and create the draft"
 msgstr "Berrikusi eta sortu zirriborroa"
 
-#: src/Frontend/Views/MiSeccionView.php:126
+#: src/Frontend/Views/MiSeccionView.php:138
 msgid "Review saved."
 msgstr "Berrikuspena gorde da."
 
@@ -13026,7 +13042,7 @@ msgstr "Ibilbidea edo zeharkaldia"
 msgid "Rovers"
 msgstr "Roverrak"
 
-#: src/Frontend/Views/InventarioView.php:130 src/Frontend/Views/TiendaProductosView.php:163 templates/inventario/importar.php:45 templates/inventario/importar.php:53
+#: src/Frontend/Views/InventarioView.php:133 src/Frontend/Views/TiendaProductosView.php:163 templates/inventario/importar.php:45 templates/inventario/importar.php:53
 msgid "Row"
 msgstr "Errenkada"
 
@@ -13044,7 +13060,7 @@ msgstr "Inportatu ez diren errenkadak"
 msgid "Rows that were not loaded"
 msgstr "Kargatu ez diren lerroak"
 
-#: templates/inventario/material.php:116
+#: templates/inventario/material.php:130
 msgid "Rows with the same description form one shop product, each as a size or variant. The shop's stock is the quantity of this row; the price and who it is sold to are set in \"Shop inventory\"."
 msgstr "Deskribapen bera duten lerroek denda-produktu bat osatzen dute, bakoitza tailla edo aldaera gisa. Dendako izakinak lerro honen kopurua dira; prezioa eta nori saltzen zaion «Dendaren inbentarioa» atalean jartzen dira."
 
@@ -13101,7 +13117,7 @@ msgstr "Gatza"
 msgid "Same payer as an already reconciled payment"
 msgstr "Dagoeneko bateratutako ordainketa baten ordenatzaile bera"
 
-#: templates/eventos/calendario.php:189 templates/eventos/config.php:159 templates/eventos/config.php:190 templates/inventario/material.php:122
+#: templates/eventos/calendario.php:189 templates/eventos/config.php:159 templates/eventos/config.php:190 templates/inventario/material.php:136
 msgid "Save"
 msgstr "Gorde"
 
@@ -13444,7 +13460,7 @@ msgstr "Atala"
 msgid "Section (if only one)"
 msgstr "Atala (bakarrarena bada)"
 
-#: src/Eventos/EventosTable.php:52
+#: src/Eventos/EventosTable.php:55
 msgid "Section (one or several)"
 msgstr "Atalekoa (bat edo gehiago)"
 
@@ -14031,11 +14047,11 @@ msgstr "Izena eman zuen"
 msgid "Signed up more than once with a different email"
 msgstr "Izena behin baino gehiagotan eman du, email desberdinekin"
 
-#: src/Idiomas/Guardados.php:335 src/Tienda/VariantesTable.php:226 templates/inventario/material.php:114
+#: src/Idiomas/Guardados.php:335 src/Tienda/VariantesTable.php:226 templates/inventario/material.php:128
 msgid "Single"
 msgstr "Bakarra"
 
-#: src/Frontend/Views/TiendaGestionView.php:315 templates/inventario/material.php:79 templates/tienda/lineas.php:70
+#: src/Frontend/Views/TiendaGestionView.php:315 templates/inventario/material.php:81 templates/tienda/lineas.php:70
 msgid "Size"
 msgstr "Neurria"
 
@@ -14051,7 +14067,7 @@ msgstr "Neurria edo eredua"
 msgid "Sliced cheese"
 msgstr "Gazta xerra"
 
-#: templates/inventario/material.php:113
+#: templates/inventario/material.php:127
 msgid "Sold in the shop"
 msgstr "Dendan saltzen da"
 
@@ -14139,7 +14155,7 @@ msgstr "Kuoten banaketa taldearen eta atalen artean, eta atal bakoitzaren aurrek
 msgid "Squid and octopus"
 msgstr "Txipiroia eta olagarroa"
 
-#: templates/mi-seccion/listado.php:48 templates/mi-seccion/listado.php:66 templates/mi-seccion/listado.php:78
+#: templates/mi-seccion/listado.php:49 templates/mi-seccion/listado.php:67 templates/mi-seccion/listado.php:79
 msgid "Stage"
 msgstr "Etapa"
 
@@ -14549,11 +14565,11 @@ msgstr "Eskerrik asko! Berretsita geratzen da jaso duzula."
 msgid "Thank you."
 msgstr "Eskerrik asko."
 
-#: src/Eventos/Cuentas.php:295
+#: src/Eventos/Cuentas.php:298
 msgid "That advance cannot be cancelled."
 msgstr "Aurrerakin hori ezin da ezeztatu."
 
-#: src/Eventos/Cuentas.php:247
+#: src/Eventos/Cuentas.php:250
 msgid "That advance is not pending settlement."
 msgstr "Aurrerakin hori ez dago likidatzeko zain."
 
@@ -14561,7 +14577,7 @@ msgstr "Aurrerakin hori ez dago likidatzeko zain."
 msgid "That authorisation could not be cancelled."
 msgstr "Ezin izan da baimen hau ezeztatu."
 
-#: src/Frontend/Views/MisPagosView.php:324
+#: src/Frontend/Views/MisPagosView.php:326
 msgid "That authorisation was already cancelled."
 msgstr "Baimen hau ezeztatuta zegoen jada."
 
@@ -14629,7 +14645,7 @@ msgstr "Material hori ez da atera oraindik."
 msgid "That equipment is no longer in the inventory."
 msgstr "Material hori ez dago inventarioan jada."
 
-#: src/Frontend/Views/InventarioView.php:34 src/Frontend/Views/InventarioView.php:219
+#: src/Frontend/Views/InventarioView.php:34 src/Frontend/Views/InventarioView.php:222
 msgid "That equipment is not in the group's inventory."
 msgstr "Material hori ez dago taldearen inbentarioan."
 
@@ -14649,7 +14665,7 @@ msgstr "Ekitaldi hori ez dago eskuragarri. Aukeratu beste bat edo utzi ekitaldir
 msgid "That event is not open for sign-ups or this family has nothing pending in it."
 msgstr "Ekitaldi hori ez dago izen-emateetarako irekita edo familia honek ez du ezer zain hartan."
 
-#: src/Eventos/Cuentas.php:118
+#: src/Eventos/Cuentas.php:121
 msgid "That expense can no longer be withdrawn."
 msgstr "Gastu hori ezin da jada kendu."
 
@@ -14657,11 +14673,11 @@ msgstr "Gastu hori ezin da jada kendu."
 msgid "That expense does not exist."
 msgstr "Gastu hori ez da existitzen."
 
-#: src/Eventos/Cuentas.php:175
+#: src/Eventos/Cuentas.php:178
 msgid "That expense is not pending reimbursement."
 msgstr "Gastu hori ez dago itzultzeko zain."
 
-#: src/Eventos/Cuentas.php:134 src/Eventos/Cuentas.php:149
+#: src/Eventos/Cuentas.php:137 src/Eventos/Cuentas.php:152
 msgid "That expense is not pending review."
 msgstr "Gastu hori ez dago berrikusteko zain."
 
@@ -14673,7 +14689,7 @@ msgstr "Familia hori ez dago."
 msgid "That family has nothing pending in this event."
 msgstr "Familia horrek ez du ezer zain ekitaldi honetan."
 
-#: src/Frontend/Views/MisPagosView.php:266 src/Sepa/Mandatos.php:132
+#: src/Frontend/Views/MisPagosView.php:268 src/Sepa/Mandatos.php:132
 msgid "That family is not yours."
 msgstr "Familia hori ez da zurea."
 
@@ -14881,7 +14897,7 @@ msgstr "Txantiloi hori ez dago edo ez du zereginik."
 msgid "That template does not exist."
 msgstr "Txantiloi hori ez dago."
 
-#: src/Eventos/Cobros.php:209 src/Eventos/Cuentas.php:201
+#: src/Eventos/Cobros.php:209 src/Eventos/Cuentas.php:204
 msgid "That transaction cannot be cancelled."
 msgstr "Mugimendu hori ezin da ezeztatu."
 
@@ -15185,23 +15201,23 @@ msgstr "CRMko fitxako kontua ez da baimendutakoa (edo ez dago): baimena berriro 
 msgid "The account where the bank deposits what is collected. It is stored encrypted."
 msgstr "Bankuak kobratutakoa sartzen duen kontua. Zifratuta gordetzen da."
 
-#: src/Eventos/Cuentas.php:450
+#: src/Eventos/Cuentas.php:453
 msgid "The accounts are already closed."
 msgstr "Kontuak itxita daude jada."
 
-#: src/Eventos/Cuentas.php:447
+#: src/Eventos/Cuentas.php:450
 msgid "The accounts are closed by Treasury."
 msgstr "Kontuak Diruzaintzak ixten ditu."
 
-#: src/Eventos/Cuentas.php:513
+#: src/Eventos/Cuentas.php:516
 msgid "The accounts are reopened by Treasury."
 msgstr "Kontuak Diruzaintzak irekitzen ditu berriro."
 
-#: src/Eventos/Cuentas.php:489
+#: src/Eventos/Cuentas.php:492
 msgid "The accounts could not be closed. Try again."
 msgstr "Ezin izan dira kontuak itxi. Saiatu berriro."
 
-#: src/Eventos/Cuentas.php:523
+#: src/Eventos/Cuentas.php:526
 msgid "The accounts could not be reopened. Try again."
 msgstr "Ezin izan dira kontuak berriro ireki. Saiatu berriro."
 
@@ -15229,7 +15245,7 @@ msgstr "Aktibazioa taldeko zure fitxako emailera bidaltzen da. Hau zure fitxak e
 msgid "The activity director is missing."
 msgstr "Jardueraren zuzendaria falta da."
 
-#: src/Eventos/Cuentas.php:302
+#: src/Eventos/Cuentas.php:305
 msgid "The advance has expenses: settle it."
 msgstr "Aurrerakinak gastuak ditu: likidatu."
 
@@ -15261,7 +15277,7 @@ msgstr "Sarreraren zenbatekoa ez da eskaeraren zenbatekoa. Eskaera sarrera honek
 msgid "The amount of the deposit is not the amount of the order: confirm it to continue."
 msgstr "Sarreraren zenbatekoa ez da eskaeraren zenbatekoa: berretsi jarraitzeko."
 
-#: src/Eventos/Cuentas.php:253
+#: src/Eventos/Cuentas.php:256
 msgid "The amount returned cannot be negative."
 msgstr "Itzulitakoa ezin da negatiboa izan."
 
@@ -15493,7 +15509,7 @@ msgstr "Data eta zenbatekoa behar dira (edo kargua eta abonua). Aukera gogoratu 
 msgid "The date cannot be earlier than the cash box's opening balance (%s)."
 msgstr "Data ezin da kutxaren hasierako saldoarena (%s) baino lehenagokoa izan."
 
-#: src/Eventos/Cuentas.php:656
+#: src/Eventos/Cuentas.php:659
 msgid "The date cannot be later than today."
 msgstr "Data ezin da gaurkoa baino geroagokoa izan."
 
@@ -15611,7 +15627,7 @@ msgstr "Ekitaldia ezin da hasi baino lehen amaitu."
 msgid "The event could not be saved."
 msgstr "Ezin izan da ekitaldia gorde."
 
-#: src/Eventos/Cuentas.php:455
+#: src/Eventos/Cuentas.php:458
 msgid "The event has not finished yet."
 msgstr "Ekitaldia ez da oraindik amaitu."
 
@@ -15644,7 +15660,7 @@ msgid "The expected participants of each section are used to calculate the price
 msgstr "Atal bakoitzeko aurreikusitako parte-hartzaileek prezioa eta begiraleen ratioa kalkulatzeko balio dute. Plazak gehienekoa dira (0 = mugarik gabe)."
 
 #. translators: 1: text, 2: text, 3: text
-#: src/Eventos/Cuentas.php:266
+#: src/Eventos/Cuentas.php:269
 #, php-format
 msgid "The expenses (%1$s) and what was returned (%2$s) do not add up to the advance (%3$s): write a note with the reason for the difference."
 msgstr "Gastuak (%1$s) eta itzulitakoa (%2$s) ez datoz bat aurrerakinarekin (%3$s): idatzi ohar bat aldearen arrazoiarekin."
@@ -15723,7 +15739,7 @@ msgid "The file carries the families' accounts unencrypted: keep it only as long
 msgstr "Fitxategiak familien kontuak zifratu gabe ditu: gorde behar den denbora soilik eta ezabatu ordenagailutik bankura igo ondoren."
 
 #. translators: %d: number
-#: src/Frontend/Views/InventarioView.php:163 src/Frontend/Views/TiendaProductosView.php:196
+#: src/Frontend/Views/InventarioView.php:166 src/Frontend/Views/TiendaProductosView.php:196
 #, php-format
 msgid "The file could not be uploaded. It must be a CSV of up to %d MB."
 msgstr "Ezin izan da fitxategia igo. Gehienez %d MB-ko CSV bat izan behar du."
@@ -15776,15 +15792,15 @@ msgstr "Fitxategia ez da CSV bat (Excel orri bat edo beste formatu bat dirudi). 
 msgid "The file is too large (at most %d MB)."
 msgstr "Fitxategia handiegia da (gehienez %d MB)."
 
-#: src/Frontend/Views/BancoView.php:657
+#: src/Frontend/Views/BancoView.php:659
 msgid "The file is too large (maximum 5 MB)."
 msgstr "Fitxategia handiegia da (gehienez 5 MB)."
 
-#: src/Frontend/Views/BancoView.php:652
+#: src/Frontend/Views/BancoView.php:654
 msgid "The file is too large."
 msgstr "Fitxategia handiegia da."
 
-#: src/Frontend/Views/InventarioView.php:167 src/Frontend/Views/TiendaProductosView.php:200
+#: src/Frontend/Views/InventarioView.php:170 src/Frontend/Views/TiendaProductosView.php:200
 msgid "The file must be a CSV (.csv). From Excel: \"Save as\" → \"CSV (semicolon delimited)\"."
 msgstr "Fitxategiak CSV bat (.csv) izan behar du. Exceletik: «Gorde honela» → «CSV (puntu eta komaz mugatua)»."
 
@@ -15882,7 +15898,7 @@ msgstr "Taldeak entregatutzat markatu du: berretsi jasotzen duzunean."
 msgid "The group has no contact email: the notice will tell them to talk to the Secretary's office. It is set in wp-admin → Scout Groups."
 msgstr "Taldeak ez du harremanetarako emailik: oharrak Idazkaritzarekin hitz egiteko esango du. wp-admin → Grupos Scouts atalean konfiguratzen da."
 
-#: src/Frontend/Views/MisPagosView.php:272 src/Sepa/Mandatos.php:194
+#: src/Frontend/Views/MisPagosView.php:274 src/Sepa/Mandatos.php:194
 msgid "The group has not yet enabled SEPA direct debits."
 msgstr "Taldeak oraindik ez ditu SEPA helbideratzeak aktibatuta."
 
@@ -16334,7 +16350,7 @@ msgstr "Scouter-en eta laguntza-boluntariotzaren plazak funtzio hori duten talde
 msgid "The postcode must have 5 digits."
 msgstr "Posta-kodeak 5 zifra izan behar ditu."
 
-#: src/Frontend/Views/BancoView.php:87 src/Frontend/Views/BancoView.php:684 src/Frontend/Views/BancoView.php:710
+#: src/Frontend/Views/BancoView.php:87 src/Frontend/Views/BancoView.php:686 src/Frontend/Views/BancoView.php:712
 msgid "The preview has expired. Upload the file again."
 msgstr "Aurrebista iraungi da. Igo berriro fitxategia."
 
@@ -16378,7 +16394,7 @@ msgstr "Autobus baten edo biren prezioa idatz daiteke."
 msgid "The price, with a comma or point for the decimals (12,50). The year of purchase, with four digits or blank."
 msgstr "Prezioa, hamartarretarako koma edo puntuarekin (12,50). Erosketa-urtea, lau zifrarekin edo hutsik."
 
-#: templates/mi-seccion/listado.php:31
+#: templates/mi-seccion/listado.php:41
 msgid "The programme asks for a review at least every quarter. The stage describes where each person is; it is not a prize and people are not compared."
 msgstr "Programak gutxienez hiruhilekoero berrikuspen bat eskatzen du. Etapak pertsona bakoitza non dagoen deskribatzen du; ez da sari bat eta pertsonak ez dira alderatzen."
 
@@ -16486,7 +16502,7 @@ msgstr "Ekitaldia argitaratu zenean bidali zen posta elektroniko bera bidaltzen 
 msgid "The same person with another email"
 msgstr "Pertsona bera beste email batekin"
 
-#: templates/tesoreria/banco-revisar.php:63
+#: templates/tesoreria/banco-revisar.php:64
 msgid "The same type for all"
 msgstr "Mota bera guztientzat"
 
@@ -16792,19 +16808,19 @@ msgid "There are %1$d · other events %2$d"
 msgstr "%1$d dago · beste ekitaldiak %2$d"
 
 #. translators: %d: number
-#: src/Eventos/Cuentas.php:467
+#: src/Eventos/Cuentas.php:470
 #, php-format
 msgid "There are %d advance(s) to settle."
 msgstr "Likidatzeko %d aurrerakin daude."
 
 #. translators: %d: number
-#: src/Eventos/Cuentas.php:459 templates/eventos/cuentas.php:156
+#: src/Eventos/Cuentas.php:462 templates/eventos/cuentas.php:156
 #, php-format
 msgid "There are %d expense(s) to review."
 msgstr "Berrikusteko %d gastu daude."
 
 #. translators: %d: number
-#: src/Eventos/Cuentas.php:463
+#: src/Eventos/Cuentas.php:466
 #, php-format
 msgid "There are %d reimbursement(s) pending."
 msgstr "%d itzulketa daude zain."
@@ -16825,7 +16841,7 @@ msgstr "Inbentarioan dagoeneko %1$s unitate daude «%2$s» materialetik. Ziur ge
 msgid "There are authorisations signed before version 0.33 that store the account on the website. Move them to the CRM records: since then the website no longer stores any account."
 msgstr "0.33 bertsioa baino lehen sinatutako baimen batzuek kontua webean gordetzen dute. Pasatu itzazu CRMko fitxetara: ordutik webak ez du konturik gordetzen."
 
-#: src/Eventos/Cuentas.php:257
+#: src/Eventos/Cuentas.php:260
 msgid "There are expenses of this advance to review: validate or reject them before settling it."
 msgstr "Aurrerakin honen gastu batzuk berrikusteko daude: balioztatu edo ukatu likidatu aurretik."
 
@@ -16849,7 +16865,7 @@ msgstr "Ez dago idazpenik aldi honetan."
 msgid "There are no events with these filters."
 msgstr "Ez dago ekitaldirik iragazki hauekin."
 
-#: templates/tesoreria/banco-revisar.php:54
+#: templates/tesoreria/banco-revisar.php:55
 msgid "There are no expense or income types yet."
 msgstr "Oraindik ez dago gastu ez diru-sarrera motarik."
 
@@ -17015,7 +17031,7 @@ msgid_plural "There are %d group registrations to review."
 msgstr[0] "Talde-erregistro %d dago berrikusteko."
 msgstr[1] "Talde-erregistro %d dago berrikusteko."
 
-#: src/Eventos/Cuentas.php:470
+#: src/Eventos/Cuentas.php:473
 msgid "There is a SEPA batch for the event whose collections have not been recorded."
 msgstr "Ekitaldiaren SEPA remesa bat dago, bere kobrantzak erregistratu gabe."
 
@@ -17173,7 +17189,7 @@ msgstr "Ez da beste fitxarik sortu behar: taldera itzultzen bada, kidetza berri 
 msgid "There is no organisation code any more: the local member no. is province (2 digits, with its leading 0) + group no. + 4 digits, and each group chooses its province in \"Group details\" (private area)."
 msgstr "Ez dago jada erakunde-koderik: bazkide zenbaki lokala probintzia (2 digitu, hasierako 0rekin) + talde zenbakia + 4 digitu da, eta talde bakoitzak bere probintzia aukeratzen du «Taldearen datuak» atalean (eremu pribatua)."
 
-#: templates/tesoreria/banco-revisar.php:51
+#: templates/tesoreria/banco-revisar.php:52
 msgid "There is no transaction to mark. Choose from the list those that are not fees."
 msgstr "Ez dago markatzeko mugimendurik. Aukeratu zerrendan kuotak ez direnak."
 
@@ -17460,11 +17476,11 @@ msgstr "Ekitaldi honek ez du oraindik zereginik."
 msgid "This event is not for their section or age."
 msgstr "Ekitaldi hau ez da bere atalarentzat edo adinarentzat."
 
-#: src/Eventos/Cobros.php:318 src/Eventos/Cuentas.php:670 src/Frontend/Views/EventosView.php:507
+#: src/Eventos/Cobros.php:318 src/Eventos/Cuentas.php:673 src/Frontend/Views/EventosView.php:507
 msgid "This event's accounts are closed: they can no longer be changed."
 msgstr "Ekitaldi honen kontuak itxita daude: ezin dira jada aldatu."
 
-#: src/Eventos/Cuentas.php:516
+#: src/Eventos/Cuentas.php:519
 msgid "This event's accounts are not closed."
 msgstr "Ekitaldi honen kontuak ez daude itxita."
 
@@ -17496,7 +17512,7 @@ msgstr "Familia honek badu jada tutoreen %1$d kontuak (%2$s). Baten emaila aldat
 msgid "This field cannot be edited from the website."
 msgstr "Eremu hau ezin da webetik editatu."
 
-#: src/Frontend/Views/BancoView.php:714
+#: src/Frontend/Views/BancoView.php:716
 msgid "This file has errors and cannot be imported."
 msgstr "Fitxategi honek akatsak ditu eta ezin da inportatu."
 
@@ -17690,7 +17706,7 @@ msgstr "Markatu zerrendan kuotak ez diren mugimenduak."
 msgid "Tick the box to confirm that you want to delete your data."
 msgstr "Markatu laukia zure datuak ezabatu nahi dituzula berresteko."
 
-#: src/Frontend/Views/MisPagosView.php:289
+#: src/Frontend/Views/MisPagosView.php:291
 msgid "Tick the box to sign the authorisation."
 msgstr "Markatu laukia baimena sinatzeko."
 
@@ -17968,7 +17984,7 @@ msgstr "Mugimendua ezeztatu da."
 msgid "Transaction data not valid."
 msgstr "Mugimenduaren datu baliogabeak."
 
-#: src/Frontend/Views/BancoView.php:509
+#: src/Frontend/Views/BancoView.php:511
 msgid "Transaction pending again (if it had a payment, it has been cancelled)."
 msgstr "Mugimendua berriro zain dago (ordainketarik bazuen, ezeztatu da)."
 
@@ -18046,7 +18062,7 @@ msgstr "Bankuarekiko lekualdaketak Diruzaintzak egiten ditu."
 msgid "Transport"
 msgstr "Garraioa"
 
-#: src/Domain/Modulos.php:47 src/Frontend/Menu.php:102 src/Idiomas/Guardados.php:297 templates/area/inicio.php:185
+#: src/Domain/Modulos.php:47 src/Frontend/Menu.php:107 src/Idiomas/Guardados.php:297 templates/area/inicio.php:185
 msgid "Treasury"
 msgstr "Diruzaintza"
 
@@ -18138,7 +18154,7 @@ msgstr "Bi urratseko egiaztapenak taldearen datuak babesten ditu: zure pasahitza
 msgid "Two-step verification."
 msgstr "Bi urratseko egiaztapena."
 
-#: src/Eventos/Cuentas.php:545 src/Idiomas/Guardados.php:299 src/Inventario/Importador.php:37 src/Inventario/ListaPdf.php:67
+#: src/Eventos/Cuentas.php:548 src/Idiomas/Guardados.php:299 src/Inventario/Importador.php:37 src/Inventario/ListaPdf.php:67
 msgid "Type"
 msgstr "Mota"
 
@@ -18160,11 +18176,11 @@ msgstr "«%s» mota sortu da."
 msgid "Type \"%s\" deleted."
 msgstr "«%s» mota ezabatu da."
 
-#: src/Frontend/Views/BancoView.php:633
+#: src/Frontend/Views/BancoView.php:635
 msgid "Type created."
 msgstr "Mota sortu da."
 
-#: src/Frontend/Views/BancoView.php:633
+#: src/Frontend/Views/BancoView.php:635
 msgid "Type deleted."
 msgstr "Mota ezabatu da."
 
@@ -18176,7 +18192,7 @@ msgstr "Erregimen mota"
 msgid "Type of expense or income"
 msgstr "Gastu edo diru-sarrera mota"
 
-#: src/Frontend/Views/BancoView.php:633
+#: src/Frontend/Views/BancoView.php:635
 msgid "Type saved."
 msgstr "Mota gorde da."
 
@@ -18282,7 +18298,7 @@ msgstr "Itzulitako unitateak"
 msgid "Units to buy, line %d"
 msgstr "Erosteko unitateak, %d. lerroa"
 
-#: src/Frontend/Views/AltaUsuariosView.php:197 src/Frontend/Views/BancoView.php:640 src/Frontend/Views/CajaView.php:188 src/Frontend/Views/EventosView.php:502
+#: src/Frontend/Views/AltaUsuariosView.php:197 src/Frontend/Views/BancoView.php:642 src/Frontend/Views/CajaView.php:188 src/Frontend/Views/EventosView.php:502
 msgid "Unknown action."
 msgstr "Ekintza ezezaguna."
 
@@ -18334,7 +18350,7 @@ msgstr "5 gastu arte."
 msgid "Up to date"
 msgstr "Egunean"
 
-#: src/Eventos/EventosTable.php:71
+#: src/Eventos/EventosTable.php:74
 msgid "Upcoming and ongoing"
 msgstr "Hurrengoak eta abian daudenak"
 
@@ -18386,7 +18402,7 @@ msgstr "Erabiltzailea"
 msgid "Username to sign in"
 msgstr "Sartzeko erabiltzailea"
 
-#: src/Frontend/Menu.php:105 src/Idiomas/Guardados.php:312 templates/area/inicio.php:190
+#: src/Frontend/Menu.php:110 src/Idiomas/Guardados.php:312 templates/area/inicio.php:190
 msgid "Users"
 msgstr "Erabiltzaileak"
 
@@ -18988,7 +19004,7 @@ msgstr "Nondik datorkion"
 msgid "Where it goes"
 msgstr "Nora doa"
 
-#: templates/inventario/material.php:119
+#: templates/inventario/material.php:133
 msgid "Where it is kept, status, who it has been lent to…"
 msgstr "Non gordetzen den, egoera, nori utzi zaion…"
 
@@ -19333,7 +19349,7 @@ msgstr "%2$d urtetik %1$d. urtea"
 msgid "Year %s"
 msgstr "%s urtea"
 
-#: templates/mi-seccion/listado.php:65 templates/mi-seccion/listado.php:75
+#: templates/mi-seccion/listado.php:66 templates/mi-seccion/listado.php:76
 msgid "Year in the section"
 msgstr "Sekzioko urtea"
 
@@ -19341,7 +19357,7 @@ msgstr "Sekzioko urtea"
 msgid "Year of purchase"
 msgstr "Erosketa-urtea"
 
-#: templates/inventario/material.php:104
+#: templates/inventario/material.php:118
 msgid "Year of purchase (optional)"
 msgstr "Erosketa-urtea (aukerakoa)"
 
@@ -19429,7 +19445,7 @@ msgstr "Ezin duzu «%1$s» gehitu %2$s rolari: zurea da eta baimena zeure buruar
 msgid "You cannot approve this reimbursement (Treasury approves it, and nobody approves their own)."
 msgstr "Ezin duzu itzulketa hau onartu (Diruzaintzak onartzen du, eta inork ez du berea onartzen)."
 
-#: src/Frontend/Views/MisPagosView.php:320
+#: src/Frontend/Views/MisPagosView.php:322
 msgid "You cannot cancel that authorisation."
 msgstr "Ezin duzu baimen hori ezeztatu."
 
@@ -19493,7 +19509,7 @@ msgstr "Ezin duzu pertsona horrentzat eskaerarik egin."
 msgid "You cannot publish this event."
 msgstr "Ezin duzu ekitaldi hau argitaratu."
 
-#: src/Eventos/Cuentas.php:62
+#: src/Eventos/Cuentas.php:65
 msgid "You cannot record expenses in this event."
 msgstr "Ezin duzu gasturik erregistratu ekitaldi honetan."
 
@@ -19537,7 +19553,7 @@ msgstr "Ezin duzu zuk egindako eskaera baten ordainketa balidatu: Diruzaintzako 
 msgid "You cannot withdraw people from this event."
 msgstr "Ezin duzu ekitaldi honetan baja eman."
 
-#: src/Frontend/Views/MisPagosView.php:232
+#: src/Frontend/Views/MisPagosView.php:234
 msgid "You do not have access to that authorisation."
 msgstr "Ez duzu baimen horretarako sarbiderik."
 
@@ -19613,7 +19629,7 @@ msgstr "Ez duzu aurrekontu hau berriro irekitzeko baimenik."
 msgid "You do not have permission to request reimbursements."
 msgstr "Ez duzu itzulketak eskatzeko baimenik."
 
-#: src/Frontend/Views/InventarioTiposView.php:43 src/Frontend/Views/InventarioView.php:113 src/Frontend/Views/TiendaProductosView.php:146 src/Frontend/Views/UsuariosView.php:107
+#: src/Frontend/Views/InventarioTiposView.php:43 src/Frontend/Views/InventarioView.php:116 src/Frontend/Views/TiendaProductosView.php:146 src/Frontend/Views/UsuariosView.php:107
 msgid "You do not have permission to see this."
 msgstr "Ez duzu baimenik hori ikusteko."
 
@@ -19661,11 +19677,11 @@ msgstr "Ez duzu atalik esleituta bere aurrekontua prestatzeko."
 msgid "You have no sections assigned (or they do not match those of the report). Ask the Secretary's office to check your registration."
 msgstr "Ez duzu atalik esleituta (edo ez datoz bat txostenekoekin). Eskatu Idazkaritzari zure alta berrikusteko."
 
-#: src/Frontend/Views/BancoView.php:574
+#: src/Frontend/Views/BancoView.php:576
 msgid "You have not chosen any deposit."
 msgstr "Ez duzu sarrerarik aukeratu."
 
-#: src/Frontend/Views/BancoView.php:538
+#: src/Frontend/Views/BancoView.php:540
 msgid "You have not chosen any transaction."
 msgstr "Ez duzu mugimendurik aukeratu."
 
