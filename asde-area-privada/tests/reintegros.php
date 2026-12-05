@@ -118,6 +118,8 @@ $crear = static function ( string $login, array $roles, array $meta, string $ema
 $u_sc    = $crear( 'prueba-rei-sc', array( Roles::SCOUTER ), array( Usuarios::META_SOCIO => '990031', Usuarios::META_SECCION => 'rovers' ), 'ana-rei@example.invalid' );
 $u_teso  = $crear( 'prueba-rei-teso', array( Roles::SCOUTER, Roles::TESORERIA ), array( Usuarios::META_SOCIO => '990032', Usuarios::META_SECCION => 'rovers' ), 'teso-rei@example.invalid' );
 $u_coord = $crear( 'prueba-rei-coord', array( Roles::SCOUTER, Roles::COORDINACION ), array( Usuarios::META_SOCIO => '990033', Usuarios::META_SECCION => 'rovers' ), 'coord-rei@example.invalid' );
+// Coordinación es superusuario (2026-12-04) y también aprueba; estas pruebas necesitan a quien solo pide y marca pagado: se le quita aprobar a este usuario.
+get_userdata( $u_coord )->add_cap( Servicio::CAP_APROBAR, false );
 $u_sc2   = $crear( 'prueba-rei-sc2', array( Roles::SCOUTER ), array( Usuarios::META_SOCIO => '990034', Usuarios::META_SECCION => 'rovers' ) );
 $u_fam   = $crear( 'prueba-rei-fam', array( Roles::TUTOR ), array( Usuarios::META_REPRESENTADO => '990035' ) );
 update_user_meta( $u_sc, 'nickname', 'Ana Reintegro' );
@@ -171,7 +173,8 @@ try {
 	$como( $u_sc );
 	$ok( current_user_can( Servicio::CAP_PEDIR ) && ! current_user_can( Servicio::CAP_APROBAR ) && ! current_user_can( Servicio::CAP_PAGAR ), 'un scouter pide, pero no aprueba ni paga' );
 	$como( $u_coord );
-	$ok( current_user_can( Servicio::CAP_PEDIR ) && current_user_can( Servicio::CAP_PAGAR ) && ! current_user_can( Servicio::CAP_APROBAR ), 'Coordinación pide y marca pagado, pero no aprueba' );
+	$ok( current_user_can( Servicio::CAP_PEDIR ) && current_user_can( Servicio::CAP_PAGAR ) && ! current_user_can( Servicio::CAP_APROBAR ), 'quien pide y marca pagado, sin aprobar, no aprueba' );
+	$ok( get_role( Roles::COORDINACION )->has_cap( Servicio::CAP_APROBAR ), 'el rol Coordinación (superusuario) sí puede aprobar' );
 	$como( $u_teso );
 	$ok( current_user_can( Servicio::CAP_APROBAR ) && current_user_can( Servicio::CAP_PAGAR ), 'Tesorería aprueba y marca pagado' );
 	$como( $u_fam );

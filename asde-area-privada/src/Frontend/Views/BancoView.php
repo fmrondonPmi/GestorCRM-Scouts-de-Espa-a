@@ -192,7 +192,7 @@ final class BancoView extends TesoreriaBaseView {
 	private function asignar_guiada( string $asignar ): string {
 		$url = $this->url( 'banco' );
 		if ( 'hecho' === $asignar ) {
-			return $this->tpl( 'tesoreria/banco-asignar', array( 'hecho' => true, 'url' => $url ) );
+			return $this->tpl( 'tesoreria/banco-asignar', array( 'hecho' => true, 'url' => $url, 'familias' => array() ) );
 		}
 		$propuestas = AsignacionGuiada::propuestas();
 		$tipos      = TiposMovimiento::para( 1.0 );

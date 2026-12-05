@@ -3,6 +3,7 @@ namespace AsdeBalears\AreaPrivada\Usuarios;
 
 use AsdeBalears\AreaPrivada\Domain\Grupo;
 use AsdeBalears\AreaPrivada\Domain\Grupos;
+use AsdeBalears\AreaPrivada\Emails\Personalizacion;
 use AsdeBalears\AreaPrivada\Frontend\TemplateLoader;
 use AsdeBalears\AreaPrivada\Idiomas\Idioma;
 
@@ -37,12 +38,33 @@ final class EmailRechazo {
 		return mb_substr( (string) ( $partes[0] ?? '' ), 0, 40 );
 	}
 
+	/** Datos del mensaje para la personalización del grupo (Emails\Personalizacion). */
+	private static function propio( string $nombre, string $grupo, string $contacto ): ?array {
+		return Personalizacion::componer(
+			'rechazo',
+			array(
+				'saludo'   => '' !== $nombre ? sprintf( /* translators: %s: text */ __( 'Hello, %s:', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $nombre ) : __( 'Hello:', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+				'nombre'   => $nombre,
+				'grupo'    => $grupo,
+				'contacto' => '' !== $contacto ? $contacto : __( 'your group\'s Secretary\'s office', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+			)
+		);
+	}
+
 	public static function asunto(): string {
+		$propio = self::propio( '', Grupo::nombre(), self::contacto() );
+		if ( $propio ) {
+			return $propio['asunto'];
+		}
 		return sprintf( /* translators: %s: text */ __( '[%s] About your request for access to the private area', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), Grupo::nombre() );
 	}
 
 	/** @return string HTML del email (la vista previa del registro y el envío usan la misma plantilla). */
 	public static function html( string $nombre, string $grupo, string $contacto ): string {
+		$propio = self::propio( $nombre, $grupo, $contacto );
+		if ( $propio ) {
+			return $propio['html'];
+		}
 		return TemplateLoader::render(
 			'email/solicitud-rechazada',
 			array(

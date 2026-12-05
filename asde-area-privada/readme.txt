@@ -3,7 +3,7 @@ Tags: scouts, crm, members, treasury, private area
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.65.1
+Stable tag: 0.64.25
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -62,14 +62,11 @@ In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 
 == Changelog ==
 
-= 0.65.1 =
-* Inventory: click a column title to sort the list (description, type, quantity, price, year, serial number). New quantity filter (more than 1, 3 or 5; 1, 3 or 5 or fewer; none), combinable with the existing ones.
-* Inventory: new "Export to Excel" button (respects the filters and the order shown, with a totals row). The CSV import is unchanged.
-* Grids: a grid filtered or sorted in the browser goes back to its first page.
-
-= 0.65.0 =
-* Shop settings: new option "Order from the supplier without waiting for payment (customers pay on delivery)". Off by default; when on, unpaid orders can go into a supplier order too and Treasury marks them as paid on delivery.
-* Shop orders: click a column title to sort the list by it (order, member, what, amount, paid, in the order, delivered, received). The existing filters keep working and the list is still updated without reloading the page.
+= 0.64.25 =
+* The Coordination role is now the superuser of the private area: it has the permissions of every other role (except the read-only and multi-group ones of the Office) and still cannot enter the WordPress back office.
+* Security: XML-RPC is turned off by default (filter `asde_ap_desactivar_xmlrpc` to keep it, e.g. for Jetpack or the WordPress app), security headers on the private area pages, and SSL certificates are verified in the site's own requests when the environment is `production`.
+* Email log: the preview of a sent invitation shows the group's customized text when there is one.
+* Group details: new "Email customization" tab. The Coordination team can choose a message (invitation, welcome after an approved request, password recovery, rejected request) and rewrite its subject and text in a simple visual editor (bold, italic, underline, lists, links and data fields such as the group name). The text is cleaned when saved and the message can go back to the original text. The email keeps the group's header and colours.
 
 = 0.64.22 =
 * Shop orders: the deposit list now has a search box, the deposit that quotes the order number comes preselected and in bold (the date and amount are filled in), and the payment methods offered are only the ones active in the shop settings.
@@ -261,6 +258,9 @@ In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 * The changelog of versions 0.42.0 and earlier is in changelog.txt, in the plugin folder.
 
 == Upgrade Notice ==
+
+= 0.64.25 =
+Customize the access emails from Group details. No database changes (one option per group).
 
 = 0.64.22 =
 Deposit search and preselection when validating an order payment; only active payment methods offered. No database changes.

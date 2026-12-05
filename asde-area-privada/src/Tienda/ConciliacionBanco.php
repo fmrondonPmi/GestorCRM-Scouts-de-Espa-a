@@ -190,6 +190,9 @@ final class ConciliacionBanco {
 
 	/** Toma el ingreso y paga el pedido con él (lo comparten confirmar() y asociar()). @return true|\WP_Error */
 	private static function aplicar( array $p, array $m ) {
+		if ( Servicio::lo_pidio( $p ) ) {
+			return new \WP_Error( 'asde_tienda', __( 'You cannot validate the payment of an order you placed yourself: another person from Treasury has to do it.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
+		}
 		$mov_id = (int) $m['id'];
 		// v0.64.13: primero se paga el pedido, pero solo si sigue sin pagar (una sola sentencia), y después se toma el ingreso (solo si
 		// sigue pendiente, también en una sola sentencia): ni dos ingresos pagan el mismo pedido ni dos pedidos toman el mismo ingreso
@@ -302,6 +305,11 @@ final class ConciliacionBanco {
 		sort( $ids );
 		if ( ! $set || $esperado !== $ids ) {
 			return new \WP_Error( 'asde_tienda', __( 'The card payments no longer match that deposit. Check the list.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
+		}
+		foreach ( $set as $cobro ) {
+			if ( Servicio::lo_pidio( $cobro ) ) {
+				return new \WP_Error( 'asde_tienda', __( 'You cannot validate the payment of an order you placed yourself: another person from Treasury has to do it.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
+			}
 		}
 		// Igual que confirmar(): el ingreso se toma antes de marcar los pedidos (doc 59, RC-TES-6).
 		if ( ! BancoTable::revisar( $mov_id, 0, sprintf( self::NOTA_DATAFONO, count( $ids ) ), 0, 0, BancoTable::PENDIENTE ) ) {

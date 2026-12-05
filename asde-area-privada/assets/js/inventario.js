@@ -2,8 +2,7 @@
  * Inventario de material (v0.19, doc 32). Mejora progresiva: sin JavaScript todo
  * funciona con recargas.
  *
- * 1. Filtros de la lista (tipo, texto y cantidad) y orden por columnas en el navegador, sin
- *    recargar (v0.65: la cantidad y el orden, petición del usuario).
+ * 1. Filtros de la lista (tipo y texto) en el navegador, sin recargar.
  * 2. Al marcar para la lista de compra un material del que ya hay bastantes
  *    unidades (v0.30, P-62: antes era al revés), se pregunta «¿seguro que hace falta
  *    comprar más?» (no bloquea: si se acepta, queda marcado).
@@ -37,179 +36,37 @@
 	}
 
 	// ---------------------------------------------------------------------
-	// 1. Filtros y orden
+	// 1. Filtros
 	// ---------------------------------------------------------------------
 	var filtro = document.querySelector( '[data-asde-inv-filtro]' );
 	var compra = document.querySelector( '[data-asde-inv-compra]' );
 	if ( filtro && compra ) {
 		var q = filtro.querySelector( '[name="q"]' );
 		var tipo = filtro.querySelector( '[name="tipo"]' );
-		var cant = filtro.querySelector( '[name="cant"]' );
-		var bajas = filtro.querySelector( '[name="bajas"]' );
-		var campoOrden = filtro.querySelector( '[data-asde-inv-orden-campo]' );
-		var campoDir = filtro.querySelector( '[data-asde-inv-dir-campo]' );
-		var excel = document.querySelector( '[data-asde-inv-excel]' );
 		var vacio = compra.querySelector( '.asde-inv-vacio' );
-		var cuerpo = compra.querySelector( 'tbody' );
 		var filas = compra.querySelectorAll( 'tbody tr' );
-		var cabeceras = compra.querySelectorAll( 'thead th[data-asde-orden]' );
-
-		// Orden de la lista: la columna y el sentido elegidos (v0.65). Sin haber elegido, el de siempre (por descripción).
-		var ordenCol = campoOrden && ! campoOrden.disabled ? campoOrden.value : '';
-		var ordenDir = campoDir && ! campoDir.disabled && 'desc' === campoDir.value ? 'desc' : 'asc';
-		Array.prototype.forEach.call( filas, function ( tr, i ) {
-			tr.asdeOrigen = i; // A igualdad, se mantiene el orden con que llegó la página (como en el servidor).
-		} );
-
-		// Filtro de cantidad: «mas-N» (más de N unidades) o «hasta-N» (N o menos).
-		var cumpleCantidad = function ( tr ) {
-			var m = /^(mas|hasta)-(\d+)$/.exec( cant ? cant.value : '' );
-			if ( ! m ) {
-				return true;
-			}
-			var n = parseInt( tr.getAttribute( 'data-cant' ) || '0', 10 );
-			return 'mas' === m[ 1 ] ? n > parseInt( m[ 2 ], 10 ) : n <= parseInt( m[ 2 ], 10 );
-		};
-
-		// Los enlaces que llevan lo que se ve (el Excel y los títulos de columna) se mantienen al día.
-		var parametros = function () {
-			var p = new window.URLSearchParams();
-			if ( tipo.value && '0' !== tipo.value ) {
-				p.set( 'tipo', tipo.value );
-			}
-			if ( q.value.trim() ) {
-				p.set( 'q', q.value.trim() );
-			}
-			if ( cant && cant.value ) {
-				p.set( 'cant', cant.value );
-			}
-			if ( bajas && bajas.checked ) {
-				p.set( 'bajas', '1' );
-			}
-			return p;
-		};
-		var conParametros = function ( href, orden, dir ) {
-			var url = new window.URL( href, window.location.href );
-			[ 'tipo', 'q', 'cant', 'bajas', 'orden', 'dir', 'pag' ].forEach( function ( k ) {
-				url.searchParams.delete( k );
-			} );
-			parametros().forEach( function ( v, k ) {
-				url.searchParams.set( k, v );
-			} );
-			if ( orden ) {
-				url.searchParams.set( 'orden', orden );
-				url.searchParams.set( 'dir', dir );
-			}
-			return url.toString();
-		};
-		var actualizarEnlaces = function () {
-			if ( excel ) {
-				excel.href = conParametros( excel.href, ordenCol, ordenDir );
-			}
-			Array.prototype.forEach.call( cabeceras, function ( th ) {
-				var a = th.querySelector( 'a.asde-orden' );
-				if ( a ) {
-					var col = th.getAttribute( 'data-asde-orden' );
-					a.href = conParametros( a.href, col, col === ordenCol && 'asc' === ordenDir ? 'desc' : 'asc' );
-				}
-			} );
-		};
-
 		var aplicar = function () {
 			var texto = normal( q.value );
 			var t = tipo.value;
 			var vistas = 0;
 			Array.prototype.forEach.call( filas, function ( tr ) {
-				var ok = ( '0' === t || tr.getAttribute( 'data-tipo' ) === t ) && ( '' === texto || -1 !== ( tr.getAttribute( 'data-texto' ) || '' ).indexOf( texto ) ) && cumpleCantidad( tr );
+				var ok = ( '0' === t || tr.getAttribute( 'data-tipo' ) === t ) && ( '' === texto || -1 !== ( tr.getAttribute( 'data-texto' ) || '' ).indexOf( texto ) );
 				tr.hidden = ! ok;
 				vistas += ok ? 1 : 0;
 			} );
 			if ( vacio ) {
 				vacio.hidden = vistas > 0;
 			}
-			actualizarEnlaces();
-			// La paginación (grids.js) cuenta solo las filas visibles: se le avisa para que vuelva a la primera página.
-			document.dispatchEvent( new window.CustomEvent( 'asde:grid' ) );
 		};
-
-		// Ordenar por una columna (v0.65): en el navegador, sin recargar ni perder lo marcado para la lista de compra.
-		var ordenar = function ( th, dir ) {
-			var celda = th.cellIndex;
-			var numerica = th.hasAttribute( 'data-asde-num' );
-			var datos = Array.prototype.map.call( filas, function ( tr ) {
-				var v = tr.cells[ celda ] ? ( tr.cells[ celda ].getAttribute( 'data-orden' ) || '' ) : '';
-				return { tr: tr, v: numerica && '' !== v ? parseFloat( v ) : v };
-			} );
-			datos.sort( function ( a, b ) {
-				if ( '' === a.v || '' === b.v ) {
-					// Lo que no tiene valor, siempre al final.
-					return ( '' === a.v ) - ( '' === b.v ) || a.tr.asdeOrigen - b.tr.asdeOrigen;
-				}
-				var c = numerica ? a.v - b.v : a.v.localeCompare( b.v, 'es', { numeric: true } );
-				if ( ! c ) {
-					return a.tr.asdeOrigen - b.tr.asdeOrigen;
-				}
-				return 'desc' === dir ? -c : c;
-			} );
-			datos.forEach( function ( d ) {
-				cuerpo.appendChild( d.tr );
-			} );
-		};
-		var pintarCabeceras = function () {
-			Array.prototype.forEach.call( cabeceras, function ( th ) {
-				var col = th.getAttribute( 'data-asde-orden' );
-				var activa = col === ordenCol;
-				var a = th.querySelector( 'a.asde-orden' );
-				var flecha = th.querySelector( '.asde-orden__flecha' );
-				if ( activa ) {
-					th.setAttribute( 'aria-sort', 'asc' === ordenDir ? 'ascending' : 'descending' );
-				} else {
-					th.removeAttribute( 'aria-sort' );
-				}
-				if ( a ) {
-					a.classList.toggle( 'is-active', activa );
-					a.title = asdeT( 'Sort by %1$s (%2$s)', a.firstChild.textContent.trim().toLowerCase(), activa && 'asc' === ordenDir ? asdeT( 'descending' ) : asdeT( 'ascending' ) );
-				}
-				if ( flecha ) {
-					flecha.textContent = activa ? ( 'asc' === ordenDir ? '▲' : '▼' ) : '↕';
-				}
-			} );
-		};
-		compra.addEventListener( 'click', function ( e ) {
-			var a = e.target.closest ? e.target.closest( 'thead th[data-asde-orden] a.asde-orden' ) : null;
-			if ( ! a || e.metaKey || e.ctrlKey || e.shiftKey || 0 !== e.button ) {
-				return; // Un clic con Ctrl o en otra pestaña sigue el enlace (el servidor ordena igual).
-			}
-			e.preventDefault();
-			var th = a.closest( 'th' );
-			var col = th.getAttribute( 'data-asde-orden' );
-			ordenDir = col === ordenCol && 'asc' === ordenDir ? 'desc' : 'asc';
-			ordenCol = col;
-			ordenar( th, ordenDir );
-			pintarCabeceras();
-			// «Ver» y «bajas» (sin JavaScript, o al cambiarlas) llevan el orden elegido.
-			if ( campoOrden && campoDir ) {
-				campoOrden.value = ordenCol;
-				campoDir.value = ordenDir;
-				campoOrden.disabled = false;
-				campoDir.disabled = false;
-			}
-			actualizarEnlaces();
-			document.dispatchEvent( new window.CustomEvent( 'asde:grid' ) );
-		} );
-
 		q.addEventListener( 'input', aplicar );
 		tipo.addEventListener( 'change', aplicar );
-		if ( cant ) {
-			cant.addEventListener( 'change', aplicar );
-		}
 		// «Ver también los dados de baja» sí necesita al servidor.
+		var bajas = filtro.querySelector( '[name="bajas"]' );
 		if ( bajas ) {
 			bajas.addEventListener( 'change', function () {
 				filtro.submit();
 			} );
 		}
-		actualizarEnlaces();
 	}
 
 	// ---------------------------------------------------------------------

@@ -5,7 +5,6 @@ use AsdeBalears\AreaPrivada\Audit\Logger;
 use AsdeBalears\AreaPrivada\Auth\Ambito;
 use AsdeBalears\AreaPrivada\Domain\Secciones;
 use AsdeBalears\AreaPrivada\Frontend\Notices;
-use AsdeBalears\AreaPrivada\Frontend\Tabla;
 use AsdeBalears\AreaPrivada\Informes\Generador;
 use AsdeBalears\AreaPrivada\Informes\Xlsx;
 use AsdeBalears\AreaPrivada\Tesoreria\Calculadora;
@@ -52,10 +51,6 @@ final class TiendaGestionView extends TiendaBaseView {
 		$seccion  = $this->get( 'seccion' );
 		$lista    = $this->filtrar( $todos, $personas, $filtro, $seccion, $this->get( 'q' ) );
 
-		// v0.65 (petición del usuario): al hacer clic en el título de una columna se ordena por ella. La paginación sigue en el navegador.
-		$tabla = $this->tabla_orden( $personas );
-		$lista = $tabla->ordenar( $lista );
-
 		$cuentas = array();
 		foreach ( array_keys( PedidosTable::filtros() ) as $f ) {
 			$cuentas[ $f ] = count( array_filter( $todos, static fn( $p ) => PedidosTable::cumple( $p, $f ) ) );
@@ -89,8 +84,6 @@ final class TiendaGestionView extends TiendaBaseView {
 					'cfg'          => $cfg,
 					'ambito'       => $a,
 					'lista'        => $lista,
-					'tabla'        => $tabla,
-					'orden_elegido' => '' !== $this->get( 'orden' ), // v0.65: los filtros conservan el orden solo si se ha elegido uno.
 					'personas'     => $personas,
 					'cuentas'      => $cuentas,
 					'cobrado'      => $cobrado,
@@ -120,38 +113,11 @@ final class TiendaGestionView extends TiendaBaseView {
 								'estado'  => $filtro,
 								'seccion' => $seccion,
 								'q'       => $this->get( 'q' ),
-								// Tras una acción se vuelve al listado con el mismo orden.
-								'orden'   => '' !== $this->get( 'orden' ) ? $tabla->orden() : '',
-								'dir'     => '' !== $this->get( 'orden' ) ? $tabla->dir() : '',
 							)
 						)
 					),
 				)
 			)
-		);
-	}
-
-	/**
-	 * Columnas por las que se puede ordenar el listado de pedidos (v0.65). Cada una da el valor que se ve en esa columna;
-	 * los pedidos cancelados no tienen pago, pedido ni entrega: van al final al ordenar por esas columnas.
-	 *
-	 * @param array<string, \AsdeBalears\AreaPrivada\Domain\Persona> $personas
-	 */
-	private function tabla_orden( array $personas ): Tabla {
-		$vivo = static fn( array $p, $valor ) => null === $p['cancelado_en'] && null !== $valor ? $valor : '';
-		return new Tabla(
-			array(
-				'pedido'    => static fn( array $p ) => $p['creado'],
-				'socio'     => static fn( array $p ) => Servicio::comprador( $p, $personas[ $p['socio'] ] ?? null ),
-				'que'       => static fn( array $p ) => Servicio::descripcion( $p['lineas'] ),
-				'importe'   => static fn( array $p ) => null !== $p['pago_importe'] ? (float) $p['pago_importe'] : (float) $p['total'],
-				'pagado'    => static fn( array $p ) => $vivo( $p, $p['pago_en'] ),
-				'en_pedido' => static fn( array $p ) => $vivo( $p, $p['pedido_en'] ),
-				'entregado' => static fn( array $p ) => $vivo( $p, $p['entregado_en'] ),
-				'recibido'  => static fn( array $p ) => $vivo( $p, $p['recibido_en'] ),
-			),
-			'pedido',
-			'desc'
 		);
 	}
 

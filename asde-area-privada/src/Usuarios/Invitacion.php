@@ -3,6 +3,7 @@ namespace AsdeBalears\AreaPrivada\Usuarios;
 
 use AsdeBalears\AreaPrivada\Crm\PersonaRepository;
 use AsdeBalears\AreaPrivada\Domain\Grupo;
+use AsdeBalears\AreaPrivada\Emails\Personalizacion;
 use AsdeBalears\AreaPrivada\Domain\Grupos;
 use AsdeBalears\AreaPrivada\Frontend\Pages;
 use AsdeBalears\AreaPrivada\Frontend\TemplateLoader;
@@ -85,7 +86,14 @@ final class Invitacion {
 		update_user_meta( $user->ID, self::META_EXPIRA, time() + $dias * DAY_IN_SECONDS );
 		update_user_meta( $user->ID, self::META_TIPO, $tipo );
 
-		$html = TemplateLoader::render(
+		$url_enlace = add_query_arg(
+			array(
+				'u' => $user->ID,
+				't' => $token,
+			),
+			Pages::url( 'activar' )
+		);
+		$html       = TemplateLoader::render(
 			'email/invitacion',
 			array(
 				'tipo'   => $tipo,
@@ -94,17 +102,31 @@ final class Invitacion {
 				'roles'  => $roles,
 				'grupo'  => Grupo::nombre(),
 				'autor'  => $datos['autor_id'] ? Contacto::saludo( $autor, $repo ) : '',
-				'url'    => add_query_arg(
-					array(
-						'u' => $user->ID,
-						't' => $token,
-					),
-					Pages::url( 'activar' )
-				),
+				'url'    => $url_enlace,
 				'dias'   => $dias,
 				'bienvenida' => $bienvenida,
 			)
 		);
+
+		// Si el grupo ha personalizado este mensaje (Datos del grupo → Personalización de emails), sale el suyo.
+		$clave_propia = $bienvenida ? 'bienvenida' : ( self::RESET === $tipo ? 'recuperar' : 'invitacion' );
+		$propio       = Personalizacion::componer(
+			$clave_propia,
+			array(
+				'saludo'       => Contacto::saludo( $user, $repo ) ? sprintf( /* translators: %s: text */ __( 'Hello, %s:', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), Contacto::saludo( $user, $repo ) ) : __( 'Hello:', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+				'nombre'       => Contacto::saludo( $user, $repo ),
+				'usuario'      => $user->user_login,
+				'roles'        => implode( ', ', $roles ),
+				'dias'         => (string) $dias,
+				'enlace_url'   => $url_enlace,
+				'enlace_boton' => self::RESET === $tipo ? __( 'Choose a new password', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) : __( 'Activate my account', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+			)
+		);
+		if ( $propio ) {
+			$asunto          = $propio['asunto'];
+			$html            = $propio['html'];
+			$datos['propio'] = $clave_propia; // El registro de emails reconstruye el mensaje del grupo, no el de siempre.
+		}
 
 		$error = RegistroEmails::enviar( $email, $asunto, $html );
 		$ok    = '' === $error;

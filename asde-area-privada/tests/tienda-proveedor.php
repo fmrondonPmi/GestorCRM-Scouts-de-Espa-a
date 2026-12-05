@@ -18,11 +18,9 @@ use AsdeBalears\AreaPrivada\Audit\Logger;
 use AsdeBalears\AreaPrivada\Auth\Ambito;
 use AsdeBalears\AreaPrivada\Domain\Grupo;
 use AsdeBalears\AreaPrivada\Domain\Grupos;
-use AsdeBalears\AreaPrivada\Frontend\Views\TiendaConfigView;
 use AsdeBalears\AreaPrivada\Frontend\Views\TiendaGestionView;
 use AsdeBalears\AreaPrivada\Frontend\Views\TiendaProveedorView;
 use AsdeBalears\AreaPrivada\Install\Roles;
-use AsdeBalears\AreaPrivada\Tienda\Config;
 use AsdeBalears\AreaPrivada\Tienda\PedidosTable;
 use AsdeBalears\AreaPrivada\Tienda\ProductosTable;
 use AsdeBalears\AreaPrivada\Tienda\Proveedor;
@@ -300,84 +298,6 @@ try {
 	$l_antes = $existencias( $v_cam['L'] );
 	$res = Proveedor::recibir( (int) $id5, array() );
 	$ok( is_array( $res ) && 0 === $res['sobrante'] && 0 === $res['faltan'] && $l_antes === $existencias( $v_cam['L'] ), 'sin escribir cantidades se da por recibido lo pedido, sin tocar las existencias' );
-	echo "\n== Parte G · Pedir sin esperar al pago (se paga al entregar, v0.65) ==\n";
-	$como( $u_coord );
-	$ok( false === Config::de()['pedir_sin_pagar'] && false === Proveedor::admite_sin_pagar(), 'por defecto está apagado: las instalaciones anteriores se comportan como siempre' );
-	$o6 = $pedido( array( array( $camisa, $v_cam['M'], 'Camisa de prueba', 'M', 1, 1 ) ), false );
-	$ok( array() === Proveedor::por_pedir() && 1 === Proveedor::sin_pagar(), 'apagado: un pedido sin pagar no entra y se cuenta como pendiente de pago' );
-	// Se activa desde la pantalla de configuración, como lo haría Coordinación.
-	$guardar_config = static function ( array $campos ) use ( $redirigir ): void {
-		$_POST    = array( 'asde_action' => 'tienda_config', '_wpnonce' => wp_create_nonce( 'asde_tienda_admin' ), 'abierto' => '1' ) + $campos;
-		$_REQUEST = $_POST;
-		try {
-			( new TiendaConfigView() )->handle_post();
-		} catch ( RuntimeException $e ) {
-			// Redirige al terminar.
-		} finally {
-			$_POST    = array();
-			$_REQUEST = array();
-		}
-	};
-	$h = ( new TiendaConfigView() )->render();
-	$ok( str_contains( $h, 'name="pedir_sin_pagar"' ) && ! str_contains( $h, 'name="pedir_sin_pagar" value="1" checked' ), 'la configuración enseña la casilla, sin marcar' );
-	$guardar_config( array( 'pedir_sin_pagar' => '1' ) );
-	$ok( true === Config::de()['pedir_sin_pagar'] && true === Proveedor::admite_sin_pagar(), 'Coordinación lo activa desde la configuración' );
-	$h = ( new TiendaConfigView() )->render();
-	$ok( str_contains( $h, 'name="pedir_sin_pagar" value="1" checked' ), 'y la casilla sale marcada' );
-	$por = array_column( Proveedor::por_pedir(), 'id' );
-	$ok( array( $o6 ) === $por && 0 === Proveedor::sin_pagar(), 'activado: el pedido sin pagar ya entra en lo que hay que pedir, y ya no se cuenta como «no entra»' );
-	$l = Proveedor::lineas_de( Proveedor::por_pedir() );
-	$ok( 1 === count( $l ) && 'M' === $l[0]['etiqueta'] && 1 === $l[0]['cantidad'], 'sus unidades se suman a lo que se pide al proveedor' );
-	$h = ( new TiendaProveedorView() )->render();
-	$ok( str_contains( $h, 'Camisa de prueba' ) && ! str_contains( $h, 'no entra hasta que se pague' ), 'la pestaña lo enseña y no avisa de que falte pagarlo' );
-	$id6 = Proveedor::crear( 'Se paga al entregar', array( $o6 ) );
-	$q6  = PedidosTable::obtener( $o6 );
-	$ok( ! is_wp_error( $id6 ) && $q6['proveedor_id'] === $id6 && null !== $q6['pedido_en'] && null === $q6['pago_en'], 'se puede hacer el pedido al proveedor con él: queda «en el pedido» y sigue sin pagar' );
-	$a = $como( $u_coord );
-	$ok( true === Proveedor::esperando( $q6 ) && false === Servicio::puede_entregar( $q6, $a ), 'hasta que llegue el pedido no se entrega, como cualquier otro' );
-	$r6 = Proveedor::recibir( (int) $id6, array() );
-	$q6 = PedidosTable::obtener( $o6 );
-	$ok( is_array( $r6 ) && Servicio::puede_entregar( $q6, $a ) && null === $q6['pago_en'], 'al llegar se puede entregar sin que esté pagado (Tesorería lo marca pagado al entregarlo)' );
-	$guardar_config( array() );
-	$ok( false === Config::de()['pedir_sin_pagar'], 'al guardar sin la casilla vuelve a apagarse' );
-
-	echo "\n== Parte H · Ordenar el listado de pedidos por columnas (v0.65) ==\n";
-	$o7 = $pedido( array( array( $camisa, $v_cam['M'], 'Camisa de prueba', 'M', 1, 1 ) ), false );
-	$o8 = $pedido( array( array( $camisa, $v_cam['M'], 'Camisa de prueba', 'M', 3, 1 ) ), false );
-	$o9 = $pedido( array( array( $camisa, $v_cam['L'], 'Camisa de prueba', 'L', 2, 1 ) ), false );
-	$posicion = static function ( string $h, int $id ): int {
-		$num = PedidosTable::numero( (array) PedidosTable::obtener( $id ) );
-		$pos = strpos( $h, 'data-asde-modal>' . $num . '</a>' );
-		return false === $pos ? -1 : $pos;
-	};
-	$lista_con = static function ( array $get ) use ( $como, $u_coord ): string {
-		$como( $u_coord );
-		$_GET = $get;
-		$h    = ( new TiendaGestionView() )->render();
-		$_GET = array();
-		return $h;
-	};
-	$h = $lista_con( array() );
-	$ok( $posicion( $h, $o9 ) > 0 && $posicion( $h, $o9 ) < $posicion( $h, $o8 ) && $posicion( $h, $o8 ) < $posicion( $h, $o7 ), 'sin elegir nada, el orden de siempre: los pedidos más recientes primero' );
-	foreach ( array( 'pedido', 'socio', 'que', 'importe', 'pagado', 'en_pedido', 'entregado', 'recibido' ) as $col ) {
-		$ok( str_contains( $h, 'orden=' . $col ), "el título de la columna «$col» es un enlace para ordenar" );
-	}
-	$ok( str_contains( $h, 'data-asde-paginar' ) && ! str_contains( $h, 'data-asde-paginada="servidor"' ), 'la paginación sigue en el navegador (la casilla de incluir en el pedido ve todas las filas)' );
-	$h = $lista_con( array( 'orden' => 'importe', 'dir' => 'asc' ) );
-	$ok( $posicion( $h, $o7 ) > 0 && $posicion( $h, $o7 ) < $posicion( $h, $o9 ) && $posicion( $h, $o9 ) < $posicion( $h, $o8 ), 'por importe ascendente: 10 €, 20 €, 30 €' );
-	$ok( str_contains( $h, 'aria-sort="ascending"' ) && ( str_contains( $h, 'orden=importe&#038;dir=desc' ) || str_contains( $h, 'orden=importe&amp;dir=desc' ) ),'la columna ordenada lo indica y el siguiente clic la invierte' );
-	$h = $lista_con( array( 'orden' => 'importe', 'dir' => 'desc' ) );
-	$ok( $posicion( $h, $o8 ) > 0 && $posicion( $h, $o8 ) < $posicion( $h, $o9 ) && $posicion( $h, $o9 ) < $posicion( $h, $o7 ), 'por importe descendente: 30 €, 20 €, 10 €' );
-	$h = $lista_con( array( 'orden' => 'pedido', 'dir' => 'asc' ) );
-	$ok( $posicion( $h, $o7 ) > 0 && $posicion( $h, $o7 ) < $posicion( $h, $o8 ) && $posicion( $h, $o8 ) < $posicion( $h, $o9 ), 'por pedido ascendente: los más antiguos primero' );
-	$h = $lista_con( array( 'orden' => 'que; DROP TABLE', 'dir' => 'sideways' ) );
-	$ok( $posicion( $h, $o9 ) > 0 && $posicion( $h, $o9 ) < $posicion( $h, $o7 ), 'una columna o un sentido que no existen se ignoran y vale el orden de siempre' );
-	$h = $lista_con( array( 'orden' => 'importe', 'dir' => 'asc', 'estado' => PedidosTable::SIN_PAGAR ) );
-	$ok( $posicion( $h, $o7 ) > 0 && $posicion( $h, $o7 ) < $posicion( $h, $o8 ) && ! str_contains( $h, 'data-asde-modal>' . PedidosTable::numero( (array) PedidosTable::obtener( $o1 ) ) . '</a>' ), 'el orden convive con los filtros de siempre (estado: sin pagar no enseña los pagados)' );
-	$ok( str_contains( $h, 'name="orden" value="importe"' ) && str_contains( $h, 'name="dir" value="asc"' ), 'y los filtros conservan el orden elegido al enviarse' );
-	$h = $lista_con( array() );
-	$ok( ! str_contains( $h, 'name="orden"' ), 'sin orden elegido, el formulario de filtros no lleva campos de orden' );
-
 	$como( $u_sc );
 	$_GET   = array( 'formato' => 'xlsx', 'pedido' => (string) $pp['id'], '_wpnonce' => wp_create_nonce( 'asde_proveedor_excel_' . $pp['id'] ) );
 	$muerto = false;
@@ -421,7 +341,6 @@ try {
 		Ambito::olvidar( (int) $uid );
 		wp_delete_user( (int) $uid );
 	}
-	Config::borrar( '996' ); // v0.65: la prueba de «pedir sin pagar» guarda la configuración del grupo ficticio.
 	Grupo::forzar( null );
 	remove_filter( 'pre_option_asde_ap_grupos', $mas_grupos );
 	Grupos::olvidar();

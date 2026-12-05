@@ -243,16 +243,17 @@ try {
 	$r = PermisosRol::guardar( $deseado( Roles::SCOUTER, array( 'asde_inventario_aprobar' => true ) ), $a );
 	$ok( 1 === $r['cambios'] && $tiene( $u_sc, 'asde_inventario_aprobar' ) && $tiene( $u_sc2, 'asde_inventario_aprobar' ), 'Coordinación da al rol Scouter el visto bueno del inventario: lo tienen todos los scouters' );
 	$ok( PermisosRol::cambiado( Roles::SCOUTER, 'asde_inventario_aprobar' ), 'queda marcado como cambiado respecto a los de fábrica' );
-	$r = PermisosRol::guardar( $deseado( Roles::COORDINACION, array( 'asde_tienda_pago' => true ) ), $a );
-	$ok( 0 === $r['cambios'] && ! $tiene( $u_coord, 'asde_tienda_pago' ) && $r['avisos'], 'nadie se añade permisos a su propio rol' );
+	// Coordinación es superusuario: ya tiene todos los permisos de la matriz, así que primero se le quita uno.
+	$r = PermisosRol::guardar( $deseado( Roles::COORDINACION, array( 'asde_crm_sync' => false ) ), $a );
+	$ok( 1 === $r['cambios'] && ! $tiene( $u_coord, 'asde_crm_sync' ), 'sí se puede quitar un permiso a su propio rol' );
+	$r = PermisosRol::guardar( $deseado( Roles::COORDINACION, array( 'asde_crm_sync' => true ) ), $a );
+	$ok( 0 === $r['cambios'] && ! $tiene( $u_coord, 'asde_crm_sync' ) && $r['avisos'], 'nadie se añade permisos a su propio rol' );
 	$r = PermisosRol::guardar( $deseado( Roles::INTENDENTE, array( 'asde_tienda_entrega' => true ) ), $a );
 	$ok( 0 === $r['cambios'] && ! $tiene( $u_int, 'asde_tienda_entrega' ), 'no se añade una acción a un rol que no tiene su «ver»' );
 	$r = PermisosRol::guardar( $deseado( Roles::INTENDENTE, array( 'asde_tienda_gestion' => true, 'asde_tienda_entrega' => true ) ), $a );
 	$ok( 2 === $r['cambios'] && $tiene( $u_int, 'asde_tienda_entrega' ), 'el «ver» y su acción juntos sí entran' );
 	$r = PermisosRol::guardar( $deseado( Roles::INTENDENTE, array( 'asde_tienda_gestion' => false ) ), $a );
 	$ok( $r['cambios'] >= 2 && ! $tiene( $u_int, 'asde_tienda_gestion' ) && ! $tiene( $u_int, 'asde_tienda_entrega' ), 'al quitar el «ver» a un rol se van sus acciones' );
-	$r = PermisosRol::guardar( $deseado( Roles::COORDINACION, array( 'asde_crm_sync' => false ) ), $a );
-	$ok( 1 === $r['cambios'] && ! $tiene( $u_coord, 'asde_crm_sync' ), 'sí se puede quitar un permiso a su propio rol' );
 	$r = PermisosRol::guardar( $deseado( Roles::SCOUTER, array( 'asde_view_section' => false ) ), $actor( $u_teso ) );
 	$ok( ! $tiene( $u_sc, 'asde_view_section' ) && ! $tiene( $u_sc, 'asde_edit_section_contact' ) && ! $tiene( $u_sc, 'asde_view_health' ), 'Tesorería quita «ver su sección» a los scouters y se van sus acciones' );
 	$ok( -1 === PermisosRol::restaurar( Roles::COORDINACION, $a ) || ! $tiene( $u_coord, 'asde_crm_sync' ), 'Coordinación no puede restaurar su propio rol si eso le devuelve permisos' );
@@ -271,6 +272,8 @@ try {
 	$ok( ! $tiene( $u_sc, 'asde_inventario_aprobar' ), 'y al restaurar se va' );
 
 	echo "\n== Parte E · Pantallas ==\n";
+	// Coordinación ya tiene todos los permisos: se le quita uno (Tesorería) para probar que no puede devolvérselo.
+	PermisosRol::guardar( $deseado( Roles::COORDINACION, array( 'asde_tienda_pago' => false ) ), $actor( $u_teso ) );
 	$como( $u_sc );
 	$ok( str_contains( $pintar( array( 'vista' => 'matriz' ) ), 'No tienes acceso' ), 'un scouter no entra en Gestión de accesos' );
 	$ok( ! isset( Menu::plano( Ambito::actual() )['accesos'] ), 'y no la tiene en el menú' );
@@ -293,6 +296,7 @@ try {
 	$ok( str_contains( $av, 'Permiso concedido' ) && $tiene( $u_sc, 'asde_inventario_aprobar' ), 'conceder desde el formulario hasta una fecha' );
 	$av = $enviar( array( 'asde_action' => 'accesos_conceder', 'usuario' => (string) $u_coord, 'permiso' => 'asde_tienda_pago', 'caduca_tipo' => 'sin', 'motivo' => 'Para mí' ), 'asde_accesos_conceder_' . $u_coord );
 	$ok( str_contains( $av, 'ti mismo' ) && ! $tiene( $u_coord, 'asde_tienda_pago' ), 'concederse un permiso desde el formulario se rechaza' );
+	PermisosRol::restaurar( Roles::COORDINACION, $actor( $u_teso ) );
 	$id_c = (int) ( Concesiones::activas_de( $u_sc )[0]['id'] ?? 0 );
 	$av   = $enviar( array( 'asde_action' => 'accesos_retirar', 'usuario' => (string) $u_sc, 'concesion' => (string) $id_c ), 'asde_accesos_retirar_' . $id_c );
 	$ok( str_contains( $av, 'Permiso retirado' ) && ! $tiene( $u_sc, 'asde_inventario_aprobar' ), 'retirar desde el formulario' );

@@ -28,7 +28,7 @@ final class Roles {
 			'read'                     => true,
 			'asde_access_area_privada' => true,
 		);
-		return array(
+		$roles = array(
 			self::SCOUTER      => array(
 				'Scouter / Voluntario',
 				$base + array(
@@ -206,6 +206,17 @@ final class Roles {
 				),
 			),
 		);
+
+		// Coordinación es el superusuario del área privada (2026-12-04): sus permisos de siempre y todos los de los demás
+		// roles, salvo los que limitan (solo lectura y consulta multigrupo de la oficina). Nunca da acceso al back de
+		// WordPress: no tiene capabilities de WordPress (edit_posts, manage_options…) y AccessHooks::block_admin() lo deja fuera.
+		$todas = $roles[ self::COORDINACION ][1];
+		foreach ( $roles as $def ) {
+			$todas += $def[1];
+		}
+		unset( $todas['asde_solo_lectura'], $todas['asde_multigrupo'] );
+		$roles[ self::COORDINACION ][1] = $todas;
+		return $roles;
 	}
 
 	public static function label( string $role ): string {

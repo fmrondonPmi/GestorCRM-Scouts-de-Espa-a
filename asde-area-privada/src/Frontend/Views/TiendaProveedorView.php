@@ -31,7 +31,6 @@ final class TiendaProveedorView extends TiendaBaseView {
 					'por_pedir' => $por_pedir,
 					'lineas'    => Proveedor::lineas_de( $por_pedir ),
 					'sin_pagar' => Proveedor::sin_pagar(),
-					'admite_sin_pagar' => Proveedor::admite_sin_pagar(), // v0.65: se paga al entregar.
 					'hechos'    => ProveedorTable::todos(),
 					'url'       => $this->url( 'tienda_proveedor' ),
 					'excel'     => function ( int $id ): string {

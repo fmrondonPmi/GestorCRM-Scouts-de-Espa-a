@@ -50,13 +50,7 @@ defined( 'ABSPATH' ) || exit;
 	</section>
 
 	<section class="asde-card">
-		<h3 class="asde-card__title"><?php esc_html_e( 'Supplier orders', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></h3>
-		<label class="asde-choice"><input type="checkbox" name="pedir_sin_pagar" value="1" <?php checked( $cfg['pedir_sin_pagar'] ); ?>><span><?php esc_html_e( 'Order from the supplier without waiting for payment (customers pay on delivery)', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span></label>
-		<p class="asde-help"><?php esc_html_e( 'Off: only paid orders can go into a supplier order. On: unpaid orders can go in too; Treasury marks them as paid when they are delivered.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></p>
-	</section>
-
-	<section class="asde-card">
-		<h3 class="asde-card__title"><?php esc_html_e( 'Public shop','asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></h3>
+		<h3 class="asde-card__title"><?php esc_html_e( 'Public shop', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></h3>
 		<p class="asde-muted"><?php esc_html_e( 'With the public shop, anyone with the link can buy without signing in whatever the group has on sale "for everyone" (never "members only"), paying by transfer or Bizum. Their data is stored encrypted and deleted 90 days after the order is delivered or cancelled.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></p>
 		<label class="asde-choice"><input type="checkbox" name="publica" value="1" <?php checked( $cfg['publica'] ); ?>><span><?php esc_html_e( 'Open the public shop (purchase without signing in)', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span></label>
 		<p>

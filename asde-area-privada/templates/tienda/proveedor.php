@@ -6,7 +6,6 @@
  * @var array[]    $por_pedir Pedidos de clientes pagados y sin pedir
  * @var array[]    $lineas    Lo que hay que pedir (clave, nombre, etiqueta, cantidad)
  * @var int        $sin_pagar Pedidos sin pagar que aún no entran
- * @var bool       $admite_sin_pagar El grupo deja pedir sin esperar al pago (v0.65)
  * @var array[]    $hechos    Pedidos al proveedor ya hechos (los más recientes primero)
  * @var string     $url
  * @var callable   $excel     id => enlace del Excel
@@ -21,7 +20,7 @@ $fecha = static fn( ?string $f ): string => $f ? wp_date( 'd/m/Y', strtotime( $f
 <section class="asde-card" data-asde-plegable="proveedor-pedir" data-asde-inicio="abierto">
 	<h2 class="asde-card__title"><?php esc_html_e( 'To order from the supplier', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></h2>
 	<p class="asde-muted">
-		<?php echo $admite_sin_pagar ? esc_html__( 'What customers have ordered, paid or not (they pay on delivery), and the shop does not have in stock (products marked "ordered from the supplier").', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) : esc_html__( 'What customers have already paid for and the shop does not have in stock (products marked "ordered from the supplier").', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?>
+		<?php esc_html_e( 'What customers have already paid for and the shop does not have in stock (products marked "ordered from the supplier").', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?>
 		<?php echo $sin_pagar ? ' ' . esc_html( sprintf( /* translators: %d: number */ _n( 'There is also %d unpaid order: it does not count until it is paid.', 'There are also %d unpaid orders: they do not count until they are paid.', $sin_pagar , 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $sin_pagar ) ) : ''; ?>
 	</p>
 	<?php if ( ! $lineas ) : ?>

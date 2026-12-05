@@ -8,8 +8,7 @@
  *  - el tamaño que elige la persona se recuerda en su perfil (el mismo aviso AJAX que usa el listado de Usuarios);
  *  - una fila con una sola celda que ocupa todo el ancho (colspan) es el detalle de la anterior y viaja con ella;
  *  - una fila con el atributo `hidden` (otro script la ha filtrado) no cuenta;
- *  - las tablas que cambian de filas (lista cargada por AJAX o fila añadida) se vuelven a paginar solas; si otro script solo
- *    filtra u ordena las filas, avisa con el evento «asde:grid» (v0.65: el listado del inventario).
+ *  - las tablas que cambian de filas (lista cargada por AJAX o fila añadida) se vuelven a paginar solas.
  * Sin JavaScript se ven todas las filas (mejora progresiva).
  */
 ( function () {
@@ -212,14 +211,7 @@
 				}
 			} ).observe( document.body, { childList: true, subtree: true } );
 		}
-		// v0.65: «asde:grid» es la orden de repintar (otro script ha filtrado u ordenado filas sin añadir ni quitar ninguna: el
-		// observador de arriba no lo ve). Vuelve a la primera página porque la lista visible ha cambiado.
-		document.addEventListener( 'asde:grid', function () {
-			grids.forEach( function ( g ) {
-				g.pagina = 1;
-				g.pintar();
-			} );
-		} );
+		document.addEventListener( 'asde:grid', revisar );
 	}
 
 	if ( 'loading' === document.readyState ) {

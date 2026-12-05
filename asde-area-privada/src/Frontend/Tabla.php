@@ -90,17 +90,6 @@ final class Tabla {
 	 * página pedida.
 	 */
 	public function aplicar( array $filas ): array {
-		$filas        = $this->ordenar( $filas );
-		$this->total  = count( $filas );
-		$this->pagina = min( $this->pagina, $this->paginas() );
-		return array_slice( $filas, ( $this->pagina - 1 ) * $this->por_pagina, $this->por_pagina );
-	}
-
-	/**
-	 * Solo ordena (v0.65): para los listados que se paginan en el navegador (`data-asde-paginar`) y necesitan el orden
-	 * por columnas sin que el servidor corte la página. Mismo orden estable y vacíos al final que `aplicar()`.
-	 */
-	public function ordenar( array $filas ): array {
 		$valor = $this->columnas[ $this->orden ];
 		$norm  = static function ( $v ) {
 			return is_int( $v ) || is_float( $v ) ? $v : mb_strtolower( remove_accents( trim( (string) $v ) ) );
@@ -118,7 +107,9 @@ final class Tabla {
 				return 'desc' === $this->dir ? -$c : $c;
 			}
 		);
-		return $filas;
+		$this->total  = count( $filas );
+		$this->pagina = min( $this->pagina, $this->paginas() );
+		return array_slice( $filas, ( $this->pagina - 1 ) * $this->por_pagina, $this->por_pagina );
 	}
 
 	public function paginas(): int {

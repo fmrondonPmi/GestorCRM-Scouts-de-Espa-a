@@ -62,32 +62,18 @@ final class Proveedor {
 		return false;
 	}
 
-	/** ¿El grupo deja pedir al proveedor sin esperar al pago? (v0.65: se paga al entregar.) */
-	public static function admite_sin_pagar(): bool {
-		return ! empty( Config::de()['pedir_sin_pagar'] );
-	}
-
-	/**
-	 * Pedidos que están esperando entrar en un pedido al proveedor: los ya pagados y, si el grupo lo permite («se paga al
-	 * entregar», v0.65), también los que aún no se han pagado.
-	 *
-	 * @return array[]
-	 */
+	/** Pedidos ya pagados que están esperando entrar en un pedido al proveedor. @return array[] */
 	public static function por_pedir(): array {
-		$sin_pagar = self::admite_sin_pagar();
 		return array_values(
 			array_filter(
 				PedidosTable::todos(),
-				static fn( array $p ) => ( $sin_pagar || null !== $p['pago_en'] ) && null === $p['cancelado_en'] && null === $p['pedido_en'] && null === $p['entregado_en'] && self::lleva_proveedor( $p )
+				static fn( array $p ) => null !== $p['pago_en'] && null === $p['cancelado_en'] && null === $p['pedido_en'] && null === $p['entregado_en'] && self::lleva_proveedor( $p )
 			)
 		);
 	}
 
-	/** Cuántos pedidos sin pagar llevarían algo al proveedor y todavía no entran (con «pedir sin pagar» activado, ninguno: ya entran). */
+	/** Cuántos pedidos sin pagar llevarían algo al proveedor (se avisa de que aún no entran). */
 	public static function sin_pagar(): int {
-		if ( self::admite_sin_pagar() ) {
-			return 0;
-		}
 		return count(
 			array_filter(
 				PedidosTable::todos(),
