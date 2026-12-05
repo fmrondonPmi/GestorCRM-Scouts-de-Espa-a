@@ -45,7 +45,7 @@ msgstr " (con ordenante y concepto SEPA)"
 msgid " + badges (price to be confirmed)"
 msgstr " + insignias (precio por confirmar)"
 
-#: src/Frontend/Views/TiendaGestionView.php:329
+#: src/Frontend/Views/TiendaGestionView.php:362
 msgid " + badges to be confirmed"
 msgstr " + insignias por confirmar"
 
@@ -310,7 +310,7 @@ msgid "%1$d of %2$d places taken"
 msgstr "%1$d de %2$d plazas ocupadas"
 
 #. translators: 1: number, 2: text
-#: src/Frontend/Views/TiendaGestionView.php:366
+#: src/Frontend/Views/TiendaGestionView.php:399
 #, php-format
 msgid "%1$d order included in \"%2$s\"."
 msgid_plural "%1$d orders included in \"%2$s\"."
@@ -491,7 +491,7 @@ msgid "%1$s · for %2$s on %3$s"
 msgstr "%1$s · por %2$s el %3$s"
 
 #. translators: 1: text, 2: text
-#: src/Frontend/Views/LibroMayorView.php:91 src/Frontend/Views/LibroMayorView.php:113 src/Frontend/Views/TiendaGestionView.php:234
+#: src/Frontend/Views/LibroMayorView.php:91 src/Frontend/Views/LibroMayorView.php:113 src/Frontend/Views/TiendaGestionView.php:267
 #, php-format
 msgid "%1$s · generated on %2$s"
 msgstr "%1$s · generado el %2$s"
@@ -735,7 +735,7 @@ msgid "%d expected"
 msgstr "%d previstos"
 
 #. translators: %d: number
-#: src/Frontend/Views/TiendaProveedorView.php:106
+#: src/Frontend/Views/TiendaProveedorView.php:107
 #, php-format
 msgid "%d extra unit has arrived and has been added to the stock."
 msgid_plural "%d extra units have arrived and have been added to the stock."
@@ -1105,7 +1105,7 @@ msgstr[0] "Falta %d unidad"
 msgstr[1] "Faltan %d unidades"
 
 #. translators: %d: number
-#: src/Frontend/Views/TiendaProveedorView.php:109
+#: src/Frontend/Views/TiendaProveedorView.php:110
 #, php-format
 msgid "%d unit still to arrive."
 msgid_plural "%d units still to arrive."
@@ -1286,7 +1286,7 @@ msgstr "(margen del %s %% y redondeo)"
 msgid "(2 minutes, with an app such as Google Authenticator)."
 msgstr "(2 minutos, con una app como Google Authenticator)."
 
-#: templates/tienda/detalle.php:151
+#: templates/tienda/detalle.php:160
 msgid "(Coordination)"
 msgstr "(Coordinación)"
 
@@ -1338,7 +1338,7 @@ msgstr "(anulado)"
 msgid "(choose what each one corresponds to)"
 msgstr "(elige a qué corresponde cada una)"
 
-#: templates/tienda/detalle.php:195
+#: templates/tienda/detalle.php:204
 msgid "(confirmed by the member or their family)"
 msgstr "(lo confirma el socio/a o su familia)"
 
@@ -1423,7 +1423,7 @@ msgstr "(solo el redondeo: margen apagado)"
 msgid "(says yes, but does not say to what)"
 msgstr "(dice que sí, pero no indica a qué)"
 
-#: templates/tienda/detalle.php:177
+#: templates/tienda/detalle.php:186
 msgid "(the group)"
 msgstr "(el grupo)"
 
@@ -1495,7 +1495,7 @@ msgstr "+ sin precio"
 msgid ", \"Cuaderno 19.14\"), families are notified of each charge and the collections are recorded."
 msgstr ", «Cuaderno 19.14»), se avisa a las familias de cada cargo y se registran los cobros."
 
-#: templates/tienda/detalle.php:141
+#: templates/tienda/detalle.php:150
 msgid ", and some still have no price: enter what was collected"
 msgstr ", y alguna sigue sin precio: escribe lo que se ha cobrado"
 
@@ -2261,7 +2261,11 @@ msgstr "Agenda"
 msgid "All"
 msgstr "Todos"
 
-#: src/Frontend/Views/TiendaGestionView.php:233
+#: templates/tienda/gestion.php:187
+msgid "All of them are ticked: the group lets you order without waiting for payment."
+msgstr "Están todos marcados: el grupo permite pedir sin esperar al pago."
+
+#: src/Frontend/Views/TiendaGestionView.php:266
 msgid "All orders"
 msgstr "Todos los pedidos"
 
@@ -2285,7 +2289,7 @@ msgstr "Todos los estados"
 msgid "All the group's events."
 msgstr "Todos los eventos del grupo."
 
-#: templates/tienda/gestion.php:57
+#: templates/tienda/gestion.php:70
 msgid "All the group's orders."
 msgstr "Todos los pedidos del grupo."
 
@@ -2424,7 +2428,7 @@ msgstr "Ver también los dados de baja"
 msgid "Always"
 msgstr "Siempre"
 
-#: src/Frontend/Views/BancoView.php:384 src/Frontend/Views/TiendaGestionView.php:248 src/Frontend/Views/TiendaGestionView.php:262 src/Frontend/Views/TiendaGestionView.php:276
+#: src/Frontend/Views/BancoView.php:384 src/Frontend/Views/TiendaGestionView.php:281 src/Frontend/Views/TiendaGestionView.php:295 src/Frontend/Views/TiendaGestionView.php:309
 msgid "Amount"
 msgstr "Importe"
 
@@ -2548,7 +2552,7 @@ msgstr "Cualquier otro importe que cobre la organización: por asociado, por edu
 msgid "Any other amount the organisation charges: per member, per youth member, per adult or once per group."
 msgstr "Cualquier otro importe que cobre la organización: por asociado, por educando, por adulto o una vez por grupo."
 
-#: templates/tienda/proveedor.php:115
+#: templates/tienda/proveedor.php:116
 msgid "Anything that arrives in excess is added to the shop's stock; until it arrives, customers' orders cannot be delivered."
 msgstr "Lo que llegue de más suma a las existencias de la tienda; hasta que llegue, los pedidos de los clientes no se pueden entregar."
 
@@ -2946,7 +2950,7 @@ msgstr "Tareas en segundo plano"
 msgid "Background tasks diagnostic"
 msgstr "Diagnóstico de tareas en segundo plano"
 
-#: src/Frontend/Views/TiendaGestionView.php:315
+#: src/Frontend/Views/TiendaGestionView.php:348
 msgid "Badges"
 msgstr "Insignias"
 
@@ -3007,7 +3011,7 @@ msgstr "Ingreso del banco (opcional)"
 msgid "Bank deposits for family %s"
 msgstr "Ingresos del banco para la familia %s"
 
-#: templates/tienda/detalle.php:116
+#: templates/tienda/detalle.php:125
 msgid "Bank deposits not yet reconciled. Choose the one that pays this order, or leave none to enter the payment by hand. The ones with the order number or the same amount come first."
 msgstr "Ingresos del banco aún sin conciliar. Elige el que paga este pedido, o no elijas ninguno para anotar el pago a mano. Los que llevan el nº del pedido o el mismo importe salen primero."
 
@@ -3425,7 +3429,7 @@ msgstr "¿Cancelar el evento? No se puede deshacer."
 msgid "Cancel the list"
 msgstr "Cancelar la lista"
 
-#: templates/tienda/detalle.php:208 templates/tienda/detalle.php:218 templates/tienda/mis-pedidos.php:85 templates/tienda/publica.php:83
+#: templates/tienda/detalle.php:217 templates/tienda/detalle.php:227 templates/tienda/mis-pedidos.php:85 templates/tienda/publica.php:83
 msgid "Cancel the order"
 msgstr "Cancelar el pedido"
 
@@ -3515,7 +3519,7 @@ msgstr "Datáfono (tarjeta, en persona)"
 msgid "Card terminal / POS"
 msgstr "Datáfono / TPV"
 
-#: src/Frontend/Views/TiendaGestionView.php:381
+#: src/Frontend/Views/TiendaGestionView.php:414
 msgid "Card terminal payout reconciled with the bank deposit."
 msgstr "Abono del datáfono conciliado con el ingreso del banco."
 
@@ -3823,7 +3827,7 @@ msgstr "Hijos que pagan"
 msgid "Chocolate and cocoa"
 msgstr "Chocolate y cacao"
 
-#: templates/tesoreria/banco.php:209 templates/tesoreria/familia-banco.php:98 templates/tienda/detalle.php:120
+#: templates/tesoreria/banco.php:209 templates/tesoreria/familia-banco.php:98 templates/tienda/detalle.php:129
 msgid "Choose"
 msgstr "Elegir"
 
@@ -4205,7 +4209,7 @@ msgstr "Recoger autorizaciones, totales de educandos y enviar datos a las seccio
 msgid "Collect for an event"
 msgstr "Cobrar un evento"
 
-#: src/Frontend/Views/TiendaGestionView.php:248 templates/tesoreria/control.php:36 templates/tesoreria/sepa-remesa.php:26 templates/tesoreria/sepa-remesa.php:110
+#: src/Frontend/Views/TiendaGestionView.php:281 templates/tesoreria/control.php:36 templates/tesoreria/sepa-remesa.php:26 templates/tesoreria/sepa-remesa.php:110
 msgid "Collected"
 msgstr "Cobrado"
 
@@ -4316,13 +4320,13 @@ msgid "Confirmed"
 msgstr "Confirmada"
 
 #. translators: 1: text, 2: text
-#: templates/tienda/detalle.php:197
+#: templates/tienda/detalle.php:206
 #, php-format
 msgid "Confirmed by %1$s on %2$s"
 msgstr "Confirmado por %1$s el %2$s"
 
 #. translators: %2$s: text
-#: templates/tienda/detalle.php:197
+#: templates/tienda/detalle.php:206
 #, php-format
 msgid "Confirmed on %2$s"
 msgstr "Confirmado el %2$s"
@@ -4539,7 +4543,7 @@ msgstr "Cubierta por el seguro de la federación."
 msgid "Create a family with the ticked ones"
 msgstr "Crear familia con los marcados"
 
-#: templates/tienda/config.php:67
+#: templates/tienda/config.php:73
 msgid "Create a new link"
 msgstr "Crear un enlace nuevo"
 
@@ -4595,7 +4599,7 @@ msgstr "Crear la receta y añadirla al menú"
 msgid "Create the recipe here and then add it to the menu."
 msgstr "Crea la receta aquí y luego añádela al menú."
 
-#: templates/tienda/proveedor.php:57
+#: templates/tienda/proveedor.php:58
 msgid "Create the supplier order"
 msgstr "Crear el pedido al proveedor"
 
@@ -4717,7 +4721,7 @@ msgstr "Acceso web actual"
 msgid "Cut-off age for youth members (years)"
 msgstr "Edad de corte de los educandos (años)"
 
-#: src/Frontend/Views/BancoView.php:384 src/Frontend/Views/CajaView.php:122 src/Frontend/Views/LibroMayorView.php:86 src/Frontend/Views/TiendaGestionView.php:262
+#: src/Frontend/Views/BancoView.php:384 src/Frontend/Views/CajaView.php:122 src/Frontend/Views/LibroMayorView.php:86 src/Frontend/Views/TiendaGestionView.php:295
 msgid "Date"
 msgstr "Fecha"
 
@@ -4777,7 +4781,7 @@ msgstr "Días para cancelar un pedido sin pagar (0 = nunca)"
 msgid "Days to confirm a place offered from the waiting list"
 msgstr "Días para confirmar una plaza ofrecida de la lista de espera"
 
-#: templates/tienda/config.php:57
+#: templates/tienda/config.php:63
 msgid "Days to pay a purchase made without signing in before cancelling it (0 = never)"
 msgstr "Días para pagar una compra sin sesión antes de cancelarla (0 = nunca)"
 
@@ -4785,7 +4789,7 @@ msgstr "Días para pagar una compra sin sesión antes de cancelarla (0 = nunca)"
 msgid "Days to remind about payment (0 = do not remind)"
 msgstr "Días para recordar el pago (0 = no recordar)"
 
-#: src/Frontend/Views/TiendaGestionView.php:262 templates/tienda/informe.php:139 templates/tienda/informe.php:149
+#: src/Frontend/Views/TiendaGestionView.php:295 templates/tienda/informe.php:139 templates/tienda/informe.php:149
 msgid "Days waiting"
 msgstr "Días esperando"
 
@@ -4938,16 +4942,16 @@ msgstr "Eliminar un pago o un ajuste lo hace Tesorería."
 msgid "Deliver orders"
 msgstr "Entregar pedidos"
 
-#: src/Frontend/Views/TiendaGestionView.php:315 src/Tienda/PedidosTable.php:312 templates/tienda/detalle.php:177 templates/tienda/gestion.php:107
+#: src/Frontend/Views/TiendaGestionView.php:348 src/Tienda/PedidosTable.php:332 templates/tienda/detalle.php:186 templates/tienda/gestion.php:41
 msgid "Delivered"
 msgstr "Entregado"
 
-#: src/Tienda/PedidosTable.php:87
+#: src/Tienda/PedidosTable.php:107
 msgid "Delivered, unconfirmed"
 msgstr "Entregados sin confirmar"
 
 #. translators: %s: text
-#: src/Frontend/Views/TiendaGestionView.php:481
+#: src/Frontend/Views/TiendaGestionView.php:514
 #, php-format
 msgid "Delivery undone on order %s."
 msgstr "Entrega deshecha en el pedido %s."
@@ -5030,7 +5034,7 @@ msgstr "Descripción o circular"
 msgid "Description or serial no."
 msgstr "Descripción o nº de serie"
 
-#: templates/tesoreria/banco-asociar.php:52 templates/tesoreria/banco-pedido-ingreso.php:49 templates/tesoreria/banco.php:150
+#: templates/tesoreria/banco-asociar.php:52 templates/tesoreria/banco-pedido-ingreso.php:49 templates/tesoreria/banco.php:150 templates/tienda/detalle.php:124
 msgid "Description, payer or reference"
 msgstr "Concepto, ordenante o referencia"
 
@@ -5216,7 +5220,7 @@ msgstr "Hecho:"
 msgid "Done: we keep your data until %s."
 msgstr "Hecho: guardamos tus datos hasta el %s."
 
-#: templates/eventos/cuentas.php:83 templates/eventos/menu.php:324 templates/tienda/gestion.php:53
+#: templates/eventos/cuentas.php:83 templates/eventos/menu.php:324 templates/tienda/gestion.php:66
 msgid "Download CSV"
 msgstr "Descargar CSV"
 
@@ -5232,7 +5236,7 @@ msgstr "Descargar PDF para imprimir"
 msgid "Download an example file"
 msgstr "Descargar un fichero de ejemplo"
 
-#: templates/tienda/proveedor.php:76
+#: templates/tienda/proveedor.php:77
 msgid "Download in Excel"
 msgstr "Descargar en Excel"
 
@@ -5574,7 +5578,7 @@ msgstr "Escribe al menos 3 caracteres."
 msgid "Enter how many people are travelling, the places on each bus and what one costs."
 msgstr "Escribe cuántas personas viajan, las plazas de cada autobús y lo que cuesta uno."
 
-#: templates/tienda/detalle.php:137
+#: templates/tienda/detalle.php:146
 msgid "Enter it by hand instead"
 msgstr "Anotarlo a mano"
 
@@ -6749,7 +6753,7 @@ msgid "From %1$s you can only move to %2$s, the next one by age (only scouters c
 msgstr "Desde %1$s solo se puede pasar a %2$s, la siguiente por edad (solo los scouters cambian a cualquier sección)."
 
 #. translators: %d: number
-#: templates/tienda/proveedor.php:47
+#: templates/tienda/proveedor.php:48
 #, php-format
 msgid "From %d customer order."
 msgid_plural "From %d customer orders."
@@ -6879,7 +6883,7 @@ msgid "Generated numbers pending transfer to the CRM"
 msgstr "Números generados pendientes de pasar al CRM"
 
 #. translators: %s: text
-#: src/Frontend/Views/TiendaProveedorView.php:73
+#: src/Frontend/Views/TiendaProveedorView.php:74
 #, php-format
 msgid "Generated on %s"
 msgstr "Generado el %s"
@@ -6968,7 +6972,7 @@ msgstr "Sensibilidad al gluten"
 msgid "Go back to the usual colours?"
 msgstr "¿Volver a los colores de siempre?"
 
-#: templates/tienda/gestion.php:200
+#: templates/tienda/gestion.php:213
 msgid "Go to \"Shirt order\""
 msgstr "Ir a «Pedido de camisas»"
 
@@ -7142,7 +7146,7 @@ msgstr "Nombre del grupo"
 msgid "Group no."
 msgstr "Nº de grupo"
 
-#: src/Frontend/Views/TiendaGestionView.php:315
+#: src/Frontend/Views/TiendaGestionView.php:348
 msgid "Group order"
 msgstr "Pedido del grupo"
 
@@ -7410,7 +7414,7 @@ msgstr "Teléfono casa"
 msgid "Honey"
 msgstr "Miel"
 
-#: templates/lista-espera/detalle.php:114 templates/tienda/detalle.php:97
+#: templates/lista-espera/detalle.php:114 templates/tienda/detalle.php:109
 msgid "How"
 msgstr "Cómo"
 
@@ -7650,7 +7654,7 @@ msgstr "Si los datos son correctos, en unos minutos recibirás un email con un e
 msgid "If the encryption key changes (or the WordPress salts, if there is no key of your own), the groups' passwords must be typed again."
 msgstr "Si cambia la clave de cifrado (o las salts de WordPress, si no hay clave propia), hay que volver a escribir las contraseñas de los grupos."
 
-#: templates/tienda/config.php:66
+#: templates/tienda/config.php:72
 msgid "If the link has been shared where it should not have, create a new one: the previous one stops working (save the changes on this screen first)."
 msgstr "Si el enlace se ha compartido donde no debía, crea uno nuevo: el anterior deja de valer (guarda antes los cambios de esta pantalla)."
 
@@ -7867,7 +7871,7 @@ msgstr "En físico (a Tesorería)"
 msgid "In production it is recommended to set in wp-config.php:"
 msgstr "En producción se recomienda fijar en wp-config.php:"
 
-#: src/Eventos/EventosTable.php:41 src/Tienda/PedidosTable.php:83
+#: src/Eventos/EventosTable.php:41 src/Tienda/PedidosTable.php:103
 msgid "In progress"
 msgstr "En curso"
 
@@ -7891,7 +7895,7 @@ msgstr "En el pedido del grupo"
 msgid "In the menu of %1$s (%2$s) there are dishes that contain an allergen of someone attending the event and nobody has yet confirmed what will be done."
 msgstr "En el menú de %1$s (%2$s) hay platos que llevan un alérgeno de alguien que va al evento y nadie ha confirmado todavía qué se hará."
 
-#: src/Tienda/PedidosTable.php:311 templates/tienda/gestion.php:106 templates/tienda/gestion.php:150
+#: src/Tienda/PedidosTable.php:331 templates/tienda/gestion.php:40 templates/tienda/gestion.php:163
 msgid "In the order"
 msgstr "En el pedido"
 
@@ -7921,25 +7925,25 @@ msgstr "Incidencia"
 msgid "Incident (missing, broken…)"
 msgstr "Incidencia (falta, roto…)"
 
-#: templates/tienda/gestion.php:126
+#: templates/tienda/gestion.php:139
 msgid "Include"
 msgstr "Incluir"
 
 #. translators: %s: text
-#: templates/tienda/gestion.php:128
+#: templates/tienda/gestion.php:141
 #, php-format
 msgid "Include %s in the order"
 msgstr "Incluir %s en el pedido"
 
-#: templates/tienda/detalle.php:164 templates/tienda/gestion.php:99
+#: templates/tienda/detalle.php:173 templates/tienda/gestion.php:116
 msgid "Include in the order"
 msgstr "Incluir en el pedido"
 
-#: templates/tienda/gestion.php:172
+#: templates/tienda/gestion.php:185
 msgid "Include the ticked ones in the order"
 msgstr "Incluir los marcados en el pedido"
 
-#: templates/tienda/detalle.php:151
+#: templates/tienda/detalle.php:160
 msgid "Included in the group's order"
 msgstr "Incluido en el pedido del grupo"
 
@@ -7947,7 +7951,7 @@ msgstr "Incluido en el pedido del grupo"
 msgid "Includes health data"
 msgstr "Incluye datos de salud"
 
-#: src/Frontend/Views/TiendaGestionView.php:355
+#: src/Frontend/Views/TiendaGestionView.php:388
 msgid "Including in the group's order is done by Coordination."
 msgstr "Incluir en el pedido del grupo lo hace Coordinación."
 
@@ -7999,7 +8003,7 @@ msgstr "Ingresos sin partida del presupuesto"
 msgid "Incomplete details"
 msgstr "Datos incompletos"
 
-#: src/Auth/AccessHooks.php:82 src/Idiomas/Guardados.php:225
+#: src/Auth/AccessHooks.php:77 src/Idiomas/Guardados.php:225
 msgid "Incorrect member number or email, password or group."
 msgstr "Nº de socio/a o email, contraseña o grupo incorrectos."
 
@@ -8346,7 +8350,7 @@ msgstr "La ha revisado %s."
 msgid "It has direct debit authorisations: it cannot be deleted."
 msgstr "Tiene autorizaciones de domiciliación: no se puede eliminar."
 
-#: templates/tienda/detalle.php:182
+#: templates/tienda/detalle.php:191
 msgid "It has not arrived from the supplier yet: it can be delivered when Coordination marks its order as received."
 msgstr "Todavía no ha llegado del proveedor: se podrá entregar cuando Coordinación marque su pedido como recibido."
 
@@ -8426,7 +8430,7 @@ msgstr "Lleva el nombre «%s»"
 msgid "It is not a fee: mark it as reviewed with its type."
 msgstr "No es una cuota: márcalo como revisado con su tipo."
 
-#: templates/tienda/detalle.php:186
+#: templates/tienda/detalle.php:195
 msgid "It is not in any group order."
 msgstr "No consta en ningún pedido del grupo."
 
@@ -8536,7 +8540,7 @@ msgstr "Se queda en el grupo."
 msgid "It was left unfinished. Try again: it will continue where it stopped, without creating another record. Reason: "
 msgstr "Se ha quedado a medias. Vuelve a intentarlo: seguirá donde se quedó, sin crear otra ficha. Motivo: "
 
-#: templates/tienda/detalle.php:141
+#: templates/tienda/detalle.php:150
 msgid "It was ordered with items that have no price: the proposed amount uses today's prices"
 msgstr "Se pidió con artículos sin precio: el importe propuesto usa los precios de hoy"
 
@@ -8878,7 +8882,7 @@ msgstr "Línea %d: movimiento con fecha, importe o clave debe/haber no válidos.
 msgid "Link"
 msgstr "Asociar"
 
-#: templates/tienda/config.php:61
+#: templates/tienda/config.php:67
 msgid "Link in the website menu (text; empty = no link)"
 msgstr "Enlace en el menú de la web (texto; vacío = sin enlace)"
 
@@ -9093,7 +9097,7 @@ msgid "Made directly on the record"
 msgstr "Hechos directamente en la ficha"
 
 #. translators: 1: text, 2: number
-#: templates/tienda/proveedor.php:75
+#: templates/tienda/proveedor.php:76
 #, php-format
 msgid "Made on %1$s · %2$d customer orders"
 msgstr "Hecho el %1$s · %2$d pedidos de clientes"
@@ -9170,7 +9174,7 @@ msgstr "Marca un pedido de la tienda como pagado con este ingreso."
 msgid "Mark as bought"
 msgstr "Marcar como comprada"
 
-#: templates/tienda/detalle.php:184
+#: templates/tienda/detalle.php:193
 msgid "Mark as delivered"
 msgstr "Marcar como entregado"
 
@@ -9190,7 +9194,7 @@ msgstr "Marcar pagado con este ingreso"
 msgid "Mark as pending"
 msgstr "Marcar como pendiente"
 
-#: templates/tienda/proveedor.php:114
+#: templates/tienda/proveedor.php:115
 msgid "Mark as received"
 msgstr "Marcar como recibido"
 
@@ -9214,7 +9218,7 @@ msgstr "Marcar como enviada al banco"
 msgid "Mark as taken out"
 msgstr "Marcar salida"
 
-#: templates/tienda/gestion.php:158
+#: templates/tienda/gestion.php:171
 msgid "Mark delivered"
 msgstr "Marcar entregado"
 
@@ -9240,7 +9244,7 @@ msgstr "Marcar pagados los reintegros"
 msgid "Mark the paper one as received"
 msgstr "Marcar la de papel como recibida"
 
-#: templates/tienda/detalle.php:184 templates/tienda/gestion.php:178
+#: templates/tienda/detalle.php:193 templates/tienda/gestion.php:191
 msgid "Mark this order as delivered? The member or their family will be notified and asked to confirm it."
 msgstr "¿Marcar este pedido como entregado? El socio o su familia recibirá un aviso y tendrá que confirmarlo."
 
@@ -9304,7 +9308,7 @@ msgstr "Tratamiento médico"
 msgid "Medication allergy"
 msgstr "Alergia a medicamentos"
 
-#: src/Frontend/Views/TiendaGestionView.php:315 templates/solicitudes/detalle.php:59 templates/solicitudes/listado.php:68 templates/solicitudes/listado.php:79
+#: src/Frontend/Views/TiendaGestionView.php:348 templates/solicitudes/detalle.php:59 templates/solicitudes/listado.php:68 templates/solicitudes/listado.php:79
 msgid "Member"
 msgstr "Socio/a"
 
@@ -9393,17 +9397,17 @@ msgid "Members"
 msgstr "Socios"
 
 #. translators: %s: URL of the recovery page
-#: src/Auth/AccessHooks.php:144
+#: src/Auth/AccessHooks.php:139
 #, php-format
 msgid "Members and families can recover their password from <a href=\"%s\">this page</a>."
 msgstr "Los socios y las familias recuperan la contraseña desde <a href=\"%s\">esta página</a>."
 
-#: src/Auth/AccessHooks.php:99
+#: src/Auth/AccessHooks.php:94
 msgid "Members and families sign in from \"Member access\" in the website menu."
 msgstr "Los socios y las familias entran desde \"Acceso socios\", en el menú de la web."
 
 #. translators: %s: URL of the sign-in screen
-#: src/Auth/AccessHooks.php:96
+#: src/Auth/AccessHooks.php:91
 #, php-format
 msgid "Members and families sign in from <a href=\"%s\">Member access</a> in the website menu."
 msgstr "Los socios y las familias entran desde <a href=\"%s\">Acceso socios</a>, en el menú de la web."
@@ -9450,7 +9454,7 @@ msgstr "Coste del menú"
 msgid "Message"
 msgstr "Mensaje"
 
-#: src/Frontend/Views/TiendaGestionView.php:315
+#: src/Frontend/Views/TiendaGestionView.php:348
 msgid "Method"
 msgstr "Método"
 
@@ -9506,7 +9510,7 @@ msgstr "Móvil"
 msgid "Mode"
 msgstr "Modalidad"
 
-#: src/Frontend/Views/TiendaGestionView.php:315 templates/inventario/material.php:70
+#: src/Frontend/Views/TiendaGestionView.php:348 templates/inventario/material.php:70
 msgid "Model"
 msgstr "Modelo"
 
@@ -9626,7 +9630,7 @@ msgstr "Nombre en la tienda (talla, color…)"
 msgid "Name of the new type"
 msgstr "Nombre del tipo nuevo"
 
-#: templates/tienda/detalle.php:163 templates/tienda/gestion.php:171
+#: templates/tienda/detalle.php:172 templates/tienda/gestion.php:184
 msgid "Name of the supplier order"
 msgstr "Nombre del pedido al proveedor"
 
@@ -9640,7 +9644,7 @@ msgstr "Nombre del tipo «%s»"
 msgid "Name or member no."
 msgstr "Nombre o nº de socio"
 
-#: templates/tienda/gestion.php:83
+#: templates/tienda/gestion.php:100
 msgid "Name or order no."
 msgstr "Nombre o nº de pedido"
 
@@ -10020,7 +10024,7 @@ msgstr "Sin titulación"
 msgid "No registration has arrived yet."
 msgstr "Todavía no ha llegado ningún alta."
 
-#: templates/tienda/proveedor.php:67
+#: templates/tienda/proveedor.php:68
 msgid "No supplier order has been placed yet."
 msgstr "Todavía no se ha hecho ningún pedido al proveedor."
 
@@ -10206,7 +10210,7 @@ msgstr "Sin relevancia o autocontrolado"
 msgid "Not reviewed"
 msgstr "Sin revisar"
 
-#: src/Frontend/Views/TiendaGestionView.php:242 src/Idiomas/Guardados.php:289 templates/tienda/informe.php:104
+#: src/Frontend/Views/TiendaGestionView.php:275 src/Idiomas/Guardados.php:289 templates/tienda/informe.php:104
 msgid "Not stated"
 msgstr "Sin indicar"
 
@@ -10374,9 +10378,13 @@ msgstr "De cada cuota, el %1$s %% va al grupo y el %2$s %% a esta sección."
 msgid "Of the invited sections"
 msgstr "De las secciones convocadas"
 
-#: src/Frontend/Views/TiendaGestionView.php:276 templates/tienda/informe.php:56 templates/tienda/informe.php:66
+#: src/Frontend/Views/TiendaGestionView.php:309 templates/tienda/informe.php:56 templates/tienda/informe.php:66
 msgid "Of which, paid"
 msgstr "De ellos, pagado"
+
+#: templates/tienda/config.php:55
+msgid "Off: only paid orders can go into a supplier order. On: unpaid orders can go in too; Treasury marks them as paid when they are delivered."
+msgstr "Apagado: solo los pedidos pagados pueden entrar en un pedido al proveedor. Encendido: también entran los que aún no se han pagado; Tesorería los marca como pagados al entregarlos."
 
 #: src/Informes/Catalogo.php:86
 msgid "Offences certificate date"
@@ -10600,7 +10608,7 @@ msgstr "Inscripción abierta: las familias apuntan a quien quiera ir"
 msgid "Open the family's payment file"
 msgstr "Abrir la ficha de pagos de la familia"
 
-#: templates/tienda/config.php:55
+#: templates/tienda/config.php:61
 msgid "Open the public shop (purchase without signing in)"
 msgstr "Abrir la tienda pública (compra sin sesión)"
 
@@ -10640,7 +10648,7 @@ msgstr "Opcional"
 msgid "Or load the usual equipment for this type of event in one go (what is already reserved is added to)."
 msgstr "O carga de una vez el material habitual de este tipo de evento (lo que ya esté reservado se suma)."
 
-#: src/Frontend/Views/TiendaGestionView.php:262 src/Frontend/Views/TiendaProveedorView.php:68 templates/tesoreria/banco-pedido.php:57 templates/tesoreria/banco-pedido.php:67
+#: src/Frontend/Views/TiendaGestionView.php:295 src/Frontend/Views/TiendaProveedorView.php:69 templates/tesoreria/banco-pedido.php:57 templates/tesoreria/banco-pedido.php:67
 msgid "Order"
 msgstr "Pedido"
 
@@ -10650,13 +10658,13 @@ msgid "Order %1$s paid (%2$s)"
 msgstr "Pedido %1$s pagado (%2$s)"
 
 #. translators: %s: text
-#: src/Frontend/Views/TiendaGestionView.php:510 src/Tienda/Proveedor.php:145 templates/tienda/detalle.php:163 templates/tienda/gestion.php:171
+#: src/Frontend/Views/TiendaGestionView.php:543 src/Tienda/Proveedor.php:159 templates/tienda/detalle.php:172 templates/tienda/gestion.php:184
 #, php-format
 msgid "Order %s"
 msgstr "Pedido %s"
 
 #. translators: %s: text
-#: src/Frontend/Views/TiendaGestionView.php:494
+#: src/Frontend/Views/TiendaGestionView.php:527
 #, php-format
 msgid "Order %s cancelled."
 msgstr "Pedido %s cancelado."
@@ -10674,25 +10682,25 @@ msgid "Order %s has been delivered. When you have it, confirm it in \"My orders\
 msgstr "El pedido %s ya está entregado. Cuando lo tengas, confírmalo en «Mis pedidos»."
 
 #. translators: %s: text
-#: src/Frontend/Views/TiendaGestionView.php:459
+#: src/Frontend/Views/TiendaGestionView.php:492
 #, php-format
 msgid "Order %s included in the group's order."
 msgstr "Pedido %s incluido en el pedido del grupo."
 
 #. translators: %s: text
-#: src/Frontend/Views/TiendaGestionView.php:466
+#: src/Frontend/Views/TiendaGestionView.php:499
 #, php-format
 msgid "Order %s is no longer part of the group's order."
 msgstr "El pedido %s ya no consta en el pedido del grupo."
 
 #. translators: %s: text
-#: src/Frontend/Views/TiendaGestionView.php:474
+#: src/Frontend/Views/TiendaGestionView.php:507
 #, php-format
 msgid "Order %s marked as delivered. The member or their family still has to confirm it."
 msgstr "Pedido %s marcado como entregado. Falta que lo confirme el socio/a o su familia."
 
 #. translators: %s: text
-#: src/Frontend/Views/TiendaGestionView.php:400 src/Frontend/Views/TiendaGestionView.php:430
+#: src/Frontend/Views/TiendaGestionView.php:433 src/Frontend/Views/TiendaGestionView.php:463
 #, php-format
 msgid "Order %s marked as paid with the bank deposit."
 msgstr "Pedido %s marcado como pagado con el ingreso del banco."
@@ -10707,6 +10715,10 @@ msgstr "Pedido <strong>%1$s</strong> enviado: %2$s. Ahora falta pagarlo: en «Tu
 msgid "Order cancelled."
 msgstr "Pedido cancelado."
 
+#: templates/tienda/config.php:54
+msgid "Order from the supplier without waiting for payment (customers pay on delivery)"
+msgstr "Pedir al proveedor sin esperar al pago (los clientes pagan al recibir)"
+
 #: src/Frontend/Views/TiendaBaseView.php:27 src/Frontend/Views/TiendaPedidosView.php:59
 msgid "Order management"
 msgstr "Gestión de pedidos"
@@ -10715,15 +10727,15 @@ msgstr "Gestión de pedidos"
 msgid "Order marked as paid with this deposit."
 msgstr "Pedido marcado como pagado con este ingreso."
 
-#: src/Frontend/Views/TiendaProveedorView.php:104
+#: src/Frontend/Views/TiendaProveedorView.php:105
 msgid "Order marked as received: customers' orders can now be delivered."
 msgstr "Pedido marcado como recibido: ya se pueden entregar los pedidos de los clientes."
 
-#: templates/tienda/proveedor.php:56
+#: templates/tienda/proveedor.php:57
 msgid "Order name"
 msgstr "Nombre del pedido"
 
-#: src/Frontend/Views/TiendaGestionView.php:315
+#: src/Frontend/Views/TiendaGestionView.php:348
 msgid "Order no."
 msgstr "Nº pedido"
 
@@ -10747,7 +10759,7 @@ msgstr "¡Pedido recibido! Te hemos mandado un email con este enlace: guárdalo 
 msgid "Order the Scout shirt and badges, and follow your order."
 msgstr "Pide la camisa scout y las insignias, y sigue tu pedido."
 
-#: templates/tienda/proveedor.php:89 templates/tienda/proveedor.php:98
+#: templates/tienda/proveedor.php:90 templates/tienda/proveedor.php:99
 msgid "Ordered"
 msgstr "Pedidas"
 
@@ -10771,11 +10783,11 @@ msgstr "Pedido el %2$s por %1$s."
 msgid "Ordered on %2$s."
 msgstr "Pedido el %2$s."
 
-#: templates/tienda/proveedor.php:74
+#: templates/tienda/proveedor.php:75
 msgid "Ordered, pending receipt"
 msgstr "Pedido, pendiente de recibir"
 
-#: src/Frontend/Views/TiendaGestionView.php:248 templates/tienda/informe.php:95 templates/tienda/informe.php:105
+#: src/Frontend/Views/TiendaGestionView.php:281 templates/tienda/informe.php:95 templates/tienda/informe.php:105
 msgid "Orders"
 msgstr "Pedidos"
 
@@ -10949,7 +10961,7 @@ msgstr "Página %s"
 msgid "Pagination"
 msgstr "Paginación"
 
-#: src/Frontend/Views/TesoreriaView.php:40 src/Frontend/Views/TesoreriaView.php:346 src/Frontend/Views/TiendaGestionView.php:315 src/Informes/Catalogo.php:93
+#: src/Frontend/Views/TesoreriaView.php:40 src/Frontend/Views/TesoreriaView.php:346 src/Frontend/Views/TiendaGestionView.php:348 src/Informes/Catalogo.php:93
 msgid "Paid"
 msgstr "Pagado"
 
@@ -11109,7 +11121,7 @@ msgstr "Historial de pagos"
 msgid "Payment instalments"
 msgstr "Plazos de pago"
 
-#: src/Frontend/Views/TiendaGestionView.php:248 src/Frontend/Views/TiendaGestionView.php:262 templates/eventos/cuentas.php:246 templates/eventos/cuentas.php:279
+#: src/Frontend/Views/TiendaGestionView.php:281 src/Frontend/Views/TiendaGestionView.php:295 templates/eventos/cuentas.php:246 templates/eventos/cuentas.php:279
 msgid "Payment method"
 msgstr "Forma de pago"
 
@@ -11121,7 +11133,7 @@ msgstr "Métodos de pago que acepta el grupo"
 msgid "Payment missing"
 msgstr "Falta el pago"
 
-#: templates/tienda/detalle.php:167
+#: templates/tienda/detalle.php:176
 msgid "Payment not yet recorded."
 msgstr "Aún no consta el pago."
 
@@ -11130,7 +11142,7 @@ msgid "Payment of"
 msgstr "Pago de"
 
 #. translators: 1: text, 2: text, 3: text
-#: src/Frontend/Views/TiendaGestionView.php:443
+#: src/Frontend/Views/TiendaGestionView.php:476
 #, php-format
 msgid "Payment of %1$s (%2$s) validated on order %3$s."
 msgstr "Pago de %1$s (%2$s) validado en el pedido %3$s."
@@ -11199,7 +11211,7 @@ msgid "Payment type"
 msgstr "Tipo de pago"
 
 #. translators: %s: text
-#: src/Frontend/Views/TiendaGestionView.php:449
+#: src/Frontend/Views/TiendaGestionView.php:482
 #, php-format
 msgid "Payment undone on order %s."
 msgstr "Pago deshecho en el pedido %s."
@@ -11252,19 +11264,19 @@ msgstr "Pendiente de aprobación"
 msgid "Pending collection"
 msgstr "Pendiente de cobro"
 
-#: src/Frontend/Views/TiendaGestionView.php:253 templates/tienda/informe.php:127
+#: src/Frontend/Views/TiendaGestionView.php:286 templates/tienda/informe.php:127
 msgid "Pending collections"
 msgstr "Pendientes de cobro"
 
-#: templates/tienda/detalle.php:199
+#: templates/tienda/detalle.php:208
 msgid "Pending confirmation in their private area ("
 msgstr "Pendiente de que lo confirme en su área privada ("
 
-#: src/Tienda/PedidosTable.php:86
+#: src/Tienda/PedidosTable.php:106
 msgid "Pending delivery"
 msgstr "Pendientes de entregar"
 
-#: src/Tienda/PedidosTable.php:85
+#: src/Tienda/PedidosTable.php:105
 msgid "Pending inclusion in the order"
 msgstr "Pendientes de incluir en el pedido"
 
@@ -11272,7 +11284,7 @@ msgstr "Pendientes de incluir en el pedido"
 msgid "Pending payment"
 msgstr "Pendiente de pago"
 
-#: src/Tienda/PedidosTable.php:84
+#: src/Tienda/PedidosTable.php:104
 msgid "Pending payments"
 msgstr "Pendientes de pago"
 
@@ -11710,7 +11722,7 @@ msgstr "Seguro médico privado"
 msgid "Produce group reports"
 msgstr "Sacar informes del grupo"
 
-#: src/Frontend/Views/TiendaGestionView.php:276 src/Frontend/Views/TiendaProveedorView.php:69 src/Tienda/ImportadorProductos.php:34 templates/tienda/informe.php:52
+#: src/Frontend/Views/TiendaGestionView.php:309 src/Frontend/Views/TiendaProveedorView.php:70 src/Tienda/ImportadorProductos.php:34 templates/tienda/informe.php:52
 msgid "Product"
 msgstr "Producto"
 
@@ -11758,7 +11770,7 @@ msgstr "Provincia"
 msgid "Province %1$s · group %2$s · incremental 0001 → %3$s"
 msgstr "Provincia %1$s · grupo %2$s · incremental 0001 → %3$s"
 
-#: templates/tienda/config.php:53
+#: templates/tienda/config.php:59
 msgid "Public shop"
 msgstr "Tienda pública"
 
@@ -11802,7 +11814,7 @@ msgstr "Títulos necesarios = educandos ÷ ratio de la Comunidad Autónoma, redo
 msgid "Quantities according to diners"
 msgstr "Cantidades según los comensales"
 
-#: src/Frontend/Views/TiendaProveedorView.php:69 src/Idiomas/Guardados.php:93 src/Inventario/Importador.php:38 src/Menus/MenuEvento.php:247
+#: src/Frontend/Views/TiendaProveedorView.php:70 src/Idiomas/Guardados.php:93 src/Inventario/Importador.php:38 src/Menus/MenuEvento.php:247
 msgid "Quantity"
 msgstr "Cantidad"
 
@@ -11942,7 +11954,7 @@ msgstr "Motivo: %s"
 msgid "Receipt (photo of the ticket or invoice, or PDF; up to 5 MB)"
 msgstr "Justificante (foto del tique o la factura, o PDF; hasta 5 MB)"
 
-#: src/Admin/GruposAltasPage.php:160 src/Frontend/Views/TiendaGestionView.php:315 src/Tienda/PedidosTable.php:88 src/Tienda/PedidosTable.php:313
+#: src/Admin/GruposAltasPage.php:160 src/Frontend/Views/TiendaGestionView.php:348 src/Tienda/PedidosTable.php:108 src/Tienda/PedidosTable.php:333
 msgid "Received"
 msgstr "Recibido"
 
@@ -11951,7 +11963,7 @@ msgid "Received on"
 msgstr "Recibida el"
 
 #. translators: %s: text
-#: templates/tienda/proveedor.php:74
+#: templates/tienda/proveedor.php:75
 #, php-format
 msgid "Received on %s"
 msgstr "Recibido el %s"
@@ -11961,7 +11973,7 @@ msgid "Received."
 msgstr "Recibido."
 
 #. translators: %s: text
-#: templates/tienda/proveedor.php:103
+#: templates/tienda/proveedor.php:104
 #, php-format
 msgid "Received: %s"
 msgstr "Recibidas: %s"
@@ -12190,7 +12202,7 @@ msgstr "Referencia"
 msgid "Reference %s in the description"
 msgstr "Referencia %s en el concepto"
 
-#: templates/reintegros/index.php:82 templates/tienda/detalle.php:106
+#: templates/reintegros/index.php:82 templates/tienda/detalle.php:118
 msgid "Reference (optional)"
 msgstr "Referencia (opcional)"
 
@@ -12472,7 +12484,7 @@ msgstr "Quitar la tarea"
 msgid "Remove this member from the family?"
 msgstr "¿Quitar a este socio de la familia?"
 
-#: templates/tienda/detalle.php:155
+#: templates/tienda/detalle.php:164
 msgid "Remove this order from the group's order?"
 msgstr "¿Quitar este pedido del pedido del grupo?"
 
@@ -12630,7 +12642,7 @@ msgstr "Pedir el reintegro"
 msgid "Request your access"
 msgstr "Solicita el acceso"
 
-#: src/Tienda/PedidosTable.php:309 templates/tienda/mis-pedidos.php:44 templates/tienda/publica.php:61
+#: src/Tienda/PedidosTable.php:329 templates/tienda/mis-pedidos.php:44 templates/tienda/publica.php:61
 msgid "Requested"
 msgstr "Solicitado"
 
@@ -12961,19 +12973,19 @@ msgstr "Domiciliaciones SEPA"
 msgid "SEPA direct debits are not active in your group."
 msgstr "Las domiciliaciones SEPA no están activas en tu grupo."
 
-#: templates/tienda/gestion.php:51 templates/tienda/informe.php:26
+#: templates/tienda/gestion.php:64 templates/tienda/informe.php:26
 msgid "Sales and reports"
 msgstr "Ventas e informes"
 
-#: src/Frontend/Views/TiendaGestionView.php:238 templates/tienda/informe.php:85
+#: src/Frontend/Views/TiendaGestionView.php:271 templates/tienda/informe.php:85
 msgid "Sales by payment method"
 msgstr "Ventas por forma de pago"
 
-#: src/Frontend/Views/TiendaGestionView.php:267 templates/tienda/informe.php:43
+#: src/Frontend/Views/TiendaGestionView.php:300 templates/tienda/informe.php:43
 msgid "Sales by product"
 msgstr "Ventas por producto"
 
-#: src/Frontend/Views/TiendaGestionView.php:36
+#: src/Frontend/Views/TiendaGestionView.php:37
 msgid "Sales reports are seen by Treasury, Coordination and the shop administration."
 msgstr "Los informes de ventas los ven Tesorería, Coordinación y la administración de la tienda."
 
@@ -13316,7 +13328,7 @@ msgstr "Secretaría"
 msgid "Secretary's office, Coordination, Treasury and Quartermaster are responsibilities of a scouter: also tick the Scouter role, or choose \"Volunteer without a section\"."
 msgstr "Secretaría, Coordinación, Tesorería e Intendencia son responsabilidades de un scouter: marca también el rol de Scouter, o elige «Voluntario sin sección»."
 
-#: src/Frontend/Views/TiendaGestionView.php:315 src/Informes/Catalogo.php:66 src/Informes/Informe.php:41 templates/alta/buscar.php:44
+#: src/Frontend/Views/TiendaGestionView.php:348 src/Informes/Catalogo.php:66 src/Informes/Informe.php:41 templates/alta/buscar.php:44
 msgid "Section"
 msgstr "Sección"
 
@@ -13601,7 +13613,7 @@ msgstr "Poner el documento"
 msgid "Settings"
 msgstr "Configuración"
 
-#: src/Frontend/Views/TiendaConfigView.php:83
+#: src/Frontend/Views/TiendaConfigView.php:84
 msgid "Settings saved."
 msgstr "Configuración guardada."
 
@@ -13647,11 +13659,11 @@ msgstr "Tienda"
 msgid "Shop inventory"
 msgstr "Inventario de la tienda"
 
-#: templates/tienda/config.php:65
+#: templates/tienda/config.php:71
 msgid "Shop link"
 msgstr "Enlace de la tienda"
 
-#: templates/tienda/config.php:65
+#: templates/tienda/config.php:71
 msgid "Shop link (share it wherever you like):"
 msgstr "Enlace de la tienda (compártelo donde quieras):"
 
@@ -13665,7 +13677,7 @@ msgstr "Gestión de la tienda"
 msgid "Shop order no. %d"
 msgstr "Pedido de la tienda nº %d"
 
-#: templates/tienda/gestion.php:48
+#: templates/tienda/gestion.php:61
 msgid "Shop orders"
 msgstr "Pedidos de la tienda"
 
@@ -13915,7 +13927,7 @@ msgstr "Apuntada más de una vez con distinto email"
 msgid "Single"
 msgstr "Única"
 
-#: src/Frontend/Views/TiendaGestionView.php:315 templates/inventario/material.php:79 templates/tienda/lineas.php:70
+#: src/Frontend/Views/TiendaGestionView.php:348 templates/inventario/material.php:79 templates/tienda/lineas.php:70
 msgid "Size"
 msgstr "Talla"
 
@@ -13923,7 +13935,7 @@ msgstr "Talla"
 msgid "Size (shirts)"
 msgstr "Talla (camisas)"
 
-#: src/Frontend/Views/TiendaProveedorView.php:69 templates/tienda/proveedor.php:33 templates/tienda/proveedor.php:41 templates/tienda/proveedor.php:88
+#: src/Frontend/Views/TiendaProveedorView.php:70 templates/tienda/proveedor.php:34 templates/tienda/proveedor.php:42 templates/tienda/proveedor.php:89
 msgid "Size or model"
 msgstr "Talla o modelo"
 
@@ -13972,7 +13984,7 @@ msgid "Sort by"
 msgstr "Ordenar por"
 
 #. translators: 1: text, 2: text
-#: src/Frontend/Tabla.php:138 src/Idiomas/TextosJs.php:35
+#: src/Frontend/Tabla.php:147 src/Idiomas/TextosJs.php:35
 #, php-format
 msgid "Sort by %1$s (%2$s)"
 msgstr "Ordenar por %1$s (%2$s)"
@@ -14061,7 +14073,7 @@ msgstr "Empieza"
 msgid "State at least one educational section for the Scouter role."
 msgstr "Indica al menos una sección educativa para el rol de Scouter."
 
-#: src/Frontend/Views/TiendaGestionView.php:437
+#: src/Frontend/Views/TiendaGestionView.php:470
 msgid "State how it was paid (cash, deposit, Bizum or card terminal), the date (not later than today) and the amount."
 msgstr "Indica cómo se ha pagado (efectivo, ingreso, Bizum o datáfono), la fecha (no posterior a hoy) y el importe."
 
@@ -14085,7 +14097,7 @@ msgstr "Indica el nº de pedido en el concepto. Cuando Tesorería reciba el pago
 msgid "State the payment date (not later than today)."
 msgstr "Indica la fecha del pago (no posterior a hoy)."
 
-#: src/Eventos/Servicio.php:711 src/Frontend/Views/TiendaGestionView.php:489
+#: src/Eventos/Servicio.php:711 src/Frontend/Views/TiendaGestionView.php:522
 msgid "State the reason for the cancellation."
 msgstr "Indica el motivo de la cancelación."
 
@@ -14255,15 +14267,15 @@ msgstr "Campamento de verano"
 msgid "Supplier"
 msgstr "Proveedor"
 
-#: src/Frontend/Views/TiendaProveedorView.php:90
+#: src/Frontend/Views/TiendaProveedorView.php:91
 msgid "Supplier order created. Download it in Excel to send it to them."
 msgstr "Pedido al proveedor creado. Descárgalo en Excel para enviárselo."
 
-#: templates/tienda/proveedor.php:65
+#: templates/tienda/config.php:53 templates/tienda/proveedor.php:66
 msgid "Supplier orders"
 msgstr "Pedidos al proveedor"
 
-#: src/Tienda/Proveedor.php:135 src/Tienda/Proveedor.php:166
+#: src/Tienda/Proveedor.php:149 src/Tienda/Proveedor.php:180
 msgid "Supplier orders are placed by Coordination."
 msgstr "Los pedidos al proveedor los hace Coordinación."
 
@@ -14617,7 +14629,7 @@ msgstr "Ese pedido ya no se puede cancelar desde aquí. Escribe al grupo."
 msgid "That order can no longer be cancelled from here: the payment is already recorded or it is in the group's order. Talk to the group."
 msgstr "Ese pedido ya no se puede cancelar desde aquí: ya consta el pago o está en el pedido del grupo. Habla con el grupo."
 
-#: src/Frontend/Views/TiendaProveedorView.php:62
+#: src/Frontend/Views/TiendaProveedorView.php:63
 msgid "That order does not exist."
 msgstr "Ese pedido no existe."
 
@@ -14625,7 +14637,7 @@ msgstr "Ese pedido no existe."
 msgid "That order has nothing to pay."
 msgstr "Ese pedido no tiene nada que cobrar."
 
-#: src/Tienda/Proveedor.php:170 src/Tienda/Proveedor.php:183
+#: src/Tienda/Proveedor.php:184 src/Tienda/Proveedor.php:197
 msgid "That order is already marked as received."
 msgstr "Ese pedido ya está marcado como recibido."
 
@@ -14835,7 +14847,7 @@ msgstr "El usuario de API es ADMINISTRADOR del CRM. Usa un usuario dedicado con 
 msgid "The BIC is not valid (8 or 11 characters). You can leave it empty."
 msgstr "El BIC no es válido (8 u 11 caracteres). Puedes dejarlo vacío."
 
-#: src/Frontend/Views/TiendaConfigView.php:75
+#: src/Frontend/Views/TiendaConfigView.php:76
 msgid "The Bizum phone number does not look valid; it has not been saved."
 msgstr "El teléfono de Bizum no parece válido; no se ha guardado."
 
@@ -14991,7 +15003,7 @@ msgstr "El dato del CRM ha cambiado desde que se propuso. Revísalo y confirma s
 msgid "The IBAN check digits do not match: check that it is written correctly."
 msgstr "Los dígitos de control del IBAN no cuadran: revisa que esté bien escrito."
 
-#: src/Frontend/Views/TiendaConfigView.php:72
+#: src/Frontend/Views/TiendaConfigView.php:73
 msgid "The IBAN does not look valid; it has not been saved."
 msgstr "El IBAN no parece válido; no se ha guardado."
 
@@ -15125,7 +15137,7 @@ msgstr "El importe tiene que ser un número positivo."
 msgid "The amount must be greater than 0."
 msgstr "El importe tiene que ser mayor que 0."
 
-#: templates/tesoreria/banco-pedido-ingreso.php:71 templates/tesoreria/banco-pedido.php:71 templates/tienda/detalle.php:114
+#: templates/tesoreria/banco-pedido-ingreso.php:71 templates/tesoreria/banco-pedido.php:71 templates/tienda/detalle.php:100 templates/tienda/detalle.php:122
 msgid "The amount of the deposit is not the amount of the order. Mark the order as paid with this deposit anyway?"
 msgstr "El importe del ingreso no es el del pedido. ¿Marcar el pedido como pagado con este ingreso de todos modos?"
 
@@ -15161,7 +15173,7 @@ msgstr "El banco y cada caja de efectivo, con su saldo al empezar y al acabar el
 msgid "The bank deposit is only linked to the round's fee. For an event, remove the deposit and record the payment."
 msgstr "El ingreso del banco solo se asocia a la cuota de la ronda. Para un evento, quita el ingreso y escribe el pago."
 
-#: src/Frontend/Views/TiendaGestionView.php:451
+#: src/Frontend/Views/TiendaGestionView.php:484
 msgid "The bank deposit is pending reconciliation again."
 msgstr "El ingreso del banco vuelve a estar por conciliar."
 
@@ -16114,7 +16126,7 @@ msgstr "No se ha podido empezar la operación. Vuelve a intentarlo."
 msgid "The order belongs to %s"
 msgstr "El pedido es de %s"
 
-#: src/Tienda/Proveedor.php:149 src/Tienda/Servicio.php:308
+#: src/Tienda/Proveedor.php:163 src/Tienda/Servicio.php:308
 msgid "The order could not be saved."
 msgstr "No se ha podido guardar el pedido."
 
@@ -16128,7 +16140,7 @@ msgstr "No se ha podido enviar el pedido. Vuelve a intentarlo."
 msgid "The order is %s and the deposit is different."
 msgstr "El pedido es de %s y el ingreso es distinto."
 
-#: templates/tienda/gestion.php:57
+#: templates/tienda/gestion.php:70
 msgid "The orders of the members of your sections, and your own."
 msgstr "Los pedidos de los socios de tus secciones, y los tuyos."
 
@@ -16729,7 +16741,7 @@ msgstr "No hay socios que cumplan estos filtros."
 msgid "There are no more scouters or volunteers of the group to add."
 msgstr "No quedan scouters ni voluntariado del grupo por añadir."
 
-#: templates/tienda/gestion.php:89
+#: templates/tienda/gestion.php:106
 msgid "There are no orders with these filters."
 msgstr "No hay pedidos con estos filtros."
 
@@ -16918,7 +16930,7 @@ msgid "There is already an item with this description and type, and adding this 
 msgstr "Ya hay un material con esta descripción y este tipo, y sumándole esta cantidad pasaría de %d unidades."
 
 #. translators: %d: number
-#: templates/tienda/proveedor.php:24
+#: templates/tienda/proveedor.php:25
 #, php-format
 msgid "There is also %d unpaid order: it does not count until it is paid."
 msgid_plural "There are also %d unpaid orders: they do not count until they are paid."
@@ -17057,7 +17069,7 @@ msgstr "No hay nada nuevo que importar."
 msgid "There is nothing on sale yet."
 msgstr "Todavía no hay nada a la venta."
 
-#: templates/tienda/proveedor.php:27
+#: templates/tienda/proveedor.php:28
 msgid "There is nothing paid pending to order yet."
 msgstr "Todavía no hay nada pagado pendiente de pedir."
 
@@ -17070,7 +17082,7 @@ msgid "There is nothing to deduct from the inventory on that line."
 msgstr "No hay nada que descontar del inventario en esa línea."
 
 #. translators: %d: number
-#: templates/tienda/gestion.php:200
+#: templates/tienda/gestion.php:213
 #, php-format
 msgid "There is paid equipment pending to order from the supplier (%d line)."
 msgid_plural "There is paid equipment pending to order from the supplier (%d lines)."
@@ -17506,7 +17518,7 @@ msgstr "Esta web es la de…"
 msgid "This week"
 msgstr "Esta semana"
 
-#: templates/tienda/gestion.php:174
+#: templates/tienda/gestion.php:187
 msgid "Those already paid are ticked."
 msgstr "Vienen marcados los que ya están pagados."
 
@@ -17558,11 +17570,11 @@ msgstr "Marca las columnas. Aparecerán en este orden."
 msgid "Tick the equipment that needs to be bought (what is not yet in the inventory can be written on the list). If there are already %d units or more of any item, we will ask whether more really need to be bought. The list must be approved by Treasury before it is printed."
 msgstr "Marca el material que hay que comprar (lo que todavía no está en el inventario lo podrás escribir en la lista). Si de alguno ya hay %d unidades o más, te preguntaremos si de verdad hace falta comprar más. La lista la tiene que aprobar Tesorería antes de imprimirla."
 
-#: src/Tienda/Proveedor.php:140
+#: src/Tienda/Proveedor.php:154
 msgid "Tick the orders you want to include (the paid ones not yet in an order)."
 msgstr "Marca los pedidos que quieres incluir (los pagados que aún no están en un pedido)."
 
-#: src/Frontend/Views/TiendaGestionView.php:368
+#: src/Frontend/Views/TiendaGestionView.php:401
 msgid "Tick the orders you want to include (those not yet in an order)."
 msgstr "Marca los pedidos que quieres incluir (los que aún no están en un pedido)."
 
@@ -17622,7 +17634,7 @@ msgstr "A revisar a mano (no se ha entendido lo escrito en su ficha)"
 msgid "To classify the bank transactions that are not families' fees. Each type is for expenses, for income or for both (for example, refunds). A type used by any transaction cannot be deleted, but it can be renamed."
 msgstr "Para clasificar los movimientos del banco que no son cuotas de las familias. Cada tipo es de gasto, de ingreso o de las dos cosas (por ejemplo, devoluciones). Un tipo que usa algún movimiento no se puede borrar, pero sí cambiarle el nombre."
 
-#: src/Frontend/Views/TiendaGestionView.php:248 templates/tienda/informe.php:98 templates/tienda/informe.php:108
+#: src/Frontend/Views/TiendaGestionView.php:281 templates/tienda/informe.php:98 templates/tienda/informe.php:108
 msgid "To collect"
 msgstr "Por cobrar"
 
@@ -17646,7 +17658,7 @@ msgstr "Para corregirlos desde aquí, el usuario del CRM del grupo necesita perm
 msgid "To give an advance, the person must be on the event team and have an account on the website."
 msgstr "Para dar un anticipo, la persona tiene que estar en el equipo del evento y tener cuenta en la web."
 
-#: templates/tienda/proveedor.php:21
+#: templates/tienda/proveedor.php:22
 msgid "To order from the supplier"
 msgstr "Para pedir al proveedor"
 
@@ -17958,7 +17970,7 @@ msgstr "Los ha asociado Tesorería al marcarlos como revisados en el banco. Son 
 msgid "Treasury reviews it: until it validates it, it does not count in the balance. If you paid for it, it will reimburse you."
 msgstr "Tesorería lo revisa: hasta que lo valide no cuenta en el balance. Si lo pagaste tú, te lo reembolsará."
 
-#: templates/tienda/gestion.php:58
+#: templates/tienda/gestion.php:71
 msgid "Treasury validates the payment, Coordination includes them in the supplier order, the group delivers them and the member or their family confirms that they have received it."
 msgstr "Tesorería valida el pago, Coordinación los incluye en el pedido al proveedor, el grupo los entrega y el socio/a o su familia confirma que lo ha recibido."
 
@@ -18054,7 +18066,7 @@ msgstr "Por debajo de %d años hace falta el tutor/a 1: nombre, apellidos y emai
 msgid "Under %d years old"
 msgstr "Menores de %d años"
 
-#: templates/tesoreria/banco.php:311 templates/tienda/detalle.php:86 templates/tienda/detalle.php:155 templates/tienda/detalle.php:180
+#: templates/tesoreria/banco.php:311 templates/tienda/detalle.php:86 templates/tienda/detalle.php:164 templates/tienda/detalle.php:189
 msgid "Undo"
 msgstr "Deshacer"
 
@@ -18062,7 +18074,7 @@ msgstr "Deshacer"
 msgid "Undo the approval"
 msgstr "Deshacer el visto bueno"
 
-#: templates/tienda/detalle.php:180 templates/tienda/gestion.php:186
+#: templates/tienda/detalle.php:189 templates/tienda/gestion.php:199
 msgid "Undo the delivery? The member's confirmation is also deleted, if there was one."
 msgstr "¿Deshacer la entrega? También se borra la confirmación del socio/a, si la había."
 
@@ -18078,7 +18090,7 @@ msgstr "¿Deshacer?"
 msgid "Unidad"
 msgstr "Unidad"
 
-#: src/Idiomas/Guardados.php:311 src/Tienda/ImportadorProductos.php:262 templates/pagos/mis-pagos.php:131 templates/tienda/detalle.php:199
+#: src/Idiomas/Guardados.php:311 src/Tienda/ImportadorProductos.php:262 templates/pagos/mis-pagos.php:131 templates/tienda/detalle.php:208
 msgid "Uniform"
 msgstr "Uniforme"
 
@@ -18102,7 +18114,7 @@ msgstr "Uniformes e insignias"
 msgid "Unit %d"
 msgstr "Unidad %d"
 
-#: src/Frontend/Views/TiendaGestionView.php:276 templates/tienda/informe.php:54 templates/tienda/informe.php:64
+#: src/Frontend/Views/TiendaGestionView.php:309 templates/tienda/informe.php:54 templates/tienda/informe.php:64
 msgid "Units"
 msgstr "Unidades"
 
@@ -18206,7 +18218,7 @@ msgstr "Subir fotos de la acampada a la web del grupo"
 msgid "Use in each group a CRM user dedicated to the website, which sees only its own group. With edit permission on Contacts, the private area allows editing records; with a read-only role, everything is shown read-only."
 msgstr "Usa en cada grupo un usuario del CRM dedicado a la web, que vea solo su grupo. Con permiso de edición en Contactos, el área privada permite editar las fichas; con un rol de solo lectura, todo se muestra en solo lectura."
 
-#: templates/tienda/detalle.php:129
+#: templates/tienda/detalle.php:138
 msgid "Use this deposit"
 msgstr "Usar este ingreso"
 
@@ -18264,7 +18276,7 @@ msgstr "Validar"
 msgid "Validate budgets and keep the accounts"
 msgstr "Validar presupuestos y llevar las cuentas"
 
-#: templates/tienda/detalle.php:107
+#: templates/tienda/detalle.php:119
 msgid "Validate the payment"
 msgstr "Validar el pago"
 
@@ -18288,7 +18300,7 @@ msgstr "Validado el %2$s"
 msgid "Value date"
 msgstr "Fecha valor"
 
-#: src/Frontend/Views/TiendaGestionView.php:276 src/Tienda/ImportadorProductos.php:42 templates/tienda/informe.php:53 templates/tienda/informe.php:63
+#: src/Frontend/Views/TiendaGestionView.php:309 src/Tienda/ImportadorProductos.php:42 templates/tienda/informe.php:53 templates/tienda/informe.php:63
 msgid "Variant"
 msgstr "Variante"
 
@@ -18658,9 +18670,13 @@ msgstr "¿Qué vas a hacer?"
 msgid "What changes with the withdrawal:"
 msgstr "Qué cambia con la baja:"
 
-#: templates/tienda/proveedor.php:23
+#: templates/tienda/proveedor.php:24
 msgid "What customers have already paid for and the shop does not have in stock (products marked \"ordered from the supplier\")."
 msgstr "Lo que los clientes ya han pagado y la tienda no tiene en existencias (los productos marcados «se encarga al proveedor»)."
+
+#: templates/tienda/proveedor.php:24
+msgid "What customers have ordered, paid or not (they pay on delivery), and the shop does not have in stock (products marked \"ordered from the supplier\")."
+msgstr "Lo que los clientes han pedido, esté pagado o no (pagan al recibir), y la tienda no tiene en existencias (productos marcados «se encarga al proveedor»)."
 
 #: src/Admin/OrganizacionPage.php:175
 msgid "What depends on the Scouts de España federated organisation that uses the system: its name (it appears in the private area's texts) and the federation cost each round starts with in the groups' Treasury. The format of the local member number is set by each group with its province in \"Group details\" (in the private area)."
@@ -18832,7 +18848,7 @@ msgstr "Qué valores de la formación de tiempo libre de la ficha cuentan como t
 msgid "White fish"
 msgstr "Pescado blanco"
 
-#: src/Frontend/Views/TiendaGestionView.php:262 templates/accesos/historial.php:26 templates/accesos/historial.php:89 templates/fichas/cambios.php:149
+#: src/Frontend/Views/TiendaGestionView.php:295 templates/accesos/historial.php:26 templates/accesos/historial.php:89 templates/fichas/cambios.php:149
 msgid "Who"
 msgstr "Quién"
 
@@ -18893,7 +18909,7 @@ msgid "Whoever is on the team can manage the event. The team does not pay: its c
 msgstr "Quien está en el equipo puede gestionar el evento. El equipo no paga: su coste se reparte en el precio de los participantes."
 
 #. translators: %s: text
-#: templates/tienda/detalle.php:94
+#: templates/tienda/detalle.php:106
 #, php-format
 msgid "Whoever ordered chose to pay with: %s."
 msgstr "Quien lo pidió eligió pagar con: %s."
@@ -18992,7 +19008,7 @@ msgstr "Con el grupo"
 msgid "With the prices of each order. What is \"to be confirmed\" (price not fixed) adds no amount."
 msgstr "Con los precios de cada pedido. Lo que está «por confirmar» (precio sin fijar) no suma importe."
 
-#: templates/tienda/config.php:54
+#: templates/tienda/config.php:60
 msgid "With the public shop, anyone with the link can buy without signing in whatever the group has on sale \"for everyone\" (never \"members only\"), paying by transfer or Bizum. Their data is stored encrypted and deleted 90 days after the order is delivered or cancelled."
 msgstr "Con la tienda pública, cualquiera con el enlace puede comprar sin iniciar sesión lo que el grupo tenga a la venta «para todos» (nunca lo «solo socios»), pagando por transferencia o Bizum. Sus datos se guardan cifrados y se borran a los 90 días de entregar o cancelar el pedido."
 
@@ -19349,7 +19365,7 @@ msgstr "No tienes acceso a esa autorización."
 msgid "You do not have access to that event."
 msgstr "No tienes acceso a ese evento."
 
-#: src/Frontend/Views/TiendaGestionView.php:42 src/Frontend/Views/TiendaGestionView.php:409 src/Frontend/Views/TiendaPedidosView.php:89
+#: src/Frontend/Views/TiendaGestionView.php:43 src/Frontend/Views/TiendaGestionView.php:442 src/Frontend/Views/TiendaPedidosView.php:89
 msgid "You do not have access to that order."
 msgstr "No tienes acceso a ese pedido."
 
@@ -19401,7 +19417,7 @@ msgstr "No tienes permiso para cambiar el reparto."
 msgid "You do not have permission to change this budget."
 msgstr "No tienes permiso para cambiar este presupuesto."
 
-#: src/Frontend/Views/TiendaGestionView.php:393 src/Frontend/Views/TiendaGestionView.php:414
+#: src/Frontend/Views/TiendaGestionView.php:426 src/Frontend/Views/TiendaGestionView.php:447
 msgid "You do not have permission to do this with this order."
 msgstr "No tienes permiso para hacer esto con este pedido."
 
@@ -19509,7 +19525,7 @@ msgstr "Tu DNI o NIE"
 msgid "Your account cannot sign direct debit authorisations."
 msgstr "Tu cuenta no puede firmar autorizaciones de domiciliación."
 
-#: src/Fichas/PermisosFicha.php:115 src/Frontend/Router.php:254
+#: src/Fichas/PermisosFicha.php:115 src/Frontend/Router.php:239
 msgid "Your account is read-only: nothing can be changed."
 msgstr "Tu cuenta es de solo lectura: no se puede cambiar nada."
 
@@ -19573,7 +19589,7 @@ msgstr "La conexión de tu grupo con el CRM no está configurada o no se ha podi
 msgid "Your group's connection to the CRM is not set up or could not be checked. An administrator can review it in wp-admin → Scout Groups."
 msgstr "La conexión de tu grupo con el CRM no está configurada o no se ha podido comprobar. Un administrador puede revisarla en wp-admin → Grupos Scouts."
 
-#: src/Auth/AccessHooks.php:119
+#: src/Auth/AccessHooks.php:114
 msgid "Your membership cannot be checked in the group's CRM right now. Try again in a few minutes."
 msgstr "Ahora no se puede comprobar tu membresía en el CRM del grupo. Inténtalo de nuevo en unos minutos."
 
@@ -19581,7 +19597,7 @@ msgstr "Ahora no se puede comprobar tu membresía en el CRM del grupo. Inténtal
 msgid "Your membership is not active in the group's CRM. Contact the Secretary's office."
 msgstr "Tu membresía no está activa en el CRM del grupo. Contacta con la Secretaría."
 
-#: src/Frontend/Router.php:224
+#: src/Frontend/Router.php:209
 msgid "Your office account can only view People, Reports and Users."
 msgstr "Tu cuenta de la oficina solo puede consultar Personas, Informes y Usuarios."
 
@@ -19922,7 +19938,7 @@ msgstr "y no tiene DNI, escribe su nombre y apellidos tal como constan en el gru
 msgid "as of %s"
 msgstr "a partir del %s"
 
-#: src/Frontend/Tabla.php:138 src/Idiomas/TextosJs.php:37
+#: src/Frontend/Tabla.php:147 src/Idiomas/TextosJs.php:37
 msgid "ascending"
 msgstr "ascendente"
 
@@ -19961,7 +19977,7 @@ msgid "brought forward from %s"
 msgstr "adelantada desde el %s"
 
 #. translators: 1: text, 2: text
-#: templates/tienda/detalle.php:154 templates/tienda/detalle.php:179
+#: templates/tienda/detalle.php:163 templates/tienda/detalle.php:188
 #, php-format
 msgid "by %1$s on %2$s"
 msgstr "por %1$s el %2$s"
@@ -20012,7 +20028,7 @@ msgstr "hijo/s)"
 msgid "clear filters"
 msgstr "quitar filtros"
 
-#: templates/tienda/gestion.php:64
+#: templates/tienda/gestion.php:77
 msgid "collected ·"
 msgstr "cobrados ·"
 
@@ -20030,11 +20046,11 @@ msgstr "email de contacto"
 msgid "default"
 msgstr "por defecto"
 
-#: templates/tienda/gestion.php:43
+#: templates/tienda/gestion.php:56
 msgid "delivered, unconfirmed"
 msgstr "entregado sin confirmar"
 
-#: src/Frontend/Tabla.php:138 src/Idiomas/TextosJs.php:36
+#: src/Frontend/Tabla.php:147 src/Idiomas/TextosJs.php:36
 msgid "descending"
 msgstr "descendente"
 
@@ -20150,7 +20166,7 @@ msgid "from %d years"
 msgstr "desde %d años"
 
 #. translators: %s: text
-#: src/Frontend/Views/TiendaGestionView.php:233
+#: src/Frontend/Views/TiendaGestionView.php:266
 #, php-format
 msgid "from %s"
 msgstr "desde el %s"
@@ -20364,7 +20380,7 @@ msgid "on %1$s at %2$s"
 msgstr "el %1$s a las %2$s"
 
 #. translators: %2$s: text
-#: templates/tienda/detalle.php:154 templates/tienda/detalle.php:179
+#: templates/tienda/detalle.php:163 templates/tienda/detalle.php:188
 #, php-format
 msgid "on %2$s"
 msgstr "el %2$s"
@@ -20437,15 +20453,15 @@ msgstr "pendiente"
 msgid "pending access request"
 msgstr "solicitud de acceso pendiente"
 
-#: templates/tienda/gestion.php:42
+#: templates/tienda/gestion.php:55
 msgid "pending delivery"
 msgstr "pendiente de entregar"
 
-#: templates/tienda/gestion.php:41
+#: templates/tienda/gestion.php:54
 msgid "pending inclusion in the order"
 msgstr "pendiente de incluir en el pedido"
 
-#: templates/tienda/gestion.php:40
+#: templates/tienda/gestion.php:53
 msgid "pending payment"
 msgstr "pendiente de pago"
 
@@ -20647,7 +20663,7 @@ msgstr "su organización federada"
 msgid "to activate your account."
 msgstr "para activar tu cuenta."
 
-#: templates/tienda/gestion.php:64
+#: templates/tienda/gestion.php:77
 msgid "to collect"
 msgstr "por cobrar"
 
@@ -20722,7 +20738,7 @@ msgid "unknown reason"
 msgstr "motivo desconocido"
 
 #. translators: %s: text
-#: src/Frontend/Views/TiendaGestionView.php:233 templates/accesos/historial.php:102 templates/accesos/persona.php:65
+#: src/Frontend/Views/TiendaGestionView.php:266 templates/accesos/historial.php:102 templates/accesos/persona.php:65
 #, php-format
 msgid "until %s"
 msgstr "hasta el %s"

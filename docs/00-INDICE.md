@@ -68,6 +68,8 @@ Proyecto: plugin de WordPress **«ASDE Scouts de España - Gestor CRM para Grupo
 
 ## Qué hay (v0.51)
 
+- **v0.65.0 (2026-12-05, petición del usuario):** (1) **Tienda → Configuración → «Pedidos al proveedor»**: casilla «Pedir al proveedor sin esperar al pago (los clientes pagan al recibir)», **apagada por defecto**; encendida, los pedidos sin pagar también entran en «Pedido de camisas» (`Proveedor::por_pedir()`) y en la casilla de incluir en el pedido, y Tesorería los marca pagados al entregar. (2) **Listado de pedidos de la tienda**: el título de cada columna ordena (clase `Tabla::ordenar()`, enlaces `?orden=…&dir=…`, sin recargar con `parcial.js`); los filtros de siempre no cambian y la paginación sigue en el navegador. Pruebas: partes G y H nuevas en `tienda-proveedor.php` (no se han podido lanzar en la nube; pasar `probar-todo.sh tienda-proveedor idiomas-catalogos estilo-wordpress` en el Local).
+
 **Base:** acceso con nº de socio o email, por grupo; roles Scouter, Secretaría, Coordinación, Tesorería, Intendente, tutor/a y participante; fichas editables en el CRM con cola de cambios; personas y números de socio; usuarios, invitaciones y solicitudes de acceso; informes en Excel e impresión; ayuda por página y cinco manuales; idiomas ca/eu/gl; colores y tema configurables; módulos que cada grupo enciende o apaga.
 
 **Tesorería:** familias y cuotas por ronda, control de pagos, banco (Norma 43/CSV, conciliación y revisados con tipo, evento y familia), domiciliación SEPA y coste federativo.

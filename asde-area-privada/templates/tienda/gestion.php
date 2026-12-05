@@ -5,6 +5,8 @@
  * @var array                                              $cfg
  * @var AsdeBalears\AreaPrivada\Auth\Ambito                $ambito
  * @var array[]                                            $lista
+ * @var AsdeBalears\AreaPrivada\Frontend\Tabla             $tabla    Orden por columnas (v0.65)
+ * @var bool                                               $orden_elegido Se ha elegido una columna (los filtros la conservan)
  * @var array<string, AsdeBalears\AreaPrivada\Domain\Persona> $personas
  * @var array<string, int>                                 $cuentas  filtro => nº de pedidos
  * @var float                                              $cobrado
@@ -29,8 +31,20 @@ use AsdeBalears\AreaPrivada\Tienda\Servicio;
 
 defined( 'ABSPATH' ) || exit;
 
+// Columnas ordenables, en el orden en que se ven (las claves son las de TiendaGestionView::tabla_orden()).
+$columnas = array(
+	'pedido'    => __( 'Order', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+	'socio'     => __( 'Member', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+	'que'       => __( 'What', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+	'importe'   => __( 'Amount', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+	'pagado'    => __( 'Paid', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+	'en_pedido' => __( 'In the order', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+	'entregado' => __( 'Delivered', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+	'recibido'  => __( 'Received', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+);
 $fecha    = static fn( ?string $f ) => $f ? wp_date( 'd/m/Y', strtotime( $f . ( strlen( $f ) > 10 ? ' UTC' : '' ) ) ) : '';
 $lote     = current_user_can( Servicio::CAP_PEDIDO );
+$admite_sin_pagar = \AsdeBalears\AreaPrivada\Tienda\Proveedor::admite_sin_pagar(); // v0.65: se paga al entregar.
 $marca    = static fn( bool $si, string $detalle = '' ) => $si ? '<span class="asde-check" title="' . esc_attr( $detalle ) . '">✓</span>' . ( '' !== $detalle ? ' <span class="asde-muted">' . esc_html( $detalle ) . '</span>' : '' ) : '<span class="asde-muted">—</span>';
 $entregar = array();
 $deshacer = array(); // v0.64.8: las ya entregadas, para poder deshacer la entrega marcada por error.
@@ -79,6 +93,10 @@ $singular = array(
 				<option value="<?php echo esc_attr( $s ); ?>" <?php selected( $seccion, $s ); ?>><?php echo esc_html( $def['nombre'] ); ?></option>
 			<?php endforeach; ?>
 		</select>
+		<?php if ( $orden_elegido ) : ?>
+			<input type="hidden" name="orden" value="<?php echo esc_attr( $tabla->orden() ); ?>">
+			<input type="hidden" name="dir" value="<?php echo esc_attr( $tabla->dir() ); ?>">
+		<?php endif; ?>
 		<label for="asde-uni-q" class="screen-reader-text"><?php esc_html_e( 'Search', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
 		<input type="search" id="asde-uni-q" name="q" value="<?php echo esc_attr( $q ); ?>" placeholder="<?php echo esc_attr( esc_attr__( 'Name or order no.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
 		<button type="submit" class="button"><?php esc_html_e( 'View', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
@@ -98,14 +116,10 @@ $singular = array(
 						<?php if ( $lote ) : ?>
 							<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Include in the order', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span></th>
 						<?php endif; ?>
-						<th scope="col"><?php esc_html_e( 'Order', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Member', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'What', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Amount', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Paid', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'In the order', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Delivered', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Received', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
+						<?php /* v0.65: el título de cada columna ordena el listado (la zona se actualiza sin recargar: parcial.js). */ ?>
+						<?php foreach ( $columnas as $col => $etiqueta ) : ?>
+							<th scope="col"<?php echo wp_kses( $tabla->aria_sort( $col ), asde_html_permitido() ); ?>><?php echo wp_kses( $tabla->cabecera( $col, $etiqueta ), asde_html_permitido() ); ?></th>
+						<?php endforeach; ?>
 					</tr>
 				</thead>
 				<tbody>
@@ -125,7 +139,7 @@ $singular = array(
 							<?php if ( $lote ) : ?>
 								<td data-label="<?php echo esc_attr( esc_attr__( 'Include', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
 									<?php if ( $activo && null === $p['pedido_en'] && null === $p['entregado_en'] ) : ?>
-										<input type="checkbox" name="pedidos[]" value="<?php echo (int) $p['id']; ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: text */ __( 'Include %s in the order', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), PedidosTable::numero( $p ) ) ); ?>" <?php checked( null !== $p['pago_en'] ); ?>>
+										<input type="checkbox" name="pedidos[]" value="<?php echo (int) $p['id']; ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: text */ __( 'Include %s in the order', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), PedidosTable::numero( $p ) ) ); ?>" <?php checked( null !== $p['pago_en'] || $admite_sin_pagar ); ?>>
 									<?php endif; ?>
 								</td>
 							<?php endif; ?>
@@ -171,7 +185,7 @@ $singular = array(
 					<label><?php esc_html_e( 'Name of the supplier order', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?> <input type="text" name="referencia_pedido" maxlength="60" value="<?php echo esc_attr( sprintf( /* translators: %s: text */ __( 'Order %s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), wp_date( 'd/m/Y' ) ) ); ?>"></label>
 					<button type="submit" class="button"><?php esc_html_e( 'Include the ticked ones in the order', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
 				</p>
-				<p class="asde-help"><?php esc_html_e( 'Those already paid are ticked.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></p>
+				<p class="asde-help"><?php echo $admite_sin_pagar ? esc_html__( 'All of them are ticked: the group lets you order without waiting for payment.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) : esc_html__( 'Those already paid are ticked.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></p>
 			<?php endif; ?>
 		</form>
 		<?php foreach ( $entregar as $id ) : ?>

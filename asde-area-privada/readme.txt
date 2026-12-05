@@ -3,7 +3,7 @@ Tags: scouts, crm, members, treasury, private area
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.64.22
+Stable tag: 0.65.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -61,6 +61,10 @@ Only when a person with permission asks for it (editing a record, fixing a membe
 In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 
 == Changelog ==
+
+= 0.65.0 =
+* Shop settings: new option "Order from the supplier without waiting for payment (customers pay on delivery)". Off by default; when on, unpaid orders can go into a supplier order too and Treasury marks them as paid on delivery.
+* Shop orders: click a column title to sort the list by it (order, member, what, amount, paid, in the order, delivered, received). The existing filters keep working and the list is still updated without reloading the page.
 
 = 0.64.22 =
 * Shop orders: the deposit list now has a search box, the deposit that quotes the order number comes preselected and in bold (the date and amount are filled in), and the payment methods offered are only the ones active in the shop settings.

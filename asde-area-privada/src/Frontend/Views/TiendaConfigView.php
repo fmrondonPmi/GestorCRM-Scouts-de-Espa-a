@@ -66,6 +66,7 @@ final class TiendaConfigView extends TiendaBaseView {
 		$cfg['dias_sin_pagar'] = min( 90, max( 0, (int) $this->post( 'dias_sin_pagar' ) ) );
 		$cfg['dias_aviso_socios']    = min( 90, max( 0, (int) $this->post( 'dias_aviso_socios' ) ) );
 		$cfg['dias_cancelar_socios'] = min( 180, max( 0, (int) $this->post( 'dias_cancelar_socios' ) ) );
+		$cfg['pedir_sin_pagar'] = '1' === $this->post( 'pedir_sin_pagar' );
 		$cfg['iban']          = Config::iban( $this->post( 'iban' ) );
 		$cfg['bizum']         = Config::bizum( $this->post( 'bizum' ) );
 		if ( '' !== trim( $this->post( 'iban' ) ) && '' === $cfg['iban'] ) {
@@ -76,7 +77,7 @@ final class TiendaConfigView extends TiendaBaseView {
 		}
 
 		Config::guardar( $cfg );
-		Logger::log( 'uniformes_configurados', 'grupo', \AsdeBalears\AreaPrivada\Domain\Grupo::numero(), array( 'abierto' => $cfg['abierto'], 'publica' => $cfg['publica'] ) );
+		Logger::log( 'uniformes_configurados', 'grupo', \AsdeBalears\AreaPrivada\Domain\Grupo::numero(), array( 'abierto' => $cfg['abierto'], 'publica' => $cfg['publica'], 'pedir_sin_pagar' => $cfg['pedir_sin_pagar'] ) );
 		foreach ( $avisos as $a ) {
 			Notices::add( 'warning', esc_html( $a ) );
 		}
