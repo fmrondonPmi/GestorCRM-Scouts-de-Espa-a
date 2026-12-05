@@ -273,6 +273,22 @@
 			e.preventDefault();
 			window.print();
 		}
+		// data-asde-imprimir-tarjeta: imprime solo el cuadro (.asde-card) donde está el botón.
+		var bt = e.target.closest ? e.target.closest( '[data-asde-imprimir-tarjeta]' ) : null;
+		var tarjeta = bt ? bt.closest( '.asde-card' ) : null;
+		if ( tarjeta ) {
+			e.preventDefault();
+			var quitar = function () {
+				tarjeta.classList.remove( 'asde-imprime-esta' );
+				document.body.classList.remove( 'asde-imprime-tarjeta' );
+				window.removeEventListener( 'afterprint', quitar );
+			};
+			tarjeta.classList.add( 'asde-imprime-esta' );
+			document.body.classList.add( 'asde-imprime-tarjeta' );
+			window.addEventListener( 'afterprint', quitar );
+			window.print();
+			quitar();
+		}
 	}, true );
 	document.addEventListener( 'submit', function ( e ) {
 		var form = e.target;

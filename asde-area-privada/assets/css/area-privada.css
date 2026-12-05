@@ -3031,6 +3031,16 @@ dialog.asde-modal--mini .asde-publicar h3 {
 	.asde-ap .asde-solo-impresion { display: inline !important; }
 }
 
+/* Lista de la compra del menú: al imprimir, todas las filas (sin la paginación), solo ingrediente y cantidad (sin coste), y con el botón, solo ese cuadro. */
+@media print {
+	.asde-ap .asde-compra tr.asde-grid-oculta { display: table-row !important; }
+	.asde-ap .asde-compra .asde-paginacion,
+	.asde-ap .asde-compra .asde-compra__coste { display: none !important; }
+	.asde-ap .asde-compra .asde-compra__titulo { display: block !important; font-size: 18px; font-weight: 600; margin: 0 0 12px; }
+	body.asde-imprime-tarjeta .asde-ap .asde-card:not(.asde-imprime-esta) { display: none !important; }
+	body.asde-imprime-tarjeta .asde-ap .asde-compra .asde-card__title { display: none; }
+}
+
 /* v0.45 (doc 48, T2): cantidad + desplegable de talla en la tienda. */
 .asde-ap .asde-producto__linea { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin: 0 0 .4rem; }
 .asde-ap .asde-producto__linea[hidden] { display: none; }
