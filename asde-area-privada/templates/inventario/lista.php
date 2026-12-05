@@ -18,6 +18,7 @@
  * @var string            $url_compra
  */
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound, WordPress.WP.GlobalVariablesOverride.Prohibited -- Plantilla: TemplateLoader::render() la incluye dentro de una función; sus variables son locales.
+use AsdeBalears\AreaPrivada\Inventario\MaterialesTable;
 use AsdeBalears\AreaPrivada\Inventario\Servicio;
 use AsdeBalears\AreaPrivada\Tesoreria\Calculadora;
 
@@ -67,7 +68,11 @@ $buscar = $normal( trim( $q ) );
 			<table class="asde-table asde-table--inventario" data-asde-paginar>
 				<thead>
 					<tr>
-						<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Add to the shopping list', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span></th>
+						<th scope="col" class="asde-col-marcar">
+							<?php // v0.64.23: «marcar todos» (solo con JavaScript: inventario.js lo muestra). Marca los que no están escondidos por el filtro, de todas las páginas. ?>
+							<input type="checkbox" data-asde-inv-todos hidden aria-label="<?php echo esc_attr( esc_attr__( 'Tick all the equipment shown', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+							<span class="screen-reader-text"><?php esc_html_e( 'Add to the shopping list', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
+						</th>
 						<th scope="col"><?php esc_html_e( 'Description', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 						<th scope="col"><?php esc_html_e( 'Type', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 						<th scope="col" class="asde-num"><?php esc_html_e( 'Quantity', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
@@ -83,17 +88,19 @@ $buscar = $normal( trim( $q ) );
 						$texto       = $normal( $m['descripcion'] . ' ' . $m['num_serie'] . ' ' . $nombre_tipo );
 						$tipo_fila   = $nombre_tipo ? (int) $m['tipo'] : -1;
 						$activo      = null === $m['baja_en'];
-						$pocas       = Servicio::pocas_unidades( (int) $m['cantidad'] );
+						$disponible  = MaterialesTable::disponible( $m ); // v0.64.25: sin las reservadas.
+						$pocas       = Servicio::pocas_unidades( $disponible );
 						$oculta      = ( $tipo && $tipo !== $tipo_fila ) || ( '' !== $buscar && ! str_contains( $texto, $buscar ) );
 						?>
 						<tr data-tipo="<?php echo (int) $tipo_fila; ?>" data-texto="<?php echo esc_attr( $texto ); ?>"<?php echo $activo ? '' : ' class="asde-fila--cancelada"'; ?><?php echo $oculta ? ' hidden' : ''; ?>>
 							<td data-label="<?php echo esc_attr( esc_attr__( 'Buy', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
 								<?php if ( $activo ) : ?>
-									<input type="checkbox" name="m[]" value="<?php echo (int) $m['id']; ?>" data-cantidad="<?php echo (int) $m['cantidad']; ?>" data-nombre="<?php echo esc_attr( $m['descripcion'] ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: text */ __( 'Add "%s" to the shopping list', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $m['descripcion'] ) ); ?>">
+									<input type="checkbox" name="m[]" value="<?php echo (int) $m['id']; ?>" data-cantidad="<?php echo (int) $disponible; ?>" data-nombre="<?php echo esc_attr( $m['descripcion'] ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: text */ __( 'Add "%s" to the shopping list', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $m['descripcion'] ) ); ?>">
 								<?php endif; ?>
 							</td>
 							<td data-label="<?php echo esc_attr( esc_attr__( 'Description', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
-								<a href="<?php echo esc_url( add_query_arg( 'material', $m['id'], $url ) ); ?>"><?php echo esc_html( $m['descripcion'] ); ?></a>
+								<?php // v0.64.24: se abre en la ventana emergente, con flechas para pasar al anterior y al siguiente de la lista (area.js). ?>
+								<a href="<?php echo esc_url( add_query_arg( 'material', $m['id'], $url ) ); ?>" data-asde-modal data-asde-modal-nav="inventario"><?php echo esc_html( $m['descripcion'] ); ?></a>
 								<?php if ( ! $activo ) : ?>
 									<span class="asde-badge asde-badge--uniforme-cancelado"><?php esc_html_e( 'Written off', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
 								<?php endif; ?>
@@ -108,6 +115,9 @@ $buscar = $normal( trim( $q ) );
 								<?php else : ?>
 									<?php echo (int) $m['cantidad']; ?>
 								<?php endif; ?>
+								<?php if ( $m['reservada'] > 0 ) : ?>
+									<br><span class="asde-muted"><?php echo esc_html( sprintf( /* translators: %d: number */ __( '%d reserved', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), (int) $m['reservada'] ) ); ?></span>
+								<?php endif; ?>
 							</td>
 							<td data-label="<?php echo esc_attr( esc_attr__( 'Price', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num"><?php echo null === $m['precio'] ? '<span class="asde-muted">—</span>' : esc_html( Calculadora::euros( $m['precio'] ) ); ?></td>
 							<td data-label="<?php echo esc_attr( esc_attr__( 'Year of purchase', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo null === $m['anio'] ? '<span class="asde-muted">—</span>' : (int) $m['anio']; ?></td>
@@ -117,8 +127,15 @@ $buscar = $normal( trim( $q ) );
 				</tbody>
 			</table>
 			<p class="asde-inv-vacio asde-muted" hidden><?php esc_html_e( 'No equipment matches the filter.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></p>
-			<p class="asde-form__fila">
+			<?php
+			// v0.64.23: acciones sobre lo marcado. Los botones envían los mismos marcados (m[]) por POST; el nonce va en su dirección.
+			$url_masiva = add_query_arg( '_wpnonce', wp_create_nonce( 'asde_inventario_masivo' ), $url );
+			?>
+			<p class="asde-form__fila asde-form__fila--una-linea">
 				<button type="submit" class="button"><?php esc_html_e( 'Create a shopping list with the ticked items', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
+				<button type="submit" class="button asde-button-secundario" name="asde_action" value="material_masivo_tienda" formmethod="post" formaction="<?php echo esc_url( $url_masiva ); ?>" data-asde-inv-masiva><?php esc_html_e( 'Sell in the shop', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
+				<button type="submit" class="button asde-button-secundario" name="asde_action" value="material_masivo_sin_tienda" formmethod="post" formaction="<?php echo esc_url( $url_masiva ); ?>" data-asde-inv-masiva><?php esc_html_e( 'Stop selling in the shop', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
+				<button type="submit" class="button asde-button-secundario" name="asde_action" value="material_masivo_baja" formmethod="post" formaction="<?php echo esc_url( $url_masiva ); ?>" data-asde-inv-masiva data-asde-inv-baja><?php esc_html_e( 'Write off', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
 				<span class="asde-muted" data-asde-inv-marcados></span>
 			</p>
 			<p class="asde-help"><?php echo esc_html( sprintf( /* translators: %d: number */ __( 'Tick the equipment that needs to be bought (what is not yet in the inventory can be written on the list). If there are already %d units or more of any item, we will ask whether more really need to be bought. The list must be approved by Treasury before it is printed.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $umbral ) ); ?></p>

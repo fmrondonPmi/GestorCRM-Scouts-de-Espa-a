@@ -134,7 +134,7 @@ msgid "\"%1$s\" is \"%2$s\""
 msgstr "«%1$s» «%2$s» egoeran dago"
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:268
+#: src/Frontend/Views/InventarioView.php:325
 #, php-format
 msgid "\"%s\" added to the inventory."
 msgstr "«%s» inbentariora gehitu da."
@@ -170,7 +170,7 @@ msgid "\"%s\" is an income type and this transaction is an expense."
 msgstr "«%s» diru-sarrera mota bat da eta mugimendu hau gastu bat da."
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:238
+#: src/Frontend/Views/InventarioView.php:295
 #, php-format
 msgid "\"%s\" is back in the inventory."
 msgstr "«%s» inbentarioan dago berriro."
@@ -194,7 +194,7 @@ msgid "\"%s\" must be a number."
 msgstr "«%s» zenbaki bat izan behar da."
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:263 src/Frontend/Views/TiendaProductosView.php:389
+#: src/Frontend/Views/InventarioView.php:320 src/Frontend/Views/TiendaProductosView.php:389
 #, php-format
 msgid "\"%s\" saved."
 msgstr "«%s» gorde da."
@@ -206,7 +206,7 @@ msgid "\"%s\" still needs to be filled in."
 msgstr "Falta da «%s» betetzea."
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:230
+#: src/Frontend/Views/InventarioView.php:287
 #, php-format
 msgid "\"%s\" written off. You can recover it from \"Also show the written-off ones\"."
 msgstr "«%s» materialari baja eman zaio. «Ikusi baja emandakoak ere» aukeratik berreskura dezakezu."
@@ -797,12 +797,36 @@ msgstr[0] "%d datu"
 msgstr[1] "%d datu"
 
 #. translators: %d: number
-#: src/Inventario/ListaPdf.php:101 templates/eventos/material.php:34 templates/inventario/lista.php:40
+#: src/Inventario/ListaPdf.php:101 templates/eventos/material.php:34 templates/inventario/lista.php:41
 #, php-format
 msgid "%d item of equipment"
 msgid_plural "%d items of equipment"
 msgstr[0] "%d material"
 msgstr[1] "%d material"
+
+#. translators: %d: number
+#: src/Frontend/Views/InventarioView.php:244
+#, php-format
+msgid "%d item of equipment is no longer sold in the shop."
+msgid_plural "%d items of equipment are no longer sold in the shop."
+msgstr[0] "Material %d ez da dendan saltzen jada."
+msgstr[1] "%d material ez dira dendan saltzen jada."
+
+#. translators: %d: number
+#: src/Frontend/Views/InventarioView.php:242
+#, php-format
+msgid "%d item of equipment is now sold in the shop."
+msgid_plural "%d items of equipment are now sold in the shop."
+msgstr[0] "Material %d dendan saltzen da orain."
+msgstr[1] "%d material dendan saltzen dira orain."
+
+#. translators: %d: number
+#: src/Frontend/Views/InventarioView.php:240
+#, php-format
+msgid "%d item of equipment written off. You can recover it from \"Also show the written-off ones\"."
+msgid_plural "%d items of equipment written off. You can recover them from \"Also show the written-off ones\"."
+msgstr[0] "Material %d baja eman da. \"Ikusi baja emandakoak ere\" aukeratik berreskura dezakezu."
+msgstr[1] "%d material baja eman dira. \"Ikusi baja emandakoak ere\" aukeratik berreskura ditzakezu."
 
 #. translators: %d: number
 #: templates/tienda/lineas.php:41
@@ -980,6 +1004,12 @@ msgstr[1] "%d fitxak ulertu ezin izan den zerbait dute idatzita: berrikusi eskuz
 msgid "%d records corrected"
 msgstr "%d fitxa zuzenduta"
 
+#. translators: %d: number
+#: templates/inventario/lista.php:119
+#, php-format
+msgid "%d reserved"
+msgstr "%d erreserbatuta"
+
 #. translators: %d: number of reviews
 #: templates/mi-seccion/ficha.php:78
 #, php-format
@@ -1089,7 +1119,7 @@ msgstr[0] "%d mugimendu berrikusita gisa markatu da."
 msgstr[1] "%d mugimendu berrikusita gisa markatu dira."
 
 #. translators: %d: number
-#: src/Inventario/ListaPdf.php:101 templates/inventario/lista.php:41
+#: src/Inventario/ListaPdf.php:101 templates/inventario/lista.php:42
 #, php-format
 msgid "%d unit"
 msgid_plural "%d units"
@@ -1225,7 +1255,7 @@ msgid "%s results"
 msgstr "%s emaitza"
 
 #. translators: %s: text
-#: src/Idiomas/Guardados.php:42 src/Idiomas/TextosJs.php:60
+#: src/Idiomas/Guardados.php:42 src/Idiomas/TextosJs.php:66
 #, php-format
 msgid "%s transactions ticked"
 msgstr "%s mugimendu markatuta"
@@ -1495,7 +1525,7 @@ msgstr "* Sekzioaren ohiko adin-tartetik kanpo (pertsona bakoitzaren heldutasune
 msgid "+ New report"
 msgstr "+ Txosten berria"
 
-#: src/Frontend/Views/InventarioComprasView.php:342 src/Idiomas/TextosJs.php:55
+#: src/Frontend/Views/InventarioComprasView.php:342 src/Idiomas/TextosJs.php:61
 msgid "+ no price"
 msgstr "+ preziorik gabe"
 
@@ -1579,7 +1609,7 @@ msgstr "Material 1 markatuta"
 msgid "1 result"
 msgstr "emaitza 1"
 
-#: src/Idiomas/Guardados.php:44 src/Idiomas/TextosJs.php:59
+#: src/Idiomas/Guardados.php:44 src/Idiomas/TextosJs.php:65
 msgid "1 transaction ticked"
 msgstr "Mugimendu 1 markatuta"
 
@@ -2042,7 +2072,7 @@ msgid "Add"
 msgstr "Gehitu"
 
 #. translators: %s: text
-#: templates/inventario/lista.php:92
+#: templates/inventario/lista.php:98
 #, php-format
 msgid "Add \"%s\" to the shopping list"
 msgstr "Gehitu «%s» erosketa-zerrendara"
@@ -2063,7 +2093,7 @@ msgstr "Gehitu zeregin bat"
 msgid "Add an item"
 msgstr "Gehitu partida bat"
 
-#: templates/inventario/material.php:138
+#: templates/inventario/material.php:143
 msgid "Add and create another"
 msgstr "Gehitu eta sortu beste bat"
 
@@ -2095,7 +2125,7 @@ msgstr "Gehitu partida"
 msgid "Add dishes to the menu so the allergens can be checked."
 msgstr "Gehitu platerak menuari alergenoak berrikusi ahal izateko."
 
-#: templates/inventario/lista.php:33 templates/inventario/material.php:38
+#: templates/inventario/lista.php:34 templates/inventario/material.php:38
 msgid "Add equipment"
 msgstr "Gehitu materiala"
 
@@ -2135,11 +2165,11 @@ msgstr "Gehitu izakinak lehendik daudenei (bestela fitxategiko izakinek oraingoa
 msgid "Add to the family account"
 msgstr "Gehitu familia-kontuan"
 
-#: templates/inventario/material.php:136
+#: templates/inventario/material.php:141
 msgid "Add to the inventory"
 msgstr "Gehitu inbentariora"
 
-#: templates/inventario/lista.php:70
+#: templates/inventario/lista.php:74
 msgid "Add to the shopping list"
 msgstr "Gehitu erosketa-zerrendara"
 
@@ -2440,7 +2470,7 @@ msgstr "Scouter rola ere behar du, edo «Atalik gabeko boluntarioa» aukeratu."
 msgid "Also show the archived ones"
 msgstr "Erakutsi artxibatuak ere"
 
-#: templates/inventario/lista.php:58
+#: templates/inventario/lista.php:59
 msgid "Also show the written-off ones"
 msgstr "Ikusi baja emandakoak ere"
 
@@ -3295,7 +3325,7 @@ msgstr "Autobusak (%1$d × %2$s)"
 msgid "Button with the personal link"
 msgstr "Esteka pertsonala duen botoia"
 
-#: templates/inventario/lista.php:90
+#: templates/inventario/lista.php:96
 msgid "Buy"
 msgstr "Erosi"
 
@@ -3999,7 +4029,7 @@ msgstr "Aukeratu rolak eta eman sarbidea"
 msgid "Choose someone from the event team (with an account on the website)."
 msgstr "Aukeratu ekitaldiaren taldeko norbait (webean kontua duena)."
 
-#: src/Frontend/Views/InventarioView.php:160 src/Frontend/Views/RecetasView.php:289 src/Frontend/Views/TiendaProductosView.php:190
+#: src/Frontend/Views/InventarioView.php:161 src/Frontend/Views/RecetasView.php:289 src/Frontend/Views/TiendaProductosView.php:190
 msgid "Choose the CSV file you want to import."
 msgstr "Aukeratu inportatu nahi duzun CSV fitxategia."
 
@@ -4236,7 +4266,7 @@ msgid "Collapse all"
 msgstr "Tolestu guztia"
 
 #. translators: %s: text
-#: src/Idiomas/Guardados.php:111 src/Idiomas/TextosJs.php:56
+#: src/Idiomas/Guardados.php:111 src/Idiomas/TextosJs.php:62
 #, php-format
 msgid "Collapse or expand \"%s\""
 msgstr "Tolestu edo zabaldu «%s»"
@@ -4591,7 +4621,7 @@ msgstr "Sortu esteka berri bat"
 msgid "Create a new type"
 msgstr "Sortu mota berri bat"
 
-#: templates/inventario/lista.php:121
+#: templates/inventario/lista.php:135
 msgid "Create a shopping list with the ticked items"
 msgstr "Sortu erosketa-zerrenda bat markatutakoekin"
 
@@ -4664,7 +4694,7 @@ msgid "Created on"
 msgstr "Sortze-data:"
 
 #. translators: 1: text, 2: text
-#: src/Inventario/ListaPdf.php:53 templates/inventario/compra.php:38 templates/inventario/material.php:145
+#: src/Inventario/ListaPdf.php:53 templates/inventario/compra.php:38 templates/inventario/material.php:150
 #, php-format
 msgid "Created on %1$s by %2$s."
 msgstr "Sortze-data: %1$s. Egilea: %2$s."
@@ -5078,7 +5108,7 @@ msgstr "Tratamenduaren deskribapena"
 msgid "Description or circular"
 msgstr "Deskribapena edo zirkularra"
 
-#: templates/inventario/lista.php:57
+#: templates/inventario/lista.php:58
 msgid "Description or serial no."
 msgstr "Deskribapena edo serie-zenbakia"
 
@@ -5658,7 +5688,7 @@ msgstr "Idatzi doikuntzaren zenbatekoa eta arrazoia."
 msgid "Enter the description and an amount greater than zero."
 msgstr "Idatzi kontzeptua eta zero baino handiagoa den zenbatekoa."
 
-#: src/Inventario/MaterialesTable.php:96
+#: src/Inventario/MaterialesTable.php:97
 msgid "Enter the description of the equipment."
 msgstr "Idatzi materialaren deskribapena."
 
@@ -5812,7 +5842,7 @@ msgstr "Materialaren arduraduna"
 msgid "Equipment and gear"
 msgstr "Materiala eta ekipamendua"
 
-#: src/Idiomas/Guardados.php:181 templates/inventario/lista.php:31
+#: src/Idiomas/Guardados.php:181 templates/inventario/lista.php:32
 msgid "Equipment inventory"
 msgstr "Materialaren inbentarioa"
 
@@ -6499,7 +6529,7 @@ msgid "Female"
 msgstr "Emakumezkoa"
 
 #. translators: %d: number
-#: templates/inventario/lista.php:107
+#: templates/inventario/lista.php:114
 #, php-format
 msgid "Fewer than %d units"
 msgstr "%d unitate baino gutxiago"
@@ -6684,7 +6714,7 @@ msgstr "Kanpamenduetarako eta otorduak dituzten jardueretarako."
 msgid "For each repeated number, it will be kept by whoever signs in to the website with it (or whoever has an active membership, or the oldest Scouts de España no.); the rest will receive the next free number, saved in the CRM. It is done in the background. Continue?"
 msgstr "Errepikatutako zenbaki bakoitzean, webean zenbaki horrekin sartzen denak (edo kidetza aktiboa duenak, edo Scouts de Españako zenbaki zaharrenak) mantenduko du; gainerakoek hurrengo zenbaki librea jasoko dute, CRMan gordeta. Atzeko planoan egiten da. Jarraitu nahi duzu?"
 
-#: templates/inventario/material.php:155
+#: templates/inventario/material.php:160
 msgid "For equipment that has been broken, lost or given away. It is not deleted: it stops appearing in the inventory and can be recovered."
 msgstr "Hautsi, galdu edo oparitu den materialarentzat. Ez da ezabatzen: inbentarioan agertzeari uzten dio eta berreskura daiteke."
 
@@ -7874,7 +7904,7 @@ msgstr "Inportatu beste fitxategi bat"
 msgid "Import equipment from a CSV"
 msgstr "Inportatu materiala CSV batetik"
 
-#: templates/inventario/lista.php:34
+#: templates/inventario/lista.php:35
 msgid "Import from CSV"
 msgstr "Inportatu CSVtik"
 
@@ -8777,7 +8807,7 @@ msgid "Last cash count"
 msgstr "Azken kutxa-zenbaketa"
 
 #. translators: 1: text, 2: text
-#: templates/inventario/material.php:146
+#: templates/inventario/material.php:151
 #, php-format
 msgid "Last change on %1$s by %2$s."
 msgstr "Azken aldaketa: %1$s. Nork: %2$s."
@@ -9726,7 +9756,7 @@ msgstr "Izena"
 msgid "Name and class"
 msgstr "Izena eta klasea"
 
-#: templates/inventario/material.php:128
+#: templates/inventario/material.php:133
 msgid "Name in the shop (size, colour…)"
 msgstr "Izena dendan (tailla, kolorea…)"
 
@@ -9890,6 +9920,10 @@ msgstr "Erabiltzaile berria"
 msgid "New value"
 msgstr "Balio berria"
 
+#: src/Idiomas/TextosJs.php:56
+msgid "Next"
+msgstr "Hurrengoa"
+
 #: templates/pagos/sepa.php:41
 msgid "Next charge:"
 msgstr "Hurrengo kargua:"
@@ -10044,7 +10078,7 @@ msgstr "CRMan emailik gabe"
 msgid "No email notice has been sent."
 msgstr "Ez da emailezko abisurik bidali."
 
-#: templates/inventario/lista.php:119
+#: templates/inventario/lista.php:129
 msgid "No equipment matches the filter."
 msgstr "Ez dago iragazkiarekin bat datorren materialik."
 
@@ -10140,7 +10174,7 @@ msgstr "Ez da mugimendurik geratzen: ezabatutakoak historian daude."
 msgid "No transaction with a valid date and amount was found. Check the chosen columns."
 msgstr "Ez da data eta zenbateko baliozkoak dituen mugimendurik aurkitu. Berrikusi aukeratutako zutabeak."
 
-#: src/Frontend/Views/BancoView.php:372 src/Tesoreria/HistorialPagos.php:93 templates/eventos/cuentas.php:143 templates/inventario/lista.php:54
+#: src/Frontend/Views/BancoView.php:372 src/Tesoreria/HistorialPagos.php:93 templates/eventos/cuentas.php:143 templates/inventario/lista.php:55
 msgid "No type"
 msgstr "Motarik gabe"
 
@@ -10368,7 +10402,7 @@ msgstr "Oharra:"
 msgid "Note: %s"
 msgstr "Oharra: %s"
 
-#: src/Inventario/Importador.php:42 templates/eventos/calendario.php:186 templates/inventario/material.php:132 templates/lista-espera/detalle.php:84
+#: src/Inventario/Importador.php:42 templates/eventos/calendario.php:186 templates/inventario/material.php:137 templates/lista-espera/detalle.php:84
 msgid "Notes"
 msgstr "Oharrak"
 
@@ -10384,7 +10418,7 @@ msgstr "Taldearentzako oharrak"
 msgid "Notes:"
 msgstr "Oharrak:"
 
-#: src/Frontend/Views/InventarioView.php:175
+#: src/Frontend/Views/InventarioView.php:176
 msgid "Nothing has been imported."
 msgstr "Ez da ezer inportatu."
 
@@ -10395,6 +10429,10 @@ msgstr "Ez da ezer kargatu."
 #: templates/eventos/material.php:42
 msgid "Nothing has been reserved for this event yet."
 msgstr "Oraindik ez da ezer erreserbatu ekitaldi honetarako."
+
+#: src/Frontend/Views/InventarioView.php:238
+msgid "Nothing has changed: the ticked equipment was already like that or is written off."
+msgstr "Ez da ezer aldatu: markatutako materiala dagoeneko hala zegoen edo baja emanda dago."
 
 #: templates/fichas/membresia.php:110
 msgid "Nothing is deleted: the record and their previous memberships stay in the CRM. If they return, they are given a new membership."
@@ -11087,6 +11125,10 @@ msgstr "Piper-hautsa"
 msgid "Parents' meeting"
 msgstr "Gurasoen bilera"
 
+#: templates/inventario/material.php:116
+msgid "Part of the quantity kept aside (for example, the sample shirt): it is not sold in the shop, lent to events or counted as available."
+msgstr "Alde batera utzitako kopuruaren zati bat (adibidez, lagin-alkandora): ez da dendan saltzen, ez zaie ekitaldiei uzten eta ez da erabilgarri gisa kontatzen."
+
 #: templates/tesoreria/presupuestos.php:99
 msgid "Part of the youth members' fees"
 msgstr "Hezigaien kuoten zatia"
@@ -11710,6 +11752,10 @@ msgstr "Aurrebista"
 msgid "Preview:"
 msgstr "Aurrebista:"
 
+#: src/Idiomas/TextosJs.php:55
+msgid "Previous"
+msgstr "Aurrekoa"
+
 #: src/Idiomas/TextosJs.php:41 templates/comun/paginacion.php:31
 msgid "Previous page"
 msgstr "Aurreko orria"
@@ -11752,7 +11798,7 @@ msgstr "Kanpatuko eta eguneko prezioa × kanpatuak (hezigaiak + scouterrak) × e
 msgid "Price per unit"
 msgstr "Unitateko prezioa"
 
-#: templates/inventario/material.php:114 templates/inventario/nueva.php:49 templates/inventario/nueva.php:77 templates/inventario/nueva.php:96
+#: templates/inventario/material.php:119 templates/inventario/nueva.php:49 templates/inventario/nueva.php:77 templates/inventario/nueva.php:96
 msgid "Price per unit (€)"
 msgstr "Unitateko prezioa (€)"
 
@@ -11766,7 +11812,7 @@ msgstr "Prezioa berretsi gabe"
 msgid "Price: %s"
 msgstr "Prezioa: %s"
 
-#: src/Idiomas/TextosJs.php:57 templates/eventos/calendario.php:66 templates/eventos/cuentas.php:82 templates/eventos/material.php:28
+#: src/Idiomas/TextosJs.php:63 templates/eventos/calendario.php:66 templates/eventos/cuentas.php:82 templates/eventos/material.php:28
 msgid "Print"
 msgstr "Inprimatu"
 
@@ -11774,7 +11820,7 @@ msgstr "Inprimatu"
 msgid "Print or save as PDF"
 msgstr "Inprimatu edo gorde PDF gisa"
 
-#: src/Idiomas/Guardados.php:326 src/Idiomas/TextosJs.php:58
+#: src/Idiomas/Guardados.php:326 src/Idiomas/TextosJs.php:64
 msgid "Print version"
 msgstr "Inprimatzeko bertsioa"
 
@@ -12008,7 +12054,7 @@ msgstr "Arrazoia (bat ez badator)"
 msgid "Reason (if you reject them)"
 msgstr "Arrazoia (ukatzen badituzu)"
 
-#: templates/inventario/compra.php:154 templates/inventario/material.php:161
+#: templates/inventario/compra.php:154 templates/inventario/material.php:166
 msgid "Reason (optional)"
 msgstr "Arrazoia (aukerakoa)"
 
@@ -12024,7 +12070,7 @@ msgstr "Ezeztatzearen arrazoia"
 msgid "Reason for the diet"
 msgstr "Erregimenaren arrazoia"
 
-#: src/Frontend/Views/InventarioView.php:133 src/Frontend/Views/TiendaProductosView.php:163
+#: src/Frontend/Views/InventarioView.php:134 src/Frontend/Views/TiendaProductosView.php:163
 msgid "Reason for the error"
 msgstr "Errorearen arrazoia"
 
@@ -12272,7 +12318,7 @@ msgstr "Fitxak CRMtik irakurtzen dira minutu batzuetan behin, orriak azkar joan 
 msgid "Recover"
 msgstr "Berreskuratu"
 
-#: templates/inventario/material.php:169
+#: templates/inventario/material.php:174
 msgid "Recover in the inventory"
 msgstr "Berreskuratu inbentarioan"
 
@@ -12822,6 +12868,10 @@ msgstr "Erreserbatu materiala"
 msgid "Reserved"
 msgstr "Erreserbatua"
 
+#: templates/inventario/material.php:114
+msgid "Reserved units"
+msgstr "Erreserbatutako unitateak"
+
 #: src/Admin/ColoresPage.php:174
 msgid "Reset"
 msgstr "Berrezarri"
@@ -13042,7 +13092,7 @@ msgstr "Ibilbidea edo zeharkaldia"
 msgid "Rovers"
 msgstr "Roverrak"
 
-#: src/Frontend/Views/InventarioView.php:133 src/Frontend/Views/TiendaProductosView.php:163 templates/inventario/importar.php:45 templates/inventario/importar.php:53
+#: src/Frontend/Views/InventarioView.php:134 src/Frontend/Views/TiendaProductosView.php:163 templates/inventario/importar.php:45 templates/inventario/importar.php:53
 msgid "Row"
 msgstr "Errenkada"
 
@@ -13060,7 +13110,7 @@ msgstr "Inportatu ez diren errenkadak"
 msgid "Rows that were not loaded"
 msgstr "Kargatu ez diren lerroak"
 
-#: templates/inventario/material.php:130
+#: templates/inventario/material.php:135
 msgid "Rows with the same description form one shop product, each as a size or variant. The shop's stock is the quantity of this row; the price and who it is sold to are set in \"Shop inventory\"."
 msgstr "Deskribapen bera duten lerroek denda-produktu bat osatzen dute, bakoitza tailla edo aldaera gisa. Dendako izakinak lerro honen kopurua dira; prezioa eta nori saltzen zaion «Dendaren inbentarioa» atalean jartzen dira."
 
@@ -13117,7 +13167,7 @@ msgstr "Gatza"
 msgid "Same payer as an already reconciled payment"
 msgstr "Dagoeneko bateratutako ordainketa baten ordenatzaile bera"
 
-#: templates/eventos/calendario.php:189 templates/eventos/config.php:159 templates/eventos/config.php:190 templates/inventario/material.php:136
+#: templates/eventos/calendario.php:189 templates/eventos/config.php:159 templates/eventos/config.php:190 templates/inventario/material.php:141
 msgid "Save"
 msgstr "Gorde"
 
@@ -13396,7 +13446,7 @@ msgstr "Scouts de Españako zk. (erabiltzailea)"
 msgid "Seafood"
 msgstr "Itsaskiak"
 
-#: templates/accesos/personas.php:30 templates/alta/buscar.php:24 templates/inventario/lista.php:56 templates/menus/recetas.php:96
+#: templates/accesos/personas.php:30 templates/alta/buscar.php:24 templates/inventario/lista.php:57 templates/menus/recetas.php:96
 msgid "Search"
 msgstr "Bilatu"
 
@@ -13596,6 +13646,10 @@ msgstr "Ikusi zer aldatuko litzatekeen"
 msgid "See who has access to the group's area."
 msgstr "Kontsultatu nork duen taldearen eremurako sarbidea."
 
+#: templates/inventario/lista.php:136
+msgid "Sell in the shop"
+msgstr "Saldu dendan"
+
 #: templates/eventos/resumen.php:149
 msgid "Send"
 msgstr "Bidali"
@@ -13707,7 +13761,7 @@ msgstr "Puntu eta komaz edo komaz bereizia, gehienez %1$d MB eta %2$d errenkada.
 msgid "Sequence"
 msgstr "Sekuentzia"
 
-#: src/Inventario/Importador.php:41 src/Inventario/ListaPdf.php:68 templates/inventario/lista.php:76 templates/inventario/lista.php:114
+#: src/Inventario/Importador.php:41 src/Inventario/ListaPdf.php:68 templates/inventario/lista.php:81 templates/inventario/lista.php:124
 msgid "Serial no."
 msgstr "Serie-zenbakia"
 
@@ -14047,7 +14101,7 @@ msgstr "Izena eman zuen"
 msgid "Signed up more than once with a different email"
 msgstr "Izena behin baino gehiagotan eman du, email desberdinekin"
 
-#: src/Idiomas/Guardados.php:335 src/Tienda/VariantesTable.php:226 templates/inventario/material.php:128
+#: src/Idiomas/Guardados.php:335 src/Tienda/VariantesTable.php:226 templates/inventario/material.php:133
 msgid "Single"
 msgstr "Bakarra"
 
@@ -14067,7 +14121,7 @@ msgstr "Neurria edo eredua"
 msgid "Sliced cheese"
 msgstr "Gazta xerra"
 
-#: templates/inventario/material.php:127
+#: templates/inventario/material.php:132
 msgid "Sold in the shop"
 msgstr "Dendan saltzen da"
 
@@ -14302,6 +14356,10 @@ msgstr "Izakinek 0tik %dra bitarteko zenbaki osoa izan behar dute (edo «mugarik
 #: templates/comun/tarea.php:29
 msgid "Stop"
 msgstr "Gelditu"
+
+#: templates/inventario/lista.php:137
+msgid "Stop selling in the shop"
+msgstr "Utzi dendan saltzeari"
 
 #. translators: 1: text, 2: text, 3: number
 #: src/Socios/TareaNumeracion.php:480
@@ -14645,7 +14703,7 @@ msgstr "Material hori ez da atera oraindik."
 msgid "That equipment is no longer in the inventory."
 msgstr "Material hori ez dago inventarioan jada."
 
-#: src/Frontend/Views/InventarioView.php:34 src/Frontend/Views/InventarioView.php:222
+#: src/Frontend/Views/InventarioView.php:34 src/Frontend/Views/InventarioView.php:279
 msgid "That equipment is not in the group's inventory."
 msgstr "Material hori ez dago taldearen inbentarioan."
 
@@ -15399,7 +15457,7 @@ msgstr "Aukeratutako ekitaldia ez dago jada: aukeratu beste bat."
 msgid "The chosen family no longer exists: choose another."
 msgstr "Aukeratutako familia ez dago jada: aukeratu beste bat."
 
-#: src/Inventario/MaterialesTable.php:80
+#: src/Inventario/MaterialesTable.php:81
 msgid "The chosen type no longer exists: choose another."
 msgstr "Aukeratutako mota jada ez dago: aukeratu beste bat."
 
@@ -15739,7 +15797,7 @@ msgid "The file carries the families' accounts unencrypted: keep it only as long
 msgstr "Fitxategiak familien kontuak zifratu gabe ditu: gorde behar den denbora soilik eta ezabatu ordenagailutik bankura igo ondoren."
 
 #. translators: %d: number
-#: src/Frontend/Views/InventarioView.php:166 src/Frontend/Views/TiendaProductosView.php:196
+#: src/Frontend/Views/InventarioView.php:167 src/Frontend/Views/TiendaProductosView.php:196
 #, php-format
 msgid "The file could not be uploaded. It must be a CSV of up to %d MB."
 msgstr "Ezin izan da fitxategia igo. Gehienez %d MB-ko CSV bat izan behar du."
@@ -15800,7 +15858,7 @@ msgstr "Fitxategia handiegia da (gehienez 5 MB)."
 msgid "The file is too large."
 msgstr "Fitxategia handiegia da."
 
-#: src/Frontend/Views/InventarioView.php:170 src/Frontend/Views/TiendaProductosView.php:200
+#: src/Frontend/Views/InventarioView.php:171 src/Frontend/Views/TiendaProductosView.php:200
 msgid "The file must be a CSV (.csv). From Excel: \"Save as\" → \"CSV (semicolon delimited)\"."
 msgstr "Fitxategiak CSV bat (.csv) izan behar du. Exceletik: «Gorde honela» → «CSV (puntu eta komaz mugatua)»."
 
@@ -16362,7 +16420,7 @@ msgstr "Prezioa aurrekontutik ateratzen da, eta Diruzaintzak balidatzen du argit
 msgid "The price is calculated with the expected participants and is fixed when the event is published: any surplus or shortfall is borne by the group."
 msgstr "Prezioa aurreikusitako partaideekin kalkulatzen da eta ekitaldia argitaratzean finkatzen da: soberakina edo gabezia taldeak hartzen du bere gain."
 
-#: src/Inventario/MaterialesTable.php:105 src/Tienda/ProductosTable.php:104
+#: src/Inventario/MaterialesTable.php:114 src/Tienda/ProductosTable.php:104
 msgid "The price is not valid (for example: 12,50)."
 msgstr "Prezioa ez da baliozkoa (adibidez: 12,50)."
 
@@ -16409,7 +16467,7 @@ msgid "The quantity is not valid."
 msgstr "Kopurua ez da baliozkoa."
 
 #. translators: %d: number
-#: src/Inventario/MaterialesTable.php:101
+#: src/Inventario/MaterialesTable.php:102
 #, php-format
 msgid "The quantity must be a whole number from 0 to %d."
 msgstr "Kopuruak 0 eta %d arteko zenbaki osoa izan behar du."
@@ -16485,6 +16543,10 @@ msgstr "Eskaerak ez du email baliozkorik."
 #: src/Domain/GrupoAltas.php:137 src/Usuarios/EmailRechazo.php:90
 msgid "The request has no valid email address to notify."
 msgstr "Eskaerak ez du abisatzeko email baliozkorik."
+
+#: src/Inventario/MaterialesTable.php:110
+msgid "The reserved units must be a whole number and cannot be more than the quantity."
+msgstr "Erreserbatutako unitateak zenbaki osoa izan behar du eta ezin du kopurua baino handiagoa izan."
 
 #: src/Tesoreria/Banco/CsvBanco.php:92
 msgid "The row of column titles (Date, Description, Amount…) cannot be found. Is it the bank transactions CSV?"
@@ -16656,11 +16718,11 @@ msgstr[1] "«%1$s» mota %2$d materialek erabiltzen dute: aldatu haien mota ezab
 msgid "The type \"%s\" does not exist."
 msgstr "«%s» mota ez dago."
 
-#: src/Idiomas/Guardados.php:222 src/Idiomas/TextosJs.php:62
+#: src/Idiomas/Guardados.php:222 src/Idiomas/TextosJs.php:68
 msgid "The type could not be created. Try again."
 msgstr "Ezin izan da mota sortu. Saiatu berriro."
 
-#: src/Inventario/MaterialesTable.php:90
+#: src/Inventario/MaterialesTable.php:91
 msgid "The uniform shirts need the model (boy or girl) and a size of that model."
 msgstr "Uniformeko alkandorek eredua (mutila edo neska) eta eredu horretako neurri bat behar dituzte."
 
@@ -16733,7 +16795,7 @@ msgid "The words between braces, such as {grupo}, are replaced with the real dat
 msgstr "Giltza artean dauden hitzak, adibidez {grupo}, benetako datuekin ordezkatzen dira posta elektronikoa bidaltzean. Aukeratu itzazu «Txertatu datuak…» aukeratik."
 
 #. translators: 1: number, 2: number
-#: src/Inventario/MaterialesTable.php:111
+#: src/Inventario/MaterialesTable.php:120
 #, php-format
 msgid "The year of purchase must be between %1$d and %2$d (or left blank)."
 msgstr "Erosketa-urteak %1$d eta %2$d artekoa izan behar du (edo utzi hutsik)."
@@ -17133,7 +17195,7 @@ msgstr "Ez dago sartzeko kargurik: baimena duen familia batek ere ez du ezer zai
 msgid "There is no equipment in stock in the inventory."
 msgstr "Inventarioan ez dago izakinik duen materialik."
 
-#: templates/inventario/lista.php:63
+#: templates/inventario/lista.php:64
 msgid "There is no equipment in the inventory yet. Start with \"Add equipment\" or, if you already have it in a spreadsheet, with \"Import from CSV\"."
 msgstr "Oraindik ez dago materialik inbentarioan. Hasi «Gehitu materiala» botoiarekin edo, kalkulu-orri batean baduzu jada, «Inportatu CSVtik» botoiarekin."
 
@@ -17694,11 +17756,19 @@ msgstr "Bere rolagatik"
 msgid "Tick \"Collected\" on those that have already left the account (they become the family's payments) and \"Returned\" on those the bank has returned; those you leave unticked remain pending."
 msgstr "Markatu «Kobratua» kontutik dagoeneko atera direnetan (familiaren ordainketa bihurtzen dira) eta «Itzulia» bankuak itzuli dituenetan; markatu gabe uzten dituzunak zain jarraituko dute."
 
+#: templates/inventario/lista.php:73
+msgid "Tick all the equipment shown"
+msgstr "Markatu erakutsitako material guztia"
+
 #: templates/tesoreria/banco.php:192
 msgid "Tick all the pending ones on this page"
 msgstr "Markatu orrialde honetako zain dauden guztiak"
 
-#: src/Idiomas/TextosJs.php:61 templates/tesoreria/banco.php:185
+#: src/Frontend/Views/InventarioView.php:213 src/Idiomas/TextosJs.php:58
+msgid "Tick at least one item of equipment first."
+msgstr "Markatu lehenengo gutxienez material bat."
+
+#: src/Idiomas/TextosJs.php:67 templates/tesoreria/banco.php:185
 msgid "Tick in the list the transactions that are not fees."
 msgstr "Markatu zerrendan kuotak ez diren mugimenduak."
 
@@ -17725,7 +17795,7 @@ msgid "Tick the columns. They will appear in this order."
 msgstr "Markatu zutabeak. Ordena honetan agertuko dira."
 
 #. translators: %d: number
-#: templates/inventario/lista.php:124
+#: templates/inventario/lista.php:141
 #, php-format
 msgid "Tick the equipment that needs to be bought (what is not yet in the inventory can be written on the list). If there are already %d units or more of any item, we will ask whether more really need to be bought. The list must be approved by Treasury before it is printed."
 msgstr "Markatu erosi behar den materiala (inbentarioan oraindik ez dagoena zerrendan idatzi ahal izango duzu). Materialen batetik %d unitate edo gehiago badaude, benetan gehiago erosi behar den galdetuko dizugu. Zerrenda Diruzaintzak onartu behar du inprimatu aurretik."
@@ -19004,7 +19074,7 @@ msgstr "Nondik datorkion"
 msgid "Where it goes"
 msgstr "Nora doa"
 
-#: templates/inventario/material.php:133
+#: templates/inventario/material.php:138
 msgid "Where it is kept, status, who it has been lent to…"
 msgstr "Non gordetzen den, egoera, nori utzi zaion…"
 
@@ -19301,6 +19371,20 @@ msgstr "Kanpaldiari buruzko mezu bat idatzi taldearen webgunean"
 msgid "Write a subject."
 msgstr "Idatzi gai bat."
 
+#: templates/inventario/lista.php:138
+msgid "Write off"
+msgstr "Eman baja"
+
+#. translators: %s: text
+#: src/Idiomas/TextosJs.php:60
+#, php-format
+msgid "Write off the %s ticked items of equipment?"
+msgstr "Markatutako %s materialei baja eman nahi diezu?"
+
+#: src/Idiomas/TextosJs.php:59
+msgid "Write off the 1 ticked item of equipment?"
+msgstr "Markatutako materialari baja eman nahi diozu?"
+
 #: templates/eventos/asistente.php:191
 msgid "Write only how many (no names)."
 msgstr "Idatzi zenbat bakarrik (izenik gabe)."
@@ -19323,7 +19407,7 @@ msgstr "Idatzi %s(r)i, bazkidearen izenarekin eta berarekin duzun harremanarekin
 msgid "Written"
 msgstr "Idatzia"
 
-#: templates/inventario/lista.php:98
+#: templates/inventario/lista.php:105
 msgid "Written off"
 msgstr "Baja emanda"
 
@@ -19353,11 +19437,11 @@ msgstr "%s urtea"
 msgid "Year in the section"
 msgstr "Sekzioko urtea"
 
-#: src/Inventario/Importador.php:40 templates/inventario/lista.php:75 templates/inventario/lista.php:113
+#: src/Inventario/Importador.php:40 templates/inventario/lista.php:80 templates/inventario/lista.php:123
 msgid "Year of purchase"
 msgstr "Erosketa-urtea"
 
-#: templates/inventario/material.php:118
+#: templates/inventario/material.php:123
 msgid "Year of purchase (optional)"
 msgstr "Erosketa-urtea (aukerakoa)"
 
@@ -19629,7 +19713,7 @@ msgstr "Ez duzu aurrekontu hau berriro irekitzeko baimenik."
 msgid "You do not have permission to request reimbursements."
 msgstr "Ez duzu itzulketak eskatzeko baimenik."
 
-#: src/Frontend/Views/InventarioTiposView.php:43 src/Frontend/Views/InventarioView.php:116 src/Frontend/Views/TiendaProductosView.php:146 src/Frontend/Views/UsuariosView.php:107
+#: src/Frontend/Views/InventarioTiposView.php:43 src/Frontend/Views/InventarioView.php:117 src/Frontend/Views/TiendaProductosView.php:146 src/Frontend/Views/UsuariosView.php:107
 msgid "You do not have permission to see this."
 msgstr "Ez duzu baimenik hori ikusteko."
 
@@ -19708,6 +19792,10 @@ msgstr "Bi urratseko egiaztapena duzu"
 #: src/Frontend/Views/AccesoView.php:161
 msgid "You have two-step verification turned on: enter the 6-digit code from your app and type the password again."
 msgstr "Bi urratseko egiaztapena aktibatuta duzu: idatzi zure aplikazioaren 6 zifrako kodea eta idatzi berriro pasahitza."
+
+#: src/Idiomas/TextosJs.php:57
+msgid "You have unsaved changes. Leave without saving them?"
+msgstr "Gorde gabeko aldaketak dituzu. Gorde gabe irten nahi duzu?"
 
 #: templates/fichas/cambios.php:116
 msgid "You proposed them: someone else reviews them."
@@ -20329,7 +20417,7 @@ msgid "equipment shopping lists awaiting your approval"
 msgstr "zure oniritziaren zain dauden material-erosketako zerrendak"
 
 #. translators: %s: text
-#: templates/inventario/lista.php:42
+#: templates/inventario/lista.php:43
 #, php-format
 msgid "estimated value %s"
 msgstr "balio estimatua: %s"

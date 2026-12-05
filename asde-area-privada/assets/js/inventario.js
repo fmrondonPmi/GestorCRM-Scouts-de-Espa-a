@@ -100,7 +100,53 @@
 			}
 			contar();
 		} );
+		// v0.64.23: «marcar todos» en la cabecera (los que no esconde el filtro, de todas las páginas; sin preguntar
+		// por las unidades de cada uno, que solo importa al hacer la lista de compra marcando de uno en uno).
+		var todos = compra.querySelector( '[data-asde-inv-todos]' );
+		var visibles = function () {
+			return Array.prototype.filter.call( compra.querySelectorAll( 'tbody tr:not([hidden]) input[name="m[]"]' ), function ( c ) {
+				return ! c.disabled;
+			} );
+		};
+		var sincronizarTodos = function () {
+			if ( ! todos ) {
+				return;
+			}
+			var v = visibles();
+			var marcados = v.filter( function ( c ) {
+				return c.checked;
+			} ).length;
+			todos.checked = v.length > 0 && marcados === v.length;
+			todos.indeterminate = marcados > 0 && marcados < v.length;
+		};
+		if ( todos ) {
+			todos.hidden = false;
+			todos.addEventListener( 'change', function () {
+				visibles().forEach( function ( c ) {
+					c.checked = todos.checked;
+				} );
+				contar();
+				sincronizarTodos();
+			} );
+			compra.addEventListener( 'change', sincronizarTodos );
+			if ( filtro ) {
+				filtro.addEventListener( 'input', sincronizarTodos );
+				filtro.addEventListener( 'change', sincronizarTodos );
+			}
+		}
 		compra.addEventListener( 'submit', function ( e ) {
+			var boton = e.submitter && e.submitter.hasAttribute && e.submitter.hasAttribute( 'data-asde-inv-masiva' ) ? e.submitter : null;
+			if ( boton ) {
+				// Acciones sobre lo marcado: hace falta algo marcado y, para dar de baja, confirmar.
+				var n = contar();
+				if ( 0 === n ) {
+					window.alert( asdeT( 'Tick at least one item of equipment first.' ) );
+					e.preventDefault();
+				} else if ( boton.hasAttribute( 'data-asde-inv-baja' ) && ! window.confirm( 1 === n ? asdeT( 'Write off the 1 ticked item of equipment?' ) : asdeT( 'Write off the %s ticked items of equipment?', String( n ) ) ) ) {
+					e.preventDefault();
+				}
+				return;
+			}
 			// v0.30: sin nada marcado también se puede seguir, para una lista solo de material nuevo.
 			if ( 0 === contar() && ! window.confirm( asdeT( 'You have not ticked any equipment from the inventory. Prepare a list with new equipment only?' ) ) ) {
 				e.preventDefault();

@@ -44,6 +44,7 @@ final class MaterialesTable {
 				descripcion varchar(255) NOT NULL,
 				tipo bigint(20) unsigned NOT NULL DEFAULT 0,
 				cantidad int(11) NOT NULL DEFAULT 0,
+				reservada int(11) NOT NULL DEFAULT 0,
 				precio decimal(10,2) NULL,
 				anio smallint(5) unsigned NULL,
 				num_serie varchar(120) NOT NULL DEFAULT '',
@@ -100,6 +101,14 @@ final class MaterialesTable {
 			/* translators: %d: maximum quantity */
 			$errores[] = sprintf( /* translators: %d: number */ __( 'The quantity must be a whole number from 0 to %d.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), self::MAX_CANTIDAD );
 		}
+		// v0.64.25: unidades reservadas (guardadas aparte, p. ej. la camisa de prueba): no cuentan como disponibles. Vacío = ninguna.
+		$reservada = trim( (string) ( $d['reservada'] ?? '' ) );
+		if ( '' === $reservada ) {
+			$reservada = '0';
+		}
+		if ( ! preg_match( '/^\d{1,5}$/', $reservada ) || ( preg_match( '/^\d{1,5}$/', $cantidad ) && (int) $reservada > (int) $cantidad ) ) {
+			$errores[] = __( 'The reserved units must be a whole number and cannot be more than the quantity.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' );
+		}
 		$precio = self::euros( (string) ( $d['precio'] ?? '' ) );
 		if ( false === $precio ) {
 			$errores[] = __( 'The price is not valid (for example: 12,50).', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' );
@@ -117,6 +126,7 @@ final class MaterialesTable {
 			'descripcion' => $descripcion,
 			'tipo'        => $tipo,
 			'cantidad'    => (int) $cantidad,
+			'reservada'   => (int) $reservada,
 			'precio'      => $precio,
 			'anio'        => '' === $anio ? null : (int) $anio,
 			'num_serie'   => mb_substr( trim( sanitize_text_field( (string) ( $d['num_serie'] ?? '' ) ) ), 0, 120 ),
@@ -145,8 +155,8 @@ final class MaterialesTable {
 		$tipo = TiposTable::camisa();
 		$out  = array();
 		foreach ( self::todos() as $m ) {
-			if ( $tipo && $tipo === $m['tipo'] && '' !== $m['modelo'] && '' !== $m['talla'] && $m['cantidad'] > 0 ) {
-				$out[ $m['modelo'] ][ $m['talla'] ] = ( $out[ $m['modelo'] ][ $m['talla'] ] ?? 0 ) + $m['cantidad'];
+			if ( $tipo && $tipo === $m['tipo'] && '' !== $m['modelo'] && '' !== $m['talla'] && self::disponible( $m ) > 0 ) { // v0.64.25: sin las reservadas (la camisa de prueba).
+				$out[ $m['modelo'] ][ $m['talla'] ] = ( $out[ $m['modelo'] ][ $m['talla'] ] ?? 0 ) + self::disponible( $m );
 			}
 		}
 		return $out;
@@ -161,12 +171,12 @@ final class MaterialesTable {
 	public static function descontar_camisa( string $modelo, string $talla ): int {
 		global $wpdb;
 		$tipo       = TiposTable::camisa();
-		$candidatos = array_filter( self::todos(), static fn( $m ) => $tipo && $tipo === $m['tipo'] && $modelo === $m['modelo'] && $talla === $m['talla'] && $m['cantidad'] > 0 );
+		$candidatos = array_filter( self::todos(), static fn( $m ) => $tipo && $tipo === $m['tipo'] && $modelo === $m['modelo'] && $talla === $m['talla'] && self::disponible( $m ) > 0 );
 		ksort( $candidatos );
 		foreach ( $candidatos as $id => $m ) {
 			$n = $wpdb->query( // phpcs:ignore WordPress.DB
 				$wpdb->prepare(
-					'UPDATE %i SET cantidad = cantidad - 1, modificado = %s, modificado_por = %d WHERE id = %d AND grupo = %s AND cantidad > 0 AND baja_en IS NULL',
+					'UPDATE %i SET cantidad = cantidad - 1, modificado = %s, modificado_por = %d WHERE id = %d AND grupo = %s AND cantidad > reservada AND baja_en IS NULL',
 					self::table(),
 					current_time( 'mysql', true ),
 					get_current_user_id(),
@@ -241,8 +251,8 @@ final class MaterialesTable {
 		$out = array();
 		foreach ( self::todos() as $m ) {
 			$k = TiposTable::clave( $m['descripcion'] );
-			if ( isset( $ids[ $k ] ) && $m['cantidad'] > 0 ) {
-				$out[ $ids[ $k ] ] = ( $out[ $ids[ $k ] ] ?? 0 ) + $m['cantidad'];
+			if ( isset( $ids[ $k ] ) && self::disponible( $m ) > 0 ) {
+				$out[ $ids[ $k ] ] = ( $out[ $ids[ $k ] ] ?? 0 ) + self::disponible( $m );
 			}
 		}
 		return $out;
@@ -251,27 +261,31 @@ final class MaterialesTable {
 	/**
 	 * Resta unidades a un material (v0.42: lo que no volvió de un evento), sin bajar de cero. Atómico.
 	 *
+	 * @param bool $respetar_reserva Solo quita de las disponibles, sin tocar las reservadas (la tienda). Si no, quita de la cantidad
+	 *                               (lo perdido en un evento) y la reserva baja si ya no cabe.
 	 * @return int Unidades que se han quitado de verdad (puede ser menos de las pedidas si no había tantas).
 	 */
-	public static function restar( int $id, int $unidades ): int {
+	public static function restar( int $id, int $unidades, bool $respetar_reserva = false ): int {
 		global $wpdb;
 		$m = self::obtener( $id );
 		if ( $unidades < 1 || ! $m || null !== $m['baja_en'] ) {
 			return 0;
 		}
-		$quitar = min( $unidades, (int) $m['cantidad'] );
+		$quitar = min( $unidades, $respetar_reserva ? self::disponible( $m ) : (int) $m['cantidad'] );
 		if ( $quitar < 1 ) {
 			return 0;
 		}
 		$hecho = $wpdb->query( // phpcs:ignore WordPress.DB
 			$wpdb->prepare(
-				'UPDATE %i SET cantidad = cantidad - %d, modificado = %s, modificado_por = %d WHERE id = %d AND grupo = %s AND cantidad >= %d AND baja_en IS NULL',
+				'UPDATE %i SET reservada = LEAST( reservada, cantidad - %d ), cantidad = cantidad - %d, modificado = %s, modificado_por = %d WHERE id = %d AND grupo = %s AND cantidad - ( %d * reservada ) >= %d AND baja_en IS NULL',
 				self::table(),
+				$quitar,
 				$quitar,
 				current_time( 'mysql', true ),
 				get_current_user_id(),
 				$id,
 				Grupo::numero(),
+				$respetar_reserva ? 1 : 0,
 				$quitar
 			)
 		);
@@ -289,12 +303,12 @@ final class MaterialesTable {
 			return 0;
 		}
 		$clave      = TiposTable::clave( $nombre );
-		$candidatos = array_filter( self::todos(), static fn( $m ) => TiposTable::clave( $m['descripcion'] ) === $clave && $m['cantidad'] >= $n );
+		$candidatos = array_filter( self::todos(), static fn( $m ) => TiposTable::clave( $m['descripcion'] ) === $clave && self::disponible( $m ) >= $n );
 		ksort( $candidatos );
 		foreach ( $candidatos as $id => $m ) {
 			$hecho = $wpdb->query( // phpcs:ignore WordPress.DB
 				$wpdb->prepare(
-					'UPDATE %i SET cantidad = cantidad - %d, modificado = %s, modificado_por = %d WHERE id = %d AND grupo = %s AND cantidad >= %d AND baja_en IS NULL',
+					'UPDATE %i SET cantidad = cantidad - %d, modificado = %s, modificado_por = %d WHERE id = %d AND grupo = %s AND cantidad - reservada >= %d AND baja_en IS NULL',
 					self::table(),
 					$n,
 					current_time( 'mysql', true ),
@@ -430,6 +444,18 @@ final class MaterialesTable {
 		);
 	}
 
+	/** Marca o desmarca «Se vende en la tienda» (v0.64.23, acción sobre varios a la vez). Después hay que sincronizar la tienda. */
+	public static function marcar_tienda( int $id, bool $en_tienda ): bool {
+		return self::cambiar(
+			$id,
+			array(
+				'en_tienda'      => $en_tienda ? 1 : 0,
+				'modificado'     => current_time( 'mysql', true ),
+				'modificado_por' => get_current_user_id(),
+			)
+		);
+	}
+
 	public static function recuperar( int $id ): bool {
 		return self::cambiar(
 			$id,
@@ -439,6 +465,11 @@ final class MaterialesTable {
 				'baja_motivo' => '',
 			)
 		);
+	}
+
+	/** Unidades que se pueden usar o vender: la cantidad menos las reservadas (v0.64.25). */
+	public static function disponible( array $m ): int {
+		return max( 0, (int) $m['cantidad'] - (int) ( $m['reservada'] ?? 0 ) );
 	}
 
 	/** Material del grupo actual, o null. */
@@ -490,6 +521,7 @@ final class MaterialesTable {
 		}
 		$f['precio'] = null === $f['precio'] ? null : (float) $f['precio'];
 		$f['anio']   = null === $f['anio'] ? null : (int) $f['anio'];
+		$f['reservada']       = (int) ( $f['reservada'] ?? 0 );
 		$f['en_tienda']       = (int) ( $f['en_tienda'] ?? 0 );
 		$f['variante_tienda'] = (string) ( $f['variante_tienda'] ?? '' );
 		return $f;

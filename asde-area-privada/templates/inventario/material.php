@@ -32,7 +32,7 @@ $activo = ! $m || null === $m['baja_en'];
 $modelo = Config::modelo_de( $valor( 'modelo', $m['modelo'] ?? '' ), $cfg );
 $talla  = $valor( 'talla', $m['talla'] ?? '' );
 ?>
-<p class="asde-back"><a href="<?php echo esc_url( $url_lista ); ?>"><?php esc_html_e( '← Inventory', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></a></p>
+<p class="asde-back asde-solo-pagina"><a href="<?php echo esc_url( $url_lista ); ?>"><?php esc_html_e( '← Inventory', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></a></p>
 
 <section class="asde-card" data-asde-plegable="inventario-material">
 	<h2 class="asde-card__title"><?php echo $m ? esc_html( $m['descripcion'] ) : esc_html( __( 'Add equipment', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?></h2>
@@ -109,6 +109,11 @@ $talla  = $valor( 'talla', $m['talla'] ?? '' );
 			<p>
 				<label for="asde-inv-cant"><?php esc_html_e( 'Quantity', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?> <span class="asde-obligatorio" aria-hidden="true">*</span></label>
 				<input type="number" id="asde-inv-cant" name="cantidad" min="0" max="<?php echo (int) MaterialesTable::MAX_CANTIDAD; ?>" step="1" required inputmode="numeric" value="<?php echo esc_attr( $valor( 'cantidad', $m ? $m['cantidad'] : 1 ) ); ?>">
+			</p>
+			<p>
+				<label for="asde-inv-reservada"><?php esc_html_e( 'Reserved units', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
+				<input type="number" id="asde-inv-reservada" name="reservada" min="0" max="<?php echo (int) MaterialesTable::MAX_CANTIDAD; ?>" step="1" inputmode="numeric" value="<?php echo esc_attr( $valor( 'reservada', $m ? $m['reservada'] : 0 ) ); ?>" aria-describedby="asde-inv-reservada-ayuda">
+				<span class="asde-help" id="asde-inv-reservada-ayuda"><?php esc_html_e( 'Part of the quantity kept aside (for example, the sample shirt): it is not sold in the shop, lent to events or counted as available.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
 			</p>
 			<p>
 				<label for="asde-inv-precio"><?php esc_html_e( 'Price per unit (€)', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>

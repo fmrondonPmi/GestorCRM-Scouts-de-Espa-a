@@ -71,6 +71,9 @@ In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 = 0.64.23 =
 * My section: it now appears under "My space" for scouters, and Coordination and Secretary's office see it too when they have a section assigned. With more than one section, a selector at the top switches between them.
 * Faster pages: the event team accounts, the upcoming SEPA debits of all families and the event list are read once per request instead of once per person, family or call.
+* Inventory: tick all the equipment from the list header and act on the ticked items (write off, sell / stop selling in the shop).
+* Inventory: an item opens in a pop-up window with arrows to go to the previous and the next one in the list.
+* Inventory: "Reserved units" per item (for example the sample shirt kept aside): they are not sold in the shop, lent to events, assigned to uniform orders or counted as available.
 
 = 0.64.22 =
 * Shop orders: the deposit list now has a search box, the deposit that quotes the order number comes preselected and in bold (the date and amount are filled in), and the payment methods offered are only the ones active in the shop settings.

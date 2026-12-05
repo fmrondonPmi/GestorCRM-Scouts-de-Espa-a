@@ -212,7 +212,7 @@ final class VariantesTable {
 		if ( $f['material'] > 0 ) {
 			// Enlazada al inventario general: la cantidad es la de la fila y, si la fila sale de la tienda o se da de baja, no se vende.
 			$m                = MaterialesTable::obtener( $f['material'] );
-			$f['existencias'] = $m ? (int) $m['cantidad'] : 0;
+			$f['existencias'] = $m ? MaterialesTable::disponible( $m ) : 0; // v0.64.25: sin las reservadas.
 			$f['ilimitado']   = 0;
 			if ( ! $m || null !== $m['baja_en'] || empty( $m['en_tienda'] ) ) {
 				$f['activo'] = 0;
@@ -250,7 +250,7 @@ final class VariantesTable {
 			return 0;
 		}
 		if ( $v['material'] > 0 ) {
-			return MaterialesTable::restar( $v['material'], $n );
+			return MaterialesTable::restar( $v['material'], $n, true );
 		}
 		return self::reservar( $id, $n ) ? $n : 0;
 	}
@@ -295,7 +295,7 @@ final class VariantesTable {
 			return false;
 		}
 		if ( $antes['material'] > 0 ) { // Las existencias de lo enlazado se cambian en el inventario; aquí solo llegan los sobrantes del proveedor.
-			$hecho = $delta > 0 ? MaterialesTable::sumar( $antes['material'], $delta ) : ( $antes['existencias'] + $delta >= 0 && $delta === -MaterialesTable::restar( $antes['material'], -$delta ) );
+			$hecho = $delta > 0 ? MaterialesTable::sumar( $antes['material'], $delta ) : ( $antes['existencias'] + $delta >= 0 && $delta === -MaterialesTable::restar( $antes['material'], -$delta, true ) );
 			if ( ! $hecho ) {
 				return false;
 			}

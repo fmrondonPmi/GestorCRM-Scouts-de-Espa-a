@@ -33,7 +33,8 @@ final class InventarioView extends InventarioBaseView {
 			if ( $id && ! $m ) {
 				return $this->denegado( __( 'That equipment is not in the group\'s inventory.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
 			}
-			return $this->layout( 'inventario', $this->subnav( 'inventario' ) . $this->formulario( $m ) );
+			// v0.64.24: el material se abre en la ventana emergente (sin las pestañas) o en su página.
+				return $this->layout( 'inventario', ( self::es_modal() ? '' : $this->subnav( 'inventario' ) ) . $this->formulario( $m ) );
 		}
 
 		$bajas      = '1' === $this->get( 'bajas' );
@@ -200,6 +201,59 @@ final class InventarioView extends InventarioBaseView {
 		$this->redirect( add_query_arg( 'resultado', $clave, $aqui ) );
 	}
 
+	/**
+	 * Acción sobre el material marcado en la lista (v0.64.23): darlo de baja, o marcarlo / quitarlo de «Se vende en la
+	 * tienda». El nonce viaja en la dirección del botón (los marcados son los mismos de «lista de compra»).
+	 */
+	private function accion_masiva( string $accion ): void {
+		check_admin_referer( 'asde_inventario_masivo' );
+		$lista = $this->url( 'inventario' );
+		$ids   = isset( $_POST['m'] ) && is_array( $_POST['m'] ) ? array_unique( array_filter( array_map( 'absint', wp_unslash( $_POST['m'] ) ) ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- el nonce se comprueba arriba; solo números (absint)
+		if ( ! $ids ) {
+			Notices::add( 'error', __( 'Tick at least one item of equipment first.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
+			$this->redirect( $lista );
+		}
+		$hechos = 0;
+		foreach ( $ids as $id ) {
+			$m = MaterialesTable::obtener( (int) $id ); // Solo del grupo actual.
+			if ( ! $m ) {
+				continue;
+			}
+			if ( 'material_masivo_baja' === $accion ) {
+				if ( null !== $m['baja_en'] || ! MaterialesTable::dar_baja( $m['id'], '' ) ) {
+					continue;
+				}
+				Logger::log( 'inventario_material_baja', 'inventario', (string) $m['id'], array( 'masiva' => 1 ) );
+			} else {
+				$quiere = 'material_masivo_tienda' === $accion;
+				if ( null !== $m['baja_en'] || (bool) $m['en_tienda'] === $quiere || ! MaterialesTable::marcar_tienda( $m['id'], $quiere ) ) {
+					continue;
+				}
+				Logger::log( 'inventario_material_modificado', 'inventario', (string) $m['id'], array( 'campos' => array( 'en_tienda' ), 'masiva' => 1 ) );
+			}
+			\AsdeBalears\AreaPrivada\Tienda\InventarioTienda::sincronizar( $m['id'] );
+			++$hechos;
+		}
+		if ( 0 === $hechos ) {
+			Notices::add( 'warning', __( 'Nothing has changed: the ticked equipment was already like that or is written off.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
+		} elseif ( 'material_masivo_baja' === $accion ) {
+			Notices::add( 'success', esc_html( sprintf( /* translators: %d: number */ _n( '%d item of equipment written off. You can recover it from "Also show the written-off ones".', '%d items of equipment written off. You can recover them from "Also show the written-off ones".', $hechos, 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $hechos ) ) );
+		} elseif ( 'material_masivo_tienda' === $accion ) {
+			Notices::add( 'success', esc_html( sprintf( /* translators: %d: number */ _n( '%d item of equipment is now sold in the shop.', '%d items of equipment are now sold in the shop.', $hechos, 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $hechos ) ) );
+		} else {
+			Notices::add( 'success', esc_html( sprintf( /* translators: %d: number */ _n( '%d item of equipment is no longer sold in the shop.', '%d items of equipment are no longer sold in the shop.', $hechos, 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $hechos ) ) );
+		}
+		$this->redirect( $lista );
+	}
+
+	/**
+	 * A dónde se vuelve después de guardar o dar de baja un material (v0.64.24): desde la ventana emergente, al mismo
+	 * material (con su aviso), para seguir pasando de uno a otro; desde su página, a la lista.
+	 */
+	private function volver_de_material( int $id, string $lista ): string {
+		return ( $id && self::es_modal() ) ? $this->url( 'inventario', array( 'material' => (string) $id ) ) : $lista;
+	}
+
 	/** Lo escrito en el formulario cuando no se pudo guardar (para no tener que repetirlo). */
 	private function borrador(): array {
 		$clave = 'asde_ap_inv_material_' . get_current_user_id();
@@ -213,6 +267,9 @@ final class InventarioView extends InventarioBaseView {
 		$accion = $this->post( 'asde_action' );
 		if ( 'material_importar' === $accion ) {
 			$this->importar();
+		}
+		if ( in_array( $accion, array( 'material_masivo_baja', 'material_masivo_tienda', 'material_masivo_sin_tienda' ), true ) ) {
+			$this->accion_masiva( $accion );
 		}
 		$id     = (int) $this->post( 'material' );
 		check_admin_referer( 'asde_inventario_material_' . $id );
@@ -229,7 +286,7 @@ final class InventarioView extends InventarioBaseView {
 				Logger::log( 'inventario_material_baja', 'inventario', (string) $id );
 				Notices::add( 'success', esc_html( sprintf( /* translators: %s: text */ __( '"%s" written off. You can recover it from "Also show the written-off ones".', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $m['descripcion'] ) ) );
 			}
-			$this->redirect( $lista );
+			$this->redirect( $this->volver_de_material( $id, $lista ) );
 		}
 		if ( 'material_recuperar' === $accion && $m ) {
 			if ( null !== $m['baja_en'] && MaterialesTable::recuperar( $id ) ) {
@@ -267,6 +324,6 @@ final class InventarioView extends InventarioBaseView {
 			Logger::log( 'inventario_material_creado', 'inventario', (string) $id );
 			Notices::add( 'success', esc_html( sprintf( /* translators: %s: text */ __( '"%s" added to the inventory.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $datos['descripcion'] ) ) );
 		}
-		$this->redirect( '1' === $this->post( 'otro' ) ? $this->url( 'inventario', array( 'nuevo' => '1' ) ) : $lista );
+		$this->redirect( '1' === $this->post( 'otro' ) ? $this->url( 'inventario', array( 'nuevo' => '1' ) ) : $this->volver_de_material( $id, $lista ) );
 	}
 }
