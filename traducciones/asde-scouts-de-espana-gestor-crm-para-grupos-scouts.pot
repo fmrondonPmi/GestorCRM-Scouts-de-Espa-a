@@ -132,7 +132,7 @@ msgid "\"%1$s\" is \"%2$s\""
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:265
+#: src/Frontend/Views/InventarioView.php:268
 #, php-format
 msgid "\"%s\" added to the inventory."
 msgstr ""
@@ -168,7 +168,7 @@ msgid "\"%s\" is an income type and this transaction is an expense."
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:235
+#: src/Frontend/Views/InventarioView.php:238
 #, php-format
 msgid "\"%s\" is back in the inventory."
 msgstr ""
@@ -192,7 +192,7 @@ msgid "\"%s\" must be a number."
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:260 src/Frontend/Views/TiendaProductosView.php:389
+#: src/Frontend/Views/InventarioView.php:263 src/Frontend/Views/TiendaProductosView.php:389
 #, php-format
 msgid "\"%s\" saved."
 msgstr ""
@@ -204,7 +204,7 @@ msgid "\"%s\" still needs to be filled in."
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:227
+#: src/Frontend/Views/InventarioView.php:230
 #, php-format
 msgid "\"%s\" written off. You can recover it from \"Also show the written-off ones\"."
 msgstr ""
@@ -770,6 +770,14 @@ msgid_plural "%d history entries"
 msgstr[0] ""
 msgstr[1] ""
 
+#. translators: %d: number of units
+#: templates/inventario/material.php:92
+#, php-format
+msgid "%d in the inventory"
+msgid_plural "%d in the inventory"
+msgstr[0] ""
+msgstr[1] ""
+
 #. translators: %d: number
 #: templates/area/inicio.php:92
 #, php-format
@@ -1284,7 +1292,7 @@ msgstr ""
 msgid "(2 minutes, with an app such as Google Authenticator)."
 msgstr ""
 
-#: templates/tienda/detalle.php:151
+#: templates/tienda/detalle.php:160
 msgid "(Coordination)"
 msgstr ""
 
@@ -1336,7 +1344,7 @@ msgstr ""
 msgid "(choose what each one corresponds to)"
 msgstr ""
 
-#: templates/tienda/detalle.php:195
+#: templates/tienda/detalle.php:204
 msgid "(confirmed by the member or their family)"
 msgstr ""
 
@@ -1421,7 +1429,7 @@ msgstr ""
 msgid "(says yes, but does not say to what)"
 msgstr ""
 
-#: templates/tienda/detalle.php:177
+#: templates/tienda/detalle.php:186
 msgid "(the group)"
 msgstr ""
 
@@ -1493,7 +1501,7 @@ msgstr ""
 msgid ", \"Cuaderno 19.14\"), families are notified of each charge and the collections are recorded."
 msgstr ""
 
-#: templates/tienda/detalle.php:141
+#: templates/tienda/detalle.php:150
 msgid ", and some still have no price: enter what was collected"
 msgstr ""
 
@@ -2045,7 +2053,7 @@ msgstr ""
 msgid "Add an item"
 msgstr ""
 
-#: templates/inventario/material.php:124
+#: templates/inventario/material.php:138
 msgid "Add and create another"
 msgstr ""
 
@@ -2117,7 +2125,7 @@ msgstr ""
 msgid "Add to the family account"
 msgstr ""
 
-#: templates/inventario/material.php:122
+#: templates/inventario/material.php:136
 msgid "Add to the inventory"
 msgstr ""
 
@@ -3005,7 +3013,7 @@ msgstr ""
 msgid "Bank deposits for family %s"
 msgstr ""
 
-#: templates/tienda/detalle.php:116
+#: templates/tienda/detalle.php:125
 msgid "Bank deposits not yet reconciled. Choose the one that pays this order, or leave none to enter the payment by hand. The ones with the order number or the same amount come first."
 msgstr ""
 
@@ -3423,7 +3431,7 @@ msgstr ""
 msgid "Cancel the list"
 msgstr ""
 
-#: templates/tienda/detalle.php:208 templates/tienda/detalle.php:218 templates/tienda/mis-pedidos.php:85 templates/tienda/publica.php:83
+#: templates/tienda/detalle.php:217 templates/tienda/detalle.php:227 templates/tienda/mis-pedidos.php:85 templates/tienda/publica.php:83
 msgid "Cancel the order"
 msgstr ""
 
@@ -3821,7 +3829,7 @@ msgstr ""
 msgid "Chocolate and cocoa"
 msgstr ""
 
-#: templates/tesoreria/banco.php:209 templates/tesoreria/familia-banco.php:98 templates/tienda/detalle.php:120
+#: templates/tesoreria/banco.php:209 templates/tesoreria/familia-banco.php:98 templates/tienda/detalle.php:129
 msgid "Choose"
 msgstr ""
 
@@ -3953,7 +3961,7 @@ msgstr ""
 msgid "Choose someone from the event team (with an account on the website)."
 msgstr ""
 
-#: src/Frontend/Views/InventarioView.php:157 src/Frontend/Views/RecetasView.php:289 src/Frontend/Views/TiendaProductosView.php:190
+#: src/Frontend/Views/InventarioView.php:160 src/Frontend/Views/RecetasView.php:289 src/Frontend/Views/TiendaProductosView.php:190
 msgid "Choose the CSV file you want to import."
 msgstr ""
 
@@ -4314,13 +4322,13 @@ msgid "Confirmed"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: templates/tienda/detalle.php:197
+#: templates/tienda/detalle.php:206
 #, php-format
 msgid "Confirmed by %1$s on %2$s"
 msgstr ""
 
 #. translators: %2$s: text
-#: templates/tienda/detalle.php:197
+#: templates/tienda/detalle.php:206
 #, php-format
 msgid "Confirmed on %2$s"
 msgstr ""
@@ -4618,7 +4626,7 @@ msgid "Created on"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: src/Inventario/ListaPdf.php:53 templates/inventario/compra.php:38 templates/inventario/material.php:131
+#: src/Inventario/ListaPdf.php:53 templates/inventario/compra.php:38 templates/inventario/material.php:145
 #, php-format
 msgid "Created on %1$s by %2$s."
 msgstr ""
@@ -4936,11 +4944,11 @@ msgstr ""
 msgid "Deliver orders"
 msgstr ""
 
-#: src/Frontend/Views/TiendaGestionView.php:315 src/Tienda/PedidosTable.php:312 templates/tienda/detalle.php:177 templates/tienda/gestion.php:107
+#: src/Frontend/Views/TiendaGestionView.php:315 src/Tienda/PedidosTable.php:332 templates/tienda/detalle.php:186 templates/tienda/gestion.php:107
 msgid "Delivered"
 msgstr ""
 
-#: src/Tienda/PedidosTable.php:87
+#: src/Tienda/PedidosTable.php:107
 msgid "Delivered, unconfirmed"
 msgstr ""
 
@@ -5028,7 +5036,7 @@ msgstr ""
 msgid "Description or serial no."
 msgstr ""
 
-#: templates/tesoreria/banco-asociar.php:52 templates/tesoreria/banco-pedido-ingreso.php:49 templates/tesoreria/banco.php:150
+#: templates/tesoreria/banco-asociar.php:52 templates/tesoreria/banco-pedido-ingreso.php:49 templates/tesoreria/banco.php:150 templates/tienda/detalle.php:124
 msgid "Description, payer or reference"
 msgstr ""
 
@@ -5572,7 +5580,7 @@ msgstr ""
 msgid "Enter how many people are travelling, the places on each bus and what one costs."
 msgstr ""
 
-#: templates/tienda/detalle.php:137
+#: templates/tienda/detalle.php:146
 msgid "Enter it by hand instead"
 msgstr ""
 
@@ -6618,7 +6626,7 @@ msgstr ""
 msgid "For each repeated number, it will be kept by whoever signs in to the website with it (or whoever has an active membership, or the oldest Scouts de España no.); the rest will receive the next free number, saved in the CRM. It is done in the background. Continue?"
 msgstr ""
 
-#: templates/inventario/material.php:141
+#: templates/inventario/material.php:155
 msgid "For equipment that has been broken, lost or given away. It is not deleted: it stops appearing in the inventory and can be recovered."
 msgstr ""
 
@@ -7408,7 +7416,7 @@ msgstr ""
 msgid "Honey"
 msgstr ""
 
-#: templates/lista-espera/detalle.php:114 templates/tienda/detalle.php:97
+#: templates/lista-espera/detalle.php:114 templates/tienda/detalle.php:109
 msgid "How"
 msgstr ""
 
@@ -7865,7 +7873,7 @@ msgstr ""
 msgid "In production it is recommended to set in wp-config.php:"
 msgstr ""
 
-#: src/Eventos/EventosTable.php:41 src/Tienda/PedidosTable.php:83
+#: src/Eventos/EventosTable.php:41 src/Tienda/PedidosTable.php:103
 msgid "In progress"
 msgstr ""
 
@@ -7889,7 +7897,7 @@ msgstr ""
 msgid "In the menu of %1$s (%2$s) there are dishes that contain an allergen of someone attending the event and nobody has yet confirmed what will be done."
 msgstr ""
 
-#: src/Tienda/PedidosTable.php:311 templates/tienda/gestion.php:106 templates/tienda/gestion.php:150
+#: src/Tienda/PedidosTable.php:331 templates/tienda/gestion.php:106 templates/tienda/gestion.php:150
 msgid "In the order"
 msgstr ""
 
@@ -7929,7 +7937,7 @@ msgstr ""
 msgid "Include %s in the order"
 msgstr ""
 
-#: templates/tienda/detalle.php:164 templates/tienda/gestion.php:99
+#: templates/tienda/detalle.php:173 templates/tienda/gestion.php:99
 msgid "Include in the order"
 msgstr ""
 
@@ -7937,7 +7945,7 @@ msgstr ""
 msgid "Include the ticked ones in the order"
 msgstr ""
 
-#: templates/tienda/detalle.php:151
+#: templates/tienda/detalle.php:160
 msgid "Included in the group's order"
 msgstr ""
 
@@ -7997,7 +8005,7 @@ msgstr ""
 msgid "Incomplete details"
 msgstr ""
 
-#: src/Auth/AccessHooks.php:82 src/Idiomas/Guardados.php:225
+#: src/Auth/AccessHooks.php:77 src/Idiomas/Guardados.php:225
 msgid "Incorrect member number or email, password or group."
 msgstr ""
 
@@ -8344,7 +8352,7 @@ msgstr ""
 msgid "It has direct debit authorisations: it cannot be deleted."
 msgstr ""
 
-#: templates/tienda/detalle.php:182
+#: templates/tienda/detalle.php:191
 msgid "It has not arrived from the supplier yet: it can be delivered when Coordination marks its order as received."
 msgstr ""
 
@@ -8424,7 +8432,7 @@ msgstr ""
 msgid "It is not a fee: mark it as reviewed with its type."
 msgstr ""
 
-#: templates/tienda/detalle.php:186
+#: templates/tienda/detalle.php:195
 msgid "It is not in any group order."
 msgstr ""
 
@@ -8534,7 +8542,7 @@ msgstr ""
 msgid "It was left unfinished. Try again: it will continue where it stopped, without creating another record. Reason: "
 msgstr ""
 
-#: templates/tienda/detalle.php:141
+#: templates/tienda/detalle.php:150
 msgid "It was ordered with items that have no price: the proposed amount uses today's prices"
 msgstr ""
 
@@ -8671,7 +8679,7 @@ msgid "Last cash count"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: templates/inventario/material.php:132
+#: templates/inventario/material.php:146
 #, php-format
 msgid "Last change on %1$s by %2$s."
 msgstr ""
@@ -9168,7 +9176,7 @@ msgstr ""
 msgid "Mark as bought"
 msgstr ""
 
-#: templates/tienda/detalle.php:184
+#: templates/tienda/detalle.php:193
 msgid "Mark as delivered"
 msgstr ""
 
@@ -9238,7 +9246,7 @@ msgstr ""
 msgid "Mark the paper one as received"
 msgstr ""
 
-#: templates/tienda/detalle.php:184 templates/tienda/gestion.php:178
+#: templates/tienda/detalle.php:193 templates/tienda/gestion.php:178
 msgid "Mark this order as delivered? The member or their family will be notified and asked to confirm it."
 msgstr ""
 
@@ -9391,17 +9399,17 @@ msgid "Members"
 msgstr ""
 
 #. translators: %s: URL of the recovery page
-#: src/Auth/AccessHooks.php:144
+#: src/Auth/AccessHooks.php:139
 #, php-format
 msgid "Members and families can recover their password from <a href=\"%s\">this page</a>."
 msgstr ""
 
-#: src/Auth/AccessHooks.php:99
+#: src/Auth/AccessHooks.php:94
 msgid "Members and families sign in from \"Member access\" in the website menu."
 msgstr ""
 
 #. translators: %s: URL of the sign-in screen
-#: src/Auth/AccessHooks.php:96
+#: src/Auth/AccessHooks.php:91
 #, php-format
 msgid "Members and families sign in from <a href=\"%s\">Member access</a> in the website menu."
 msgstr ""
@@ -9616,7 +9624,7 @@ msgstr ""
 msgid "Name and class"
 msgstr ""
 
-#: templates/inventario/material.php:114
+#: templates/inventario/material.php:128
 msgid "Name in the shop (size, colour…)"
 msgstr ""
 
@@ -9624,7 +9632,7 @@ msgstr ""
 msgid "Name of the new type"
 msgstr ""
 
-#: templates/tienda/detalle.php:163 templates/tienda/gestion.php:171
+#: templates/tienda/detalle.php:172 templates/tienda/gestion.php:171
 msgid "Name of the supplier order"
 msgstr ""
 
@@ -10124,6 +10132,10 @@ msgstr ""
 msgid "None has been saved yet."
 msgstr ""
 
+#: templates/inventario/material.php:94
+msgid "None in stock"
+msgstr ""
+
 #: templates/eventos/menu.php:217
 msgid "None of the menu's allergens affects anyone according to the records."
 msgstr ""
@@ -10254,7 +10266,7 @@ msgstr ""
 msgid "Note: %s"
 msgstr ""
 
-#: src/Inventario/Importador.php:42 templates/eventos/calendario.php:186 templates/inventario/material.php:118 templates/lista-espera/detalle.php:84
+#: src/Inventario/Importador.php:42 templates/eventos/calendario.php:186 templates/inventario/material.php:132 templates/lista-espera/detalle.php:84
 msgid "Notes"
 msgstr ""
 
@@ -10270,7 +10282,7 @@ msgstr ""
 msgid "Notes:"
 msgstr ""
 
-#: src/Frontend/Views/InventarioView.php:172
+#: src/Frontend/Views/InventarioView.php:175
 msgid "Nothing has been imported."
 msgstr ""
 
@@ -10550,7 +10562,7 @@ msgstr ""
 msgid "Only families who have not signed up yet"
 msgstr ""
 
-#: templates/inventario/material.php:92
+#: templates/inventario/material.php:106
 msgid "Only for the type \"Uniform shirt\": uniform management assigns these shirts to orders and deducts them from here. If you don't write the description, it is filled in automatically."
 msgstr ""
 
@@ -10648,7 +10660,7 @@ msgid "Order %1$s paid (%2$s)"
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/TiendaGestionView.php:510 src/Tienda/Proveedor.php:145 templates/tienda/detalle.php:163 templates/tienda/gestion.php:171
+#: src/Frontend/Views/TiendaGestionView.php:510 src/Tienda/Proveedor.php:145 templates/tienda/detalle.php:172 templates/tienda/gestion.php:171
 #, php-format
 msgid "Order %s"
 msgstr ""
@@ -11119,7 +11131,7 @@ msgstr ""
 msgid "Payment missing"
 msgstr ""
 
-#: templates/tienda/detalle.php:167
+#: templates/tienda/detalle.php:176
 msgid "Payment not yet recorded."
 msgstr ""
 
@@ -11254,15 +11266,15 @@ msgstr ""
 msgid "Pending collections"
 msgstr ""
 
-#: templates/tienda/detalle.php:199
+#: templates/tienda/detalle.php:208
 msgid "Pending confirmation in their private area ("
 msgstr ""
 
-#: src/Tienda/PedidosTable.php:86
+#: src/Tienda/PedidosTable.php:106
 msgid "Pending delivery"
 msgstr ""
 
-#: src/Tienda/PedidosTable.php:85
+#: src/Tienda/PedidosTable.php:105
 msgid "Pending inclusion in the order"
 msgstr ""
 
@@ -11270,7 +11282,7 @@ msgstr ""
 msgid "Pending payment"
 msgstr ""
 
-#: src/Tienda/PedidosTable.php:84
+#: src/Tienda/PedidosTable.php:104
 msgid "Pending payments"
 msgstr ""
 
@@ -11634,7 +11646,7 @@ msgstr ""
 msgid "Price per unit"
 msgstr ""
 
-#: templates/inventario/material.php:100 templates/inventario/nueva.php:49 templates/inventario/nueva.php:77 templates/inventario/nueva.php:96
+#: templates/inventario/material.php:114 templates/inventario/nueva.php:49 templates/inventario/nueva.php:77 templates/inventario/nueva.php:96
 msgid "Price per unit (€)"
 msgstr ""
 
@@ -11890,7 +11902,7 @@ msgstr ""
 msgid "Reason (if you reject them)"
 msgstr ""
 
-#: templates/inventario/compra.php:154 templates/inventario/material.php:147
+#: templates/inventario/compra.php:154 templates/inventario/material.php:161
 msgid "Reason (optional)"
 msgstr ""
 
@@ -11906,7 +11918,7 @@ msgstr ""
 msgid "Reason for the diet"
 msgstr ""
 
-#: src/Frontend/Views/InventarioView.php:130 src/Frontend/Views/TiendaProductosView.php:163
+#: src/Frontend/Views/InventarioView.php:133 src/Frontend/Views/TiendaProductosView.php:163
 msgid "Reason for the error"
 msgstr ""
 
@@ -11940,7 +11952,7 @@ msgstr ""
 msgid "Receipt (photo of the ticket or invoice, or PDF; up to 5 MB)"
 msgstr ""
 
-#: src/Admin/GruposAltasPage.php:160 src/Frontend/Views/TiendaGestionView.php:315 src/Tienda/PedidosTable.php:88 src/Tienda/PedidosTable.php:313
+#: src/Admin/GruposAltasPage.php:160 src/Frontend/Views/TiendaGestionView.php:315 src/Tienda/PedidosTable.php:108 src/Tienda/PedidosTable.php:333
 msgid "Received"
 msgstr ""
 
@@ -12154,7 +12166,7 @@ msgstr ""
 msgid "Recover"
 msgstr ""
 
-#: templates/inventario/material.php:155
+#: templates/inventario/material.php:169
 msgid "Recover in the inventory"
 msgstr ""
 
@@ -12188,7 +12200,7 @@ msgstr ""
 msgid "Reference %s in the description"
 msgstr ""
 
-#: templates/reintegros/index.php:82 templates/tienda/detalle.php:106
+#: templates/reintegros/index.php:82 templates/tienda/detalle.php:118
 msgid "Reference (optional)"
 msgstr ""
 
@@ -12470,7 +12482,7 @@ msgstr ""
 msgid "Remove this member from the family?"
 msgstr ""
 
-#: templates/tienda/detalle.php:155
+#: templates/tienda/detalle.php:164
 msgid "Remove this order from the group's order?"
 msgstr ""
 
@@ -12592,6 +12604,10 @@ msgstr ""
 msgid "Request approved: account <strong>%1$s</strong>. The invitation, with the welcome, has been sent to %2$s.%3$s"
 msgstr ""
 
+#: templates/inventario/material.php:96 templates/inventario/material.php:98
+msgid "Request from the supplier"
+msgstr ""
+
 #: src/Idiomas/Guardados.php:237
 msgid "Request reimbursement of an expense"
 msgstr ""
@@ -12628,7 +12644,7 @@ msgstr ""
 msgid "Request your access"
 msgstr ""
 
-#: src/Tienda/PedidosTable.php:309 templates/tienda/mis-pedidos.php:44 templates/tienda/publica.php:61
+#: src/Tienda/PedidosTable.php:329 templates/tienda/mis-pedidos.php:44 templates/tienda/publica.php:61
 msgid "Requested"
 msgstr ""
 
@@ -12908,7 +12924,7 @@ msgstr ""
 msgid "Rovers"
 msgstr ""
 
-#: src/Frontend/Views/InventarioView.php:130 src/Frontend/Views/TiendaProductosView.php:163 templates/inventario/importar.php:45 templates/inventario/importar.php:53
+#: src/Frontend/Views/InventarioView.php:133 src/Frontend/Views/TiendaProductosView.php:163 templates/inventario/importar.php:45 templates/inventario/importar.php:53
 msgid "Row"
 msgstr ""
 
@@ -12926,7 +12942,7 @@ msgstr ""
 msgid "Rows that were not loaded"
 msgstr ""
 
-#: templates/inventario/material.php:116
+#: templates/inventario/material.php:130
 msgid "Rows with the same description form one shop product, each as a size or variant. The shop's stock is the quantity of this row; the price and who it is sold to are set in \"Shop inventory\"."
 msgstr ""
 
@@ -12983,7 +12999,7 @@ msgstr ""
 msgid "Same payer as an already reconciled payment"
 msgstr ""
 
-#: templates/eventos/calendario.php:189 templates/eventos/config.php:159 templates/eventos/config.php:190 templates/inventario/material.php:122
+#: templates/eventos/calendario.php:189 templates/eventos/config.php:159 templates/eventos/config.php:190 templates/inventario/material.php:136
 msgid "Save"
 msgstr ""
 
@@ -13909,11 +13925,11 @@ msgstr ""
 msgid "Signed up more than once with a different email"
 msgstr ""
 
-#: src/Idiomas/Guardados.php:335 src/Tienda/VariantesTable.php:226 templates/inventario/material.php:114
+#: src/Idiomas/Guardados.php:335 src/Tienda/VariantesTable.php:226 templates/inventario/material.php:128
 msgid "Single"
 msgstr ""
 
-#: src/Frontend/Views/TiendaGestionView.php:315 templates/inventario/material.php:79 templates/tienda/lineas.php:70
+#: src/Frontend/Views/TiendaGestionView.php:315 templates/inventario/material.php:81 templates/tienda/lineas.php:70
 msgid "Size"
 msgstr ""
 
@@ -13929,7 +13945,7 @@ msgstr ""
 msgid "Sliced cheese"
 msgstr ""
 
-#: templates/inventario/material.php:113
+#: templates/inventario/material.php:127
 msgid "Sold in the shop"
 msgstr ""
 
@@ -14503,7 +14519,7 @@ msgstr ""
 msgid "That equipment is no longer in the inventory."
 msgstr ""
 
-#: src/Frontend/Views/InventarioView.php:34 src/Frontend/Views/InventarioView.php:219
+#: src/Frontend/Views/InventarioView.php:34 src/Frontend/Views/InventarioView.php:222
 msgid "That equipment is not in the group's inventory."
 msgstr ""
 
@@ -15123,7 +15139,7 @@ msgstr ""
 msgid "The amount must be greater than 0."
 msgstr ""
 
-#: templates/tesoreria/banco-pedido-ingreso.php:71 templates/tesoreria/banco-pedido.php:71 templates/tienda/detalle.php:114
+#: templates/tesoreria/banco-pedido-ingreso.php:71 templates/tesoreria/banco-pedido.php:71 templates/tienda/detalle.php:100 templates/tienda/detalle.php:122
 msgid "The amount of the deposit is not the amount of the order. Mark the order as paid with this deposit anyway?"
 msgstr ""
 
@@ -15589,7 +15605,7 @@ msgid "The file carries the families' accounts unencrypted: keep it only as long
 msgstr ""
 
 #. translators: %d: number
-#: src/Frontend/Views/InventarioView.php:163 src/Frontend/Views/TiendaProductosView.php:196
+#: src/Frontend/Views/InventarioView.php:166 src/Frontend/Views/TiendaProductosView.php:196
 #, php-format
 msgid "The file could not be uploaded. It must be a CSV of up to %d MB."
 msgstr ""
@@ -15650,7 +15666,7 @@ msgstr ""
 msgid "The file is too large."
 msgstr ""
 
-#: src/Frontend/Views/InventarioView.php:167 src/Frontend/Views/TiendaProductosView.php:200
+#: src/Frontend/Views/InventarioView.php:170 src/Frontend/Views/TiendaProductosView.php:200
 msgid "The file must be a CSV (.csv). From Excel: \"Save as\" → \"CSV (semicolon delimited)\"."
 msgstr ""
 
@@ -18052,7 +18068,7 @@ msgstr ""
 msgid "Under %d years old"
 msgstr ""
 
-#: templates/tesoreria/banco.php:311 templates/tienda/detalle.php:86 templates/tienda/detalle.php:155 templates/tienda/detalle.php:180
+#: templates/tesoreria/banco.php:311 templates/tienda/detalle.php:86 templates/tienda/detalle.php:164 templates/tienda/detalle.php:189
 msgid "Undo"
 msgstr ""
 
@@ -18060,7 +18076,7 @@ msgstr ""
 msgid "Undo the approval"
 msgstr ""
 
-#: templates/tienda/detalle.php:180 templates/tienda/gestion.php:186
+#: templates/tienda/detalle.php:189 templates/tienda/gestion.php:186
 msgid "Undo the delivery? The member's confirmation is also deleted, if there was one."
 msgstr ""
 
@@ -18076,7 +18092,7 @@ msgstr ""
 msgid "Unidad"
 msgstr ""
 
-#: src/Idiomas/Guardados.php:311 src/Tienda/ImportadorProductos.php:262 templates/pagos/mis-pagos.php:131 templates/tienda/detalle.php:199
+#: src/Idiomas/Guardados.php:311 src/Tienda/ImportadorProductos.php:262 templates/pagos/mis-pagos.php:131 templates/tienda/detalle.php:208
 msgid "Uniform"
 msgstr ""
 
@@ -18204,7 +18220,7 @@ msgstr ""
 msgid "Use in each group a CRM user dedicated to the website, which sees only its own group. With edit permission on Contacts, the private area allows editing records; with a read-only role, everything is shown read-only."
 msgstr ""
 
-#: templates/tienda/detalle.php:129
+#: templates/tienda/detalle.php:138
 msgid "Use this deposit"
 msgstr ""
 
@@ -18262,7 +18278,7 @@ msgstr ""
 msgid "Validate budgets and keep the accounts"
 msgstr ""
 
-#: templates/tienda/detalle.php:107
+#: templates/tienda/detalle.php:119
 msgid "Validate the payment"
 msgstr ""
 
@@ -18806,7 +18822,7 @@ msgstr ""
 msgid "Where it goes"
 msgstr ""
 
-#: templates/inventario/material.php:119
+#: templates/inventario/material.php:133
 msgid "Where it is kept, status, who it has been lent to…"
 msgstr ""
 
@@ -18891,7 +18907,7 @@ msgid "Whoever is on the team can manage the event. The team does not pay: its c
 msgstr ""
 
 #. translators: %s: text
-#: templates/tienda/detalle.php:94
+#: templates/tienda/detalle.php:106
 #, php-format
 msgid "Whoever ordered chose to pay with: %s."
 msgstr ""
@@ -19147,7 +19163,7 @@ msgstr ""
 msgid "Year of purchase"
 msgstr ""
 
-#: templates/inventario/material.php:104
+#: templates/inventario/material.php:118
 msgid "Year of purchase (optional)"
 msgstr ""
 
@@ -19415,7 +19431,7 @@ msgstr ""
 msgid "You do not have permission to request reimbursements."
 msgstr ""
 
-#: src/Frontend/Views/InventarioTiposView.php:43 src/Frontend/Views/InventarioView.php:113 src/Frontend/Views/TiendaProductosView.php:146 src/Frontend/Views/UsuariosView.php:107
+#: src/Frontend/Views/InventarioTiposView.php:43 src/Frontend/Views/InventarioView.php:116 src/Frontend/Views/TiendaProductosView.php:146 src/Frontend/Views/UsuariosView.php:107
 msgid "You do not have permission to see this."
 msgstr ""
 
@@ -19507,7 +19523,7 @@ msgstr ""
 msgid "Your account cannot sign direct debit authorisations."
 msgstr ""
 
-#: src/Fichas/PermisosFicha.php:115 src/Frontend/Router.php:254
+#: src/Fichas/PermisosFicha.php:115 src/Frontend/Router.php:239
 msgid "Your account is read-only: nothing can be changed."
 msgstr ""
 
@@ -19571,7 +19587,7 @@ msgstr ""
 msgid "Your group's connection to the CRM is not set up or could not be checked. An administrator can review it in wp-admin → Scout Groups."
 msgstr ""
 
-#: src/Auth/AccessHooks.php:119
+#: src/Auth/AccessHooks.php:114
 msgid "Your membership cannot be checked in the group's CRM right now. Try again in a few minutes."
 msgstr ""
 
@@ -19579,7 +19595,7 @@ msgstr ""
 msgid "Your membership is not active in the group's CRM. Contact the Secretary's office."
 msgstr ""
 
-#: src/Frontend/Router.php:224
+#: src/Frontend/Router.php:209
 msgid "Your office account can only view People, Reports and Users."
 msgstr ""
 
@@ -19959,7 +19975,7 @@ msgid "brought forward from %s"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: templates/tienda/detalle.php:154 templates/tienda/detalle.php:179
+#: templates/tienda/detalle.php:163 templates/tienda/detalle.php:188
 #, php-format
 msgid "by %1$s on %2$s"
 msgstr ""
@@ -20362,7 +20378,7 @@ msgid "on %1$s at %2$s"
 msgstr ""
 
 #. translators: %2$s: text
-#: templates/tienda/detalle.php:154 templates/tienda/detalle.php:179
+#: templates/tienda/detalle.php:163 templates/tienda/detalle.php:188
 #, php-format
 msgid "on %2$s"
 msgstr ""

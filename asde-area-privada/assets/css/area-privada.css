@@ -2604,6 +2604,28 @@ dialog.asde-modal--imprimir {
 	display: none;
 }
 
+/* v0.62 · Inventario: la talla de la camisa se elige en una lista con las existencias de cada una. */
+.asde-ap .asde-inv-tallas {
+	border: 0;
+	margin: 0 0 1em;
+	padding: 0;
+}
+.asde-ap .asde-inv-tallas__lista {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.asde-ap .asde-inv-tallas__lista[hidden] {
+	display: none;
+}
+.asde-ap .asde-inv-tallas__lista li {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em;
+	margin: 0 0 0.35em;
+}
+
 /* v0.29 · Personas: «Mostrar», el cuadro de búsqueda y «Filtrar» en la misma línea (Enfold pone
    #top select { width: 100% }, que la partía). En el móvil, si no cabe, baja a otra línea. */
 .asde-ap .asde-filter--una-linea {

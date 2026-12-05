@@ -69,6 +69,9 @@ final class InventarioView extends InventarioBaseView {
 				'tipos'     => TiposTable::todos(),
 				'camisa'    => TiposTable::camisa(),
 				'cfg'       => Config::de(),
+				// Lista de tallas (v0.62): existencias de cada modelo y talla, y el enlace al pedido al proveedor si se puede usar.
+				'existencias'   => MaterialesTable::camisas(),
+				'url_proveedor' => \AsdeBalears\AreaPrivada\Tienda\Proveedor::puede_ver() ? $this->url( 'tienda_proveedor' ) : '',
 				'borrador'  => $this->borrador(),
 				'url'       => $url,
 				'url_lista' => $this->url( 'inventario' ),
