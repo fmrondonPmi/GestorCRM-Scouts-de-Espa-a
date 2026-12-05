@@ -3,6 +3,8 @@ namespace AsdeBalears\AreaPrivada\Frontend\Views;
 
 use AsdeBalears\AreaPrivada\Audit\Logger;
 use AsdeBalears\AreaPrivada\Frontend\Notices;
+use AsdeBalears\AreaPrivada\Frontend\Tabla;
+use AsdeBalears\AreaPrivada\Informes\Xlsx;
 use AsdeBalears\AreaPrivada\Inventario\Importador;
 use AsdeBalears\AreaPrivada\Inventario\MaterialesTable;
 use AsdeBalears\AreaPrivada\Inventario\Servicio;
@@ -39,15 +41,25 @@ final class InventarioView extends InventarioBaseView {
 		$bajas      = '1' === $this->get( 'bajas' );
 		$materiales = MaterialesTable::todos( $bajas );
 		$activos    = array_filter( $materiales, static fn( $m ) => null === $m['baja_en'] );
+		$tipos      = TiposTable::todos();
+		// v0.65 (petición del usuario): el título de cada columna ordena. Sin JavaScript, con recarga (?orden=…&dir=…); con él, en el navegador (inventario.js).
+		$tabla = $this->tabla_orden( $tipos );
+		if ( '' !== $this->get( 'orden' ) ) {
+			$materiales = $tabla->ordenar( $materiales );
+		}
 		return $this->layout(
 			'inventario',
 			$this->subnav( 'inventario' ) . $this->tpl(
 				'inventario/lista',
 				array(
 					'materiales' => $materiales,
-					'tipos'      => TiposTable::todos(),
+					'tipos'      => $tipos,
 					'tipo'       => (int) $this->get( 'tipo' ),
 					'q'          => $this->get( 'q' ),
+					'cantidad'   => Servicio::filtro_cantidad( $this->get( 'cant' ) ), // v0.65: más de N / N o menos.
+					'tabla'      => $tabla,
+					'orden_elegido' => '' !== $this->get( 'orden' ),
+					'url_excel'  => $this->url_excel(),
 					'bajas'      => $bajas,
 					'umbral'     => Servicio::umbral(),
 					'unidades'   => array_sum( array_column( $activos, 'cantidad' ) ),
@@ -57,6 +69,124 @@ final class InventarioView extends InventarioBaseView {
 					'url_compra' => $this->url( 'inventario_compras' ),
 				)
 			)
+		);
+	}
+
+	/**
+	 * Columnas por las que se ordena la lista (v0.65). Cada una da el valor que se ve en esa columna; lo que no tiene
+	 * (precio, año o nº de serie vacíos) va siempre al final.
+	 *
+	 * @param array<int, array> $tipos id => {id, nombre}
+	 */
+	private function tabla_orden( array $tipos ): Tabla {
+		return new Tabla(
+			array(
+				'descripcion' => static fn( array $m ) => $m['descripcion'],
+				'tipo'        => static fn( array $m ) => $tipos[ $m['tipo'] ]['nombre'] ?? '',
+				'cantidad'    => static fn( array $m ) => (int) $m['cantidad'],
+				'precio'      => static fn( array $m ) => null === $m['precio'] ? '' : (float) $m['precio'],
+				'anio'        => static fn( array $m ) => null === $m['anio'] ? '' : (int) $m['anio'],
+				'serie'       => static fn( array $m ) => $m['num_serie'],
+			),
+			'descripcion'
+		);
+	}
+
+	/** Enlace de «Exportar a Excel»: con lo que se ve ahora (filtros y orden); el script del navegador lo mantiene al día. */
+	private function url_excel(): string {
+		return $this->url(
+			'inventario',
+			array_filter(
+				array(
+					'formato'  => 'xlsx',
+					'_wpnonce' => wp_create_nonce( 'asde_inventario_excel' ),
+					'tipo'     => (int) $this->get( 'tipo' ) ? (string) (int) $this->get( 'tipo' ) : '',
+					'q'        => $this->get( 'q' ),
+					'cant'     => Servicio::filtro_cantidad( $this->get( 'cant' ) ),
+					'bajas'    => '1' === $this->get( 'bajas' ) ? '1' : '',
+					'orden'    => '' !== $this->get( 'orden' ) ? $this->get( 'orden' ) : '',
+					'dir'      => '' !== $this->get( 'orden' ) ? $this->get( 'dir' ) : '',
+				),
+				static fn( $v ) => '' !== $v
+			)
+		);
+	}
+
+	/** El inventario en Excel, con los filtros y el orden elegidos (se llama antes de pintar la página). */
+	public function exportar(): void {
+		if ( ! current_user_can( Servicio::CAP ) || ! wp_verify_nonce( $this->get( '_wpnonce' ), 'asde_inventario_excel' ) ) {
+			wp_die( esc_html__( 'Download link not valid or expired.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), 403 );
+		}
+		$bajas      = '1' === $this->get( 'bajas' );
+		$tipos      = TiposTable::todos();
+		$materiales = Servicio::filtrar( MaterialesTable::todos( $bajas ), $tipos, (int) $this->get( 'tipo' ), $this->get( 'q' ), Servicio::filtro_cantidad( $this->get( 'cant' ) ) );
+		if ( '' !== $this->get( 'orden' ) ) {
+			$materiales = $this->tabla_orden( $tipos )->ordenar( $materiales );
+		}
+		list( $cabecera, $filas, $opciones ) = self::excel( $materiales, $tipos, $bajas );
+		Logger::log( 'inventario_exportado', 'inventario', \AsdeBalears\AreaPrivada\Domain\Grupo::numero(), array( 'materiales' => count( $filas ) ) );
+		Xlsx::descargar( 'inventario-' . wp_date( 'Ymd' ) . '.xlsx', __( 'Inventory', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $cabecera, $filas, $opciones );
+		exit;
+	}
+
+	/**
+	 * Cabecera, filas y opciones del Excel del inventario (v0.65). Las bajas, si se piden, llevan su columna «Estado» y no suman
+	 * en los totales (unidades y valor), igual que el resumen de la pantalla.
+	 *
+	 * @param array<int, array> $materiales Ya filtrados y ordenados.
+	 * @param array<int, array> $tipos      id => {id, nombre}
+	 * @return array{0: string[], 1: list<array>, 2: array}
+	 */
+	public static function excel( array $materiales, array $tipos, bool $bajas ): array {
+		$filas    = array();
+		$unidades = 0;
+		$valor    = 0.0;
+		foreach ( $materiales as $m ) {
+			$vivo      = null === $m['baja_en'];
+			$importe   = null === $m['precio'] ? '' : round( (float) $m['precio'] * (int) $m['cantidad'], 2 );
+			$unidades += $vivo ? (int) $m['cantidad'] : 0;
+			$valor    += $vivo && '' !== $importe ? $importe : 0.0;
+			$fila      = array(
+				(string) $m['descripcion'],
+				(string) ( $tipos[ $m['tipo'] ]['nombre'] ?? '' ),
+				(int) $m['cantidad'],
+				null === $m['precio'] ? '' : round( (float) $m['precio'], 2 ),
+				$importe,
+				null === $m['anio'] ? '' : (string) (int) $m['anio'],
+				(string) $m['num_serie'],
+				(string) $m['notas'],
+			);
+			if ( $bajas ) {
+				$fila[] = $vivo ? '' : __( 'Written off', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' );
+			}
+			$filas[] = $fila;
+		}
+		$cabecera = array(
+			__( 'Description', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+			__( 'Type', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+			__( 'Quantity', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+			__( 'Price', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+			__( 'Value', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+			__( 'Year of purchase', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+			__( 'Serial no.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+			__( 'Notes', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+		);
+		$tipos_col = array( 'texto', 'texto', 'entero', 'euros', 'euros', 'texto', 'texto', 'texto' );
+		$totales   = array( __( 'Total', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), '', $unidades, '', round( $valor, 2 ), '', '', '' );
+		if ( $bajas ) {
+			$cabecera[]  = __( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' );
+			$tipos_col[] = 'texto';
+			$totales[]   = '';
+		}
+		return array(
+			$cabecera,
+			$filas,
+			array(
+				'titulo'    => __( 'Equipment inventory', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) . ' · ' . \AsdeBalears\AreaPrivada\Domain\Grupo::nombre(),
+				'subtitulo' => sprintf( /* translators: %s: date */ __( 'Generated on %s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), wp_date( 'd/m/Y' ) ),
+				'tipos'     => $tipos_col,
+				'totales'   => $totales,
+			),
 		);
 	}
 

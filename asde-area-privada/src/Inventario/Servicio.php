@@ -41,6 +41,59 @@ final class Servicio {
 		return max( 0, (int) apply_filters( 'asde_ap_inventario_umbral', self::UMBRAL ) );
 	}
 
+	/**
+	 * Opciones del filtro de cantidad de la lista (v0.65, petición del usuario: «más de 1, más de 3, más de 5 o menos»).
+	 * Cada una es «mas-N» (más de N unidades) o «hasta-N» (N o menos); el valor vacío es «cualquier cantidad».
+	 *
+	 * @return string[]
+	 */
+	public static function filtros_cantidad(): array {
+		return array( 'mas-1', 'mas-3', 'mas-5', 'hasta-1', 'hasta-3', 'hasta-5', 'hasta-0' );
+	}
+
+	/** El filtro de cantidad que llega por la URL, o '' si no es de la forma «mas-N» / «hasta-N» (N de 0 a 9999). */
+	public static function filtro_cantidad( string $valor ): string {
+		return preg_match( '/^(mas|hasta)-(\d{1,4})$/', $valor, $m ) ? $m[1] . '-' . (int) $m[2] : '';
+	}
+
+	/** ¿Cumple esta cantidad el filtro? Sin filtro (o con uno que no vale), siempre. */
+	public static function cumple_cantidad( int $cantidad, string $filtro ): bool {
+		if ( ! preg_match( '/^(mas|hasta)-(\d{1,4})$/', $filtro, $m ) ) {
+			return true;
+		}
+		return 'mas' === $m[1] ? $cantidad > (int) $m[2] : $cantidad <= (int) $m[2];
+	}
+
+	/**
+	 * Los materiales que se ven con estos filtros (tipo, texto y cantidad): los mismos que esconden la lista en pantalla y el
+	 * script del navegador. Los usa la descarga en Excel.
+	 *
+	 * @param array<int, array> $materiales
+	 * @param array<int, array> $tipos    id => {id, nombre}
+	 * @param int               $tipo     0 = todos, -1 = sin tipo
+	 * @return array<int, array>
+	 */
+	public static function filtrar( array $materiales, array $tipos, int $tipo, string $q, string $cantidad ): array {
+		$normal = static fn( string $t ): string => mb_strtolower( remove_accents( $t ) );
+		$buscar = $normal( trim( $q ) );
+		return array_values(
+			array_filter(
+				$materiales,
+				static function ( array $m ) use ( $tipos, $tipo, $buscar, $cantidad, $normal ): bool {
+					$nombre_tipo = $tipos[ $m['tipo'] ]['nombre'] ?? '';
+					$tipo_fila   = '' !== $nombre_tipo ? (int) $m['tipo'] : -1;
+					if ( $tipo && $tipo !== $tipo_fila ) {
+						return false;
+					}
+					if ( '' !== $buscar && ! str_contains( $normal( $m['descripcion'] . ' ' . $m['num_serie'] . ' ' . $nombre_tipo ), $buscar ) ) {
+						return false;
+					}
+					return self::cumple_cantidad( (int) $m['cantidad'], $cantidad );
+				}
+			)
+		);
+	}
+
 	public static function pocas_unidades( int $cantidad ): bool {
 		return $cantidad < self::umbral();
 	}

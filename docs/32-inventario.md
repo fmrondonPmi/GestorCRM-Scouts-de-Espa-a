@@ -87,3 +87,10 @@ Al arrancar Local después de copiar la 0.19.0, **tres peticiones a la vez** vie
 - Las demás peticiones no esperan: siguen sin instalar (la siguiente que llegue ya ve la versión nueva). Un cerrojo de más de 5 minutos se da por abandonado.
 - Las copias que se crearon en Local se borraron (las no registradas, con el shortcode del inventario).
 - ~~Pendiente aparte~~ **Hecho el 2026-10-05:** `Crm\Instantanea::tomar_cerrojo()` usaba `add_option()` y tenía la misma debilidad (dos peticiones podían leer el CRM a la vez); ahora usa el mismo patrón (doc 26, «Cerrojo atómico»).
+
+## Orden, filtro de cantidad y Excel (v0.65.1)
+
+- **Orden por columnas:** cabeceras con `data-asde-orden`; `inventario.js` ordena en memoria (números como números, texto con `localeCompare('es')`, vacíos al final) y mantiene sincronizados los campos ocultos `orden`/`dir`, el enlace de Excel y los enlaces de cabecera. Sin JavaScript, los enlaces recargan con `?orden=&dir=` y `InventarioView` ordena con `Frontend\Tabla::ordenar()`.
+- **Filtro de cantidad** (`cant`): un solo desplegable en la línea de filtros: `mas-1/3/5` (> N) y `hasta-1/3/5/0` (≤ N). Valores inválidos se ignoran. Sin JavaScript esconde las filas con `hidden`; con JavaScript usa `data-cant` de cada fila.
+- **Exportar a Excel:** `?formato=xlsx&_wpnonce=…` (nonce `asde_inventario_excel`), solo con `asde_inventario`; usa `Informes\Xlsx`; columnas descripción, tipo, cantidad, precio, valor, año, nº de serie y notas (+ estado con «dados de baja»); totales de unidades y valor del material en alta. Auditoría `inventario_exportado` (solo el recuento). La importación CSV sigue igual.
+- Supuestos a confirmar: «o menos» = N o menos; el Excel respeta lo que se ve en pantalla.

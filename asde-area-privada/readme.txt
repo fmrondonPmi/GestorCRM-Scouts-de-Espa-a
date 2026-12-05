@@ -3,7 +3,7 @@ Tags: scouts, crm, members, treasury, private area
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.65.0
+Stable tag: 0.65.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -61,6 +61,11 @@ Only when a person with permission asks for it (editing a record, fixing a membe
 In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 
 == Changelog ==
+
+= 0.65.1 =
+* Inventory: click a column title to sort the list (description, type, quantity, price, year, serial number). New quantity filter (more than 1, 3 or 5; 1, 3 or 5 or fewer; none), combinable with the existing ones.
+* Inventory: new "Export to Excel" button (respects the filters and the order shown, with a totals row). The CSV import is unchanged.
+* Grids: a grid filtered or sorted in the browser goes back to its first page.
 
 = 0.65.0 =
 * Shop settings: new option "Order from the supplier without waiting for payment (customers pay on delivery)". Off by default; when on, unpaid orders can go into a supplier order too and Treasury marks them as paid on delivery.

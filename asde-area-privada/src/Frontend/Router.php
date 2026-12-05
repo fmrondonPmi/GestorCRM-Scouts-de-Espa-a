@@ -306,6 +306,9 @@ final class Router {
 		}
 		// Importar material: el CSV de ejemplo y las filas que no se importaron (el de las filas con error comprueba su nonce; el ejemplo no tiene datos).
 		if ( 'inventario' === $key ) {
+			if ( 'xlsx' === $formato ) {
+				( new InventarioView() )->exportar(); // v0.65: el inventario en Excel (con los filtros y el orden elegidos).
+			}
 			if ( 'csv-ejemplo' === $formato ) {
 				( new InventarioView() )->ejemplo();
 			} elseif ( 'csv-errores' === $formato ) {

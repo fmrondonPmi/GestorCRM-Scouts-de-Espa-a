@@ -308,7 +308,78 @@ try {
 	$h = $ver( new InventarioView() );
 	$ok( 1 === preg_match( '/data-cantidad="3"[^>]*data-nombre="Tienda canadiense/', $h ) && str_contains( $h, 'asde-badge--inv-pocas' ) && str_contains( $h, 'data-umbral="5"' ), 'la lista lleva la cantidad de cada material (para el aviso) y marca los que tienen menos de 5' );
 	$h = $ver( new InventarioView(), array( 'q' => 'HORNILLO' ) );
-	$ok( 1 === preg_match( '/<tr data-tipo="\d+" data-texto="tienda canadiense[^"]*" hidden>/', $h ) && 1 === preg_match( '/<tr data-tipo="\d+" data-texto="hornillo de gas[^"]*">/', $h ), 'sin JavaScript, el buscador esconde las filas que no coinciden (sin acentos ni mayúsculas)' );
+	$ok( 1 === preg_match( '/<tr data-tipo="\d+" data-cant="\d+" data-texto="tienda canadiense[^"]*" hidden>/', $h ) && 1 === preg_match( '/<tr data-tipo="\d+" data-cant="\d+" data-texto="hornillo de gas[^"]*">/', $h ), 'sin JavaScript, el buscador esconde las filas que no coinciden (sin acentos ni mayúsculas)' );
+
+	echo "\n== Parte C2 · Filtro de cantidad, orden por columnas y Excel (v0.65.1) ==\n";
+	// La fila de un material (la etiqueta <tr>): visible si no lleva «hidden».
+	$fila   = static function ( string $h, string $texto ): ?string {
+		return 1 === preg_match( '/<tr [^>]*data-texto="' . preg_quote( $texto, '/' ) . '[^"]*"[^>]*>/', $h, $r ) ? $r[0] : null;
+	};
+	$visible = static fn( string $h, string $texto ): bool => null !== $fila( $h, $texto ) && ! str_contains( (string) $fila( $h, $texto ), ' hidden' );
+	$ok( array( 'mas-1', 'mas-3', 'mas-5', 'hasta-1', 'hasta-3', 'hasta-5', 'hasta-0' ) === Servicio::filtros_cantidad(), 'los filtros de cantidad que se ofrecen' );
+	$ok( 'mas-5' === Servicio::filtro_cantidad( 'mas-5' ) && 'hasta-0' === Servicio::filtro_cantidad( 'hasta-0' ) && '' === Servicio::filtro_cantidad( 'mucho' ) && '' === Servicio::filtro_cantidad( 'mas-' ) && '' === Servicio::filtro_cantidad( 'mas-5; DROP' ) && '' === Servicio::filtro_cantidad( '' ), 'un valor de cantidad raro se ignora' );
+	$ok( Servicio::cumple_cantidad( 2, 'mas-1' ) && ! Servicio::cumple_cantidad( 1, 'mas-1' ) && Servicio::cumple_cantidad( 3, 'hasta-3' ) && ! Servicio::cumple_cantidad( 4, 'hasta-3' ) && Servicio::cumple_cantidad( 0, 'hasta-0' ) && ! Servicio::cumple_cantidad( 1, 'hasta-0' ) && Servicio::cumple_cantidad( 0, '' ), '«más de N» es mayor que N y «N o menos» incluye N' );
+
+	$h = $ver( new InventarioView(), array( 'cant' => 'mas-5' ) );
+	$ok( $visible( $h, 'hornillo de gas' ) && ! $visible( $h, 'tienda canadiense' ) && ! $visible( $h, 'cuerda 20 m' ) && str_contains( $h, 'data-asde-inv-cant' ), 'más de 5: solo el hornillo (10), y el desplegable está' );
+	$h = $ver( new InventarioView(), array( 'cant' => 'mas-1' ) );
+	$ok( $visible( $h, 'hornillo de gas' ) && $visible( $h, 'tienda canadiense' ) && ! $visible( $h, 'cuerda 20 m' ), 'más de 1: hornillo y tienda; no la cuerda (0)' );
+	$h = $ver( new InventarioView(), array( 'cant' => 'hasta-3' ) );
+	$ok( ! $visible( $h, 'hornillo de gas' ) && $visible( $h, 'tienda canadiense' ) && $visible( $h, 'cuerda 20 m' ), '3 o menos: la tienda (3) y la cuerda (0)' );
+	$h = $ver( new InventarioView(), array( 'cant' => 'hasta-0' ) );
+	$ok( $visible( $h, 'cuerda 20 m' ) && ! $visible( $h, 'tienda canadiense' ) && ! $visible( $h, 'hornillo de gas' ), 'ninguna unidad: solo la cuerda' );
+	$h = $ver( new InventarioView(), array( 'cant' => 'mas-3', 'q' => 'gas' ) );
+	$ok( $visible( $h, 'hornillo de gas' ) && ! $visible( $h, 'tienda canadiense' ), 'la cantidad se combina con el buscador' );
+	$h = $ver( new InventarioView(), array( 'cant' => 'cualquiera' ) );
+	$ok( $visible( $h, 'hornillo de gas' ) && $visible( $h, 'tienda canadiense' ) && $visible( $h, 'cuerda 20 m' ), 'un valor de cantidad no válido no esconde nada' );
+
+	// Orden en el servidor (enlace sin JavaScript).
+	$h = $ver( new InventarioView(), array( 'orden' => 'cantidad', 'dir' => 'desc' ) );
+	$ok( strpos( $h, 'Hornillo de gas' ) < strpos( $h, 'Tienda canadiense' ) && strpos( $h, 'Tienda canadiense' ) < strpos( $h, 'Cuerda 20 m' ) && str_contains( $h, 'aria-sort="descending"' ), 'ordenar por cantidad de más a menos' );
+	$h = $ver( new InventarioView(), array( 'orden' => 'cantidad', 'dir' => 'asc' ) );
+	$ok( strpos( $h, 'Cuerda 20 m' ) < strpos( $h, 'Tienda canadiense' ) && strpos( $h, 'Tienda canadiense' ) < strpos( $h, 'Hornillo de gas' ) && str_contains( $h, 'aria-sort="ascending"' ), 'y de menos a más' );
+	$h = $ver( new InventarioView(), array( 'orden' => 'precio', 'dir' => 'asc' ) );
+	$ok( strpos( $h, 'Hornillo de gas' ) < strpos( $h, 'Tienda canadiense' ), 'ordenar por precio (35 antes que 120)' );
+	$h = $ver( new InventarioView(), array( 'orden' => 'inventada', 'dir' => 'asc' ) );
+	$ok( str_contains( $h, 'Hornillo de gas' ) && ! str_contains( $h, 'aria-sort="ascending"' ), 'una columna inventada no rompe nada ni marca el orden' );
+	$ok( substr_count( $h, 'data-asde-orden=' ) >= 6, 'la cabecera tiene las seis columnas ordenables' );
+
+	// Excel: botón, enlace firmado y contenido.
+	$h = $ver( new InventarioView(), array( 'cant' => 'mas-1', 'orden' => 'cantidad', 'dir' => 'desc' ) );
+	$ok( str_contains( $h, 'data-asde-inv-excel' ) && str_contains( $h, 'formato=xlsx' ) && str_contains( $h, 'cant=mas-1' ) && str_contains( $h, 'orden=cantidad' ) && str_contains( $h, '_wpnonce=' ), 'el botón «Exportar a Excel» lleva el formato, el enlace firmado y los filtros y el orden actuales' );
+	$ok( str_contains( $h, 'Importar desde CSV' ) || str_contains( $h, 'Import from CSV' ), 'el botón de importar CSV sigue ahí' );
+	$todos = MaterialesTable::todos();
+	list( $cab, $filas, $opc ) = InventarioView::excel( array_values( $todos ), TiposTable::todos(), false );
+	$ok( 8 === count( $cab ) && count( $filas ) === count( $todos ) && 8 === count( $opc['tipos'] ) && 8 === count( $opc['totales'] ), 'el Excel tiene sus 8 columnas y una fila por material' );
+	$ok( array_sum( array_map( static fn( $m ) => (int) $m['cantidad'], $todos ) ) === $opc['totales'][2], 'la fila de totales suma las unidades' );
+	$fila_tienda = array_values( array_filter( $filas, static fn( $f ) => str_starts_with( (string) $f[0], 'Tienda canadiense' ) ) )[0] ?? array();
+	$ok( 3 === ( $fila_tienda[2] ?? null ) && 120.0 === (float) ( $fila_tienda[3] ?? 0 ) && 360.0 === (float) ( $fila_tienda[4] ?? 0 ) && '2019' === ( $fila_tienda[5] ?? '' ) && 'TC-0001' === ( $fila_tienda[6] ?? '' ), 'la fila de la tienda: cantidad, precio, valor (3 × 120), año y nº de serie' );
+	list( $cab_b, $filas_b, $opc_b ) = InventarioView::excel( array_values( MaterialesTable::todos( true ) ), TiposTable::todos(), true );
+	$ok( 9 === count( $cab_b ) && 9 === count( $opc_b['totales'] ) && 9 === count( $filas_b[0] ), 'con «dados de baja» se añade la columna de estado' );
+
+	// Permisos y firma de la descarga.
+	$_GET = array( 'formato' => 'xlsx' );
+	$denegado = '';
+	try {
+		( new InventarioView() )->exportar();
+	} catch ( RuntimeException $e ) {
+		$denegado = $e->getMessage();
+	} finally {
+		$_GET = array();
+	}
+	$ok( str_starts_with( $denegado, 'asde-die:' ), 'sin firma no se descarga' );
+	$como( $u_fam );
+	$_GET = array( 'formato' => 'xlsx', '_wpnonce' => wp_create_nonce( 'asde_inventario_excel' ) );
+	$denegado = '';
+	try {
+		( new InventarioView() )->exportar();
+	} catch ( RuntimeException $e ) {
+		$denegado = $e->getMessage();
+	} finally {
+		$_GET = array();
+	}
+	$como( $u_scouter );
+	$ok( str_starts_with( $denegado, 'asde-die:' ), 'una familia, aunque tenga firma, no descarga' );
 
 	echo "\n== Parte D · Nueva lista de compra y aviso a Tesorería ==\n";
 	$como( $u_scouter );
