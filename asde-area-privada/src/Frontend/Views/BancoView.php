@@ -418,6 +418,7 @@ final class BancoView extends TesoreriaBaseView {
 		$ids  = isset( $_GET['m'] ) && is_array( $_GET['m'] ) ? array_map( 'absint', wp_unslash( $_GET['m'] ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- solo números (absint) para pintar un formulario
 		$movs = array_values( array_filter( BancoTable::movimientos( array( 'ids' => $ids ) ), static fn( $m ) => BancoTable::CONCILIADO !== $m['estado'] ) );
 		$url  = $this->url( 'banco' );
+		$fams = $this->familias();
 		return $this->tpl(
 			'tesoreria/banco-revisar',
 			array(
@@ -425,7 +426,8 @@ final class BancoView extends TesoreriaBaseView {
 				'tipos'  => TiposMovimiento::todos(),
 				// v0.52: a qué evento y a qué familia se asocia (los dos opcionales).
 				'eventos'  => $this->eventos_para_elegir( $movs ),
-				'familias' => $this->familias()['etiquetas'],
+				'familias' => $fams['etiquetas'],
+				'socios'   => $fams['socios'],
 				'url'    => add_query_arg( 'revisar', '1', $url ),
 				'volver' => wp_validate_redirect( esc_url_raw( $this->get( 'volver' ) ), $url ) ?: $url,
 				'conciliados' => count( $ids ) - count( $movs ),
@@ -846,7 +848,10 @@ final class BancoView extends TesoreriaBaseView {
 			}
 		}
 		$por_numero = array();
+		$socios     = array();
 		foreach ( $todas as $f ) {
+			// Nº de socio de los miembros: el buscador de familia también los encuentra (v0.62.2).
+			$socios[ $f['id'] ] = implode( ' ', array_map( 'strval', $f['miembros'] ) );
 			$apellidos = array();
 			$nombres   = array();
 			foreach ( $f['miembros'] as $n ) {
@@ -861,6 +866,7 @@ final class BancoView extends TesoreriaBaseView {
 		return array(
 			'por_numero' => $por_numero,
 			'etiquetas'  => $etiquetas,
+			'socios'     => $socios,
 		);
 	}
 }

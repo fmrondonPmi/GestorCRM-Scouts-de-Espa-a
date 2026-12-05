@@ -78,7 +78,8 @@
 			return Array.prototype.filter.call( select.options, function ( o ) {
 				return '' !== o.value;
 			} ).map( function ( o ) {
-				return { valor: o.value, texto: o.text, clave: normalizar( o.text ) };
+				// data-buscar: palabras extra por las que también se encuentra la opción sin mostrarlas (p. ej. los nº de socio de una familia).
+				return { valor: o.value, texto: o.text, clave: normalizar( o.text + ' ' + ( o.getAttribute( 'data-buscar' ) || '' ) ) };
 			} );
 		}
 		var id = select.id || 'asde-combobox-' + n;
