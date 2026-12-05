@@ -42,7 +42,7 @@ final class Material {
 		$out   = array();
 		foreach ( MaterialTable::de_evento( $e['id'] ) as $l ) {
 			$m          = $todos[ $l['material_id'] ] ?? null;
-			$existencias = $m && null === $m['baja_en'] ? (int) $m['cantidad'] : 0;
+			$existencias = $m && null === $m['baja_en'] ? MaterialesTable::disponible( $m ) : 0; // v0.64.25: sin las reservadas.
 			$ocupadas    = (int) ( $otros[ $l['material_id'] ] ?? 0 );
 			$disponible  = max( 0, $existencias - $ocupadas );
 			$sin_devolver = null !== $l['devuelta_en'] ? max( 0, $l['cantidad'] - (int) $l['devueltas'] ) : 0;
@@ -60,7 +60,7 @@ final class Material {
 
 	/** El material del inventario que se puede reservar (sin las bajas y con existencias). @return array[] */
 	public static function reservable(): array {
-		return array_values( array_filter( MaterialesTable::todos(), static fn( $m ) => $m['cantidad'] > 0 ) );
+		return array_values( array_filter( MaterialesTable::todos(), static fn( $m ) => MaterialesTable::disponible( $m ) > 0 ) );
 	}
 
 	/** @return true|\WP_Error */

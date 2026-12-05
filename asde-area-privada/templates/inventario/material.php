@@ -97,6 +97,11 @@ $talla  = $valor( 'talla', $m['talla'] ?? '' );
 				<input type="number" id="asde-inv-cant" name="cantidad" min="0" max="<?php echo (int) MaterialesTable::MAX_CANTIDAD; ?>" step="1" required inputmode="numeric" value="<?php echo esc_attr( $valor( 'cantidad', $m ? $m['cantidad'] : 1 ) ); ?>">
 			</p>
 			<p>
+				<label for="asde-inv-reservada"><?php esc_html_e( 'Reserved units', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
+				<input type="number" id="asde-inv-reservada" name="reservada" min="0" max="<?php echo (int) MaterialesTable::MAX_CANTIDAD; ?>" step="1" inputmode="numeric" value="<?php echo esc_attr( $valor( 'reservada', $m ? $m['reservada'] : 0 ) ); ?>" aria-describedby="asde-inv-reservada-ayuda">
+				<span class="asde-help" id="asde-inv-reservada-ayuda"><?php esc_html_e( 'Part of the quantity kept aside (for example, the sample shirt): it is not sold in the shop, lent to events or counted as available.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
+			</p>
+			<p>
 				<label for="asde-inv-precio"><?php esc_html_e( 'Price per unit (€)', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
 				<input type="text" id="asde-inv-precio" name="precio" inputmode="decimal" size="10" value="<?php echo esc_attr( $valor( 'precio', $euros( $m['precio'] ?? null ) ) ); ?>" placeholder="0,00">
 			</p>

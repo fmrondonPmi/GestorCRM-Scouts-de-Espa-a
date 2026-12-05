@@ -789,7 +789,7 @@ msgstr[0] "%d dada"
 msgstr[1] "%d dades"
 
 #. translators: %d: number
-#: src/Inventario/ListaPdf.php:101 templates/eventos/material.php:34 templates/inventario/lista.php:40
+#: src/Inventario/ListaPdf.php:101 templates/eventos/material.php:34 templates/inventario/lista.php:41
 #, php-format
 msgid "%d item of equipment"
 msgid_plural "%d items of equipment"
@@ -996,6 +996,12 @@ msgstr[1] "%d fitxes tenen alguna cosa escrita que no s'ha pogut entendre: revis
 msgid "%d records corrected"
 msgstr "%d fitxes corregides"
 
+#. translators: %d: number
+#: templates/inventario/lista.php:119
+#, php-format
+msgid "%d reserved"
+msgstr "%d reservada(es)"
+
 #. translators: %d: number of reviews
 #: templates/mi-seccion/ficha.php:78
 #, php-format
@@ -1105,7 +1111,7 @@ msgstr[0] "%d moviment marcat com a revisat."
 msgstr[1] "%d moviments marcats com a revisats."
 
 #. translators: %d: number
-#: src/Inventario/ListaPdf.php:101 templates/inventario/lista.php:41
+#: src/Inventario/ListaPdf.php:101 templates/inventario/lista.php:42
 #, php-format
 msgid "%d unit"
 msgid_plural "%d units"
@@ -2050,7 +2056,7 @@ msgid "Add"
 msgstr "Afegeix"
 
 #. translators: %s: text
-#: templates/inventario/lista.php:96
+#: templates/inventario/lista.php:98
 #, php-format
 msgid "Add \"%s\" to the shopping list"
 msgstr "Afegeix «%s» a la llista de compra"
@@ -2071,7 +2077,7 @@ msgstr "Afegeix una tasca"
 msgid "Add an item"
 msgstr "Afegeix una partida"
 
-#: templates/inventario/material.php:124
+#: templates/inventario/material.php:129
 msgid "Add and create another"
 msgstr "Afegeix i crea'n un altre"
 
@@ -2103,7 +2109,7 @@ msgstr "Afegir partida"
 msgid "Add dishes to the menu so the allergens can be checked."
 msgstr "Afegeix plats al menú per poder revisar els al·lèrgens."
 
-#: templates/inventario/lista.php:33 templates/inventario/material.php:38
+#: templates/inventario/lista.php:34 templates/inventario/material.php:38
 msgid "Add equipment"
 msgstr "Afegeix material"
 
@@ -2143,11 +2149,11 @@ msgstr "Sumar les existències a les que ja hi ha (si no, les existències del f
 msgid "Add to the family account"
 msgstr "Afegeix al compte familiar"
 
-#: templates/inventario/material.php:122
+#: templates/inventario/material.php:127
 msgid "Add to the inventory"
 msgstr "Afegeix a l'inventari"
 
-#: templates/inventario/lista.php:73
+#: templates/inventario/lista.php:74
 msgid "Add to the shopping list"
 msgstr "Afegeix a la llista de compra"
 
@@ -2440,7 +2446,7 @@ msgstr "Requereix també el rol de Scouter, o triar «Voluntari sense secció».
 msgid "Also show the archived ones"
 msgstr "Mostra també les arxivades"
 
-#: templates/inventario/lista.php:58
+#: templates/inventario/lista.php:59
 msgid "Also show the written-off ones"
 msgstr "Mostra també els donats de baixa"
 
@@ -3279,7 +3285,7 @@ msgstr "Autobusos"
 msgid "Buses (%1$d × %2$s)"
 msgstr "Autobusos (%1$d × %2$s)"
 
-#: templates/inventario/lista.php:94
+#: templates/inventario/lista.php:96
 msgid "Buy"
 msgstr "Comprar"
 
@@ -4571,7 +4577,7 @@ msgstr "Crea un enllaç nou"
 msgid "Create a new type"
 msgstr "Crea un tipus nou"
 
-#: templates/inventario/lista.php:130
+#: templates/inventario/lista.php:135
 msgid "Create a shopping list with the ticked items"
 msgstr "Crea una llista de compra amb els marcats"
 
@@ -4644,7 +4650,7 @@ msgid "Created on"
 msgstr "Creada el"
 
 #. translators: 1: text, 2: text
-#: src/Inventario/ListaPdf.php:53 templates/inventario/compra.php:38 templates/inventario/material.php:131
+#: src/Inventario/ListaPdf.php:53 templates/inventario/compra.php:38 templates/inventario/material.php:136
 #, php-format
 msgid "Created on %1$s by %2$s."
 msgstr "Creada el %1$s per %2$s."
@@ -5050,7 +5056,7 @@ msgstr "Descripció del tractament"
 msgid "Description or circular"
 msgstr "Descripció o circular"
 
-#: templates/inventario/lista.php:57
+#: templates/inventario/lista.php:58
 msgid "Description or serial no."
 msgstr "Descripció o núm. de sèrie"
 
@@ -5622,7 +5628,7 @@ msgstr "Escriu l'import de l'ajust i el motiu."
 msgid "Enter the description and an amount greater than zero."
 msgstr "Escriu el concepte i un import més gran que zero."
 
-#: src/Inventario/MaterialesTable.php:96
+#: src/Inventario/MaterialesTable.php:97
 msgid "Enter the description of the equipment."
 msgstr "Escriu la descripció del material."
 
@@ -5776,7 +5782,7 @@ msgstr "Responsable de Material"
 msgid "Equipment and gear"
 msgstr "Material i equipament"
 
-#: src/Idiomas/Guardados.php:181 templates/inventario/lista.php:31
+#: src/Idiomas/Guardados.php:181 templates/inventario/lista.php:32
 msgid "Equipment inventory"
 msgstr "Inventari de material"
 
@@ -6463,7 +6469,7 @@ msgid "Female"
 msgstr "Femení"
 
 #. translators: %d: number
-#: templates/inventario/lista.php:112
+#: templates/inventario/lista.php:114
 #, php-format
 msgid "Fewer than %d units"
 msgstr "Menys de %d unitats"
@@ -6644,7 +6650,7 @@ msgstr "Per a campaments i activitats amb menjar."
 msgid "For each repeated number, it will be kept by whoever signs in to the website with it (or whoever has an active membership, or the oldest Scouts de España no.); the rest will receive the next free number, saved in the CRM. It is done in the background. Continue?"
 msgstr "En cada número repetit el conservarà qui entra al web amb ell (o qui té membresia activa, o el núm. de Scouts de España més antic); la resta rebrà el següent número lliure, desat al CRM. Es fa en segon pla. Vols continuar?"
 
-#: templates/inventario/material.php:141
+#: templates/inventario/material.php:146
 msgid "For equipment that has been broken, lost or given away. It is not deleted: it stops appearing in the inventory and can be recovered."
 msgstr "Per al material que s'ha trencat, perdut o regalat. No s'esborra: deixa de sortir a l'inventari i es pot recuperar."
 
@@ -7826,7 +7832,7 @@ msgstr "Importa un altre fitxer"
 msgid "Import equipment from a CSV"
 msgstr "Importa material des d'un CSV"
 
-#: templates/inventario/lista.php:34
+#: templates/inventario/lista.php:35
 msgid "Import from CSV"
 msgstr "Importa des de CSV"
 
@@ -8697,7 +8703,7 @@ msgid "Last cash count"
 msgstr "Últim arqueig"
 
 #. translators: 1: text, 2: text
-#: templates/inventario/material.php:132
+#: templates/inventario/material.php:137
 #, php-format
 msgid "Last change on %1$s by %2$s."
 msgstr "Últim canvi el %1$s per %2$s."
@@ -9642,7 +9648,7 @@ msgstr "Nom"
 msgid "Name and class"
 msgstr "Nom i classe"
 
-#: templates/inventario/material.php:114
+#: templates/inventario/material.php:119
 msgid "Name in the shop (size, colour…)"
 msgstr "Nom a la botiga (talla, color…)"
 
@@ -9964,7 +9970,7 @@ msgstr "Sense email al CRM"
 msgid "No email notice has been sent."
 msgstr "No s'ha enviat cap avís per email."
 
-#: templates/inventario/lista.php:124
+#: templates/inventario/lista.php:129
 msgid "No equipment matches the filter."
 msgstr "Cap material no coincideix amb el filtre."
 
@@ -10060,7 +10066,7 @@ msgstr "No queda cap moviment: els eliminats són a l'historial."
 msgid "No transaction with a valid date and amount was found. Check the chosen columns."
 msgstr "No s'ha trobat cap moviment amb data i import vàlids. Revisa les columnes triades."
 
-#: src/Frontend/Views/BancoView.php:372 src/Tesoreria/HistorialPagos.php:93 templates/eventos/cuentas.php:143 templates/inventario/lista.php:54
+#: src/Frontend/Views/BancoView.php:372 src/Tesoreria/HistorialPagos.php:93 templates/eventos/cuentas.php:143 templates/inventario/lista.php:55
 msgid "No type"
 msgstr "Sense tipus"
 
@@ -10284,7 +10290,7 @@ msgstr "Nota:"
 msgid "Note: %s"
 msgstr "Nota: %s"
 
-#: src/Inventario/Importador.php:42 templates/eventos/calendario.php:186 templates/inventario/material.php:118 templates/lista-espera/detalle.php:84
+#: src/Inventario/Importador.php:42 templates/eventos/calendario.php:186 templates/inventario/material.php:123 templates/lista-espera/detalle.php:84
 msgid "Notes"
 msgstr "Notes"
 
@@ -11003,6 +11009,10 @@ msgstr "Pebre vermell"
 msgid "Parents' meeting"
 msgstr "Reunió de pares"
 
+#: templates/inventario/material.php:102
+msgid "Part of the quantity kept aside (for example, the sample shirt): it is not sold in the shop, lent to events or counted as available."
+msgstr "Part de la quantitat que es guarda a part (per exemple, la camisa de prova): no es ven a la botiga, no es presta a esdeveniments ni compta com a disponible."
+
 #: templates/tesoreria/presupuestos.php:99
 msgid "Part of the youth members' fees"
 msgstr "Part de les quotes dels educands"
@@ -11672,7 +11682,7 @@ msgstr "Preu per acampat i dia × acampats (educands + scouters) × dies."
 msgid "Price per unit"
 msgstr "Preu per unitat"
 
-#: templates/inventario/material.php:100 templates/inventario/nueva.php:49 templates/inventario/nueva.php:77 templates/inventario/nueva.php:96
+#: templates/inventario/material.php:105 templates/inventario/nueva.php:49 templates/inventario/nueva.php:77 templates/inventario/nueva.php:96
 msgid "Price per unit (€)"
 msgstr "Preu per unitat (€)"
 
@@ -11928,7 +11938,7 @@ msgstr "Motiu (si no quadra)"
 msgid "Reason (if you reject them)"
 msgstr "Motiu (si els rebutges)"
 
-#: templates/inventario/compra.php:154 templates/inventario/material.php:147
+#: templates/inventario/compra.php:154 templates/inventario/material.php:152
 msgid "Reason (optional)"
 msgstr "Motiu (opcional)"
 
@@ -12192,7 +12202,7 @@ msgstr "Les fitxes es llegeixen del CRM cada pocs minuts perquè les pàgines va
 msgid "Recover"
 msgstr "Recupera"
 
-#: templates/inventario/material.php:155
+#: templates/inventario/material.php:160
 msgid "Recover in the inventory"
 msgstr "Recupera a l'inventari"
 
@@ -12730,6 +12740,10 @@ msgstr "Reserva material"
 msgid "Reserved"
 msgstr "Reservat"
 
+#: templates/inventario/material.php:100
+msgid "Reserved units"
+msgstr "Unitats reservades"
+
 #: src/Admin/ColoresPage.php:174
 msgid "Reset"
 msgstr "Restableix"
@@ -12964,7 +12978,7 @@ msgstr "Files que no s'han importat"
 msgid "Rows that were not loaded"
 msgstr "Files que no s'han carregat"
 
-#: templates/inventario/material.php:116
+#: templates/inventario/material.php:121
 msgid "Rows with the same description form one shop product, each as a size or variant. The shop's stock is the quantity of this row; the price and who it is sold to are set in \"Shop inventory\"."
 msgstr "Les files amb la mateixa descripció formen un producte de la botiga, amb cadascuna com a talla o variant. Les existències de la botiga són la quantitat d'aquesta fila; el preu i a qui es ven es posen a «Inventari de la botiga»."
 
@@ -13021,7 +13035,7 @@ msgstr "Sal"
 msgid "Same payer as an already reconciled payment"
 msgstr "El mateix ordenant que un pagament ja conciliat"
 
-#: templates/eventos/calendario.php:189 templates/eventos/config.php:159 templates/eventos/config.php:190 templates/inventario/material.php:122
+#: templates/eventos/calendario.php:189 templates/eventos/config.php:159 templates/eventos/config.php:190 templates/inventario/material.php:127
 msgid "Save"
 msgstr "Desa"
 
@@ -13296,7 +13310,7 @@ msgstr "Núm. Scouts de España (usuari)"
 msgid "Seafood"
 msgstr "Marisc"
 
-#: templates/accesos/personas.php:30 templates/alta/buscar.php:24 templates/inventario/lista.php:56 templates/menus/recetas.php:96
+#: templates/accesos/personas.php:30 templates/alta/buscar.php:24 templates/inventario/lista.php:57 templates/menus/recetas.php:96
 msgid "Search"
 msgstr "Cerca"
 
@@ -13496,7 +13510,7 @@ msgstr "Mira què canviaria"
 msgid "See who has access to the group's area."
 msgstr "Consulta qui té accés a l'àrea del grup."
 
-#: templates/inventario/lista.php:131
+#: templates/inventario/lista.php:136
 msgid "Sell in the shop"
 msgstr "Ven a la botiga"
 
@@ -13611,7 +13625,7 @@ msgstr "Separat per punt i coma o per comes, de fins a %1$d MB i %2$d files."
 msgid "Sequence"
 msgstr "Seqüència"
 
-#: src/Inventario/Importador.php:41 src/Inventario/ListaPdf.php:68 templates/inventario/lista.php:80 templates/inventario/lista.php:119
+#: src/Inventario/Importador.php:41 src/Inventario/ListaPdf.php:68 templates/inventario/lista.php:81 templates/inventario/lista.php:124
 msgid "Serial no."
 msgstr "Núm. de sèrie"
 
@@ -13951,7 +13965,7 @@ msgstr "Es va apuntar"
 msgid "Signed up more than once with a different email"
 msgstr "Apuntada més d'una vegada amb un email diferent"
 
-#: src/Idiomas/Guardados.php:335 src/Tienda/VariantesTable.php:226 templates/inventario/material.php:114
+#: src/Idiomas/Guardados.php:335 src/Tienda/VariantesTable.php:226 templates/inventario/material.php:119
 msgid "Single"
 msgstr "Única"
 
@@ -13971,7 +13985,7 @@ msgstr "Talla o model"
 msgid "Sliced cheese"
 msgstr "Formatge en llesques"
 
-#: templates/inventario/material.php:113
+#: templates/inventario/material.php:118
 msgid "Sold in the shop"
 msgstr "Es ven a la botiga"
 
@@ -14207,7 +14221,7 @@ msgstr "Les existències han de ser un nombre enter de 0 a %d (o «il·limitat»
 msgid "Stop"
 msgstr "Atura"
 
-#: templates/inventario/lista.php:132
+#: templates/inventario/lista.php:137
 msgid "Stop selling in the shop"
 msgstr "Deixa de vendre a la botiga"
 
@@ -15299,7 +15313,7 @@ msgstr "L'esdeveniment triat ja no existeix: tria'n un altre."
 msgid "The chosen family no longer exists: choose another."
 msgstr "La família triada ja no existeix: tria'n una altra."
 
-#: src/Inventario/MaterialesTable.php:80
+#: src/Inventario/MaterialesTable.php:81
 msgid "The chosen type no longer exists: choose another."
 msgstr "El tipus triat ja no existeix: tria'n un altre."
 
@@ -16242,7 +16256,7 @@ msgstr "El preu surt del pressupost, que Tresoreria valida abans de publicar."
 msgid "The price is calculated with the expected participants and is fixed when the event is published: any surplus or shortfall is borne by the group."
 msgstr "El preu es calcula amb els participants previstos i es fixa quan es publica l'esdeveniment: l'excedent o el dèficit els assumeix el grup."
 
-#: src/Inventario/MaterialesTable.php:105 src/Tienda/ProductosTable.php:104
+#: src/Inventario/MaterialesTable.php:114 src/Tienda/ProductosTable.php:104
 msgid "The price is not valid (for example: 12,50)."
 msgstr "El preu no és vàlid (per exemple: 12,50)."
 
@@ -16289,7 +16303,7 @@ msgid "The quantity is not valid."
 msgstr "La quantitat no és vàlida."
 
 #. translators: %d: number
-#: src/Inventario/MaterialesTable.php:101
+#: src/Inventario/MaterialesTable.php:102
 #, php-format
 msgid "The quantity must be a whole number from 0 to %d."
 msgstr "La quantitat ha de ser un nombre enter de 0 a %d."
@@ -16365,6 +16379,10 @@ msgstr "La sol·licitud no té cap email vàlid."
 #: src/Domain/GrupoAltas.php:137 src/Usuarios/EmailRechazo.php:68
 msgid "The request has no valid email address to notify."
 msgstr "La sol·licitud no té cap email vàlid on avisar."
+
+#: src/Inventario/MaterialesTable.php:110
+msgid "The reserved units must be a whole number and cannot be more than the quantity."
+msgstr "Les unitats reservades han de ser un nombre enter i no poden ser més que la quantitat."
 
 #: src/Tesoreria/Banco/CsvBanco.php:92
 msgid "The row of column titles (Date, Description, Amount…) cannot be found. Is it the bank transactions CSV?"
@@ -16540,7 +16558,7 @@ msgstr "El tipus «%s» no existeix."
 msgid "The type could not be created. Try again."
 msgstr "No s'ha pogut crear el tipus. Torna-ho a provar."
 
-#: src/Inventario/MaterialesTable.php:90
+#: src/Inventario/MaterialesTable.php:91
 msgid "The uniform shirts need the model (boy or girl) and a size of that model."
 msgstr "Les camises de l'uniforme necessiten el model (noi o noia) i una talla d'aquest model."
 
@@ -16609,7 +16627,7 @@ msgid "The withdrawal date is the day they stop being in the group: from that da
 msgstr "La data de baixa és el dia en què deixa d'estar al grup: des d'aquell dia ja no compta com a soci/sòcia."
 
 #. translators: 1: number, 2: number
-#: src/Inventario/MaterialesTable.php:111
+#: src/Inventario/MaterialesTable.php:120
 #, php-format
 msgid "The year of purchase must be between %1$d and %2$d (or left blank)."
 msgstr "L'any de compra ha d'estar entre %1$d i %2$d (o deixa'l en blanc)."
@@ -17009,7 +17027,7 @@ msgstr "No hi ha cap càrrec per incloure: cap família amb autorització té re
 msgid "There is no equipment in stock in the inventory."
 msgstr "No hi ha material amb existències a l'inventari."
 
-#: templates/inventario/lista.php:63
+#: templates/inventario/lista.php:64
 msgid "There is no equipment in the inventory yet. Start with \"Add equipment\" or, if you already have it in a spreadsheet, with \"Import from CSV\"."
 msgstr "Encara no hi ha material a l'inventari. Comença amb «Afegeix material» o, si ja el tens en un full de càlcul, amb «Importa des de CSV»."
 
@@ -17566,7 +17584,7 @@ msgstr "Pel seu rol"
 msgid "Tick \"Collected\" on those that have already left the account (they become the family's payments) and \"Returned\" on those the bank has returned; those you leave unticked remain pending."
 msgstr "Marca «Cobrat» en els que ja han sortit del compte (passen a ser pagaments de la família) i «Retornat» en els que el banc ha retornat; els que deixis sense marcar continuaran pendents."
 
-#: templates/inventario/lista.php:72
+#: templates/inventario/lista.php:73
 msgid "Tick all the equipment shown"
 msgstr "Marca tot el material mostrat"
 
@@ -17605,7 +17623,7 @@ msgid "Tick the columns. They will appear in this order."
 msgstr "Marca les columnes. Apareixeran en aquest ordre."
 
 #. translators: %d: number
-#: templates/inventario/lista.php:136
+#: templates/inventario/lista.php:141
 #, php-format
 msgid "Tick the equipment that needs to be bought (what is not yet in the inventory can be written on the list). If there are already %d units or more of any item, we will ask whether more really need to be bought. The list must be approved by Treasury before it is printed."
 msgstr "Marca el material que cal comprar (el que encara no és a l'inventari el podràs escriure a la llista). Si d'algun ja n'hi ha %d unitats o més, et preguntarem si de debò cal comprar-ne més. La llista l'ha d'aprovar Tresoreria abans d'imprimir-la."
@@ -18860,7 +18878,7 @@ msgstr "D'on li ve"
 msgid "Where it goes"
 msgstr "On va"
 
-#: templates/inventario/material.php:119
+#: templates/inventario/material.php:124
 msgid "Where it is kept, status, who it has been lent to…"
 msgstr "On es guarda, estat, a qui s'ha deixat…"
 
@@ -19149,7 +19167,7 @@ msgstr "Dia laborable, com a molt aviat el"
 msgid "Write a camp post on the group website"
 msgstr "Escriure un post de l'acampada a la web del grup"
 
-#: templates/inventario/lista.php:133
+#: templates/inventario/lista.php:138
 msgid "Write off"
 msgstr "Dona de baixa"
 
@@ -19181,7 +19199,7 @@ msgstr "Escriu a %s, amb el nom del soci/sòcia i la teva relació amb ell o ell
 msgid "Written"
 msgstr "Escrit"
 
-#: templates/inventario/lista.php:103
+#: templates/inventario/lista.php:105
 msgid "Written off"
 msgstr "De baixa"
 
@@ -19211,11 +19229,11 @@ msgstr "Any %s"
 msgid "Year in the section"
 msgstr "Any a la secció"
 
-#: src/Inventario/Importador.php:40 templates/inventario/lista.php:79 templates/inventario/lista.php:118
+#: src/Inventario/Importador.php:40 templates/inventario/lista.php:80 templates/inventario/lista.php:123
 msgid "Year of purchase"
 msgstr "Any de compra"
 
-#: templates/inventario/material.php:104
+#: templates/inventario/material.php:109
 msgid "Year of purchase (optional)"
 msgstr "Any de compra (opcional)"
 
@@ -20163,7 +20181,7 @@ msgid "equipment shopping lists awaiting your approval"
 msgstr "llistes de compra de material pendents del teu vistiplau"
 
 #. translators: %s: text
-#: templates/inventario/lista.php:42
+#: templates/inventario/lista.php:43
 #, php-format
 msgid "estimated value %s"
 msgstr "valor estimat %s"

@@ -18,6 +18,7 @@
  * @var string            $url_compra
  */
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound, WordPress.WP.GlobalVariablesOverride.Prohibited -- Plantilla: TemplateLoader::render() la incluye dentro de una función; sus variables son locales.
+use AsdeBalears\AreaPrivada\Inventario\MaterialesTable;
 use AsdeBalears\AreaPrivada\Inventario\Servicio;
 use AsdeBalears\AreaPrivada\Tesoreria\Calculadora;
 
@@ -87,13 +88,14 @@ $buscar = $normal( trim( $q ) );
 						$texto       = $normal( $m['descripcion'] . ' ' . $m['num_serie'] . ' ' . $nombre_tipo );
 						$tipo_fila   = $nombre_tipo ? (int) $m['tipo'] : -1;
 						$activo      = null === $m['baja_en'];
-						$pocas       = Servicio::pocas_unidades( (int) $m['cantidad'] );
+						$disponible  = MaterialesTable::disponible( $m ); // v0.64.25: sin las reservadas.
+						$pocas       = Servicio::pocas_unidades( $disponible );
 						$oculta      = ( $tipo && $tipo !== $tipo_fila ) || ( '' !== $buscar && ! str_contains( $texto, $buscar ) );
 						?>
 						<tr data-tipo="<?php echo (int) $tipo_fila; ?>" data-texto="<?php echo esc_attr( $texto ); ?>"<?php echo $activo ? '' : ' class="asde-fila--cancelada"'; ?><?php echo $oculta ? ' hidden' : ''; ?>>
 							<td data-label="<?php echo esc_attr( esc_attr__( 'Buy', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
 								<?php if ( $activo ) : ?>
-									<input type="checkbox" name="m[]" value="<?php echo (int) $m['id']; ?>" data-cantidad="<?php echo (int) $m['cantidad']; ?>" data-nombre="<?php echo esc_attr( $m['descripcion'] ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: text */ __( 'Add "%s" to the shopping list', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $m['descripcion'] ) ); ?>">
+									<input type="checkbox" name="m[]" value="<?php echo (int) $m['id']; ?>" data-cantidad="<?php echo (int) $disponible; ?>" data-nombre="<?php echo esc_attr( $m['descripcion'] ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: text */ __( 'Add "%s" to the shopping list', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $m['descripcion'] ) ); ?>">
 								<?php endif; ?>
 							</td>
 							<td data-label="<?php echo esc_attr( esc_attr__( 'Description', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
@@ -112,6 +114,9 @@ $buscar = $normal( trim( $q ) );
 									<span class="asde-badge asde-badge--inv-pocas" title="<?php echo esc_attr( sprintf( /* translators: %d: number */ __( 'Fewer than %d units', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $umbral ) ); ?>"><?php echo (int) $m['cantidad']; ?></span>
 								<?php else : ?>
 									<?php echo (int) $m['cantidad']; ?>
+								<?php endif; ?>
+								<?php if ( $m['reservada'] > 0 ) : ?>
+									<br><span class="asde-muted"><?php echo esc_html( sprintf( /* translators: %d: number */ __( '%d reserved', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), (int) $m['reservada'] ) ); ?></span>
 								<?php endif; ?>
 							</td>
 							<td data-label="<?php echo esc_attr( esc_attr__( 'Price', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num"><?php echo null === $m['precio'] ? '<span class="asde-muted">—</span>' : esc_html( Calculadora::euros( $m['precio'] ) ); ?></td>
