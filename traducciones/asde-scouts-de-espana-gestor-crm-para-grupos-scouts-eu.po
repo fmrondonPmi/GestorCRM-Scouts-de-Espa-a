@@ -134,7 +134,7 @@ msgid "\"%1$s\" is \"%2$s\""
 msgstr "«%1$s» «%2$s» egoeran dago"
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:265
+#: src/Frontend/Views/InventarioView.php:313
 #, php-format
 msgid "\"%s\" added to the inventory."
 msgstr "«%s» inbentariora gehitu da."
@@ -170,7 +170,7 @@ msgid "\"%s\" is an income type and this transaction is an expense."
 msgstr "«%s» diru-sarrera mota bat da eta mugimendu hau gastu bat da."
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:235
+#: src/Frontend/Views/InventarioView.php:283
 #, php-format
 msgid "\"%s\" is back in the inventory."
 msgstr "«%s» inbentarioan dago berriro."
@@ -194,7 +194,7 @@ msgid "\"%s\" must be a number."
 msgstr "«%s» zenbaki bat izan behar da."
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:260 src/Frontend/Views/TiendaProductosView.php:389
+#: src/Frontend/Views/InventarioView.php:308 src/Frontend/Views/TiendaProductosView.php:389
 #, php-format
 msgid "\"%s\" saved."
 msgstr "«%s» gorde da."
@@ -206,7 +206,7 @@ msgid "\"%s\" still needs to be filled in."
 msgstr "Falta da «%s» betetzea."
 
 #. translators: %s: text
-#: src/Frontend/Views/InventarioView.php:227
+#: src/Frontend/Views/InventarioView.php:275
 #, php-format
 msgid "\"%s\" written off. You can recover it from \"Also show the written-off ones\"."
 msgstr "«%s» materialari baja eman zaio. «Ikusi baja emandakoak ere» aukeratik berreskura dezakezu."
@@ -797,6 +797,30 @@ msgstr[0] "%d material"
 msgstr[1] "%d material"
 
 #. translators: %d: number
+#: src/Frontend/Views/InventarioView.php:240
+#, php-format
+msgid "%d item of equipment is no longer sold in the shop."
+msgid_plural "%d items of equipment are no longer sold in the shop."
+msgstr[0] "%d materiala jada ez da dendan saltzen."
+msgstr[1] "%d material jada ez dira dendan saltzen."
+
+#. translators: %d: number
+#: src/Frontend/Views/InventarioView.php:238
+#, php-format
+msgid "%d item of equipment is now sold in the shop."
+msgid_plural "%d items of equipment are now sold in the shop."
+msgstr[0] "%d materiala dendan saltzen da orain."
+msgstr[1] "%d material dendan saltzen dira orain."
+
+#. translators: %d: number
+#: src/Frontend/Views/InventarioView.php:236
+#, php-format
+msgid "%d item of equipment written off. You can recover it from \"Also show the written-off ones\"."
+msgid_plural "%d items of equipment written off. You can recover them from \"Also show the written-off ones\"."
+msgstr[0] "%d materialari baja eman zaio. «Ikusi baja emandakoak ere» aukeratik berreskura dezakezu."
+msgstr[1] "%d materialei baja eman zaie. «Ikusi baja emandakoak ere» aukeratik berreskura ditzakezu."
+
+#. translators: %d: number
 #: templates/tienda/lineas.php:41
 #, php-format
 msgid "%d left"
@@ -1217,7 +1241,7 @@ msgid "%s results"
 msgstr "%s emaitza"
 
 #. translators: %s: text
-#: src/Idiomas/Guardados.php:42 src/Idiomas/TextosJs.php:60
+#: src/Idiomas/Guardados.php:42 src/Idiomas/TextosJs.php:63
 #, php-format
 msgid "%s transactions ticked"
 msgstr "%s mugimendu markatuta"
@@ -1286,7 +1310,7 @@ msgstr "(%s %%eko marjina eta biribiltzea)"
 msgid "(2 minutes, with an app such as Google Authenticator)."
 msgstr "(2 minutu, Google Authenticator bezalako aplikazio batekin)."
 
-#: templates/tienda/detalle.php:151
+#: templates/tienda/detalle.php:160
 msgid "(Coordination)"
 msgstr "(Koordinazioa)"
 
@@ -1338,7 +1362,7 @@ msgstr "(ezeztatua)"
 msgid "(choose what each one corresponds to)"
 msgstr "(aukeratu bakoitza zeri dagokion)"
 
-#: templates/tienda/detalle.php:195
+#: templates/tienda/detalle.php:204
 msgid "(confirmed by the member or their family)"
 msgstr "(bazkideak edo bere familiak berresten du)"
 
@@ -1423,7 +1447,7 @@ msgstr "(biribiltzea soilik: marjina desaktibatuta)"
 msgid "(says yes, but does not say to what)"
 msgstr "(baietz dio, baina ez du zeri buruz adierazten)"
 
-#: templates/tienda/detalle.php:177
+#: templates/tienda/detalle.php:186
 msgid "(the group)"
 msgstr "(taldea)"
 
@@ -1487,7 +1511,7 @@ msgstr "* Sekzioaren ohiko adin-tartetik kanpo (pertsona bakoitzaren heldutasune
 msgid "+ New report"
 msgstr "+ Txosten berria"
 
-#: src/Frontend/Views/InventarioComprasView.php:342 src/Idiomas/TextosJs.php:55
+#: src/Frontend/Views/InventarioComprasView.php:342 src/Idiomas/TextosJs.php:58
 msgid "+ no price"
 msgstr "+ preziorik gabe"
 
@@ -1495,7 +1519,7 @@ msgstr "+ preziorik gabe"
 msgid ", \"Cuaderno 19.14\"), families are notified of each charge and the collections are recorded."
 msgstr ", «19.14 koadernoa»), familiei kargu bakoitzaren berri ematen zaie eta kobrantzak erregistratzen dira."
 
-#: templates/tienda/detalle.php:141
+#: templates/tienda/detalle.php:150
 msgid ", and some still have no price: enter what was collected"
 msgstr ", eta batzuek oraindik ez dute preziorik: idatzi kobratu dena"
 
@@ -1571,7 +1595,7 @@ msgstr "Material 1 markatuta"
 msgid "1 result"
 msgstr "emaitza 1"
 
-#: src/Idiomas/Guardados.php:44 src/Idiomas/TextosJs.php:59
+#: src/Idiomas/Guardados.php:44 src/Idiomas/TextosJs.php:62
 msgid "1 transaction ticked"
 msgstr "Mugimendu 1 markatuta"
 
@@ -2026,7 +2050,7 @@ msgid "Add"
 msgstr "Gehitu"
 
 #. translators: %s: text
-#: templates/inventario/lista.php:92
+#: templates/inventario/lista.php:96
 #, php-format
 msgid "Add \"%s\" to the shopping list"
 msgstr "Gehitu «%s» erosketa-zerrendara"
@@ -2123,7 +2147,7 @@ msgstr "Gehitu familia-kontuan"
 msgid "Add to the inventory"
 msgstr "Gehitu inbentariora"
 
-#: templates/inventario/lista.php:70
+#: templates/inventario/lista.php:73
 msgid "Add to the shopping list"
 msgstr "Gehitu erosketa-zerrendara"
 
@@ -3007,7 +3031,7 @@ msgstr "Bankuko diru-sarrera (aukerakoa)"
 msgid "Bank deposits for family %s"
 msgstr "Bankuko diru-sarrerak %s familiarentzat"
 
-#: templates/tienda/detalle.php:116
+#: templates/tienda/detalle.php:125
 msgid "Bank deposits not yet reconciled. Choose the one that pays this order, or leave none to enter the payment by hand. The ones with the order number or the same amount come first."
 msgstr "Oraindik bateratu gabeko bankuko sarrerak. Aukeratu eskaera hau ordaintzen duena, edo ez aukeratu bat ere ordainketa eskuz idazteko. Eskaera zenbakia edo zenbateko bera dutenak lehenengo agertzen dira."
 
@@ -3255,7 +3279,7 @@ msgstr "Autobusak"
 msgid "Buses (%1$d × %2$s)"
 msgstr "Autobusak (%1$d × %2$s)"
 
-#: templates/inventario/lista.php:90
+#: templates/inventario/lista.php:94
 msgid "Buy"
 msgstr "Erosi"
 
@@ -3425,7 +3449,7 @@ msgstr "Ekitaldia bertan behera utzi? Ezin da desegin."
 msgid "Cancel the list"
 msgstr "Ezeztatu zerrenda"
 
-#: templates/tienda/detalle.php:208 templates/tienda/detalle.php:218 templates/tienda/mis-pedidos.php:85 templates/tienda/publica.php:83
+#: templates/tienda/detalle.php:217 templates/tienda/detalle.php:227 templates/tienda/mis-pedidos.php:85 templates/tienda/publica.php:83
 msgid "Cancel the order"
 msgstr "Ezeztatu eskaera"
 
@@ -3823,7 +3847,7 @@ msgstr "Ordaintzen duten seme-alabak"
 msgid "Chocolate and cocoa"
 msgstr "Txokolatea eta kakaoa"
 
-#: templates/tesoreria/banco.php:209 templates/tesoreria/familia-banco.php:98 templates/tienda/detalle.php:120
+#: templates/tesoreria/banco.php:209 templates/tesoreria/familia-banco.php:98 templates/tienda/detalle.php:129
 msgid "Choose"
 msgstr "Aukeratu"
 
@@ -4192,7 +4216,7 @@ msgid "Collapse all"
 msgstr "Tolestu guztia"
 
 #. translators: %s: text
-#: src/Idiomas/Guardados.php:111 src/Idiomas/TextosJs.php:56
+#: src/Idiomas/Guardados.php:111 src/Idiomas/TextosJs.php:59
 #, php-format
 msgid "Collapse or expand \"%s\""
 msgstr "Tolestu edo zabaldu «%s»"
@@ -4316,13 +4340,13 @@ msgid "Confirmed"
 msgstr "Berretsita"
 
 #. translators: 1: text, 2: text
-#: templates/tienda/detalle.php:197
+#: templates/tienda/detalle.php:206
 #, php-format
 msgid "Confirmed by %1$s on %2$s"
 msgstr "%1$s(e)k berretsia %2$s(e)an"
 
 #. translators: %2$s: text
-#: templates/tienda/detalle.php:197
+#: templates/tienda/detalle.php:206
 #, php-format
 msgid "Confirmed on %2$s"
 msgstr "%2$s(e)an berretsia"
@@ -4547,7 +4571,7 @@ msgstr "Sortu esteka berri bat"
 msgid "Create a new type"
 msgstr "Sortu mota berri bat"
 
-#: templates/inventario/lista.php:121
+#: templates/inventario/lista.php:129
 msgid "Create a shopping list with the ticked items"
 msgstr "Sortu erosketa-zerrenda bat markatutakoekin"
 
@@ -4938,11 +4962,11 @@ msgstr "Ordainketa edo doikuntza bat ezabatzea Diruzaintzak egiten du."
 msgid "Deliver orders"
 msgstr "Eskaerak entregatu"
 
-#: src/Frontend/Views/TiendaGestionView.php:315 src/Tienda/PedidosTable.php:312 templates/tienda/detalle.php:177 templates/tienda/gestion.php:107
+#: src/Frontend/Views/TiendaGestionView.php:315 src/Tienda/PedidosTable.php:332 templates/tienda/detalle.php:186 templates/tienda/gestion.php:107
 msgid "Delivered"
 msgstr "Entregatua"
 
-#: src/Tienda/PedidosTable.php:87
+#: src/Tienda/PedidosTable.php:107
 msgid "Delivered, unconfirmed"
 msgstr "Berretsi gabe entregatuak"
 
@@ -5030,7 +5054,7 @@ msgstr "Deskribapena edo zirkularra"
 msgid "Description or serial no."
 msgstr "Deskribapena edo serie-zenbakia"
 
-#: templates/tesoreria/banco-asociar.php:52 templates/tesoreria/banco-pedido-ingreso.php:49 templates/tesoreria/banco.php:150
+#: templates/tesoreria/banco-asociar.php:52 templates/tesoreria/banco-pedido-ingreso.php:49 templates/tesoreria/banco.php:150 templates/tienda/detalle.php:124
 msgid "Description, payer or reference"
 msgstr "Kontzeptua, ordenatzailea edo erreferentzia"
 
@@ -5574,7 +5598,7 @@ msgstr "Idatzi gutxienez 3 karaktere."
 msgid "Enter how many people are travelling, the places on each bus and what one costs."
 msgstr "Idatzi zenbat pertsona doazen, autobus bakoitzaren plazak eta bakoitzak zenbat balio duen."
 
-#: templates/tienda/detalle.php:137
+#: templates/tienda/detalle.php:146
 msgid "Enter it by hand instead"
 msgstr "Eskuz idatzi"
 
@@ -6439,7 +6463,7 @@ msgid "Female"
 msgstr "Emakumezkoa"
 
 #. translators: %d: number
-#: templates/inventario/lista.php:107
+#: templates/inventario/lista.php:111
 #, php-format
 msgid "Fewer than %d units"
 msgstr "%d unitate baino gutxiago"
@@ -7410,7 +7434,7 @@ msgstr "Etxeko telefonoa"
 msgid "Honey"
 msgstr "Eztia"
 
-#: templates/lista-espera/detalle.php:114 templates/tienda/detalle.php:97
+#: templates/lista-espera/detalle.php:114 templates/tienda/detalle.php:109
 msgid "How"
 msgstr "Nola"
 
@@ -7867,7 +7891,7 @@ msgstr "Eskuz (Diruzaintzari)"
 msgid "In production it is recommended to set in wp-config.php:"
 msgstr "Produkzioan wp-config.php fitxategian hau ezartzea gomendatzen da:"
 
-#: src/Eventos/EventosTable.php:41 src/Tienda/PedidosTable.php:83
+#: src/Eventos/EventosTable.php:41 src/Tienda/PedidosTable.php:103
 msgid "In progress"
 msgstr "Abian"
 
@@ -7891,7 +7915,7 @@ msgstr "Taldearen eskaeran"
 msgid "In the menu of %1$s (%2$s) there are dishes that contain an allergen of someone attending the event and nobody has yet confirmed what will be done."
 msgstr "%1$s (%2$s) ekitaldiaren menuan ekitaldira doan norbaiten alergenoa duten platerak daude, eta oraindik inork ez du baieztatu zer egingo den."
 
-#: src/Tienda/PedidosTable.php:311 templates/tienda/gestion.php:106 templates/tienda/gestion.php:150
+#: src/Tienda/PedidosTable.php:331 templates/tienda/gestion.php:106 templates/tienda/gestion.php:150
 msgid "In the order"
 msgstr "Eskaeran"
 
@@ -7931,7 +7955,7 @@ msgstr "Sartu"
 msgid "Include %s in the order"
 msgstr "Sartu %s eskaeran"
 
-#: templates/tienda/detalle.php:164 templates/tienda/gestion.php:99
+#: templates/tienda/detalle.php:173 templates/tienda/gestion.php:99
 msgid "Include in the order"
 msgstr "Sartu eskaeran"
 
@@ -7939,7 +7963,7 @@ msgstr "Sartu eskaeran"
 msgid "Include the ticked ones in the order"
 msgstr "Sartu markatuak eskaeran"
 
-#: templates/tienda/detalle.php:151
+#: templates/tienda/detalle.php:160
 msgid "Included in the group's order"
 msgstr "Taldearen eskaeran sartua"
 
@@ -7999,7 +8023,7 @@ msgstr "Aurrekontuko partida gabeko diru-sarrerak"
 msgid "Incomplete details"
 msgstr "Datu osatugabeak"
 
-#: src/Auth/AccessHooks.php:82 src/Idiomas/Guardados.php:225
+#: src/Auth/AccessHooks.php:77 src/Idiomas/Guardados.php:225
 msgid "Incorrect member number or email, password or group."
 msgstr "Bazkide-zenbakia edo emaila, pasahitza edo taldea okerrak dira."
 
@@ -8346,7 +8370,7 @@ msgstr "%s(e)k berrikusi du."
 msgid "It has direct debit authorisations: it cannot be deleted."
 msgstr "Helbideratze-baimenak ditu: ezin da ezabatu."
 
-#: templates/tienda/detalle.php:182
+#: templates/tienda/detalle.php:191
 msgid "It has not arrived from the supplier yet: it can be delivered when Coordination marks its order as received."
 msgstr "Oraindik ez da hornitzailearengandik iritsi: Koordinazioak bere eskaera jasotzat markatzen duenean eman ahal izango da."
 
@@ -8426,7 +8450,7 @@ msgstr "«%s» izena darama"
 msgid "It is not a fee: mark it as reviewed with its type."
 msgstr "Ez da kuota bat: markatu berrikusi gisa bere motarekin."
 
-#: templates/tienda/detalle.php:186
+#: templates/tienda/detalle.php:195
 msgid "It is not in any group order."
 msgstr "Ez dago taldearen inolako eskaeratan."
 
@@ -8536,7 +8560,7 @@ msgstr "Taldean geratzen da."
 msgid "It was left unfinished. Try again: it will continue where it stopped, without creating another record. Reason: "
 msgstr "Erdibidean geratu da. Saiatu berriro: utzi zuen tokitik jarraituko du, beste fitxarik sortu gabe. Arrazoia: "
 
-#: templates/tienda/detalle.php:141
+#: templates/tienda/detalle.php:150
 msgid "It was ordered with items that have no price: the proposed amount uses today's prices"
 msgstr "Prezio gabeko artikuluekin eskatu zen: proposatutako zenbatekoak gaurko prezioak erabiltzen ditu"
 
@@ -9170,7 +9194,7 @@ msgstr "Markatu dendako eskaera bat ordainduta sarrera honekin."
 msgid "Mark as bought"
 msgstr "Markatu erosita gisa"
 
-#: templates/tienda/detalle.php:184
+#: templates/tienda/detalle.php:193
 msgid "Mark as delivered"
 msgstr "Markatu entregatutzat"
 
@@ -9240,7 +9264,7 @@ msgstr "Dirua itzultzeko eskaerak ordainduta gisa markatu"
 msgid "Mark the paper one as received"
 msgstr "Markatu paperezkoa jasota bezala"
 
-#: templates/tienda/detalle.php:184 templates/tienda/gestion.php:178
+#: templates/tienda/detalle.php:193 templates/tienda/gestion.php:178
 msgid "Mark this order as delivered? The member or their family will be notified and asked to confirm it."
 msgstr "Eskaera hau entregatuta bezala markatu nahi duzu? Bazkideak edo bere familiak abisua jasoko du eta berretsi egin beharko du."
 
@@ -9393,17 +9417,17 @@ msgid "Members"
 msgstr "Bazkideak"
 
 #. translators: %s: URL of the recovery page
-#: src/Auth/AccessHooks.php:144
+#: src/Auth/AccessHooks.php:139
 #, php-format
 msgid "Members and families can recover their password from <a href=\"%s\">this page</a>."
 msgstr "Bazkideek eta familiek <a href=\"%s\">orri honetatik</a> berreskuratzen dute pasahitza."
 
-#: src/Auth/AccessHooks.php:99
+#: src/Auth/AccessHooks.php:94
 msgid "Members and families sign in from \"Member access\" in the website menu."
 msgstr "Bazkideek eta familiek webeko menuko \"Acceso socios\" ataletik sartzen dira."
 
 #. translators: %s: URL of the sign-in screen
-#: src/Auth/AccessHooks.php:96
+#: src/Auth/AccessHooks.php:91
 #, php-format
 msgid "Members and families sign in from <a href=\"%s\">Member access</a> in the website menu."
 msgstr "Bazkideek eta familiek webeko menuko <a href=\"%s\">Acceso socios</a> ataletik sartzen dira."
@@ -9626,7 +9650,7 @@ msgstr "Izena dendan (tailla, kolorea…)"
 msgid "Name of the new type"
 msgstr "Mota berriaren izena"
 
-#: templates/tienda/detalle.php:163 templates/tienda/gestion.php:171
+#: templates/tienda/detalle.php:172 templates/tienda/gestion.php:171
 msgid "Name of the supplier order"
 msgstr "Hornitzaileari egindako eskaeraren izena"
 
@@ -9936,7 +9960,7 @@ msgstr "CRMan emailik gabe"
 msgid "No email notice has been sent."
 msgstr "Ez da emailezko abisurik bidali."
 
-#: templates/inventario/lista.php:119
+#: templates/inventario/lista.php:123
 msgid "No equipment matches the filter."
 msgstr "Ez dago iragazkiarekin bat datorren materialik."
 
@@ -10283,6 +10307,10 @@ msgstr "Ez da ezer kargatu."
 #: templates/eventos/material.php:42
 msgid "Nothing has been reserved for this event yet."
 msgstr "Oraindik ez da ezer erreserbatu ekitaldi honetarako."
+
+#: src/Frontend/Views/InventarioView.php:234
+msgid "Nothing has changed: the ticked equipment was already like that or is written off."
+msgstr "Ez da ezer aldatu: markatutako materiala jada horrela zegoen edo baja emanda dago."
 
 #: templates/fichas/membresia.php:110
 msgid "Nothing is deleted: the record and their previous memberships stay in the CRM. If they return, they are given a new membership."
@@ -10650,7 +10678,7 @@ msgid "Order %1$s paid (%2$s)"
 msgstr "%1$s eskaera ordainduta (%2$s)"
 
 #. translators: %s: text
-#: src/Frontend/Views/TiendaGestionView.php:510 src/Tienda/Proveedor.php:145 templates/tienda/detalle.php:163 templates/tienda/gestion.php:171
+#: src/Frontend/Views/TiendaGestionView.php:510 src/Tienda/Proveedor.php:145 templates/tienda/detalle.php:172 templates/tienda/gestion.php:171
 #, php-format
 msgid "Order %s"
 msgstr "%s eskaera"
@@ -11121,7 +11149,7 @@ msgstr "Taldeak onartzen dituen ordainketa-moduak"
 msgid "Payment missing"
 msgstr "Ordainketa falta da"
 
-#: templates/tienda/detalle.php:167
+#: templates/tienda/detalle.php:176
 msgid "Payment not yet recorded."
 msgstr "Oraindik ez da ordainketarik agertzen."
 
@@ -11256,15 +11284,15 @@ msgstr "Kobratzeko zain"
 msgid "Pending collections"
 msgstr "Kobratzeke daudenak"
 
-#: templates/tienda/detalle.php:199
+#: templates/tienda/detalle.php:208
 msgid "Pending confirmation in their private area ("
 msgstr "Bere eremu pribatuan berresteko zain ("
 
-#: src/Tienda/PedidosTable.php:86
+#: src/Tienda/PedidosTable.php:106
 msgid "Pending delivery"
 msgstr "Entregatzeko zain"
 
-#: src/Tienda/PedidosTable.php:85
+#: src/Tienda/PedidosTable.php:105
 msgid "Pending inclusion in the order"
 msgstr "Eskaeran sartzeko zain"
 
@@ -11272,7 +11300,7 @@ msgstr "Eskaeran sartzeko zain"
 msgid "Pending payment"
 msgstr "Ordaintzeko zain"
 
-#: src/Tienda/PedidosTable.php:84
+#: src/Tienda/PedidosTable.php:104
 msgid "Pending payments"
 msgstr "Ordaintzeko zain"
 
@@ -11650,7 +11678,7 @@ msgstr "Prezioa berretsi gabe"
 msgid "Price: %s"
 msgstr "Prezioa: %s"
 
-#: src/Idiomas/TextosJs.php:57 templates/eventos/calendario.php:66 templates/eventos/cuentas.php:82 templates/eventos/material.php:28
+#: src/Idiomas/TextosJs.php:60 templates/eventos/calendario.php:66 templates/eventos/cuentas.php:82 templates/eventos/material.php:28
 msgid "Print"
 msgstr "Inprimatu"
 
@@ -11658,7 +11686,7 @@ msgstr "Inprimatu"
 msgid "Print or save as PDF"
 msgstr "Inprimatu edo gorde PDF gisa"
 
-#: src/Idiomas/Guardados.php:326 src/Idiomas/TextosJs.php:58
+#: src/Idiomas/Guardados.php:326 src/Idiomas/TextosJs.php:61
 msgid "Print version"
 msgstr "Inprimatzeko bertsioa"
 
@@ -11942,7 +11970,7 @@ msgstr "Arrazoia: %s"
 msgid "Receipt (photo of the ticket or invoice, or PDF; up to 5 MB)"
 msgstr "Egiaztagiria (tiketaren edo fakturaren argazkia, edo PDFa; gehienez 5 MB)"
 
-#: src/Admin/GruposAltasPage.php:160 src/Frontend/Views/TiendaGestionView.php:315 src/Tienda/PedidosTable.php:88 src/Tienda/PedidosTable.php:313
+#: src/Admin/GruposAltasPage.php:160 src/Frontend/Views/TiendaGestionView.php:315 src/Tienda/PedidosTable.php:108 src/Tienda/PedidosTable.php:333
 msgid "Received"
 msgstr "Jasota"
 
@@ -12190,7 +12218,7 @@ msgstr "Erreferentzia"
 msgid "Reference %s in the description"
 msgstr "%s erreferentzia kontzeptuan"
 
-#: templates/reintegros/index.php:82 templates/tienda/detalle.php:106
+#: templates/reintegros/index.php:82 templates/tienda/detalle.php:118
 msgid "Reference (optional)"
 msgstr "Erreferentzia (aukerakoa)"
 
@@ -12472,7 +12500,7 @@ msgstr "Kendu zeregina"
 msgid "Remove this member from the family?"
 msgstr "Bazkide hau familiatik kendu nahi duzu?"
 
-#: templates/tienda/detalle.php:155
+#: templates/tienda/detalle.php:164
 msgid "Remove this order from the group's order?"
 msgstr "Eskaera hau taldearen eskaeratik kendu nahi duzu?"
 
@@ -12630,7 +12658,7 @@ msgstr "Eskatu itzulketa"
 msgid "Request your access"
 msgstr "Eskatu sarbidea"
 
-#: src/Tienda/PedidosTable.php:309 templates/tienda/mis-pedidos.php:44 templates/tienda/publica.php:61
+#: src/Tienda/PedidosTable.php:329 templates/tienda/mis-pedidos.php:44 templates/tienda/publica.php:61
 msgid "Requested"
 msgstr "Eskatua"
 
@@ -13460,6 +13488,10 @@ msgstr "Ikusi zer aldatuko litzatekeen"
 msgid "See who has access to the group's area."
 msgstr "Kontsultatu nork duen taldearen eremurako sarbidea."
 
+#: templates/inventario/lista.php:130
+msgid "Sell in the shop"
+msgstr "Saldu dendan"
+
 #: templates/eventos/resumen.php:149
 msgid "Send"
 msgstr "Bidali"
@@ -13571,7 +13603,7 @@ msgstr "Puntu eta komaz edo komaz bereizia, gehienez %1$d MB eta %2$d errenkada.
 msgid "Sequence"
 msgstr "Sekuentzia"
 
-#: src/Inventario/Importador.php:41 src/Inventario/ListaPdf.php:68 templates/inventario/lista.php:76 templates/inventario/lista.php:114
+#: src/Inventario/Importador.php:41 src/Inventario/ListaPdf.php:68 templates/inventario/lista.php:80 templates/inventario/lista.php:118
 msgid "Serial no."
 msgstr "Serie-zenbakia"
 
@@ -14167,6 +14199,10 @@ msgstr "Izakinek 0tik %dra bitarteko zenbaki osoa izan behar dute (edo «mugarik
 msgid "Stop"
 msgstr "Gelditu"
 
+#: templates/inventario/lista.php:131
+msgid "Stop selling in the shop"
+msgstr "Utzi dendan saltzeari"
+
 #. translators: 1: text, 2: text, 3: number
 #: src/Socios/TareaNumeracion.php:480
 #, php-format
@@ -14505,7 +14541,7 @@ msgstr "Material hori ez da atera oraindik."
 msgid "That equipment is no longer in the inventory."
 msgstr "Material hori ez dago inventarioan jada."
 
-#: src/Frontend/Views/InventarioView.php:34 src/Frontend/Views/InventarioView.php:219
+#: src/Frontend/Views/InventarioView.php:34 src/Frontend/Views/InventarioView.php:267
 msgid "That equipment is not in the group's inventory."
 msgstr "Material hori ez dago taldearen inbentarioan."
 
@@ -15125,7 +15161,7 @@ msgstr "Zenbatekoak zenbaki positiboa izan behar du."
 msgid "The amount must be greater than 0."
 msgstr "Zenbatekoak 0 baino handiagoa izan behar du."
 
-#: templates/tesoreria/banco-pedido-ingreso.php:71 templates/tesoreria/banco-pedido.php:71 templates/tienda/detalle.php:114
+#: templates/tesoreria/banco-pedido-ingreso.php:71 templates/tesoreria/banco-pedido.php:71 templates/tienda/detalle.php:100 templates/tienda/detalle.php:122
 msgid "The amount of the deposit is not the amount of the order. Mark the order as paid with this deposit anyway?"
 msgstr "Sarreraren zenbatekoa ez da eskaeraren zenbatekoa. Eskaera sarrera honekin ordainduta bezala markatu nahi duzu hala ere?"
 
@@ -16492,7 +16528,7 @@ msgstr[1] "«%1$s» mota %2$d materialek erabiltzen dute: aldatu haien mota ezab
 msgid "The type \"%s\" does not exist."
 msgstr "«%s» mota ez dago."
 
-#: src/Idiomas/Guardados.php:222 src/Idiomas/TextosJs.php:62
+#: src/Idiomas/Guardados.php:222 src/Idiomas/TextosJs.php:65
 msgid "The type could not be created. Try again."
 msgstr "Ezin izan da mota sortu. Saiatu berriro."
 
@@ -17522,11 +17558,19 @@ msgstr "Bere rolagatik"
 msgid "Tick \"Collected\" on those that have already left the account (they become the family's payments) and \"Returned\" on those the bank has returned; those you leave unticked remain pending."
 msgstr "Markatu «Kobratua» kontutik dagoeneko atera direnetan (familiaren ordainketa bihurtzen dira) eta «Itzulia» bankuak itzuli dituenetan; markatu gabe uzten dituzunak zain jarraituko dute."
 
+#: templates/inventario/lista.php:72
+msgid "Tick all the equipment shown"
+msgstr "Markatu erakusten den material guztia"
+
 #: templates/tesoreria/banco.php:192
 msgid "Tick all the pending ones on this page"
 msgstr "Markatu orrialde honetako zain dauden guztiak"
 
-#: src/Idiomas/TextosJs.php:61 templates/tesoreria/banco.php:185
+#: src/Frontend/Views/InventarioView.php:209 src/Idiomas/TextosJs.php:55
+msgid "Tick at least one item of equipment first."
+msgstr "Markatu lehenik material bat gutxienez."
+
+#: src/Idiomas/TextosJs.php:64 templates/tesoreria/banco.php:185
 msgid "Tick in the list the transactions that are not fees."
 msgstr "Markatu zerrendan kuotak ez diren mugimenduak."
 
@@ -17553,7 +17597,7 @@ msgid "Tick the columns. They will appear in this order."
 msgstr "Markatu zutabeak. Ordena honetan agertuko dira."
 
 #. translators: %d: number
-#: templates/inventario/lista.php:124
+#: templates/inventario/lista.php:135
 #, php-format
 msgid "Tick the equipment that needs to be bought (what is not yet in the inventory can be written on the list). If there are already %d units or more of any item, we will ask whether more really need to be bought. The list must be approved by Treasury before it is printed."
 msgstr "Markatu erosi behar den materiala (inbentarioan oraindik ez dagoena zerrendan idatzi ahal izango duzu). Materialen batetik %d unitate edo gehiago badaude, benetan gehiago erosi behar den galdetuko dizugu. Zerrenda Diruzaintzak onartu behar du inprimatu aurretik."
@@ -18054,7 +18098,7 @@ msgstr "%d urtetik behera 1. tutorea behar da: izena, abizenak eta emaila."
 msgid "Under %d years old"
 msgstr "%d urtetik beherakoak"
 
-#: templates/tesoreria/banco.php:311 templates/tienda/detalle.php:86 templates/tienda/detalle.php:155 templates/tienda/detalle.php:180
+#: templates/tesoreria/banco.php:311 templates/tienda/detalle.php:86 templates/tienda/detalle.php:164 templates/tienda/detalle.php:189
 msgid "Undo"
 msgstr "Desegin"
 
@@ -18062,7 +18106,7 @@ msgstr "Desegin"
 msgid "Undo the approval"
 msgstr "Desegin oniritzia"
 
-#: templates/tienda/detalle.php:180 templates/tienda/gestion.php:186
+#: templates/tienda/detalle.php:189 templates/tienda/gestion.php:186
 msgid "Undo the delivery? The member's confirmation is also deleted, if there was one."
 msgstr "Entrega desegin nahi duzu? Bazkidearen berrespena ere ezabatzen da, bazegoen."
 
@@ -18078,7 +18122,7 @@ msgstr "Desegin nahi duzu?"
 msgid "Unidad"
 msgstr "Unitatea"
 
-#: src/Idiomas/Guardados.php:311 src/Tienda/ImportadorProductos.php:262 templates/pagos/mis-pagos.php:131 templates/tienda/detalle.php:199
+#: src/Idiomas/Guardados.php:311 src/Tienda/ImportadorProductos.php:262 templates/pagos/mis-pagos.php:131 templates/tienda/detalle.php:208
 msgid "Uniform"
 msgstr "Uniformea"
 
@@ -18206,7 +18250,7 @@ msgstr "Kanpaldiko argazkiak taldearen webgunera igo"
 msgid "Use in each group a CRM user dedicated to the website, which sees only its own group. With edit permission on Contacts, the private area allows editing records; with a read-only role, everything is shown read-only."
 msgstr "Talde bakoitzean, erabili webgunerako bereziki CRM erabiltzaile bat, bere taldea soilik ikusten duena. Kontaktuetan edizio-baimenarekin, eremu pribatuak fitxak editatzea onartzen du; irakurtzeko soilik rolarekin, dena irakurtzeko soilik erakusten da."
 
-#: templates/tienda/detalle.php:129
+#: templates/tienda/detalle.php:138
 msgid "Use this deposit"
 msgstr "Erabili sarrera hau"
 
@@ -18264,7 +18308,7 @@ msgstr "Balioztatu"
 msgid "Validate budgets and keep the accounts"
 msgstr "Aurrekontuak balioztatu eta kontuak eraman"
 
-#: templates/tienda/detalle.php:107
+#: templates/tienda/detalle.php:119
 msgid "Validate the payment"
 msgstr "Balioztatu ordainketa"
 
@@ -18893,7 +18937,7 @@ msgid "Whoever is on the team can manage the event. The team does not pay: its c
 msgstr "Taldean dagoenak ekitaldia kudea dezake. Taldeak ez du ordaintzen: haren kostua parte-hartzaileen prezioan banatzen da."
 
 #. translators: %s: text
-#: templates/tienda/detalle.php:94
+#: templates/tienda/detalle.php:106
 #, php-format
 msgid "Whoever ordered chose to pay with: %s."
 msgstr "Eskatu zuenak honela ordaintzea aukeratu zuen: %s."
@@ -19097,6 +19141,20 @@ msgstr "Lanegun bat, gutxienez"
 msgid "Write a camp post on the group website"
 msgstr "Kanpaldiari buruzko mezu bat idatzi taldearen webgunean"
 
+#: templates/inventario/lista.php:132
+msgid "Write off"
+msgstr "Eman baja"
+
+#. translators: %s: text
+#: src/Idiomas/TextosJs.php:57
+#, php-format
+msgid "Write off the %s ticked items of equipment?"
+msgstr "%s material markatuei baja eman nahi diezu?"
+
+#: src/Idiomas/TextosJs.php:56
+msgid "Write off the 1 ticked item of equipment?"
+msgstr "Markatutako materialari baja eman nahi diozu?"
+
 #: templates/eventos/asistente.php:191
 msgid "Write only how many (no names)."
 msgstr "Idatzi zenbat bakarrik (izenik gabe)."
@@ -19115,7 +19173,7 @@ msgstr "Idatzi %s(r)i, bazkidearen izenarekin eta berarekin duzun harremanarekin
 msgid "Written"
 msgstr "Idatzia"
 
-#: templates/inventario/lista.php:98
+#: templates/inventario/lista.php:102
 msgid "Written off"
 msgstr "Baja emanda"
 
@@ -19145,7 +19203,7 @@ msgstr "%s urtea"
 msgid "Year in the section"
 msgstr "Sekzioko urtea"
 
-#: src/Inventario/Importador.php:40 templates/inventario/lista.php:75 templates/inventario/lista.php:113
+#: src/Inventario/Importador.php:40 templates/inventario/lista.php:79 templates/inventario/lista.php:117
 msgid "Year of purchase"
 msgstr "Erosketa-urtea"
 
@@ -19509,7 +19567,7 @@ msgstr "Zure NANa edo AIZa"
 msgid "Your account cannot sign direct debit authorisations."
 msgstr "Zure kontuak ezin ditu helbideratze-baimenak sinatu."
 
-#: src/Fichas/PermisosFicha.php:115 src/Frontend/Router.php:254
+#: src/Fichas/PermisosFicha.php:115 src/Frontend/Router.php:239
 msgid "Your account is read-only: nothing can be changed."
 msgstr "Zure kontua irakurtzeko soilik da: ezin da ezer aldatu."
 
@@ -19573,7 +19631,7 @@ msgstr "Zure taldearen eta CRMaren arteko konexioa ez dago konfiguratuta edo ezi
 msgid "Your group's connection to the CRM is not set up or could not be checked. An administrator can review it in wp-admin → Scout Groups."
 msgstr "Zure taldearen eta CRMaren arteko konexioa ez dago konfiguratuta edo ezin izan da egiaztatu. Administratzaile batek wp-admin → Grupos Scouts atalean berrikus dezake."
 
-#: src/Auth/AccessHooks.php:119
+#: src/Auth/AccessHooks.php:114
 msgid "Your membership cannot be checked in the group's CRM right now. Try again in a few minutes."
 msgstr "Orain ezin da zure bazkidetza egiaztatu taldearen CRMan. Saiatu berriro minutu batzuk barru."
 
@@ -19581,7 +19639,7 @@ msgstr "Orain ezin da zure bazkidetza egiaztatu taldearen CRMan. Saiatu berriro 
 msgid "Your membership is not active in the group's CRM. Contact the Secretary's office."
 msgstr "Zure kidetza ez dago aktibo taldearen CRMan. Jarri harremanetan Idazkaritzarekin."
 
-#: src/Frontend/Router.php:224
+#: src/Frontend/Router.php:209
 msgid "Your office account can only view People, Reports and Users."
 msgstr "Zure bulego-kontuak Pertsonak, Txostenak eta Erabiltzaileak soilik kontsulta ditzake."
 
@@ -19961,7 +20019,7 @@ msgid "brought forward from %s"
 msgstr "%s egunetik aurreratua"
 
 #. translators: 1: text, 2: text
-#: templates/tienda/detalle.php:154 templates/tienda/detalle.php:179
+#: templates/tienda/detalle.php:163 templates/tienda/detalle.php:188
 #, php-format
 msgid "by %1$s on %2$s"
 msgstr "%1$s(e)k, %2$s(e)an"
@@ -20364,7 +20422,7 @@ msgid "on %1$s at %2$s"
 msgstr "%1$s(e)an, %2$s(e)tan"
 
 #. translators: %2$s: text
-#: templates/tienda/detalle.php:154 templates/tienda/detalle.php:179
+#: templates/tienda/detalle.php:163 templates/tienda/detalle.php:188
 #, php-format
 msgid "on %2$s"
 msgstr "%2$s(e)an"

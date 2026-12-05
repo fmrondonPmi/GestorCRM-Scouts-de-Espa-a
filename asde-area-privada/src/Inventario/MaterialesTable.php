@@ -430,6 +430,18 @@ final class MaterialesTable {
 		);
 	}
 
+	/** Marca o desmarca «Se vende en la tienda» (v0.64.23, acción sobre varios a la vez). Después hay que sincronizar la tienda. */
+	public static function marcar_tienda( int $id, bool $en_tienda ): bool {
+		return self::cambiar(
+			$id,
+			array(
+				'en_tienda'      => $en_tienda ? 1 : 0,
+				'modificado'     => current_time( 'mysql', true ),
+				'modificado_por' => get_current_user_id(),
+			)
+		);
+	}
+
 	public static function recuperar( int $id ): bool {
 		return self::cambiar(
 			$id,

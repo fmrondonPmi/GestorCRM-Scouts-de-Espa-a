@@ -67,7 +67,11 @@ $buscar = $normal( trim( $q ) );
 			<table class="asde-table asde-table--inventario" data-asde-paginar>
 				<thead>
 					<tr>
-						<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Add to the shopping list', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span></th>
+						<th scope="col" class="asde-col-marcar">
+							<?php // v0.64.23: «marcar todos» (solo con JavaScript: inventario.js lo muestra). Marca los que no están escondidos por el filtro, de todas las páginas. ?>
+							<input type="checkbox" data-asde-inv-todos hidden aria-label="<?php echo esc_attr( esc_attr__( 'Tick all the equipment shown', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+							<span class="screen-reader-text"><?php esc_html_e( 'Add to the shopping list', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
+						</th>
 						<th scope="col"><?php esc_html_e( 'Description', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 						<th scope="col"><?php esc_html_e( 'Type', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 						<th scope="col" class="asde-num"><?php esc_html_e( 'Quantity', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
@@ -117,8 +121,15 @@ $buscar = $normal( trim( $q ) );
 				</tbody>
 			</table>
 			<p class="asde-inv-vacio asde-muted" hidden><?php esc_html_e( 'No equipment matches the filter.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></p>
-			<p class="asde-form__fila">
+			<?php
+			// v0.64.23: acciones sobre lo marcado. Los botones envían los mismos marcados (m[]) por POST; el nonce va en su dirección.
+			$url_masiva = add_query_arg( '_wpnonce', wp_create_nonce( 'asde_inventario_masivo' ), $url );
+			?>
+			<p class="asde-form__fila asde-form__fila--una-linea">
 				<button type="submit" class="button"><?php esc_html_e( 'Create a shopping list with the ticked items', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
+				<button type="submit" class="button asde-button-secundario" name="asde_action" value="material_masivo_tienda" formmethod="post" formaction="<?php echo esc_url( $url_masiva ); ?>" data-asde-inv-masiva><?php esc_html_e( 'Sell in the shop', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
+				<button type="submit" class="button asde-button-secundario" name="asde_action" value="material_masivo_sin_tienda" formmethod="post" formaction="<?php echo esc_url( $url_masiva ); ?>" data-asde-inv-masiva><?php esc_html_e( 'Stop selling in the shop', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
+				<button type="submit" class="button asde-button-secundario" name="asde_action" value="material_masivo_baja" formmethod="post" formaction="<?php echo esc_url( $url_masiva ); ?>" data-asde-inv-masiva data-asde-inv-baja><?php esc_html_e( 'Write off', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
 				<span class="asde-muted" data-asde-inv-marcados></span>
 			</p>
 			<p class="asde-help"><?php echo esc_html( sprintf( /* translators: %d: number */ __( 'Tick the equipment that needs to be bought (what is not yet in the inventory can be written on the list). If there are already %d units or more of any item, we will ask whether more really need to be bought. The list must be approved by Treasury before it is printed.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $umbral ) ); ?></p>
