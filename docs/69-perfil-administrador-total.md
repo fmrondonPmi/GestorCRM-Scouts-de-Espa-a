@@ -1,4 +1,4 @@
-# 67 · Perfil de administrador total del área privada (sin ser administrador de WordPress)
+# 69 · Perfil de administrador total del área privada (sin ser administrador de WordPress)
 
 Cómo crear una cuenta que tenga **todos los permisos del área privada** (fichas, usuarios, informes, tesorería, tienda, inventario, eventos, lista de espera, reintegros, caja, accesos, datos del grupo…) **sin** ser administrador de WordPress: sin `wp-admin`, sin plugins, sin temas, sin ajustes del sitio.
 
