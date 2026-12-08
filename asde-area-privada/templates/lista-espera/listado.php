@@ -69,7 +69,7 @@ $fecha = static function ( ?string $utc ): string {
 		<form method="post" class="asde-form">
 			<?php wp_nonce_field( 'asde_espera_campos' ); ?>
 			<input type="hidden" name="asde_action" value="espera_campos">
-			<table class="asde-table" data-asde-paginar>
+			<table class="asde-table" data-asde-paginar data-asde-sin-orden="editor de los campos del formulario: el orden de las filas es el del formulario" data-asde-sin-filtro="editor de los campos del formulario: los valores estan en campos de formulario">
 				<thead>
 					<tr>
 						<th scope="col"><?php esc_html_e( 'Label', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
@@ -161,7 +161,7 @@ $fecha = static function ( ?string $utc ): string {
 			<tbody>
 				<?php foreach ( $lista as $f ) : ?>
 					<tr>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Sort order', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo isset( $orden[ $f['id'] ] ) ? (int) $orden[ $f['id'] ] : '—'; ?></td>
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Sort order', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"<?php echo isset( $orden[ $f['id'] ] ) ? '' : ' data-valor=""'; ?>><?php echo isset( $orden[ $f['id'] ] ) ? (int) $orden[ $f['id'] ] : '—'; ?></td>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Name', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
 							<?php if ( Inscripciones::ASOCIADA === $f['estado'] ) : ?>
 								<a href="<?php echo esc_url( add_query_arg( 'inscripcion', $f['id'], $url ) ); ?>" data-asde-recarga><?php echo esc_html( sprintf( /* translators: %s: text */ __( 'Member no. %s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), '' !== $f['socio'] ? $f['socio'] : '—' ) ); ?></a>
@@ -180,7 +180,7 @@ $fecha = static function ( ?string $utc ): string {
 								</form>
 							<?php endif; ?>
 						</td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Age', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo null !== $f['edad'] ? esc_html( sprintf( /* translators: %d: number */ __( '%d years', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $f['edad'] ) ) : '—'; ?></td>
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Age', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo null !== $f['edad'] ? (int) $f['edad'] : ''; ?>"><?php echo null !== $f['edad'] ? esc_html( sprintf( /* translators: %d: number */ __( '%d years', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $f['edad'] ) ) : '—'; ?></td>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Section', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
 							<?php if ( '' !== $f['seccion_final'] ) : ?>
 								<?php echo wp_kses( Secciones::badge( $f['seccion_final'] ), asde_html_permitido() ); ?>
@@ -197,7 +197,7 @@ $fecha = static function ( ?string $utc ): string {
 								<br><span class="asde-help"><?php echo esc_html( sprintf( /* translators: 1: text, 2: text */ __( 'Last contact: %1$s, %2$s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), ( Inscripciones::medios() )[ $f['contacto_medio'] ] ?? '', $fecha( $f['contactada_en'] ) ) ); ?></span>
 							<?php endif; ?>
 						</td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'On the list since', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo esc_html( $fecha( $f['confirmada_en'] ?: $f['creada'] ) ); ?></td>
+						<td data-label="<?php echo esc_attr( esc_attr__( 'On the list since', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"<?php echo ( $f['confirmada_en'] ?: $f['creada'] ) ? '' : ' data-valor=""'; ?>><?php echo esc_html( $fecha( $f['confirmada_en'] ?: $f['creada'] ) ); ?></td>
 					</tr>
 				<?php endforeach; ?>
 			</tbody>

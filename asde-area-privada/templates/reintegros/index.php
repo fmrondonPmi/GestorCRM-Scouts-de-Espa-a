@@ -44,7 +44,7 @@ $fila = static function ( array $r, bool $con_quien ) use ( $url, $fecha, $nombr
 				<br><span class="asde-muted"><?php echo esc_html( sprintf( /* translators: %s: text */ __( 'Paid on %s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $fecha( $r['pago_fecha'] ) ) ); ?><?php echo '' !== $r['pago_ref'] ? ' · ' . esc_html( $r['pago_ref'] ) : ''; ?></span>
 			<?php endif; ?>
 		</td>
-		<td data-label="<?php echo esc_attr( esc_attr__( 'Amount', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+		<td data-label="<?php echo esc_attr( esc_attr__( 'Amount', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( number_format( (float) $r['importe'], 2, '.', '' ) ); ?>">
 			<?php echo esc_html( Calculadora::euros( $r['importe'] ) ); ?><br>
 			<span class="asde-muted"><?php echo esc_html( ( ReintegrosTable::formas()[ $r['forma'] ] ?? '' ) ); ?></span>
 			<?php echo wp_kses( '' !== $iban ? '<br><span class="asde-muted">' . esc_html( $iban ) . '</span>' : '', asde_html_permitido() ); ?>

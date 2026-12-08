@@ -56,7 +56,7 @@ $url_ver = 'resueltos' === $ver ? add_query_arg( 'ver', 'resueltos', $url ) : $u
 				<table class="asde-table asde-table--cambios" data-asde-paginar>
 					<thead>
 						<tr>
-							<th scope="col" class="asde-col-marca">
+							<th scope="col" class="asde-col-marca" data-sin-orden data-sin-filtro>
 								<?php if ( $revisables ) : ?>
 									<label class="asde-marcar-todos"><input type="checkbox" data-asde-marcar-todos="cambios[]" <?php checked( ! $conflictos ); ?>> <?php esc_html_e( 'All', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
 								<?php endif; ?>

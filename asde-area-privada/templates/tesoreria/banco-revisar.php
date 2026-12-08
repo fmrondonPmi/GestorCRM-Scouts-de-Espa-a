@@ -97,7 +97,7 @@ $opciones = static function ( float $importe, ?int $elegido ) use ( $tipos ): st
 								<?php echo BancoTable::IGNORADO === $m['estado'] ? '<br><span class="asde-muted">' . esc_html( __( 'Already reviewed: its type is changed.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) . '</span>' : ''; ?>
 							</td>
 							<td data-label="<?php echo esc_attr( esc_attr__( 'Amount', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num asde-importe <?php echo $ingreso ? 'asde-importe--ingreso' : 'asde-importe--gasto'; ?>"><?php echo esc_html( ( $ingreso ? '+' : '' ) . Calculadora::euros( $m['importe'] ) ); ?></td>
-							<td data-label="<?php echo esc_attr( esc_attr__( 'Type', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+							<td data-label="<?php echo esc_attr( esc_attr__( 'Type', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( isset( $tipos[ (int) $m['tipo_id'] ] ) ? $tipos[ (int) $m['tipo_id'] ]['nombre'] : '' ); ?>">
 								<label class="screen-reader-text" for="asde-tipo-<?php echo (int) $m['id']; ?>"><?php esc_html_e( 'Type', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
 								<span class="asde-banco-tipo">
 									<select id="asde-tipo-<?php echo (int) $m['id']; ?>" name="tipo[<?php echo (int) $m['id']; ?>]" required data-asde-tipo-fila data-asde-signo="<?php echo $ingreso ? 'ingreso' : 'gasto'; ?>">
@@ -107,7 +107,7 @@ $opciones = static function ( float $importe, ?int $elegido ) use ( $tipos ): st
 								</span>
 							</td>
 							<?php if ( $eventos ) : ?>
-								<td data-label="<?php echo esc_attr( esc_attr__( 'Event', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+								<td data-label="<?php echo esc_attr( esc_attr__( 'Event', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( $eventos[ (int) ( $m['evento_id'] ?? 0 ) ] ?? '' ); ?>">
 									<label class="screen-reader-text" for="asde-evento-<?php echo (int) $m['id']; ?>"><?php esc_html_e( 'Event', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
 									<select class="asde-combobox" data-min="1" id="asde-evento-<?php echo (int) $m['id']; ?>" name="evento[<?php echo (int) $m['id']; ?>]">
 										<option value=""><?php esc_html_e( 'None', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
@@ -118,7 +118,7 @@ $opciones = static function ( float $importe, ?int $elegido ) use ( $tipos ): st
 								</td>
 							<?php endif; ?>
 							<?php if ( $familias ) : ?>
-								<td data-label="<?php echo esc_attr( esc_attr__( 'Family', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+								<td data-label="<?php echo esc_attr( esc_attr__( 'Family', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( $familias[ (int) ( $m['familia_id'] ?? 0 ) ] ?? '' ); ?>">
 									<label class="screen-reader-text" for="asde-familia-<?php echo (int) $m['id']; ?>"><?php esc_html_e( 'Family', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
 									<?php // v0.62.1: el mismo desplegable predictivo que al conciliar (combobox.js): con 3 letras lista las familias. Opcional: vacío = ninguna. ?>
 										<select id="asde-familia-<?php echo (int) $m['id']; ?>" name="familia[<?php echo (int) $m['id']; ?>]" class="asde-combobox" data-min="3" data-placeholder="<?php echo esc_attr( esc_attr__( 'Family: no. or surname (3 letters)…', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">

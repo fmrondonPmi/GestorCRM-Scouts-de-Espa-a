@@ -91,8 +91,8 @@ $e = $edicion ?: array( 'id' => 0, 'nombre' => '', 'unidad' => 'g', 'alergenos' 
 						<?php echo wp_kses( ! $i['revisado'] ? ' <span class="asde-badge asde-badge--pago-parcial">' . esc_html( __( 'Not reviewed', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) . '</span>' : '', asde_html_permitido() ); ?>
 						<?php echo wp_kses( $i['animal'] ? ' <span class="asde-muted">' . esc_html( __( '(animal origin)', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) . '</span>' : '', asde_html_permitido() ); ?>
 					</td>
-					<td data-label="<?php echo esc_attr( esc_attr__( 'Contains', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo wp_kses( $i['alergenos'] ? esc_html( Alergenos::texto( $i['alergenos'] ) ) : '<span class="asde-muted">—</span>', asde_html_permitido() ); ?></td>
-					<td data-label="<?php echo esc_attr( esc_attr__( 'May contain', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo wp_kses( $i['trazas'] ? esc_html( Alergenos::texto( $i['trazas'] ) ) : '<span class="asde-muted">—</span>', asde_html_permitido() ); ?></td>
+					<td data-label="<?php echo esc_attr( esc_attr__( 'Contains', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"<?php echo $i['alergenos'] ? '' : ' data-valor=""'; ?>><?php echo wp_kses( $i['alergenos'] ? esc_html( Alergenos::texto( $i['alergenos'] ) ) : '<span class="asde-muted">—</span>', asde_html_permitido() ); ?></td>
+					<td data-label="<?php echo esc_attr( esc_attr__( 'May contain', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"<?php echo $i['trazas'] ? '' : ' data-valor=""'; ?>><?php echo wp_kses( $i['trazas'] ? esc_html( Alergenos::texto( $i['trazas'] ) ) : '<span class="asde-muted">—</span>', asde_html_permitido() ); ?></td>
 					<td data-label="<?php echo esc_attr( esc_attr__( 'Recipes', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo (int) ( $usos[ $i['id'] ] ?? 0 ); ?></td>
 					<td data-label="<?php echo esc_attr( esc_attr__( 'Actions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
 						<?php if ( ! $comun ) : ?>

@@ -93,8 +93,13 @@ final class BancoView extends TesoreriaBaseView {
 			'q'      => $this->get( 'q' ),
 			'clase'  => 'sin' === $this->get( 'clase' ) || ctype_digit( $this->get( 'clase' ) ) ? $this->get( 'clase' ) : '',
 		);
+		$extras   = self::filtros_extra( $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- solo filtra la lista
+		$filtros  = $filtros + $extras;
 		$movs     = BancoTable::movimientos( $filtros );
 		$familias = $this->familias();
+		$movs     = self::filtrar_extra( $movs, $extras, $familias['etiquetas'] );
+		// El cuadro «Filtrar…» va abierto en cuanto hay algún filtro en la dirección (v0.66.1).
+		$abierto  = (bool) array_filter( array( 'estado', 'tipo', 'q', 'clase', 'desde', 'hasta', 'imin', 'imax', 'fam' ), static fn( $k ) => isset( $_GET[ $k ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		foreach ( $movs as &$m ) {
 			$m['sugerencia'] = BancoTable::PENDIENTE === $m['estado'] ? Conciliacion::sugerencia( $m, $familias['por_numero'] ) : null;
 		}
@@ -106,6 +111,7 @@ final class BancoView extends TesoreriaBaseView {
 				'concepto' => static fn( $m ) => trim( $m['ordenante'] . ' ' . $m['concepto'] ),
 				'importe'  => static fn( $m ) => (float) $m['importe'],
 				'estado'   => static fn( $m ) => ( BancoTable::estados()[ $m['estado'] ] ?? $m['estado'] ),
+				'familia'  => static fn( $m ) => (string) ( $familias['etiquetas'][ (int) ( $m['familia_id'] ?? 0 ) ] ?? '' ),
 			),
 			'fecha',
 			'desc'
@@ -129,6 +135,7 @@ final class BancoView extends TesoreriaBaseView {
 					'sugeridas'  => $sugeridas,
 					'tabla'      => $tabla,
 					'filtros'    => $filtros,
+					'filtros_abiertos' => $abierto,
 					'familias'   => $familias,
 					'asignables' => count( AsignacionGuiada::propuestas() ),
 					'asig_auto'  => '1' === $this->get( 'asignar_auto' ),
@@ -143,7 +150,7 @@ final class BancoView extends TesoreriaBaseView {
 					'asociados'  => $asociados,
 					'traspasos'  => $traspasos,
 					// v0.58: el informe de los movimientos (los del filtro de arriba) en Excel.
-					'url_excel'  => $this->url( 'banco', array_filter( array( 'estado' => $filtros['estado'], 'tipo' => $filtros['tipo'], 'q' => $filtros['q'], 'clase' => $filtros['clase'] ) ) + array( 'formato' => 'xlsx', '_wpnonce' => wp_create_nonce( 'asde_banco_excel' ) ) ),
+					'url_excel'  => $this->url( 'banco', array_filter( array( 'estado' => $filtros['estado'], 'tipo' => $filtros['tipo'], 'q' => $filtros['q'], 'clase' => $filtros['clase'] ) + $extras ) + array( 'formato' => 'xlsx', '_wpnonce' => wp_create_nonce( 'asde_banco_excel' ) ) ),
 				)
 			)
 		);
@@ -288,10 +295,68 @@ final class BancoView extends TesoreriaBaseView {
 		}
 		$filtros = self::filtros_excel( $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- el nonce se ha comprobado arriba
 		$movs    = BancoTable::movimientos( $filtros );
+		$extras  = self::filtros_extra( $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- el nonce se ha comprobado arriba
+		if ( array_filter( $extras ) ) {
+			$movs = self::filtrar_extra( $movs, $extras, $this->familias()['etiquetas'] );
+		}
 		Logger::log( 'banco_exportado', 'banco', Grupo::numero(), array( 'movimientos' => count( $movs ) ) );
 		list( $cabecera, $filas, $opciones ) = self::informe_excel( $movs, self::nombres_familias( $movs ) );
 		Xlsx::descargar( 'banco-' . wp_date( 'Ymd' ) . '.xlsx', __( 'Bank', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $cabecera, $filas, $opciones );
 		exit;
+	}
+
+	/**
+	 * v0.66.1: los filtros por columna del cuadro «Filtrar…» (fecha desde/hasta, importe mínimo/máximo y familia), de la
+	 * petición y saneados; vacío = sin filtro.
+	 *
+	 * @return array{desde:string, hasta:string, imin:string, imax:string, fam:string}
+	 */
+	public static function filtros_extra( array $src ): array {
+		$src    = wp_unslash( $src );
+		$fecha  = static fn( $v ) => is_scalar( $v ) && 1 === preg_match( '/^\d{4}-\d{2}-\d{2}$/', trim( (string) $v ) ) ? trim( (string) $v ) : '';
+		$numero = static function ( $v ): string {
+			$v = is_scalar( $v ) ? str_replace( ',', '.', trim( (string) $v ) ) : '';
+			return is_numeric( $v ) ? (string) (float) $v : '';
+		};
+		return array(
+			'desde' => $fecha( $src['desde'] ?? '' ),
+			'hasta' => $fecha( $src['hasta'] ?? '' ),
+			'imin'  => $numero( $src['imin'] ?? '' ),
+			'imax'  => $numero( $src['imax'] ?? '' ),
+			'fam'   => is_scalar( $src['fam'] ?? '' ) ? sanitize_text_field( (string) ( $src['fam'] ?? '' ) ) : '',
+		);
+	}
+
+	/**
+	 * Aplica los filtros de filtros_extra() a los movimientos (el importe es el que se ve, con su signo).
+	 *
+	 * @param array[]              $movs
+	 * @param array<int, string>   $etiquetas Etiqueta de cada familia (id => «nº · apellidos (nombres)»).
+	 * @return array[]
+	 */
+	public static function filtrar_extra( array $movs, array $f, array $etiquetas ): array {
+		$fam = mb_strtolower( remove_accents( trim( (string) ( $f['fam'] ?? '' ) ) ) );
+		return array_values(
+			array_filter(
+				$movs,
+				static function ( $m ) use ( $f, $fam, $etiquetas ) {
+					$dia = substr( (string) $m['fecha'], 0, 10 );
+					if ( '' !== ( $f['desde'] ?? '' ) && $dia < $f['desde'] ) {
+						return false;
+					}
+					if ( '' !== ( $f['hasta'] ?? '' ) && $dia > $f['hasta'] ) {
+						return false;
+					}
+					if ( '' !== ( $f['imin'] ?? '' ) && (float) $m['importe'] < (float) $f['imin'] - 0.004 ) {
+						return false;
+					}
+					if ( '' !== ( $f['imax'] ?? '' ) && (float) $m['importe'] > (float) $f['imax'] + 0.004 ) {
+						return false;
+					}
+					return '' === $fam || str_contains( mb_strtolower( remove_accents( (string) ( $etiquetas[ (int) ( $m['familia_id'] ?? 0 ) ] ?? '' ) ) ), $fam );
+				}
+			)
+		);
 	}
 
 	/** Los filtros del informe del banco, de la petición (saneados). @return array{estado:string, tipo:string, q:string, clase:string} */
@@ -813,13 +878,37 @@ final class BancoView extends TesoreriaBaseView {
 		);
 		$movs  = $lectura['movimientos'];
 		$total = count( $movs );
+		// v0.66.1: cuadro «Filtrar…» (descripción, fecha, importe y estado); los totales de arriba cuentan todo el fichero.
+		$estado  = in_array( $this->get( 'estado' ), array( 'nuevo', 'posible', 'duplicado' ), true ) ? $this->get( 'estado' ) : '';
+		$filtros = array( 'q' => $this->get( 'q' ), 'estado' => $estado ) + self::filtros_extra( $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- solo filtra la vista previa
+		$visibles = self::filtrar_extra( $movs, $filtros, array() );
+		$q        = mb_strtolower( remove_accents( $filtros['q'] ) );
+		$visibles = array_values(
+			array_filter(
+				$visibles,
+				static function ( $m ) use ( $q, $estado ) {
+					$est = $m['duplicado'] ? 'duplicado' : ( $m['posible_duplicado'] ? 'posible' : 'nuevo' );
+					return ( '' === $estado || $est === $estado ) && ( '' === $q || str_contains( mb_strtolower( remove_accents( $m['ordenante'] . ' ' . $m['concepto'] ) ), $q ) );
+				}
+			)
+		);
+		// Parámetros de la dirección que el formulario del filtro debe conservar (el fichero, el orden…).
+		$ocultos = array();
+		foreach ( $_GET as $k => $v ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			if ( is_scalar( $v ) && ! in_array( $k, array( 'q', 'estado', 'desde', 'hasta', 'imin', 'imax', 'fam', 'pag' ), true ) ) {
+				$ocultos[ sanitize_key( $k ) ] = sanitize_text_field( wp_unslash( (string) $v ) );
+			}
+		}
 		return $this->tpl(
 			'tesoreria/banco-previa',
 			array(
 				'token'    => $token,
 				'previa'   => $previa,
 				'lectura'  => $lectura,
-				'movs'     => $tabla->aplicar( $movs ),
+				'filtros'  => $filtros,
+				'filtros_abiertos' => (bool) array_filter( array( 'q', 'estado', 'desde', 'hasta', 'imin', 'imax' ), static fn( $k ) => isset( $_GET[ $k ] ) ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				'ocultos'  => $ocultos,
+				'movs'     => $tabla->aplicar( $visibles ),
 				'total'    => $total,
 				'nuevos'   => count( array_filter( $movs, static fn( $m ) => ! $m['duplicado'] ) ),
 				'posibles' => count( array_filter( $movs, static fn( $m ) => $m['posible_duplicado'] ) ),

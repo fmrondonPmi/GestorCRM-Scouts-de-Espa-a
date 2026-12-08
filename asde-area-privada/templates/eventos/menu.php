@@ -348,7 +348,7 @@ $hay_aviso = static fn( string $k ): bool => isset( $confirmaciones[ $k ] );
 					<tr>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Ingredient', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo esc_html( $f['nombre'] ); ?></td>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Quantity', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo esc_html( $f['texto'] ); ?></td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Cost', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num asde-compra__coste"><?php echo wp_kses( null === $f['coste'] ? '<span class="asde-muted">—</span>' : esc_html( Calculadora::euros( $f['coste'] ) ), asde_html_permitido() ); ?></td>
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Cost', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num asde-compra__coste" data-valor="<?php echo esc_attr( null === $f['coste'] ? '' : (string) round( (float) $f['coste'], 2 ) ); ?>"><?php echo wp_kses( null === $f['coste'] ? '<span class="asde-muted">—</span>' : esc_html( Calculadora::euros( $f['coste'] ) ), asde_html_permitido() ); ?></td>
 					</tr>
 				<?php endforeach; ?>
 			</tbody>

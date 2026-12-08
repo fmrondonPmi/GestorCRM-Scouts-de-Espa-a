@@ -70,9 +70,9 @@ $fecha = static fn( ?string $f ) => $f ? wp_date( 'd/m/Y', (int) strtotime( $f .
 					<?php $detalle = add_query_arg( 'lista', $l['id'], $url ); ?>
 					<tr>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'List', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><a href="<?php echo esc_url( $detalle ); ?>" data-asde-modal><?php echo esc_html( ComprasTable::numero( $l ) ); ?></a><br><span class="asde-muted"><?php echo esc_html( $fecha( $l['creado'] ) ); ?></span></td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Requested by', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo esc_html( $usuario( $l['creado_por'] ) ?: '—' ); ?></td>
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Requested by', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"<?php echo $usuario( $l['creado_por'] ) ? '' : ' data-valor=""'; ?>><?php echo esc_html( $usuario( $l['creado_por'] ) ?: '—' ); ?></td>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Equipment items', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num"><?php echo (int) count( $l['lineas'] ); ?></td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Estimated total', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num"><?php echo esc_html( InventarioComprasView::total( $l ) ); ?></td>
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Estimated total', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num" data-valor="<?php echo esc_attr( number_format( (float) $l['total'], 2, '.', '' ) ); ?>"><?php echo esc_html( InventarioComprasView::total( $l ) ); ?></td>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
 							<span class="asde-badge asde-badge--compra-<?php echo esc_attr( $l['estado'] ); ?>"><?php echo esc_html( ( ComprasTable::estados()[ $l['estado'] ] ?? $l['estado'] ) ); ?></span>
 							<?php if ( '' !== $l['motivo'] ) : ?>

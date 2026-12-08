@@ -122,6 +122,10 @@ Skill de usuario con la receta paso a paso: `~/.claude/skills/grids-area-privada
 | `usuarios/emails.php` | 1 | Sí (servidor, `Tabla`) | 10 (elegible) | orden y filtros en la URL |
 | `usuarios/listado.php` | 1 | Sí (navegador, `usuarios.js`) | 10 (elegible) | filtros y orden en memoria |
 
+## Orden y filtro (v0.66.1, 2026-12-08)
+
+Todo grid ordena por cada columna y lleva el cuadro plegable «Filtrar…» (buscador general + un campo por columna). Las tablas `data-asde-paginar` lo reciben de `assets/js/grids.js`; las del servidor usan `Tabla::cabecera()` y `details.asde-filtrar`; el listado de Usuarios conserva su fila de filtros por columna (`usuarios.js`). Receta y marcas (`data-valor`, `data-sin-orden`, `data-sin-filtro`, `data-filtro`) en la skill `orden-filtro-grids-area-privada`; prueba: `tests/grids-orden-filtro.php`. Excepción nueva de paginación: la tabla del listado imprimible de inscritos (`eventos/inscripciones.php`, solo se ve al imprimir; tope de excepciones: 31).
+
 ## Cómo se comprobó en el navegador
 
 WordPress aparte (`wp-aparte/montar.sh`, datos inventados): «Lista de ingredientes» con 50 ingredientes → 10 filas en escritorio, 5 en estrecho, páginas, cambio de tamaño que se recuerda, sin desbordes a 390 px (tarjetas) ni en escritorio.

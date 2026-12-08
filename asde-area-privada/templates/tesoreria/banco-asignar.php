@@ -77,7 +77,7 @@ $nombre = static function ( string $como, array $d ) use ( $familias ): string {
 							<td data-label="<?php echo esc_attr( esc_attr__( 'Date', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo esc_html( $fecha( $m['fecha'] ) ); ?></td>
 							<td data-label="<?php echo esc_attr( esc_attr__( 'Deposit', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo esc_html( trim( $m['ordenante'] . ' ' . ( '' !== $m['concepto'] ? $m['concepto'] : ( Norma43::conceptos()[ $m['concepto_comun'] ] ?? '—' ) ) ) ); ?></td>
 							<td data-label="<?php echo esc_attr( esc_attr__( 'Amount', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-importe">+<?php echo esc_html( Calculadora::euros( (float) $m['importe'] ) ); ?></td>
-							<td data-label="<?php echo esc_attr( esc_attr__( 'Assign to', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+							<td data-label="<?php echo esc_attr( esc_attr__( 'Assign to', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( $nombre( (string) array_key_first( $p['kinds'] ), $p['kinds'][ array_key_first( $p['kinds'] ) ] ) ); ?>">
 								<?php if ( count( $p['kinds'] ) > 1 ) : ?>
 									<label class="screen-reader-text" for="asde-como-<?php echo (int) $id; ?>"><?php esc_html_e( 'Assign to', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
 									<select id="asde-como-<?php echo (int) $id; ?>" name="como[<?php echo (int) $id; ?>]">

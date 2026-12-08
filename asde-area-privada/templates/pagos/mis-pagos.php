@@ -54,7 +54,7 @@ $fecha = static fn( string $f ) => '' !== $f ? wp_date( 'd/m/Y', strtotime( $f )
 					<tbody>
 						<?php foreach ( $calc['plazos'] as $pl ) : ?>
 							<tr>
-								<td data-label="<?php echo esc_attr( esc_attr__( 'Deadline', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo esc_html( sprintf( /* translators: %s: text */ __( 'Until %s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $fecha( $pl['fecha'] ) ) ); ?></td>
+								<td data-label="<?php echo esc_attr( esc_attr__( 'Deadline', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( (string) $pl['fecha'] ); ?>"><?php echo esc_html( sprintf( /* translators: %s: text */ __( 'Until %s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $fecha( $pl['fecha'] ) ) ); ?></td>
 								<td data-label="<?php echo esc_attr( esc_attr__( 'Amount', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo esc_html( Calculadora::euros( $pl['importe'] ) ); ?></td>
 								<td data-label="<?php echo esc_attr( esc_attr__( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo wp_kses( $pl['cubierto'] ? '✓ ' . esc_html( __( 'Paid', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) : ( $pl['vencido'] ? '<span class="asde-help asde-help--warning">' . esc_html( __( 'Overdue', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) . '</span>' : esc_html( __( 'Pending', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) ), asde_html_permitido() ); ?></td>
 							</tr>

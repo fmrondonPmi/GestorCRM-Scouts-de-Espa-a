@@ -104,7 +104,7 @@
 		// por las unidades de cada uno, que solo importa al hacer la lista de compra marcando de uno en uno).
 		var todos = compra.querySelector( '[data-asde-inv-todos]' );
 		var visibles = function () {
-			return Array.prototype.filter.call( compra.querySelectorAll( 'tbody tr:not([hidden]) input[name="m[]"]' ), function ( c ) {
+			return Array.prototype.filter.call( compra.querySelectorAll( 'tbody tr:not([hidden]):not(.asde-grid-filtrada) input[name="m[]"]' ), function ( c ) {
 				return ! c.disabled;
 			} );
 		};

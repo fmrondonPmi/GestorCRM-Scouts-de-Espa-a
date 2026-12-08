@@ -87,7 +87,7 @@ $fecha = static fn( ?string $f ): string => $f ? wp_date( 'd/m/Y', strtotime( $f
 						<th scope="col"><?php esc_html_e( 'Product', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 						<th scope="col"><?php esc_html_e( 'Size or model', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 						<th scope="col"><?php esc_html_e( 'Ordered', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Received', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
+						<th scope="col"<?php echo $llego ? '' : ' data-sin-orden data-sin-filtro'; ?>><?php esc_html_e( 'Received', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>

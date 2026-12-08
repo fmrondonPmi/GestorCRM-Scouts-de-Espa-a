@@ -26,7 +26,8 @@ $columnas = array(
 	'tipo'    => __( 'Type', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
 	'asunto'  => __( 'Subject', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
 	'estado'  => __( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
-);
+	'destino' => __( 'Sent to', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+	);
 ?>
 <section class="asde-card">
 	<header class="asde-card__header">
@@ -40,38 +41,46 @@ $columnas = array(
 		</div>
 	<?php endif; ?>
 
-	<form method="get" action="<?php echo esc_url( $url ); ?>" class="asde-filter asde-filter--una-linea">
-		<?php if ( $usuario ) : ?>
-			<input type="hidden" name="usuario" value="<?php echo (int) $usuario->ID; ?>">
-		<?php endif; ?>
-		<label for="asde-tipo-email"><?php esc_html_e( 'Type', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
-		<select id="asde-tipo-email" name="tipo" data-asde-autoenviar>
-			<option value=""><?php esc_html_e( 'All', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
-			<?php foreach ( ( RegistroEmails::tipos() ) as $k => $label ) : ?>
-				<option value="<?php echo esc_attr( $k ); ?>" <?php selected( $tipo, $k ); ?>><?php echo esc_html( $label ); ?></option>
-			<?php endforeach; ?>
-		</select>
-		<label for="asde-estado-email"><?php esc_html_e( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
-		<select id="asde-estado-email" name="estado" data-asde-autoenviar>
-			<option value=""><?php esc_html_e( 'All', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
-			<?php foreach ( ( RegistroEmails::estados() ) as $k => $label ) : ?>
-				<option value="<?php echo esc_attr( $k ); ?>" <?php selected( $estado, $k ); ?>><?php echo esc_html( $label ); ?></option>
-			<?php endforeach; ?>
-		</select>
-		<label for="asde-desde-email"><?php esc_html_e( 'From', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
-		<input type="date" id="asde-desde-email" name="desde" value="<?php echo esc_attr( $desde ); ?>">
-		<label for="asde-hasta-email"><?php esc_html_e( 'To', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
-		<input type="date" id="asde-hasta-email" name="hasta" value="<?php echo esc_attr( $hasta ); ?>">
-		<label for="asde-buscar-email" class="screen-reader-text"><?php esc_html_e( 'Search', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
-		<input type="search" id="asde-buscar-email" name="buscar" size="28" value="<?php echo esc_attr( $texto ); ?>" placeholder="<?php echo esc_attr( esc_attr__( 'Subject, username or address', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
-		<button type="submit" class="button"><?php esc_html_e( 'Filter', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
-		<?php if ( $tipo || $estado || $desde || $hasta || '' !== $texto ) : ?>
-			<a href="<?php echo esc_url( $usuario ? add_query_arg( 'usuario', (int) $usuario->ID, $url ) : $url ); ?>"><?php esc_html_e( 'Clear filters', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></a>
-		<?php endif; ?>
-		<?php if ( $usuario ) : ?>
-			<span class="asde-muted"><?php esc_html_e( 'Only of the user', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?> <strong><?php echo esc_html( $usuario->user_login ); ?></strong> · <a href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'see all', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></a></span>
-		<?php endif; ?>
-	</form>
+	<details class="asde-filtrar"<?php echo $tipo || $estado || $desde || $hasta || '' !== $texto ? ' open' : ''; ?>>
+		<summary><?php esc_html_e( 'Filter…', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></summary>
+		<form method="get" action="<?php echo esc_url( $url ); ?>" class="asde-filtrar__campos">
+			<?php if ( $usuario ) : ?>
+				<input type="hidden" name="usuario" value="<?php echo (int) $usuario->ID; ?>">
+			<?php endif; ?>
+			<label><?php esc_html_e( 'Type', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?>
+				<select name="tipo" data-asde-autoenviar>
+					<option value=""><?php esc_html_e( 'All', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+					<?php foreach ( ( RegistroEmails::tipos() ) as $k => $label ) : ?>
+						<option value="<?php echo esc_attr( $k ); ?>" <?php selected( $tipo, $k ); ?>><?php echo esc_html( $label ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</label>
+			<label><?php esc_html_e( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?>
+				<select name="estado" data-asde-autoenviar>
+					<option value=""><?php esc_html_e( 'All', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+					<?php foreach ( ( RegistroEmails::estados() ) as $k => $label ) : ?>
+						<option value="<?php echo esc_attr( $k ); ?>" <?php selected( $estado, $k ); ?>><?php echo esc_html( $label ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</label>
+			<label><?php esc_html_e( 'From', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?>
+				<input type="date" name="desde" value="<?php echo esc_attr( $desde ); ?>">
+			</label>
+			<label><?php esc_html_e( 'To', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?>
+				<input type="date" name="hasta" value="<?php echo esc_attr( $hasta ); ?>">
+			</label>
+			<label><?php esc_html_e( 'Search', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?>
+				<input type="search" name="buscar" value="<?php echo esc_attr( $texto ); ?>" placeholder="<?php echo esc_attr( esc_attr__( 'Subject, username or address', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+			</label>
+			<button type="submit" class="button"><?php esc_html_e( 'Filter', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
+			<?php if ( $tipo || $estado || $desde || $hasta || '' !== $texto ) : ?>
+				<a href="<?php echo esc_url( $usuario ? add_query_arg( 'usuario', (int) $usuario->ID, $url ) : $url ); ?>"><?php esc_html_e( 'Clear filters', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></a>
+			<?php endif; ?>
+			<?php if ( $usuario ) : ?>
+				<span class="asde-muted"><?php esc_html_e( 'Only of the user', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?> <strong><?php echo esc_html( $usuario->user_login ); ?></strong> · <a href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'see all', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></a></span>
+			<?php endif; ?>
+		</form>
+	</details>
 
 	<?php if ( ! $filas ) : ?>
 		<p><?php esc_html_e( 'There are no recorded emails', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?><?php echo $estado || $tipo || $usuario || $desde || $hasta || '' !== $texto ? esc_html( __( ' with this filter', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) : ''; ?>.</p>
@@ -82,7 +91,6 @@ $columnas = array(
 					<?php foreach ( $columnas as $col => $etiqueta ) : ?>
 						<th scope="col"<?php echo wp_kses( $tabla->aria_sort( $col ), asde_html_permitido() ); ?>><?php echo wp_kses( $tabla->cabecera( $col, $etiqueta ), asde_html_permitido() ); ?></th>
 					<?php endforeach; ?>
-					<th scope="col"><?php esc_html_e( 'Sent to', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 					<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span></th>
 				</tr>
 			</thead>

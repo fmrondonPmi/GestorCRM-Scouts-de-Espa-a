@@ -94,7 +94,7 @@ $fila_persona = static function ( $p ) {
 								<span class="asde-miembro<?php echo ( ! $p || ! $p->tiene_membresia_activa() ) ? ' asde-miembro--fuera' : ''; ?>"><?php echo wp_kses( $p ? $fila_persona( $p ) : esc_html( 'Nº ' . $n ), asde_html_permitido() ); ?></span>
 							<?php endforeach; ?>
 						</td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Family account', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo $cuentas[ $id ] ? esc_html( $cuentas[ $id ] ) : '<span class="asde-muted">—</span>'; ?></td>
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Family account', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"<?php echo $cuentas[ $id ] ? '' : ' data-valor=""'; ?>><?php echo $cuentas[ $id ] ? esc_html( $cuentas[ $id ] ) : '<span class="asde-muted">—</span>'; ?></td>
 						<td data-label="">
 							<a class="button" href="<?php echo esc_url( add_query_arg( 'familia', $id, $url ) ); ?>"><?php esc_html_e( 'Edit', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></a>
 							<?php if ( isset( $borrar[ $id ] ) && '' === $borrar[ $id ] ) : ?>

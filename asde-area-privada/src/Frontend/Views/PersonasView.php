@@ -66,6 +66,9 @@ final class PersonasView extends View {
 		$filtro = isset( self::filtros()[ $this->get( 'ver' ) ] ) ? $this->get( 'ver' ) : 'activas';
 		$q      = mb_strtolower( remove_accents( $this->get( 'q' ) ) );
 
+		$seccion = Secciones::exists( $this->get( 'seccion' ) ) ? $this->get( 'seccion' ) : '';
+		$acceso  = in_array( $this->get( 'acceso' ), array( 'con', 'sin' ), true ) ? $this->get( 'acceso' ) : '';
+
 		try {
 			// «Actualizar ahora»: vuelve a leer las fichas del CRM sin fiarse de la instantánea.
 			if ( '1' === $this->get( 'actualizar' ) && wp_verify_nonce( $this->get( '_wpnonce' ), 'asde_actualizar_personas' ) && Instantanea::segundos() > 0 && Instantanea::puede_forzar() ) {
@@ -115,7 +118,7 @@ final class PersonasView extends View {
 		$lista = array_values(
 			array_filter(
 				$todas,
-				function ( Persona $p ) use ( $filtro, $analisis, $q ) {
+				function ( Persona $p ) use ( $filtro, $analisis, $q, $seccion ) {
 					$activa = $p->tiene_membresia_activa();
 					$estado = $analisis[ $p->num_socio_asde ]['estado'] ?? Numeracion::FALTA;
 					$ok     = match ( $filtro ) {
@@ -124,6 +127,9 @@ final class PersonasView extends View {
 						'incidencias' => $activa && Numeracion::OK !== $estado,
 						default       => true,
 					};
+					if ( $ok && '' !== $seccion ) {
+						$ok = $activa && in_array( $seccion, $p->secciones, true );
+					}
 					if ( $ok && '' !== $q ) {
 						$texto = mb_strtolower( remove_accents( $p->nombre_completo() . ' ' . $p->num_socio_asde . ' ' . ( $analisis[ $p->num_socio_asde ]['numero'] ?? '' ) ) );
 						$ok    = str_contains( $texto, $q );
@@ -135,6 +141,10 @@ final class PersonasView extends View {
 
 		$usuarios   = Usuarios::por_socios( array_map( static fn( Persona $p ) => $p->num_socio_asde, $lista ) );
 		$familiares = Usuarios::familiares_de( array_map( static fn( Persona $p ) => $p->num_socio_asde, $lista ) );
+		if ( '' !== $acceso ) {
+			// «Acceso web»: con cuenta propia o familiar, o sin ninguna.
+			$lista = array_values( array_filter( $lista, static fn( Persona $p ) => ( 'con' === $acceso ) === ( isset( $usuarios[ $p->num_socio_asde ] ) || isset( $familiares[ $p->num_socio_asde ] ) ) ) );
+		}
 		$orden      = array_flip( array_keys( Secciones::all() ) );
 		$tabla    = new Tabla(
 			array(
@@ -175,6 +185,8 @@ final class PersonasView extends View {
 					'incid'      => $incid,
 					'filtro'     => $filtro,
 					'q'          => $this->get( 'q' ),
+					'seccion'    => $seccion,
+					'acceso'     => $acceso,
 					'siguiente'  => $num->siguiente(),
 					'generados'  => SociosTable::generados_pendientes(),
 					'usuarios'   => $usuarios,

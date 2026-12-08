@@ -71,7 +71,7 @@ $campos  = static function ( int $linea = 0 ) use ( $e ): string {
 								<?php echo (int) $l['cantidad']; ?>
 							<?php endif; ?>
 						</td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Inventory', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Inventory', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( null === $l['devuelta_en'] ? (string) (int) $l['faltan'] : '' ); ?>">
 							<?php if ( null === $l['devuelta_en'] ) : ?>
 								<?php echo esc_html( sprintf( /* translators: 1: number, 2: number */ __( 'There are %1$d · other events %2$d', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $l['existencias'], $l['otros'] ) ); ?>
 								<?php if ( $l['faltan'] > 0 ) : ?>
@@ -83,7 +83,7 @@ $campos  = static function ( int $linea = 0 ) use ( $e ): string {
 								<span class="asde-muted">—</span>
 							<?php endif; ?>
 						</td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Outflow', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Outflow', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( null !== $l['salida_en'] ? wp_date( 'Y-m-d H:i', (int) strtotime( $l['salida_en'] . ' UTC' ) ) : '' ); ?>">
 							<?php if ( null !== $l['salida_en'] ) : ?>
 								<?php echo esc_html( $corta( $l['salida_en'] ) ); ?>
 								<?php $quien = $usuario( $l['salida_por'] ); ?>
@@ -97,7 +97,7 @@ $campos  = static function ( int $linea = 0 ) use ( $e ): string {
 								<span class="asde-muted">—</span>
 							<?php endif; ?>
 						</td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Refund', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Refund', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( null !== $l['devuelta_en'] ? wp_date( 'Y-m-d H:i', (int) strtotime( $l['devuelta_en'] . ' UTC' ) ) : '' ); ?>">
 							<?php if ( null !== $l['devuelta_en'] ) : ?>
 								<?php echo esc_html( sprintf( /* translators: 1: number, 2: number, 3: text */ __( '%1$d of %2$d on %3$s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), (int) $l['devueltas'], $l['cantidad'], $corta( $l['devuelta_en'] ) ) ); ?>
 								<?php echo wp_kses( '' !== $l['incidencia'] ? '<br><span class="asde-muted">' . esc_html( $l['incidencia'] ) . '</span>' : '', asde_html_permitido() ); ?>

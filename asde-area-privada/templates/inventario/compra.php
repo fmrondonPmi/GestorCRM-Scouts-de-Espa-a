@@ -80,10 +80,10 @@ $campos = static function () use ( $nonce, $l ): void {
 							<br><a class="asde-muted" href="<?php echo esc_url( add_query_arg( 'material', (int) $linea['alta'], $url_inv ) ); ?>"><?php esc_html_e( 'Registered in the inventory', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></a>
 						<?php endif; ?>
 					</td>
-					<td data-label="<?php echo esc_attr( esc_attr__( 'In inventory', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num"><?php echo 0 === $linea['material'] ? '<span class="asde-muted">—</span>' : (int) $linea['en_inventario']; ?></td>
+					<td data-label="<?php echo esc_attr( esc_attr__( 'In inventory', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num" data-valor="<?php echo 0 === $linea['material'] ? '' : (int) $linea['en_inventario']; ?>"><?php echo 0 === $linea['material'] ? '<span class="asde-muted">—</span>' : (int) $linea['en_inventario']; ?></td>
 					<td data-label="<?php echo esc_attr( esc_attr__( 'To buy', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num"><strong><?php echo (int) $linea['cantidad']; ?></strong></td>
-					<td data-label="<?php echo esc_attr( esc_attr__( 'Price', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num"><?php echo null === $linea['precio'] ? '<span class="asde-muted">—</span>' : esc_html( Calculadora::euros( $linea['precio'] ) ); ?></td>
-					<td data-label="<?php echo esc_attr( esc_attr__( 'Amount', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num"><?php echo null === $linea['precio'] ? '<span class="asde-muted">—</span>' : esc_html( Calculadora::euros( $linea['precio'] * $linea['cantidad'] ) ); ?></td>
+					<td data-label="<?php echo esc_attr( esc_attr__( 'Price', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num" data-valor="<?php echo null === $linea['precio'] ? '' : esc_attr( number_format( (float) $linea['precio'], 2, '.', '' ) ); ?>"><?php echo null === $linea['precio'] ? '<span class="asde-muted">—</span>' : esc_html( Calculadora::euros( $linea['precio'] ) ); ?></td>
+					<td data-label="<?php echo esc_attr( esc_attr__( 'Amount', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num" data-valor="<?php echo null === $linea['precio'] ? '' : esc_attr( number_format( (float) $linea['precio'] * $linea['cantidad'], 2, '.', '' ) ); ?>"><?php echo null === $linea['precio'] ? '<span class="asde-muted">—</span>' : esc_html( Calculadora::euros( $linea['precio'] * $linea['cantidad'] ) ); ?></td>
 				</tr>
 			<?php endforeach; ?>
 		</tbody>

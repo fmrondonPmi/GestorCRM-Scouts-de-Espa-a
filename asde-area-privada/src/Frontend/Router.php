@@ -410,7 +410,6 @@ final class Router {
 		}
 		if ( 'eventos' === $key ) {
 			wp_enqueue_script( 'asde-eventos', plugins_url( 'assets/js/eventos.js', ASDE_AP_FILE ), array(), ASDE_AP_VERSION, true ); // v0.52: la ventana de publicar.
-			wp_enqueue_script( 'asde-inscritos', plugins_url( 'assets/js/inscritos.js', ASDE_AP_FILE ), array( 'asde-grids' ), ASDE_AP_VERSION, true ); // v0.66.1: buscador y orden de los inscritos.
 		}
 		if ( 'eventos' === $key && isset( $_GET['nuevo'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- solo decide qué script se carga.
 			wp_enqueue_script( 'asde-asistente', plugins_url( 'assets/js/asistente.js', ASDE_AP_FILE ), array(), ASDE_AP_VERSION, true ); // v0.64: el asistente de «Nuevo evento».

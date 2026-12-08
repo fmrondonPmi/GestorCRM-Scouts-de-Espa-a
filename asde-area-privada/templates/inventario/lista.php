@@ -108,8 +108,8 @@ $buscar = $normal( trim( $q ) );
 									<br><span class="asde-muted"><?php echo esc_html( wp_trim_words( $m['notas'], 14 ) ); ?></span>
 								<?php endif; ?>
 							</td>
-							<td data-label="<?php echo esc_attr( esc_attr__( 'Type', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo '' !== $nombre_tipo ? esc_html( $nombre_tipo ) : '<span class="asde-muted">—</span>'; ?></td>
-							<td data-label="<?php echo esc_attr( esc_attr__( 'Quantity', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num">
+							<td data-label="<?php echo esc_attr( esc_attr__( 'Type', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"<?php echo '' !== $nombre_tipo ? '' : ' data-valor=""'; ?>><?php echo '' !== $nombre_tipo ? esc_html( $nombre_tipo ) : '<span class="asde-muted">—</span>'; ?></td>
+							<td data-label="<?php echo esc_attr( esc_attr__( 'Quantity', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num" data-valor="<?php echo (int) $m['cantidad']; ?>">
 								<?php if ( $activo && $pocas ) : ?>
 									<span class="asde-badge asde-badge--inv-pocas" title="<?php echo esc_attr( sprintf( /* translators: %d: number */ __( 'Fewer than %d units', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $umbral ) ); ?>"><?php echo (int) $m['cantidad']; ?></span>
 								<?php else : ?>
@@ -119,9 +119,9 @@ $buscar = $normal( trim( $q ) );
 									<br><span class="asde-muted"><?php echo esc_html( sprintf( /* translators: %d: number */ __( '%d reserved', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), (int) $m['reservada'] ) ); ?></span>
 								<?php endif; ?>
 							</td>
-							<td data-label="<?php echo esc_attr( esc_attr__( 'Price', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num"><?php echo null === $m['precio'] ? '<span class="asde-muted">—</span>' : esc_html( Calculadora::euros( $m['precio'] ) ); ?></td>
-							<td data-label="<?php echo esc_attr( esc_attr__( 'Year of purchase', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo null === $m['anio'] ? '<span class="asde-muted">—</span>' : (int) $m['anio']; ?></td>
-							<td data-label="<?php echo esc_attr( esc_attr__( 'Serial no.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo '' !== $m['num_serie'] ? esc_html( $m['num_serie'] ) : '<span class="asde-muted">—</span>'; ?></td>
+							<td data-label="<?php echo esc_attr( esc_attr__( 'Price', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num" data-valor="<?php echo null === $m['precio'] ? '' : esc_attr( number_format( (float) $m['precio'], 2, '.', '' ) ); ?>"><?php echo null === $m['precio'] ? '<span class="asde-muted">—</span>' : esc_html( Calculadora::euros( $m['precio'] ) ); ?></td>
+							<td data-label="<?php echo esc_attr( esc_attr__( 'Year of purchase', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo null === $m['anio'] ? '' : (int) $m['anio']; ?>"><?php echo null === $m['anio'] ? '<span class="asde-muted">—</span>' : (int) $m['anio']; ?></td>
+							<td data-label="<?php echo esc_attr( esc_attr__( 'Serial no.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"<?php echo '' !== $m['num_serie'] ? '' : ' data-valor=""'; ?>><?php echo '' !== $m['num_serie'] ? esc_html( $m['num_serie'] ) : '<span class="asde-muted">—</span>'; ?></td>
 						</tr>
 					<?php endforeach; ?>
 				</tbody>

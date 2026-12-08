@@ -61,7 +61,8 @@ final class EmailsView extends View {
 				'tipo'    => static fn( $f ) => ( RegistroEmails::tipos()[ $f['tipo'] ] ?? $f['tipo'] ),
 				'asunto'  => static fn( $f ) => $f['asunto'],
 				'estado'  => static fn( $f ) => ( RegistroEmails::estados()[ $f['estado'] ] ?? $f['estado'] ),
-			),
+				'destino' => static fn( $f ) => $f['destino'],
+				),
 			'fecha',
 			'desc'
 		);

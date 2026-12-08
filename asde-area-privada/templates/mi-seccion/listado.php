@@ -66,26 +66,26 @@ $enlace = static fn( array $args ): string => esc_url( add_query_arg( $args + ar
 					<th scope="col"><?php esc_html_e( 'Year in the section', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 					<th scope="col"><?php esc_html_e( 'Stage', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 					<th scope="col"><?php esc_html_e( 'Last review', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
-					<th scope="col"><?php esc_html_e( 'Aspects', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
+					<th scope="col" data-sin-filtro><?php esc_html_e( 'Aspects', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
 				<?php foreach ( $lista as $f ) : ?>
 					<tr>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Name', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><a href="<?php echo $enlace( array( 'persona' => $f['p']->num_socio_asde ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escapado en $enlace ?>" data-asde-modal><?php echo esc_html( $f['p']->nombre_completo() ); ?></a></td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Year in the section', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Year in the section', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo $f['anio'] ? (int) $f['anio']['n'] : ''; ?>">
 							<?php echo $f['anio'] ? esc_html( sprintf( /* translators: 1: year, 2: total years */ __( '%1$d of %2$d', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $f['anio']['n'], $f['anio']['de'] ) . ( $f['anio']['fuera'] ? ' *' : '' ) ) : '—'; ?>
 						</td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Stage', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Stage', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"<?php echo $f['r'] ? '' : ' data-valor=""'; ?>>
 							<?php echo $f['r'] ? esc_html( $etapas[ $f['r']['etapa'] ] ?? '' ) : '—'; ?>
 							<?php if ( ! empty( $f['r']['propuesta'] ) ) : ?>
 								<span class="asde-badge asde-badge--estado-invitado"><?php esc_html_e( 'Change proposed', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
 							<?php endif; ?>
 						</td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Last review', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="<?php echo $f['tarde'] ? 'asde-seguimiento-tarde' : ''; ?>">
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Last review', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="<?php echo $f['tarde'] ? 'asde-seguimiento-tarde' : ''; ?>"<?php echo $f['r'] ? '' : ' data-valor=""'; ?>>
 							<?php echo $f['r'] ? esc_html( wp_date( 'd/m/Y', strtotime( $f['r']['creada'] . ' UTC' ) ) ) : esc_html__( 'Never', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?>
 						</td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Aspects', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Aspects', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo (int) array_sum( $f['r']['estados'] ?? array() ); ?>">
 							<span class="asde-seguimiento-puntos">
 								<?php foreach ( $f['r']['estados'] ?? array() as $e ) : ?>
 									<i class="asde-seguimiento-punto asde-seguimiento-punto--<?php echo (int) $e; ?>"></i>

@@ -6,6 +6,7 @@
  * @var AsdeBalears\AreaPrivada\Frontend\Tabla $tabla
  * @var string                                 $buscar
  * @var string                                 $rol     Filtro ('' = todos)
+ * @var string                                 $extras  Filtro: 'con' o 'sin' permisos individuales ('' = todos)
  * @var array<string, string>                  $roles   rol => etiqueta
  * @var string                                 $url
  */
@@ -25,19 +26,34 @@ $columnas = array(
 	</header>
 	<p><?php esc_html_e( 'Choose a person to see what their role gives them and which individual permissions they have, and to grant or remove some.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></p>
 
-	<form method="get" action="<?php echo esc_url( $url ); ?>" class="asde-filter asde-filter--una-linea">
-		<input type="hidden" name="vista" value="personas">
-		<label for="asde-acc-buscar"><?php esc_html_e( 'Search', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
-		<input type="search" id="asde-acc-buscar" name="buscar" value="<?php echo esc_attr( $buscar ); ?>" placeholder="<?php echo esc_attr( esc_attr__( 'Name or username', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
-		<label for="asde-acc-rol"><?php esc_html_e( 'Role', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
-		<select id="asde-acc-rol" name="rol" data-asde-autoenviar>
-			<option value=""><?php esc_html_e( 'All', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
-			<?php foreach ( $roles as $k => $etiqueta ) : ?>
-				<option value="<?php echo esc_attr( $k ); ?>" <?php selected( $rol, $k ); ?>><?php echo esc_html( $etiqueta ); ?></option>
-			<?php endforeach; ?>
-		</select>
-		<button type="submit" class="button"><?php esc_html_e( 'Filter', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
-	</form>
+	<details class="asde-filtrar"<?php echo '' !== $buscar || '' !== $rol || '' !== $extras ? ' open' : ''; ?>>
+		<summary><?php esc_html_e( 'Filter…', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></summary>
+		<form method="get" action="<?php echo esc_url( $url ); ?>" class="asde-filtrar__campos">
+			<input type="hidden" name="vista" value="personas">
+			<label><?php esc_html_e( 'Person', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?>
+				<input type="search" name="buscar" value="<?php echo esc_attr( $buscar ); ?>" placeholder="<?php echo esc_attr( esc_attr__( 'Name or username', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+			</label>
+			<label><?php esc_html_e( 'Role', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?>
+				<select name="rol" data-asde-autoenviar>
+					<option value=""><?php esc_html_e( 'All', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+					<?php foreach ( $roles as $k => $etiqueta ) : ?>
+						<option value="<?php echo esc_attr( $k ); ?>" <?php selected( $rol, $k ); ?>><?php echo esc_html( $etiqueta ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</label>
+			<label><?php esc_html_e( 'Individual permissions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?>
+				<select name="extras" data-asde-autoenviar>
+					<option value=""><?php esc_html_e( 'All', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+					<option value="con" <?php selected( $extras, 'con' ); ?>><?php esc_html_e( 'Yes', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+					<option value="sin" <?php selected( $extras, 'sin' ); ?>><?php esc_html_e( 'No', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+				</select>
+			</label>
+			<button type="submit" class="button"><?php esc_html_e( 'Filter', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
+			<?php if ( '' !== $buscar || '' !== $rol || '' !== $extras ) : ?>
+				<a href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Clear filters', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></a>
+			<?php endif; ?>
+		</form>
+	</details>
 
 	<?php if ( ! $filas ) : ?>
 		<p><?php esc_html_e( 'There are no people with that filter.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></p>

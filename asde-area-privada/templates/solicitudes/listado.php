@@ -94,7 +94,7 @@ $publico = add_query_arg( 'grupo', Grupo::numero(), $enlace );
 						</td>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Who requests', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo esc_html( '' !== $s['datos']['nombre'] ? $s['datos']['nombre'] : '—' ); ?><br><span class="asde-help"><?php echo Solicitudes::TUTOR === $s['tipo'] ? esc_html( __( 'Their family (mother, father or guardian)', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) : esc_html( __( 'The member themselves', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?></span></td>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Email', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo esc_html( '' !== $s['datos']['email'] ? $s['datos']['email'] : '—' ); ?></td>
-						<td data-label="">
+						<td data-label=""<?php echo $resueltas ? ' data-valor="' . esc_attr( ( Solicitudes::estados()[ $s['estado'] ] ?? $s['estado'] ) ) . '"' : ''; ?>>
 							<?php if ( $resueltas ) : ?>
 								<span class="asde-badge asde-badge--estado-<?php echo esc_attr( Solicitudes::APROBADA === $s['estado'] ? 'activo' : 'desactivado' ); ?>"><?php echo esc_html( ( Solicitudes::estados()[ $s['estado'] ] ?? $s['estado'] ) ); ?></span>
 								<br><a href="<?php echo esc_url( add_query_arg( 'solicitud', $s['id'], $url ) ); ?>" data-asde-modal><?php esc_html_e( 'View', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></a>

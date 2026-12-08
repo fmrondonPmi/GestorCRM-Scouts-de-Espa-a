@@ -55,7 +55,7 @@ $fecha = static fn( string $f ): string => wp_date( 'd/m/Y', strtotime( $f . ' 1
 								<span class="asde-badge asde-badge--sensible"><?php esc_html_e( 'Sensitive', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
 							<?php endif; ?>
 						</td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Where it comes from', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Where it comes from', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( ! $t ? '' : ( 'rol' === $t['origen'] ? __( 'Through their role', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) : __( 'Individual', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) ); ?>">
 							<?php if ( ! $t ) : ?>
 								<span class="asde-muted">—</span>
 							<?php elseif ( 'rol' === $t['origen'] ) : ?>
