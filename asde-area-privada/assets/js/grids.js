@@ -10,6 +10,16 @@
  *  - una fila con el atributo `hidden` (otro script la ha filtrado) no cuenta;
  *  - las tablas que cambian de filas (lista cargada por AJAX o fila añadida) se vuelven a paginar solas.
  * Sin JavaScript se ven todas las filas (mejora progresiva).
+ *
+ * v0.66.1 · ORDEN Y FILTRO EN TODOS LOS GRIDS (skill «orden-filtro-grids-area-privada»):
+ *  - cada cabecera con texto se convierte en un botón que ordena (1.º clic ascendente, 2.º descendente, 3.º vuelve al
+ *    orden original); detecta números («1.234,50 €»), fechas (dd/mm/aaaa) y texto (sin distinguir acentos ni mayúsculas);
+ *    el valor de una celda es su atributo data-valor o, si no lo tiene, su texto (sin formularios ni «details»);
+ *  - encima de la tabla, un cuadro plegable «Filtrar…» con un buscador general y un campo por columna (desplegable si
+ *    la columna tiene pocos valores distintos, texto si no);
+ *  - se excluye una columna con data-sin-orden / data-sin-filtro en su <th> (las de acciones se excluyen solas: su
+ *    cabecera no tiene texto visible) y una tabla entera con data-asde-sin-orden / data-asde-sin-filtro="motivo";
+ *  - th data-filtro="lista" o "texto" fuerza el tipo de campo del filtro.
  */
 ( function () {
 	'use strict';
@@ -58,11 +68,11 @@
 	}
 
 	// Grupos de filas: cada fila de datos con sus filas de detalle.
-	Grid.prototype.grupos = function () {
+	Grid.prototype.grupos = function ( todas ) {
 		var grupos = [];
 		var filas = this.tabla.querySelectorAll( ':scope > tbody > tr' );
 		Array.prototype.forEach.call( filas, function ( tr ) {
-			if ( tr.hasAttribute( 'hidden' ) ) {
+			if ( ! todas && ( tr.hasAttribute( 'hidden' ) || tr.classList.contains( 'asde-grid-filtrada' ) ) ) {
 				return;
 			}
 			if ( esDetalle( tr ) && grupos.length ) {
@@ -139,6 +149,414 @@
 		return html;
 	};
 
+	// ------------------------------------------------------------------
+	// Orden por cabeceras y cuadro «Filtrar…» (v0.66.1)
+	// ------------------------------------------------------------------
+
+	function normalizar( t ) {
+		var x = String( t ).toLowerCase();
+		return x.normalize ? x.normalize( 'NFD' ).replace( /[̀-ͯ]/g, '' ) : x;
+	}
+
+	function textoCelda( td ) {
+		if ( ! td ) {
+			return '';
+		}
+		if ( td.hasAttribute( 'data-valor' ) ) {
+			return td.getAttribute( 'data-valor' );
+		}
+		var c = td.cloneNode( true );
+		Array.prototype.forEach.call( c.querySelectorAll( 'form, details, script, style, select, textarea, .screen-reader-text' ), function ( n ) {
+			n.parentNode.removeChild( n );
+		} );
+		return ( c.textContent || '' ).replace( /\s+/g, ' ' ).trim();
+	}
+
+	function textoCabecera( th ) {
+		var c = th.cloneNode( true );
+		Array.prototype.forEach.call( c.querySelectorAll( '.screen-reader-text, .asde-orden__flecha' ), function ( n ) {
+			n.parentNode.removeChild( n );
+		} );
+		return ( c.textContent || '' ).replace( /\s+/g, ' ' ).trim();
+	}
+
+	// «1.234,50 €» → 1234.5; null si no es un número.
+	function aNumero( v, atributo ) {
+		var t = String( v ).replace( /[\s€%$]/g, '' ).replace( /^\+/, '' );
+		if ( '' === t ) {
+			return null;
+		}
+		if ( atributo ) {
+			return /^-?\d+([.,]\d+)?$/.test( t ) ? parseFloat( t.replace( ',', '.' ) ) : null;
+		}
+		if ( /^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test( t ) ) {
+			return parseFloat( t.replace( /\./g, '' ).replace( ',', '.' ) );
+		}
+		return /^-?\d+([.,]\d+)?$/.test( t ) ? parseFloat( t.replace( ',', '.' ) ) : null;
+	}
+
+	// «25/12/2026 18:30» → 202612251830; null si no es una fecha.
+	function aFecha( v ) {
+		var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\D+(\d{1,2}):(\d{2}))?/.exec( String( v ).trim() );
+		if ( ! m ) {
+			return null;
+		}
+		return ( ( parseInt( m[ 3 ], 10 ) * 100 + parseInt( m[ 2 ], 10 ) ) * 100 + parseInt( m[ 1 ], 10 ) ) * 10000 + ( m[ 4 ] ? parseInt( m[ 4 ], 10 ) * 100 + parseInt( m[ 5 ], 10 ) : 0 );
+	}
+
+	function filasDatos( tabla ) {
+		return Array.prototype.filter.call( tabla.querySelectorAll( ':scope > tbody > tr' ), function ( tr ) {
+			return ! esDetalle( tr );
+		} );
+	}
+
+	// Columnas de la tabla: etiqueta, si ordena, si filtra, tipo de dato y valores distintos.
+	Grid.prototype.columnas = function () {
+		var tabla = this.tabla;
+		var cab = tabla.tHead && 1 === tabla.tHead.rows.length ? tabla.tHead.rows[ 0 ] : null;
+		var cols = [];
+		if ( ! cab ) {
+			return cols;
+		}
+		var simple = Array.prototype.every.call( cab.cells, function ( th ) {
+			return th.colSpan < 2 && th.rowSpan < 2;
+		} );
+		if ( ! simple ) {
+			return cols;
+		}
+		var filas = filasDatos( tabla );
+		Array.prototype.forEach.call( cab.cells, function ( th, idx ) {
+			var etiqueta = textoCabecera( th );
+			var valores = filas.map( function ( tr ) {
+				return textoCelda( tr.cells[ idx ] );
+			} );
+			var conAtributo = filas.some( function ( tr ) {
+				return tr.cells[ idx ] && tr.cells[ idx ].hasAttribute( 'data-valor' );
+			} );
+			var llenos = valores.filter( function ( v ) {
+				return '' !== v;
+			} );
+			var util = '' !== etiqueta && llenos.length > 0;
+			var tipo = 'texto';
+			if ( llenos.length && llenos.every( function ( v ) {
+				return null !== aNumero( v, conAtributo );
+			} ) ) {
+				tipo = 'num';
+			} else if ( llenos.length && llenos.every( function ( v ) {
+				return null !== aFecha( v );
+			} ) ) {
+				tipo = 'fecha';
+			}
+			var distintos = [];
+			llenos.forEach( function ( v ) {
+				if ( distintos.indexOf( v ) < 0 ) {
+					distintos.push( v );
+				}
+			} );
+			cols.push( {
+				idx: idx,
+				th: th,
+				etiqueta: etiqueta,
+				valores: valores,
+				tipo: tipo,
+				atributo: conAtributo,
+				distintos: distintos,
+				ordena: util && ! th.hasAttribute( 'data-sin-orden' ) && ! tabla.hasAttribute( 'data-asde-sin-orden' ),
+				filtra: util && ! th.hasAttribute( 'data-sin-filtro' ) && ! tabla.hasAttribute( 'data-asde-sin-filtro' )
+			} );
+		} );
+		return cols;
+	};
+
+	// Se llama al arrancar y cada vez que cambian las filas: prepara cabeceras ordenables y cuadro de filtros.
+	Grid.prototype.preparar = function () {
+		var self = this;
+		var filas = filasDatos( this.tabla );
+		var primera = ! this.inicial;
+		filas.forEach( function ( tr, i ) {
+			if ( ! tr.hasAttribute( 'data-asde-orig' ) ) {
+				self.nuevas = ( self.nuevas || 0 ) + 1;
+				tr.setAttribute( 'data-asde-orig', String( primera ? i : 1000000 + self.nuevas ) ); // El orden original: las filas que llegan después, al final.
+			}
+		} );
+		this.inicial = true;
+		this.cols = this.columnas();
+		if ( filas.length < 2 ) {
+			this.quitarPanel();
+			return;
+		}
+		this.ordenables();
+		this.panel();
+	};
+
+	Grid.prototype.ordenables = function () {
+		var self = this;
+		this.cols.forEach( function ( c ) {
+			var th = c.th;
+			if ( ! c.ordena || th.querySelector( 'button.asde-grid-orden' ) ) {
+				return;
+			}
+			var boton = document.createElement( 'button' );
+			boton.type = 'button';
+			boton.className = 'asde-orden asde-grid-orden';
+			while ( th.firstChild ) {
+				boton.appendChild( th.firstChild );
+			}
+			var flecha = document.createElement( 'span' );
+			flecha.className = 'asde-orden__flecha';
+			flecha.setAttribute( 'aria-hidden', 'true' );
+			flecha.textContent = '↕';
+			boton.appendChild( document.createTextNode( ' ' ) );
+			boton.appendChild( flecha );
+			th.appendChild( boton );
+			th.setAttribute( 'aria-sort', 'none' );
+			boton.addEventListener( 'click', function () {
+				var actual = th.getAttribute( 'aria-sort' );
+				self.ordenarPor( c.idx, 'none' === actual ? 'ascending' : ( 'ascending' === actual ? 'descending' : 'none' ) );
+			} );
+		} );
+	};
+
+	Grid.prototype.ordenarPor = function ( idx, dir ) {
+		var col = null;
+		this.cols.forEach( function ( c ) {
+			if ( c.idx === idx ) {
+				col = c;
+			}
+			var th = c.th;
+			if ( th.hasAttribute( 'aria-sort' ) ) {
+				th.setAttribute( 'aria-sort', c.idx === idx ? dir : 'none' );
+				var f = th.querySelector( '.asde-orden__flecha' );
+				var b = th.querySelector( 'button.asde-grid-orden' );
+				if ( f ) {
+					f.textContent = c.idx === idx && 'none' !== dir ? ( 'ascending' === dir ? '▲' : '▼' ) : '↕';
+				}
+				if ( b ) {
+					b.classList.toggle( 'is-active', c.idx === idx && 'none' !== dir );
+				}
+			}
+		} );
+		if ( ! col ) {
+			return;
+		}
+		var grupos = this.grupos( true );
+		var claves = grupos.map( function ( g, i ) {
+			var tr = g[ 0 ];
+			var texto = textoCelda( tr.cells[ idx ] );
+			var v;
+			if ( 'none' === dir ) {
+				v = parseFloat( tr.getAttribute( 'data-asde-orig' ) ) || 0;
+			} else if ( 'num' === col.tipo ) {
+				v = aNumero( texto, col.atributo );
+			} else if ( 'fecha' === col.tipo ) {
+				v = aFecha( texto );
+			} else {
+				v = '' === texto ? null : normalizar( texto );
+			}
+			return { g: g, i: i, v: v };
+		} );
+		var desc = 'descending' === dir;
+		claves.sort( function ( a, b ) {
+			if ( null === a.v || null === b.v ) {
+				return null === a.v && null === b.v ? a.i - b.i : ( null === a.v ? 1 : -1 ); // Los vacíos, siempre al final.
+			}
+			var r = 'texto' === col.tipo && 'none' !== dir ? String( a.v ).localeCompare( String( b.v ), undefined, { numeric: true } ) : a.v - b.v;
+			return ( desc ? -r : r ) || a.i - b.i;
+		} );
+		var cuerpo = this.tabla.tBodies[ 0 ];
+		claves.forEach( function ( k ) {
+			k.g.forEach( function ( tr ) {
+				cuerpo.appendChild( tr );
+			} );
+		} );
+		this.pagina = 1;
+		this.pintar();
+		if ( this.selOrden ) {
+			this.selOrden.value = 'none' === dir ? '' : idx + ':' + ( desc ? 'desc' : 'asc' );
+		}
+	};
+
+	Grid.prototype.quitarPanel = function () {
+		if ( this.detalles && this.detalles.parentNode ) {
+			this.detalles.parentNode.removeChild( this.detalles );
+		}
+		this.detalles = null;
+	};
+
+	// El cuadro «Filtrar…»: buscador general + un campo por columna (+ orden para pantallas estrechas).
+	Grid.prototype.panel = function () {
+		var self = this;
+		var previo = this.estado || ( this.estado = { q: '', c: {} } );
+		var cols = this.cols.filter( function ( c ) {
+			return c.filtra;
+		} );
+		var abierto = this.detalles ? this.detalles.open : false;
+		this.quitarPanel();
+		var det = document.createElement( 'details' );
+		det.className = 'asde-filtrar';
+		det.open = abierto;
+		var sum = document.createElement( 'summary' );
+		sum.textContent = asdeT( 'Filter…' );
+		this.contador = document.createElement( 'span' );
+		this.contador.className = 'asde-filtrar__cuenta';
+		sum.appendChild( this.contador );
+		det.appendChild( sum );
+		var caja = document.createElement( 'div' );
+		caja.className = 'asde-filtrar__campos';
+		var campo = function ( etiqueta, control ) {
+			var l = document.createElement( 'label' );
+			var t = document.createElement( 'span' );
+			t.textContent = etiqueta;
+			l.appendChild( t );
+			l.appendChild( control );
+			caja.appendChild( l );
+		};
+		var buscar = document.createElement( 'input' );
+		buscar.type = 'search';
+		buscar.autocomplete = 'off';
+		buscar.value = previo.q;
+		buscar.addEventListener( 'input', function () {
+			previo.q = buscar.value;
+			self.filtrar();
+		} );
+		buscar.addEventListener( 'keydown', function ( e ) {
+			if ( 'Enter' === e.key ) {
+				e.preventDefault();
+			}
+		} );
+		campo( asdeT( 'Search' ), buscar );
+		cols.forEach( function ( c ) {
+			var lista = 'lista' === c.th.getAttribute( 'data-filtro' ) || ( 'texto' !== c.th.getAttribute( 'data-filtro' ) && c.distintos.length > 1 && c.distintos.length <= 8 && c.distintos.every( function ( v ) {
+				return v.length <= 40;
+			} ) );
+			var ctl;
+			if ( lista ) {
+				ctl = document.createElement( 'select' );
+				var todos = document.createElement( 'option' );
+				todos.value = '';
+				todos.textContent = asdeT( 'All' );
+				ctl.appendChild( todos );
+				c.distintos.slice().sort( function ( a, b ) {
+					return String( a ).localeCompare( String( b ), undefined, { numeric: true } );
+				} ).forEach( function ( v ) {
+					var o = document.createElement( 'option' );
+					o.value = v;
+					o.textContent = v;
+					ctl.appendChild( o );
+				} );
+				ctl.addEventListener( 'change', function () {
+					previo.c[ c.idx ] = { v: ctl.value, lista: true };
+					self.filtrar();
+				} );
+			} else {
+				ctl = document.createElement( 'input' );
+				ctl.type = 'search';
+				ctl.autocomplete = 'off';
+				ctl.addEventListener( 'input', function () {
+					previo.c[ c.idx ] = { v: ctl.value, lista: false };
+					self.filtrar();
+				} );
+				ctl.addEventListener( 'keydown', function ( e ) {
+					if ( 'Enter' === e.key ) {
+						e.preventDefault();
+					}
+				} );
+			}
+			var guardado = previo.c[ c.idx ];
+			if ( guardado && ( ! lista || c.distintos.indexOf( guardado.v ) > -1 ) ) {
+				ctl.value = guardado.v;
+			}
+			campo( c.etiqueta, ctl );
+		} );
+		// Orden para las pantallas estrechas (las cabeceras no se ven cuando la tabla pasa a tarjetas).
+		var ordenables = this.cols.filter( function ( c ) {
+			return c.ordena;
+		} );
+		this.selOrden = null;
+		if ( ordenables.length ) {
+			var so = document.createElement( 'select' );
+			var o0 = document.createElement( 'option' );
+			o0.value = '';
+			o0.textContent = '—';
+			so.appendChild( o0 );
+			ordenables.forEach( function ( c ) {
+				[ 'asc', 'desc' ].forEach( function ( d ) {
+					var o = document.createElement( 'option' );
+					o.value = c.idx + ':' + d;
+					o.textContent = asdeT( 'Sort by %1$s (%2$s)', c.etiqueta.toLowerCase(), 'asc' === d ? asdeT( 'ascending' ) : asdeT( 'descending' ) );
+					so.appendChild( o );
+				} );
+			} );
+			so.addEventListener( 'change', function () {
+				var p = so.value.split( ':' );
+				self.ordenarPor( p.length > 1 ? parseInt( p[ 0 ], 10 ) : ( ordenables[ 0 ].idx ), '' === so.value ? 'none' : ( 'desc' === p[ 1 ] ? 'descending' : 'ascending' ) );
+			} );
+			var l = document.createElement( 'label' );
+			l.className = 'asde-filtrar__orden';
+			var t = document.createElement( 'span' );
+			t.textContent = asdeT( 'Sort by' );
+			l.appendChild( t );
+			l.appendChild( so );
+			caja.appendChild( l );
+			this.selOrden = so;
+		}
+		var limpiar = document.createElement( 'button' );
+		limpiar.type = 'button';
+		limpiar.className = 'button asde-button-secundario asde-filtrar__limpiar';
+		limpiar.textContent = asdeT( 'Clear filters' );
+		limpiar.addEventListener( 'click', function () {
+			self.estado = { q: '', c: {} };
+			self.panel();
+			self.filtrar();
+		} );
+		caja.appendChild( limpiar );
+		det.appendChild( caja );
+		this.tabla.parentNode.insertBefore( det, this.tabla );
+		this.detalles = det;
+		this.filtrar( true );
+	};
+
+	// Aplica el estado de los filtros: marca las filas que no coinciden (clase asde-grid-filtrada) y vuelve a pintar.
+	Grid.prototype.filtrar = function ( sinPintar ) {
+		var est = this.estado || { q: '', c: {} };
+		var palabras = normalizar( est.q ).split( /\s+/ ).filter( Boolean );
+		var cols = this.cols || [];
+		var activos = Object.keys( est.c ).filter( function ( k ) {
+			return '' !== est.c[ k ].v;
+		} ).length + ( palabras.length ? 1 : 0 );
+		var visibles = 0;
+		var total = 0;
+		this.grupos( true ).forEach( function ( g ) {
+			var tr = g[ 0 ];
+			var textos = cols.length ? cols.map( function ( c ) {
+				return normalizar( textoCelda( tr.cells[ c.idx ] ) );
+			} ) : [ normalizar( textoCelda( tr ) ) ];
+			var todo = textos.join( ' ' );
+			var coincide = palabras.every( function ( p ) {
+				return todo.indexOf( p ) > -1;
+			} ) && Object.keys( est.c ).every( function ( k ) {
+				var f = est.c[ k ];
+				if ( '' === f.v ) {
+					return true;
+				}
+				var t = textos[ parseInt( k, 10 ) ] || '';
+				return f.lista ? t === normalizar( f.v ) : t.indexOf( normalizar( f.v ) ) > -1;
+			} );
+			total++;
+			visibles += coincide ? 1 : 0;
+			g.forEach( function ( fila ) {
+				fila.classList.toggle( 'asde-grid-filtrada', ! coincide );
+			} );
+		} );
+		if ( this.contador ) {
+			this.contador.textContent = activos ? ' · ' + visibles + ' / ' + total : '';
+		}
+		if ( true !== sinPintar ) {
+			this.pagina = 1;
+			this.pintar();
+		}
+	};
+
 	function cambiarTamano( n ) {
 		if ( OPCIONES.indexOf( n ) < 0 ) {
 			return;
@@ -166,6 +584,7 @@
 			var g = new Grid( tabla );
 			tabla.asdeGrid = g;
 			grids.push( g );
+			g.preparar();
 			g.pintar();
 		} );
 		// Las tablas que ya no están en la página (la lista se ha vuelto a cargar) se olvidan.
@@ -192,6 +611,7 @@
 			grids.forEach( function ( g ) {
 				var firma = g.tabla.tBodies.length + ':' + g.tabla.querySelectorAll( ':scope > tbody > tr' ).length;
 				if ( firma !== g.firma ) {
+					g.preparar();
 					g.pintar();
 				}
 			} );
