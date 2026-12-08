@@ -207,6 +207,7 @@ try {
 		'transferencia sin IBAN' => array( array( 'forma' => 'transferencia', 'iban' => '' ) + $valido, $fichero ),
 		'IBAN que no cuadra'    => array( array( 'forma' => 'transferencia', 'iban' => 'ES00 0000 0000 0000 0000 0000' ) + $valido, $fichero ),
 		'evento inexistente'    => array( array( 'evento' => '999999' ) + $valido, $fichero ),
+		'cuenta ajena sin titular' => array( array( 'forma' => 'transferencia', 'iban' => 'ES91 2100 0418 4502 0005 1332', 'cuenta_ajena' => '1', 'titular' => '  ' ) + $valido, $fichero ),
 		'sin justificante'      => array( $valido, null ),
 	);
 	foreach ( $malos as $que => $caso ) {
@@ -232,6 +233,13 @@ try {
 	$ok( ! array_filter( $correos, static fn( $c ) => in_array( 'ana-rei@example.invalid', (array) $c['to'], true ) ), 'y no se manda a quien lo pidió' );
 	$reg = array_values( array_filter( RegistroEmails::listado(), static fn( $f ) => (int) $f['id'] > $ema_antes && RegistroEmails::REINTEGRO === $f['tipo'] ) );
 	$ok( 1 === count( $reg ) && ! str_contains( (string) $reg[0]['datos'], '2100' ) && ! str_contains( (string) $reg[0]['datos'], '@' ), 'el registro de emails guarda el tipo y el id, nunca el IBAN ni la dirección entera' );
+	// v0.66.1: «la cuenta no es mía» pide el titular; se guarda cifrado, sale a Tesorería y se borra al cancelar.
+	$id_ajena = Servicio::solicitar( array( 'forma' => 'transferencia', 'iban' => $iban_ok, 'cuenta_ajena' => '1', 'titular' => 'Pere Titular Prueba' ) + $valido, $fichero );
+	$r_ajena  = ReintegrosTable::obtener( (int) $id_ajena );
+	$ok( ! is_wp_error( $id_ajena ) && '' !== $r_ajena['titular_enc'] && ! str_contains( $r_ajena['titular_enc'], 'Pere' ) && 'Pere Titular Prueba' === Servicio::titular( $r_ajena ), 'cuenta ajena: el titular se guarda cifrado y se puede leer' );
+	$ok( '' === Servicio::titular( $r_tra ) && '' === $r_tra['titular_enc'], 'si la cuenta es suya no hay titular' );
+	$ok( str_contains( (string) end( $correos )['message'], 'Pere Titular Prueba' ), 'el email a Tesorería lleva el nombre del titular' );
+	$ok( true === Servicio::cancelar( $r_ajena ) && '' === ReintegrosTable::obtener( (int) $id_ajena )['titular_enc'], 'al cancelar se borra también el titular' );
 
 	echo "\n== Parte D · Quién ve qué ==\n";
 	$como( $u_sc2 );

@@ -12,6 +12,7 @@ defined( 'ABSPATH' ) || exit;
  * bolsillo lo pide con el justificante; Tesorería lo aprueba y Tesorería o Coordinación lo marcan pagado.
  *
  * - El IBAN (si cobra por transferencia) va **cifrado** y se borra al terminar (pagado, rechazado o cancelado).
+ * - Si la cuenta no es de quien lo pide, el nombre del titular (v0.66.1) también va cifrado y se borra con el IBAN.
  * - El justificante va cifrado en un fichero (ver Eventos\Justificantes).
  * - **Nada se borra**: un reintegro equivocado se cancela o se rechaza.
  */
@@ -67,6 +68,7 @@ final class ReintegrosTable {
 				evento_id bigint(20) unsigned NOT NULL DEFAULT 0,
 				forma varchar(14) NOT NULL DEFAULT 'efectivo',
 				iban_enc text NULL,
+				titular_enc text NULL,
 				justificante varchar(64) NOT NULL DEFAULT '',
 				justificante_tipo varchar(40) NOT NULL DEFAULT '',
 				justificante_nombre varchar(120) NOT NULL DEFAULT '',
@@ -176,6 +178,7 @@ final class ReintegrosTable {
 		}
 		$f['importe']  = round( (float) $f['importe'], 2 );
 		$f['iban_enc'] = (string) ( $f['iban_enc'] ?? '' );
+		$f['titular_enc'] = (string) ( $f['titular_enc'] ?? '' );
 		return $f;
 	}
 }

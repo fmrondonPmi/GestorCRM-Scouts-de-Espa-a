@@ -55,6 +55,8 @@ final class ReintegrosView extends View {
 					'importe'  => $this->post( 'importe' ),
 					'forma'    => $this->post( 'forma' ),
 					'iban'     => $this->post( 'iban' ),
+					'cuenta_ajena' => $this->post( 'cuenta_ajena' ),
+					'titular'  => $this->post( 'titular' ),
 					'evento'   => $this->post( 'evento' ),
 				),
 				$fichero

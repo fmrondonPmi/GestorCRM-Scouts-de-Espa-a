@@ -12,6 +12,7 @@
  * @var string $importe  «25,00 €»
  * @var string $forma    «Por transferencia» / «En efectivo»
  * @var string $iban     Solo en el aviso a Tesorería y mientras el reintegro lo conserve ('' si no hay)
+ * @var string $titular  Titular de la cuenta si no es quien pide el reintegro (solo en el aviso a Tesorería; '' si es suya)
  * @var string $evento   Nombre del evento ('' si no tiene)
  * @var string $motivo   Motivo del rechazo
  * @var string $pago     Fecha del pago ('' si no está pagado)
@@ -40,6 +41,9 @@ if ( '' !== $evento ) {
 }
 if ( '' !== $iban ) {
 	$filas[ __( 'IBAN', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ] = $iban;
+}
+if ( '' !== $titular ) {
+	$filas[ __( 'Account holder (not the requester)', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ] = $titular;
 }
 ?>
 <!DOCTYPE html>

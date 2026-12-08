@@ -9,6 +9,28 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: asde-scouts-de-espana-gestor-crm-para-grupos-scouts\n"
 
+#: templates/reintegros/index.php
+msgid "The account is not mine"
+msgstr "Kontua ez da nirea"
+
+#: templates/reintegros/index.php
+msgid "Account holder's name"
+msgstr "Kontuaren titularraren izena"
+
+#. translators: name of the account holder
+#: templates/reintegros/index.php
+#, php-format
+msgid "Account holder: %s"
+msgstr "Kontuaren titularra: %s"
+
+#: templates/email/reintegro.php
+msgid "Account holder (not the requester)"
+msgstr "Kontuaren titularra (ez da eskatzailea)"
+
+#: src/Reintegros/Servicio.php
+msgid "The account is not yours: enter the name of the account holder."
+msgstr "Kontua ez da zurea: idatzi kontuaren titularraren izena."
+
 #. translators: %d: number
 #: src/Frontend/Views/BancoView.php:738
 #, php-format

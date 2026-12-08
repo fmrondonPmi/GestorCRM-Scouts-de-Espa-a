@@ -130,6 +130,11 @@ final class Avisos {
 			$v    = Crypto::decrypt( $r['iban_enc'] );
 			$iban = is_string( $v ) ? Iban::formatear( $v ) : '';
 		}
+		$titular = '';
+		if ( self::TESORERIA === $tipo && '' !== $r['titular_enc'] ) {
+			$t       = Crypto::decrypt( $r['titular_enc'] );
+			$titular = is_string( $t ) ? $t : '';
+		}
 		$evento = $r['evento_id'] ? EventosTable::obtener( $r['evento_id'] ) : null;
 		return TemplateLoader::render(
 			'email/reintegro',
@@ -144,6 +149,7 @@ final class Avisos {
 				'importe'   => Calculadora::euros( $r['importe'] ),
 				'forma'     => ( ReintegrosTable::formas()[ $r['forma'] ] ?? '' ),
 				'iban'      => $iban,
+				'titular'   => $titular,
 				'evento'    => $evento ? (string) $evento['nombre'] : '',
 				'motivo'    => $r['motivo'],
 				'pago'      => $r['pago_fecha'] ? wp_date( 'd/m/Y', strtotime( $r['pago_fecha'] . ' 12:00' ) ) : '',

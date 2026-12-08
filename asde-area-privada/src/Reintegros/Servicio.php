@@ -109,11 +109,19 @@ final class Servicio {
 		if ( ! isset( ReintegrosTable::formas()[ $forma ] ) ) {
 			return new \WP_Error( 'asde_reintegro', __( 'Choose how you prefer to be paid: in cash or by transfer.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
 		}
-		$iban = '';
+		$iban    = '';
+		$titular = '';
 		if ( ReintegrosTable::TRANSFERENCIA === $forma ) {
 			$iban = Iban::normalizar( (string) ( $in['iban'] ?? '' ) );
 			if ( ! Iban::es_valido( $iban ) ) {
 				return new \WP_Error( 'asde_reintegro', __( 'To be paid by transfer, enter a valid IBAN.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
+			}
+			// v0.66.1: «la cuenta no es mía» pide a nombre de quién está.
+			if ( ! empty( $in['cuenta_ajena'] ) ) {
+				$titular = mb_substr( trim( sanitize_text_field( (string) ( $in['titular'] ?? '' ) ) ), 0, 120 );
+				if ( '' === $titular ) {
+					return new \WP_Error( 'asde_reintegro', __( 'The account is not yours: enter the name of the account holder.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
+				}
 			}
 		}
 		if ( $evento && ! isset( self::eventos()[ $evento ] ) ) {
@@ -134,6 +142,7 @@ final class Servicio {
 				'evento_id' => $evento,
 				'forma'     => $forma,
 				'iban_enc'  => '' !== $iban ? Crypto::encrypt( $iban ) : '',
+				'titular_enc' => '' !== $titular ? Crypto::encrypt( $titular ) : '',
 			)
 		);
 		if ( ! $id ) {
@@ -154,6 +163,15 @@ final class Servicio {
 		}
 		$v = Crypto::decrypt( $r['iban_enc'] );
 		return is_string( $v ) ? Iban::formatear( $v ) : '';
+	}
+
+	/** Nombre del titular de la cuenta si no es de quien pide el reintegro (v0.66.1); '' si es suya. Se ve igual que el IBAN. */
+	public static function titular( array $r ): string {
+		if ( '' === $r['titular_enc'] || ! self::puede_ver( $r ) ) {
+			return '';
+		}
+		$v = Crypto::decrypt( $r['titular_enc'] );
+		return is_string( $v ) ? $v : '';
 	}
 
 	/** @return true|\WP_Error */
@@ -178,7 +196,7 @@ final class Servicio {
 		if ( '' === $motivo ) {
 			return new \WP_Error( 'asde_reintegro', __( 'State the reason for the rejection.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
 		}
-		if ( ! ReintegrosTable::cambiar( $r['id'], ReintegrosTable::SOLICITADO, ReintegrosTable::RECHAZADO, self::revision() + array( 'motivo' => $motivo, 'iban_enc' => '' ) + Justificantes::SIN_JUSTIFICANTE ) ) {
+		if ( ! ReintegrosTable::cambiar( $r['id'], ReintegrosTable::SOLICITADO, ReintegrosTable::RECHAZADO, self::revision() + array( 'motivo' => $motivo, 'iban_enc' => '', 'titular_enc' => '' ) + Justificantes::SIN_JUSTIFICANTE ) ) {
 			return new \WP_Error( 'asde_reintegro', __( 'That reimbursement has already been reviewed.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
 		}
 		$borrado = Justificantes::borrar_si_libre( (string) $r['justificante'] ); // El justificante se borra si nadie más lo usa (doc 59, RC-DEC-3).
@@ -192,7 +210,7 @@ final class Servicio {
 		if ( ! self::puede_cancelar( $r ) ) {
 			return new \WP_Error( 'asde_reintegro', __( 'That reimbursement can no longer be cancelled: Treasury has already reviewed it.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
 		}
-		if ( ! ReintegrosTable::cambiar( $r['id'], ReintegrosTable::SOLICITADO, ReintegrosTable::CANCELADO, array( 'iban_enc' => '' ) + Justificantes::SIN_JUSTIFICANTE ) ) {
+		if ( ! ReintegrosTable::cambiar( $r['id'], ReintegrosTable::SOLICITADO, ReintegrosTable::CANCELADO, array( 'iban_enc' => '', 'titular_enc' => '' ) + Justificantes::SIN_JUSTIFICANTE ) ) {
 			return new \WP_Error( 'asde_reintegro', __( 'That reimbursement has already been reviewed.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
 		}
 		$borrado = Justificantes::borrar_si_libre( (string) $r['justificante'] ); // Doc 59, RC-DEC-3.
@@ -223,6 +241,7 @@ final class Servicio {
 				'pagado_en'  => current_time( 'mysql', true ),
 				'pagado_por' => get_current_user_id(),
 				'iban_enc'   => '',
+				'titular_enc' => '',
 			)
 		) ) {
 			return new \WP_Error( 'asde_reintegro', __( 'That reimbursement has already been paid or is no longer approved.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );

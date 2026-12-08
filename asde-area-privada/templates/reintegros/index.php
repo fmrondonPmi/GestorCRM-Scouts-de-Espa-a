@@ -23,14 +23,17 @@ $nombre = static function ( array $r ) use ( $eventos ): string {
 };
 /** Una fila de la tabla de reintegros, con lo que se puede hacer con ella. */
 $fila = static function ( array $r, bool $con_quien ) use ( $url, $fecha, $nombre, $hoy ): void {
-	$iban = Servicio::iban( $r );
+	$iban    = Servicio::iban( $r );
+	$titular = Servicio::titular( $r );
 	?>
 	<tr>
 		<td data-label="<?php echo esc_attr( esc_attr__( 'Reimbursement', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
 			<strong><?php echo esc_html( ReintegrosTable::numero( $r ) ); ?></strong>
 			<span class="asde-badge asde-badge--reintegro-<?php echo esc_attr( $r['estado'] ); ?>"><?php echo esc_html( ( ReintegrosTable::estados()[ $r['estado'] ] ?? '' ) ); ?></span>
-			<?php echo wp_kses( $con_quien ? '<br><span class="asde-muted">' . esc_html( Servicio::nombre( $r['solicitante'] ) ) . '</span>' : '', asde_html_permitido() ); ?>
 		</td>
+		<?php if ( $con_quien ) : ?>
+			<td data-label="<?php echo esc_attr( esc_attr__( 'Requested by', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo esc_html( Servicio::nombre( $r['solicitante'] ) ); ?></td>
+		<?php endif; ?>
 		<td data-label="<?php echo esc_attr( esc_attr__( 'What', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
 			<?php echo esc_html( $r['concepto'] ); ?><br>
 			<span class="asde-muted"><?php echo esc_html( $fecha( $r['fecha'] ) ); ?><?php echo '' !== $nombre( $r ) ? ' · ' . esc_html( $nombre( $r ) ) : ''; ?></span>
@@ -45,6 +48,7 @@ $fila = static function ( array $r, bool $con_quien ) use ( $url, $fecha, $nombr
 			<?php echo esc_html( Calculadora::euros( $r['importe'] ) ); ?><br>
 			<span class="asde-muted"><?php echo esc_html( ( ReintegrosTable::formas()[ $r['forma'] ] ?? '' ) ); ?></span>
 			<?php echo wp_kses( '' !== $iban ? '<br><span class="asde-muted">' . esc_html( $iban ) . '</span>' : '', asde_html_permitido() ); ?>
+			<?php echo wp_kses( '' !== $titular ? '<br><span class="asde-muted">' . esc_html( sprintf( /* translators: %s: name of the account holder */ __( 'Account holder: %s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $titular ) ) . '</span>' : '', asde_html_permitido() ); ?>
 		</td>
 		<td data-label="<?php echo esc_attr( esc_attr__( 'Actions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
 			<?php if ( '' !== $r['justificante'] ) : ?>
@@ -103,6 +107,9 @@ $tabla = static function ( array $lista, bool $con_quien ) use ( $fila ): void {
 		<thead>
 			<tr>
 				<th scope="col"><?php esc_html_e( 'Reimbursement', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
+				<?php if ( $con_quien ) : ?>
+					<th scope="col"><?php esc_html_e( 'Requested by', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
+				<?php endif; ?>
 				<th scope="col"><?php esc_html_e( 'What', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 				<th scope="col"><?php esc_html_e( 'Amount', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 				<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span></th>
@@ -149,6 +156,8 @@ $tabla = static function ( array $lista, bool $con_quien ) use ( $fila ): void {
 					</select>
 				</label>
 				<label for="asde-rei-iban" data-asde-iban><?php esc_html_e( 'IBAN (transfer only)', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?> <input type="text" id="asde-rei-iban" name="iban" maxlength="42" autocomplete="off"></label>
+				<label for="asde-rei-ajena" data-asde-cuenta-ajena><input type="checkbox" id="asde-rei-ajena" name="cuenta_ajena" value="1"> <?php esc_html_e( 'The account is not mine', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
+				<label for="asde-rei-titular" data-asde-titular><?php esc_html_e( 'Account holder\'s name', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?> <input type="text" id="asde-rei-titular" name="titular" maxlength="120" autocomplete="off"></label>
 				<button type="submit" class="button"><?php esc_html_e( 'Request the reimbursement', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
 			</p>
 			<p class="asde-help"><?php esc_html_e( 'Only Treasury and Coordination see it, and it is deleted when the reimbursement is paid, rejected or cancelled.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></p>
