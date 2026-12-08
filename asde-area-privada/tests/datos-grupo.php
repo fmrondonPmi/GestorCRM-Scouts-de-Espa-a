@@ -148,6 +148,14 @@ try {
 	$ok( is_wp_error( Grupos::guardar_datos( '999', $base ) ), 'un grupo que no existe: error' );
 	$vacia = Grupos::guardar_datos( $n, array( 'nombre' => 'Grupo Prueba' ) );
 	$ok( ! is_wp_error( $vacia ) && '' === $vacia['cif'] && '' === $vacia['sede'], 'se pueden dejar vacíos los datos opcionales' );
+	// v0.66.1: IBAN y titular de la cuenta del grupo (para los emails de pago).
+	$r = Grupos::guardar_datos( $n, array( 'iban' => 'es91 2100 0418 4502 0005 1332', 'titular_cuenta' => 'Asociación Grupo Prueba' ) + $base );
+	$ok( ! is_wp_error( $r ) && 'ES9121000418450200051332' === $r['iban'] && 'ES91 2100 0418 4502 0005 1332' === DatosGrupo::de( $n )['iban'], 'el IBAN se guarda normalizado y se enseña en grupos de 4' );
+	$ok( 'Asociación Grupo Prueba' === DatosGrupo::cuenta( $n )['titular'] && 'ES91 2100 0418 4502 0005 1332' === DatosGrupo::cuenta( $n )['iban'], 'DatosGrupo::cuenta() da el IBAN y el titular' );
+	$ok( is_wp_error( Grupos::guardar_datos( $n, array( 'iban' => 'ES00 0000 0000 0000 0000 0000' ) + $base ) ) && 'ES9121000418450200051332' === Grupos::por_numero( $n )['iban'], 'un IBAN con el control mal se rechaza y no cambia nada' );
+	Grupos::guardar_datos( $n, array( 'iban' => '', 'titular_cuenta' => '' ) + $base );
+	$ok( '' === DatosGrupo::cuenta( $n )['iban'] && 'Asociación Grupo Prueba' === DatosGrupo::cuenta( $n )['titular'], 'sin IBAN se puede dejar vacío; el titular, si no se escribe, es la denominación fiscal' );
+	Grupos::guardar_datos( $n, array( 'nombre' => 'Grupo Prueba' ) ); // Como estaba para la parte D (sin dirección propia).
 	$ok( $grupo['usuario'] === Grupos::por_numero( $n )['usuario'] && $grupo['crm_id'] === Grupos::por_numero( $n )['crm_id'], 'no toca las credenciales ni el grupo de seguridad del CRM' );
 
 	echo "== Parte D · Una sola fuente ==\n";

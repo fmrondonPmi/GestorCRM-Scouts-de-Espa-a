@@ -223,8 +223,14 @@ final class Grupos {
 		if ( '' !== $email && ! is_email( $email ) ) {
 			return new \WP_Error( 'asde_grupo', __( 'The contact email is not valid.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
 		}
+		$iban = \AsdeBalears\AreaPrivada\Sepa\Iban::normalizar( (string) ( $d['iban'] ?? '' ) );
+		if ( '' !== $iban && '' !== \AsdeBalears\AreaPrivada\Sepa\Iban::error( $iban ) ) {
+			return new \WP_Error( 'asde_grupo', \AsdeBalears\AreaPrivada\Sepa\Iban::error( $iban ) );
+		}
 		$g                   = $raw[ $numero ];
 		$g['nombre']         = $nombre;
+		$g['iban']           = $iban;
+		$g['titular_cuenta'] = $texto( $d['titular_cuenta'] ?? '', 120 );
 		$g['denominacion']   = $texto( $d['denominacion'] ?? '', 120 );
 		$g['cif']            = $cif;
 		$g['sede']           = $texto( $d['sede'] ?? '', 160 );
@@ -476,6 +482,9 @@ final class Grupos {
 			'cp'           => '',
 			'poblacion'    => '',
 			'provincia'    => '',
+			// v0.66.1: cuenta bancaria del grupo (IBAN y a nombre de quién está), para los emails de pago.
+			'iban'           => '',
+			'titular_cuenta' => '',
 		);
 	}
 }

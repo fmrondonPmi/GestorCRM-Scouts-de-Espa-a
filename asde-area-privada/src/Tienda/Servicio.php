@@ -425,6 +425,9 @@ final class Servicio {
 	 */
 	public static function instrucciones_pago( array $p, array $cfg ): array {
 		$num = PedidosTable::numero( $p );
+		if ( '' === $cfg['iban'] ) {
+			$cfg['iban'] = \AsdeBalears\AreaPrivada\Domain\DatosGrupo::cuenta( \AsdeBalears\AreaPrivada\Domain\Grupo::numero() )['iban']; // v0.66.1: sin IBAN propio de la tienda, el del grupo.
+		}
 		switch ( $p['forma_pago'] ) {
 			case 'transferencia':
 				/* translators: 1: IBAN, 2: order number */

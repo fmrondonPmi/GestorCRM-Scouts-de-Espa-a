@@ -9,6 +9,54 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: asde-scouts-de-espana-gestor-crm-para-grupos-scouts\n"
 
+msgid "Bank account (IBAN)"
+msgstr "Conta bancaria (IBAN)"
+
+msgid "Account holder"
+msgstr "Titular da conta"
+
+msgid "It appears in the payment emails (event sign-ups and others)."
+msgstr "Aparece nos emails de pagamento (inscricións a eventos e outros)."
+
+msgid "[%1$s] Payment pending: %2$s"
+msgstr "[%1$s] Pagamento pendente: %2$s"
+
+msgid "We have not yet received the payment for the sign-up of %1$s for %2$s."
+msgstr "Aínda non recibimos o pagamento da inscrición de %1$s en %2$s."
+
+msgid "You can pay by bank transfer to %1$s (account holder: %2$s), stating the reference %3$s."
+msgstr "Podes pagar por transferencia bancaria a %1$s (titular da conta: %2$s), indicando a referencia %3$s."
+
+msgid "List of unpaid sign-ups with contact details. As it contains personal data, the content is not stored: only the fact that it was sent is recorded."
+msgstr "Listaxe de inscricións sen pagar con datos de contacto. Como leva datos persoais, o contido non se garda: só queda constancia de que se enviou."
+
+msgid "You cannot send payment notices for this event."
+msgstr "Non podes enviar avisos de pagamento deste evento."
+
+msgid "Nobody has a payment pending in this event."
+msgstr "Ninguén ten un pagamento pendente neste evento."
+
+msgid "[%1$s] Unpaid sign-ups: %2$s"
+msgstr "[%1$s] Inscricións sen pagar: %2$s"
+
+msgid "A payment notice has just been sent for %1$s (%2$s). These %3$d sign-ups still have a payment pending, %4$s in total:"
+msgstr "Acaba de enviarse un aviso de pagamento de %1$s (%2$s). Estas %3$d inscricións teñen aínda un pagamento pendente, %4$s en total:"
+
+msgid "Tutors"
+msgstr "Titores"
+
+msgid "This email contains personal data: please do not forward it or keep it longer than needed."
+msgstr "Este email contén datos persoais: non o reenvíes nin o gardes máis tempo do necesario."
+
+msgid "Payment notice sent: %1$d email(s) to families, %2$d to Treasury and %3$d to the event director."
+msgstr "Aviso de pagamento enviado: %1$d email(s) ás familias, %2$d a Tesouraría e %3$d á dirección do evento."
+
+msgid "An email will be sent to everyone with a payment pending, and a list with the contact details of the participants and their tutors to Treasury and the event director. Send it?"
+msgstr "Enviarase un email a todas as persoas cun pagamento pendente, e unha listaxe cos datos de contacto dos participantes e dos seus titores a Tesouraría e á dirección do evento. Enviar?"
+
+msgid "Notify those who have not paid"
+msgstr "Avisar a quen non pagou"
+
 #: templates/tesoreria/banco.php
 msgid "Date from"
 msgstr "Data desde"

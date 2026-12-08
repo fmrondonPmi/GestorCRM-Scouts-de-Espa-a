@@ -46,6 +46,12 @@ final class Avisos {
 
 	public const TIPOS = array( 'publicado', 'confirmada', 'plaza', 'recordatorio', 'cancelado' );
 
+	/** v0.66.1: aviso a quien no ha pagado (lo manda a mano quien gestiona; no se desactiva en la configuración). */
+	public const IMPAGO = 'impago';
+
+	/** v0.66.1: resumen para Tesorería y la dirección del evento (con datos de contacto: en el registro solo queda que se envió). */
+	public const RESUMEN_IMPAGOS = 'impagos_resumen';
+
 	/** A quién se avisa al publicar (v0.52): familias (y asociados menores con cuenta) o scouters (y voluntariado). */
 	public const DESTINOS = array( 'familias', 'scouters' );
 
@@ -365,10 +371,13 @@ final class Avisos {
 		if ( \AsdeBalears\AreaPrivada\Menus\AvisoAlergenos::TIPO === ( $datos['tipo'] ?? '' ) ) {
 			return \AsdeBalears\AreaPrivada\Menus\AvisoAlergenos::html( $datos, $saludo ); // v0.43: sin la lista de pendientes (datos de salud): solo el aviso general.
 		}
+		if ( self::RESUMEN_IMPAGOS === ( $datos['tipo'] ?? '' ) ) {
+			return '<p>' . esc_html( __( 'List of unpaid sign-ups with contact details. As it contains personal data, the content is not stored: only the fact that it was sent is recorded.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) . '</p>';
+		}
 		if ( 'cocina' === ( $datos['tipo'] ?? '' ) ) {
 			return '<p>' . esc_html( __( 'Event kitchen sheet. As it contains health data, the content is not stored: only the fact that it was sent is recorded.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) . '</p>'; // v0.41 (B3): nunca se vuelve a componer en la vista previa.
 		}
-		$tipo_ok = in_array( $datos['tipo'] ?? '', self::TIPOS, true ) ? (string) $datos['tipo'] : 'publicado';
+		$tipo_ok = in_array( $datos['tipo'] ?? '', array_merge( self::TIPOS, array( self::IMPAGO ) ), true ) ? (string) $datos['tipo'] : 'publicado';
 		if ( '' === $quien && ! empty( $datos['inscripcion'] ) ) {
 			$quien = self::nombre_de( (int) $datos['inscripcion'] ); // Vista previa: el nombre se vuelve a leer del CRM.
 		}
@@ -393,6 +402,8 @@ final class Avisos {
 				'falta'      => array_map( 'strval', (array) ( $datos['falta'] ?? array() ) ),
 				'importe'    => (string) ( $datos['importe'] ?? '' ),
 				'referencia' => (string) ( $datos['referencia'] ?? '' ),
+				'iban'       => (string) ( $datos['iban'] ?? '' ),
+				'titular'    => (string) ( $datos['titular'] ?? '' ),
 				'url'        => (string) ( $datos['url'] ?? '' ),
 				'contacto'   => (string) ( $datos['contacto'] ?? '' ),
 			)
@@ -401,9 +412,14 @@ final class Avisos {
 
 	// ---------------------------------------------------------------------
 
+	/** v0.66.1: aviso a las cuentas de una inscripción que no está pagada del todo. @return int Cuántos han salido. */
+	public static function impago( array $e, array $f, ?array $movs = null ): int {
+		return self::a_inscripcion( $e, $f, self::IMPAGO, $movs );
+	}
+
 	/** Email a las cuentas de una inscripción. @return int Cuántos han salido. */
 	private static function a_inscripcion( array $e, array $f, string $tipo, ?array $movs = null ): int {
-		if ( ! Config::aviso_activo( $tipo ) ) {
+		if ( self::IMPAGO !== $tipo && ! Config::aviso_activo( $tipo ) ) {
 			return 0;
 		}
 		$repo = PersonaRepository::make();
@@ -420,11 +436,20 @@ final class Avisos {
 		if ( in_array( $tipo, array( 'plaza' ), true ) && null !== $f['oferta_hasta'] ) {
 			$datos['hasta'] = wp_date( 'd/m/Y H:i', (int) strtotime( $f['oferta_hasta'] . ' UTC' ) );
 		}
-		if ( 'recordatorio' === $tipo ) {
+		if ( 'recordatorio' === $tipo || self::IMPAGO === $tipo ) {
 			$cobro               = Cobros::de( $f, $movs ?? ( MovimientosTable::de_inscripciones( array( $f['id'] ) )[ $f['id'] ] ?? array() ) );
 			$datos['falta']      = Inscripciones::falta( $f, $cobro );
 			$datos['importe']    = $cobro['pendiente'] > 0 ? Calculadora::euros( $cobro['pendiente'] ) : '';
 			$datos['referencia'] = $cobro['pendiente'] > 0 ? Cobros::referencia( $e, $f ) : '';
+		}
+		if ( self::IMPAGO === $tipo ) {
+			if ( $cobro['pendiente'] <= 0 ) {
+				return 0; // Está al corriente: no se le avisa.
+			}
+			$datos['falta'] = array( 'pago' );
+			$cuenta         = \AsdeBalears\AreaPrivada\Domain\DatosGrupo::cuenta( Grupo::numero() );
+			$datos['iban']    = $cuenta['iban'];
+			$datos['titular'] = '' !== $cuenta['iban'] ? $cuenta['titular'] : '';
 		}
 		$cuentas = self::cuentas( array( $f['socio'] => $p ), $e );
 		$n       = 0;
@@ -446,6 +471,9 @@ final class Avisos {
 				break;
 			case 'recordatorio':
 				$plantilla = /* translators: 1: text, 2: text */ __( '[%1$s] Reminder: %2$s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' );
+				break;
+			case self::IMPAGO:
+				$plantilla = /* translators: 1: text, 2: text */ __( '[%1$s] Payment pending: %2$s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' );
 				break;
 			case 'cancelado':
 				$plantilla = /* translators: 1: text, 2: text */ __( '[%1$s] Event cancelled: %2$s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' );

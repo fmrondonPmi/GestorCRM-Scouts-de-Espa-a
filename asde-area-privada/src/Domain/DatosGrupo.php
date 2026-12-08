@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class DatosGrupo {
 
-	/** @return array{numero:string, nombre:string, denominacion:string, cif:string, sede:string, cp:string, poblacion:string, provincia:string, provincia_nombre:string, email_contacto:string} */
+	/** @return array{numero:string, nombre:string, denominacion:string, cif:string, sede:string, cp:string, poblacion:string, provincia:string, provincia_nombre:string, email_contacto:string, iban:string, titular_cuenta:string} */
 	public static function de( string $numero ): array {
 		$g    = Grupos::por_numero( $numero ) ?? array();
 		$sepa = (array) get_option( 'asde_ap_sepa_' . $numero, array() );
@@ -39,6 +39,22 @@ final class DatosGrupo {
 			'provincia'        => $provincia,
 			'provincia_nombre' => Provincias::nombre( $provincia ),
 			'email_contacto'   => $cual( Grupos::email_contacto( $g ) ),
+			'iban'             => \AsdeBalears\AreaPrivada\Sepa\Iban::formatear( $cual( $g['iban'] ?? '' ) ),
+			'titular_cuenta'   => $cual( $g['titular_cuenta'] ?? '' ),
+		);
+	}
+
+	/**
+	 * Cuenta del grupo para los emails de pago (v0.66.1): IBAN y a nombre de quién está (por defecto, la denominación
+	 * fiscal o el nombre del grupo). IBAN vacío si el grupo no lo ha escrito.
+	 *
+	 * @return array{iban:string, titular:string}
+	 */
+	public static function cuenta( string $numero ): array {
+		$d = self::de( $numero );
+		return array(
+			'iban'    => $d['iban'],
+			'titular' => '' !== $d['titular_cuenta'] ? $d['titular_cuenta'] : ( '' !== $d['denominacion'] ? $d['denominacion'] : $d['nombre'] ),
 		);
 	}
 

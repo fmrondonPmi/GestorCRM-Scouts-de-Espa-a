@@ -7,6 +7,54 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: asde-scouts-de-espana-gestor-crm-para-grupos-scouts\n"
 
+msgid "Bank account (IBAN)"
+msgstr ""
+
+msgid "Account holder"
+msgstr ""
+
+msgid "It appears in the payment emails (event sign-ups and others)."
+msgstr ""
+
+msgid "[%1$s] Payment pending: %2$s"
+msgstr ""
+
+msgid "We have not yet received the payment for the sign-up of %1$s for %2$s."
+msgstr ""
+
+msgid "You can pay by bank transfer to %1$s (account holder: %2$s), stating the reference %3$s."
+msgstr ""
+
+msgid "List of unpaid sign-ups with contact details. As it contains personal data, the content is not stored: only the fact that it was sent is recorded."
+msgstr ""
+
+msgid "You cannot send payment notices for this event."
+msgstr ""
+
+msgid "Nobody has a payment pending in this event."
+msgstr ""
+
+msgid "[%1$s] Unpaid sign-ups: %2$s"
+msgstr ""
+
+msgid "A payment notice has just been sent for %1$s (%2$s). These %3$d sign-ups still have a payment pending, %4$s in total:"
+msgstr ""
+
+msgid "Tutors"
+msgstr ""
+
+msgid "This email contains personal data: please do not forward it or keep it longer than needed."
+msgstr ""
+
+msgid "Payment notice sent: %1$d email(s) to families, %2$d to Treasury and %3$d to the event director."
+msgstr ""
+
+msgid "An email will be sent to everyone with a payment pending, and a list with the contact details of the participants and their tutors to Treasury and the event director. Send it?"
+msgstr ""
+
+msgid "Notify those who have not paid"
+msgstr ""
+
 #: templates/tesoreria/banco.php
 msgid "Date from"
 msgstr ""
