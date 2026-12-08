@@ -3579,3 +3579,25 @@ dialog.asde-modal--email-vista {
 	opacity: 0.35;
 	cursor: default;
 }
+
+/* v0.66.1: inscritos de un evento — buscador, cabeceras ordenables y listado para imprimir (assets/js/inscritos.js). */
+.asde-ap .asde-inscritos__barra { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 0 0 .75rem; }
+.asde-ap .asde-inscritos__buscar { flex: 1 1 16rem; max-width: 26rem; }
+.asde-ap .asde-inscritos__barra .button { margin-left: auto; }
+.asde-ap .asde-inscritos__orden { background: none; border: 0; padding: 0; font: inherit; font-weight: inherit; color: inherit; cursor: pointer; text-align: left; }
+.asde-ap .asde-inscritos__orden::after { content: ' 95'; opacity: .4; }
+.asde-ap th[aria-sort="ascending"] .asde-inscritos__orden::after { content: ' B2'; opacity: 1; }
+.asde-ap th[aria-sort="descending"] .asde-inscritos__orden::after { content: ' BC'; opacity: 1; }
+.asde-ap .asde-inscritos__orden:focus-visible { outline: 2px solid var(--asde-primary); outline-offset: 2px; }
+.asde-ap .asde-listado-impreso { display: none; }
+@media print {
+	body.asde-imprime-tarjeta .asde-ap .asde-imprime-esta .asde-listado-impreso { display: block !important; }
+	body.asde-imprime-tarjeta .asde-ap .asde-imprime-esta .asde-listado-impreso .asde-table { font-size: 11px; width: 100%; }
+	body.asde-imprime-tarjeta .asde-ap .asde-imprime-esta .asde-listado-impreso th,
+	body.asde-imprime-tarjeta .asde-ap .asde-imprime-esta .asde-listado-impreso td { border: 1px solid #999; padding: 3px 5px; }
+	body.asde-imprime-tarjeta .asde-ap .asde-imprime-esta .asde-listado-impreso tr { break-inside: avoid; }
+	body.asde-imprime-tarjeta .asde-ap .asde-imprime-esta .asde-card__title { font-size: 18px; margin: 0 0 8px; }
+}
+@media print {
+	body.asde-imprime-tarjeta .asde-ap .asde-imprime-esta .asde-grid-paginas { display: none !important; }
+}
