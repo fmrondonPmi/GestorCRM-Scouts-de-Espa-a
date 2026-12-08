@@ -3,7 +3,7 @@ Tags: scouts, crm, members, treasury, private area
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.66.1
+Stable tag: 0.66.2
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -61,6 +61,10 @@ Only when a person with permission asks for it (editing a record, fixing a membe
 In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 
 == Changelog ==
+
+= 0.66.2 =
+* Event sign-ups: the "Filter..." panel no longer has a general search box; Status and Payment are drop-down lists (Payment: yes / no).
+* Fix: the direct-install package shipped an outdated Spanish language file, so some new texts (Filter, Print list, Notify those who have not paid...) appeared in English.
 
 = 0.66.1 =
 * Event sign-ups: search the participants, sort by column headers and print the list of participants.
@@ -278,6 +282,9 @@ In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 * The changelog of versions 0.42.0 and earlier is in changelog.txt, in the plugin folder.
 
 == Upgrade Notice ==
+
+= 0.66.2 =
+Fixes texts shown in English in the Spanish language file; simpler sign-up filters. No database changes.
 
 = 0.66.1 =
 Notify by email those who have not paid an event sign-up; group IBAN and account holder; every grid sorts and filters by column. No database changes.

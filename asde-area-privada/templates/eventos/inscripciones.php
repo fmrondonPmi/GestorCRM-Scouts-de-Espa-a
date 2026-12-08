@@ -135,7 +135,7 @@ $devolver = static function ( array $f, array $c ) use ( $campos, $fila_h, $form
 		<div class="asde-inscritos__barra asde-solo-pantalla">
 			<button type="button" class="button asde-button-secundario" data-asde-imprimir-tarjeta><?php esc_html_e( 'Print list', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
 			<?php if ( \AsdeBalears\AreaPrivada\Eventos\AvisoImpagos::puede( $e, $ambito ) && array_filter( $cobros, static fn( $c ) => $c['pendiente'] > 0 ) ) : // v0.66.1: aviso a quienes no han pagado. ?>
-				<form method="post" class="asde-form" onsubmit="return confirm(<?php echo esc_attr( wp_json_encode( __( 'An email will be sent to everyone with a payment pending, and a list with the contact details of the participants and their tutors to Treasury and the event director. Send it?', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) ); ?>);">
+				<form method="post" class="asde-form" data-asde-confirmar="<?php echo esc_attr( __( 'An email will be sent to everyone with a payment pending, and a list with the contact details of the participants and their tutors to Treasury and the event director. Send it?', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
 					<?php echo $campos( 'evento_avisar_impagos' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- campos() ya escapa. ?>
 					<button type="submit" class="button"><?php esc_html_e( 'Notify those who have not paid', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
 				</form>
@@ -145,9 +145,9 @@ $devolver = static function ( array $f, array $c ) use ( $campos, $fila_h, $form
 			<thead>
 				<tr>
 					<th scope="col"><?php esc_html_e( 'Name', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
-					<th scope="col"><?php esc_html_e( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
+					<th scope="col" data-filtro="lista"><?php esc_html_e( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 					<?php if ( $e['con_coste'] ) : ?>
-						<th scope="col"><?php esc_html_e( 'Payment', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
+						<th scope="col" data-filtro="lista"><?php esc_html_e( 'Payment', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 					<?php endif; ?>
 					<th scope="col" data-sin-orden data-sin-filtro><?php esc_html_e( 'Actions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 				</tr>
@@ -183,7 +183,7 @@ $devolver = static function ( array $f, array $c ) use ( $campos, $fila_h, $form
 								</details>
 							<?php endif; ?>
 						</td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( InscripcionesTable::estados()[ $f['estado'] ] ); ?>">
 							<span class="asde-badge asde-badge--inscripcion-<?php echo esc_attr( $f['estado'] ); ?>"><?php echo esc_html( ( InscripcionesTable::estados()[ $f['estado'] ] ) ); ?></span>
 							<?php if ( $falta ) : ?>
 								<br><span class="asde-muted"><?php echo esc_html( in_array( 'autorizacion', $falta, true ) && in_array( 'pago', $falta, true ) ? __( 'Authorisation and payment missing', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) : ( in_array( 'pago', $falta, true ) ? __( 'Payment missing', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) : __( 'Authorisation missing', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) ); ?></span>
@@ -196,7 +196,7 @@ $devolver = static function ( array $f, array $c ) use ( $campos, $fila_h, $form
 							<?php endif; ?>
 						</td>
 						<?php if ( $e['con_coste'] ) : ?>
-							<td data-label="<?php echo esc_attr( esc_attr__( 'Payment', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( (string) $c['neto'] ); ?>">
+							<td data-label="<?php echo esc_attr( esc_attr__( 'Payment', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( $c['pendiente'] > 0 ? __( 'No', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) : __( 'Yes', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); // v0.66.1: pagado sí/no (no hay pagos a medias en los eventos). ?>">
 								<?php echo esc_html( sprintf( /* translators: 1: text, 2: text */ __( '%1$s of %2$s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), Calculadora::euros( $c['neto'] ), Calculadora::euros( $c['total'] ) ) ); ?>
 								<?php if ( $c['devuelto'] > 0 ) : ?>
 									<br><span class="asde-muted"><?php echo esc_html( sprintf( /* translators: %s: text */ __( 'Refunded: %s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), Calculadora::euros( $c['devuelto'] ) ) ); ?></span>

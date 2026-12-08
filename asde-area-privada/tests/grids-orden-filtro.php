@@ -42,7 +42,7 @@ $php_de = static function ( string $dir ): array {
 $js = $leer( $raiz . '/assets/js/grids.js' );
 $ok( str_contains( $js, 'aria-sort' ) && str_contains( $js, 'asde-grid-orden' ) && str_contains( $js, 'ordenarPor' ), 'grids.js ordena por cabeceras (botón con aria-sort)' );
 $ok( str_contains( $js, 'asde-filtrar' ) && str_contains( $js, "asdeT( 'Filter…' )" ) && str_contains( $js, 'asde-grid-filtrada' ), 'grids.js monta el cuadro «Filtrar…» y marca las filas filtradas' );
-$ok( str_contains( $js, "asdeT( 'Search' )" ) && str_contains( $js, "asdeT( 'Clear filters' )" ) && str_contains( $js, 'data-sin-orden' ) && str_contains( $js, 'data-sin-filtro' ), 'buscador general, «Clear filters» y marcas data-sin-orden / data-sin-filtro' );
+$ok( ! str_contains( $js, "asdeT( 'Search' )" ) && str_contains( $js, "asdeT( 'Clear filters' )" ) && str_contains( $js, 'data-sin-orden' ) && str_contains( $js, 'data-sin-filtro' ), 'sin buscador general (un campo por columna), «Clear filters» y marcas data-sin-orden / data-sin-filtro' );
 $textos = $leer( $raiz . '/src/Idiomas/TextosJs.php' );
 $faltan = array();
 foreach ( array( 'Filter…', 'Sort by', 'Search', 'All', 'Clear filters' ) as $t ) {
