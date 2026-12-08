@@ -3,7 +3,7 @@ Tags: scouts, crm, members, treasury, private area
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.66.0
+Stable tag: 0.66.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -61,6 +61,13 @@ Only when a person with permission asks for it (editing a record, fixing a membe
 In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 
 == Changelog ==
+
+= 0.66.1 =
+* Event sign-ups: search the participants, sort by column headers and print the list of participants.
+* Event sign-ups: new "Notify those who have not paid" button. It emails everyone with a payment pending (amount, reference and the group's bank account) and sends Treasury and the event director the same list with the contact details of the participants and their tutors.
+* Group details: new fields for the group's IBAN and account holder; they are used in the payment emails and as a fallback for the shop's IBAN.
+* Reimbursements: new "Requested by" column and an "account is not mine" option with the account holder's name.
+* All grids can be sorted by every column and have a collapsible "Filter..." panel with a field per column.
 
 = 0.66.0 =
 * Event menu: the shopping list has a "Print shopping list" button that prints only that list (event, day, every ingredient with its quantity, no costs). The page "Print" button now also prints all the ingredients, not only the first page.
@@ -271,6 +278,9 @@ In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 * The changelog of versions 0.42.0 and earlier is in changelog.txt, in the plugin folder.
 
 == Upgrade Notice ==
+
+= 0.66.1 =
+Notify by email those who have not paid an event sign-up; group IBAN and account holder; every grid sorts and filters by column. No database changes.
 
 = 0.66.0 =
 Print the shopping list of an event menu; order shop items from the supplier without waiting for payment; inventory with sorting, Excel export, mass actions and reserved units; faster pages. No database changes.
