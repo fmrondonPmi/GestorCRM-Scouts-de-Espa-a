@@ -133,7 +133,19 @@ $devolver = static function ( array $f, array $c ) use ( $campos, $fila_h, $form
 	<?php else : ?>
 		<?php // v0.66.1: el buscador, el orden por cabeceras y «Filtrar…» los pone grids.js; aquí solo el botón de imprimir. ?>
 		<div class="asde-inscritos__barra asde-solo-pantalla">
-			<button type="button" class="button asde-button-secundario" data-asde-imprimir-tarjeta><?php esc_html_e( 'Print list', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
+			<button type="button" class="button asde-button-secundario" data-asde-salida-abrir hidden><?php esc_html_e( 'Print list', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
+			<button type="button" data-asde-imprimir-tarjeta hidden tabindex="-1" aria-hidden="true"></button>
+			<dialog class="asde-modal asde-modal--mini asde-solo-pantalla" aria-labelledby="asde-salida-titulo" data-asde-salida-dialogo data-asde-excel="<?php echo esc_url( wp_nonce_url( add_query_arg( array( 'evento' => (int) $e['id'], 'formato' => 'xlsx' ) ), 'asde_inscritos_xlsx_' . (int) $e['id'] ) ); ?>">
+				<form method="dialog" class="asde-form asde-publicar">
+					<h3 id="asde-salida-titulo"><?php esc_html_e( 'Print list', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></h3>
+					<fieldset class="asde-publicar__destinos">
+						<legend><?php esc_html_e( 'What do you want to do?', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></legend>
+						<label class="asde-choice"><input type="radio" name="salida" value="imprimir" checked><span><?php esc_html_e( 'Print the list', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span></label>
+						<label class="asde-choice"><input type="radio" name="salida" value="excel"><span><?php esc_html_e( 'Download it as an Excel file', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span></label>
+					</fieldset>
+					<p><button type="submit" class="button"><?php esc_html_e( 'Accept', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button> <button type="button" class="button asde-button-secundario" data-asde-cerrar><?php esc_html_e( 'Cancel', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button></p>
+				</form>
+			</dialog>
 			<?php if ( \AsdeBalears\AreaPrivada\Eventos\AvisoImpagos::puede( $e, $ambito ) && array_filter( $cobros, static fn( $c ) => $c['pendiente'] > 0 ) ) : // v0.66.1: aviso a quienes no han pagado. ?>
 				<form method="post" class="asde-form" data-asde-confirmar="<?php echo esc_attr( __( 'An email will be sent to everyone with a payment pending, and a list with the contact details of the participants and their tutors to Treasury and the event director. Send it?', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
 					<?php echo $campos( 'evento_avisar_impagos' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- campos() ya escapa. ?>

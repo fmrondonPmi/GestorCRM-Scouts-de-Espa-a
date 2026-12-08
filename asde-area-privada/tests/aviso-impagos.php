@@ -71,6 +71,12 @@ try {
 	$ok( str_contains( $tpl, "campos( 'evento_avisar_impagos' )" ) && str_contains( $tpl, 'AvisoImpagos::puede' ), 'el botón está en Inscripciones y solo lo ve quien puede' );
 	$ok( str_contains( $tpl, 'data-asde-confirmar' ), 'pide confirmación antes de enviar' );
 	$ok( substr_count( $tpl, 'data-filtro="lista"' ) >= 2 && str_contains( $tpl, "? __( 'No'," ), 'el filtro de Inscripciones: Estado y Pago son desplegables (Pago, sí/no)' );
+	$router = (string) file_get_contents( $raiz . '/src/Frontend/Router.php' );
+	$js     = (string) file_get_contents( $raiz . '/assets/js/eventos.js' );
+	$ok( str_contains( $tpl, 'data-asde-salida-dialogo' ) && str_contains( $tpl, 'value="imprimir"' ) && str_contains( $tpl, 'value="excel"' ) && 1 === substr_count( $tpl, 'data-asde-salida-abrir' ), 'Imprimir listado abre una ventana con las dos opciones (imprimir / Excel) y Aceptar' );
+	$ok( str_contains( $router, "exportar_inscritos()" ) && str_contains( $vista, 'asde_inscritos_xlsx_' ) && str_contains( $tpl, 'asde_inscritos_xlsx_' ), 'el Excel de inscritos tiene su ruta y comprueba el nonce' );
+	$ok( str_contains( $vista, 'Servicio::ve( $e, Ambito::actual() )' ) && str_contains( $vista, 'Xlsx::descargar' ), 'solo lo descarga quien ve el evento y sale como Excel' );
+	$ok( str_contains( $js, 'data-asde-salida-dialogo' ) && str_contains( $js, "'excel' === elegido.value" ), 'eventos.js: Aceptar imprime o descarga el Excel según lo elegido' );
 	$e = array( 'con_coste' => 0, 'estado' => 'publicado', 'cerrado_en' => null );
 	$ok( ! AvisoImpagos::puede( $e, \AsdeBalears\AreaPrivada\Auth\Ambito::actual() ), 'un evento sin coste no tiene aviso de impagos' );
 } catch ( Throwable $e ) {

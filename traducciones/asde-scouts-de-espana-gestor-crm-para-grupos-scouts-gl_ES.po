@@ -9,6 +9,18 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: asde-scouts-de-espana-gestor-crm-para-grupos-scouts\n"
 
+msgid "What do you want to do?"
+msgstr "Que queres facer?"
+
+msgid "Print the list"
+msgstr "Imprimir a listaxe"
+
+msgid "Download it as an Excel file"
+msgstr "Descargalo como ficheiro de Excel"
+
+msgid "Participants"
+msgstr "Participantes"
+
 msgid "Bank account (IBAN)"
 msgstr "Conta bancaria (IBAN)"
 
