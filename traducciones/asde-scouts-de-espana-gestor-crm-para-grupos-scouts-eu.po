@@ -21343,3 +21343,21 @@ msgstr "✓ Kontu bakoitzaren guztizkoak (33. erregistroa) eta erregistro kopuru
 msgid "🔒 All the data on this record is read-only for you."
 msgstr "🔒 Fitxa honetako datu guztiak irakurtzeko soilik dira zuretzat."
 
+#: templates/eventos/inscripciones.php
+msgid "Search participants"
+msgstr "Bilatu parte-hartzaileak"
+
+#: templates/eventos/inscripciones.php
+msgid "Search by name, section or status…"
+msgstr "Bilatu izenez, atalez edo egoeraz…"
+
+#: templates/eventos/inscripciones.php
+msgid "Print list"
+msgstr "Inprimatu zerrenda"
+
+#. translators: 1: event name, 2: date
+#: templates/eventos/inscripciones.php
+#, php-format
+msgid "Participants · %1$s · %2$s"
+msgstr "Parte-hartzaileak · %1$s · %2$s"
+

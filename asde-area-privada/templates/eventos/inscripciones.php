@@ -131,13 +131,20 @@ $devolver = static function ( array $f, array $c ) use ( $campos, $fila_h, $form
 	<?php if ( ! $activas ) : ?>
 		<p><?php esc_html_e( 'Nobody has signed up yet.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></p>
 	<?php else : ?>
-		<table class="asde-table asde-table--inscripciones" data-asde-paginar>
+		<?php // v0.66.1: buscador, orden por cabeceras (inscritos.js) y listado para imprimir. ?>
+		<div class="asde-inscritos__barra asde-solo-pantalla">
+			<label class="screen-reader-text" for="asde-inscritos-q"><?php esc_html_e( 'Search participants', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
+			<input type="search" id="asde-inscritos-q" class="asde-inscritos__buscar" placeholder="<?php echo esc_attr( __( 'Search by name, section or status…', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-asde-inscritos-buscar autocomplete="off">
+			<span class="asde-muted" data-asde-inscritos-cuenta aria-live="polite"></span>
+			<button type="button" class="button asde-button-secundario" data-asde-imprimir-tarjeta><?php esc_html_e( 'Print list', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
+		</div>
+		<table class="asde-table asde-table--inscripciones asde-solo-pantalla" data-asde-paginar data-asde-inscritos>
 			<thead>
 				<tr>
-					<th scope="col"><?php esc_html_e( 'Name', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
-					<th scope="col"><?php esc_html_e( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
+					<th scope="col" data-orden="texto" aria-sort="none"><?php esc_html_e( 'Name', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
+					<th scope="col" data-orden="texto" aria-sort="none"><?php esc_html_e( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 					<?php if ( $e['con_coste'] ) : ?>
-						<th scope="col"><?php esc_html_e( 'Payment', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
+						<th scope="col" data-orden="num" aria-sort="none"><?php esc_html_e( 'Payment', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 					<?php endif; ?>
 					<th scope="col"><?php esc_html_e( 'Actions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 				</tr>
@@ -148,8 +155,12 @@ $devolver = static function ( array $f, array $c ) use ( $campos, $fila_h, $form
 					$c     = $cobros[ $f['id'] ];
 					$falta = Inscripciones::falta( $f, $c );
 					?>
-					<tr>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Name', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+					<?php
+					$estado_txt = InscripcionesTable::estados()[ $f['estado'] ];
+					$buscar     = $nombre( $f ) . ' ' . Secciones::nombre( $f['seccion'] ) . ' ' . $estado_txt . ' ' . $f['motivo'];
+					?>
+					<tr data-buscar="<?php echo esc_attr( remove_accents( mb_strtolower( $buscar ) ) ); ?>">
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Name', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( remove_accents( mb_strtolower( $nombre( $f ) ) ) ); ?>">
 							<strong><?php echo esc_html( $nombre( $f ) ); ?></strong> <?php echo wp_kses( Secciones::badge( $f['seccion'] ), asde_html_permitido() ); ?>
 							<?php if ( '' !== $f['motivo'] ) : ?>
 								<br><span class="asde-muted"><?php echo esc_html( sprintf( /* translators: %s: text */ __( 'Exception: %s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $f['motivo'] ) ); ?></span>
@@ -173,7 +184,7 @@ $devolver = static function ( array $f, array $c ) use ( $campos, $fila_h, $form
 								</details>
 							<?php endif; ?>
 						</td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( remove_accents( mb_strtolower( $estado_txt ) ) ); ?>">
 							<span class="asde-badge asde-badge--inscripcion-<?php echo esc_attr( $f['estado'] ); ?>"><?php echo esc_html( ( InscripcionesTable::estados()[ $f['estado'] ] ) ); ?></span>
 							<?php if ( $falta ) : ?>
 								<br><span class="asde-muted"><?php echo esc_html( in_array( 'autorizacion', $falta, true ) && in_array( 'pago', $falta, true ) ? __( 'Authorisation and payment missing', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) : ( in_array( 'pago', $falta, true ) ? __( 'Payment missing', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) : __( 'Authorisation missing', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) ); ?></span>
@@ -186,7 +197,7 @@ $devolver = static function ( array $f, array $c ) use ( $campos, $fila_h, $form
 							<?php endif; ?>
 						</td>
 						<?php if ( $e['con_coste'] ) : ?>
-							<td data-label="<?php echo esc_attr( esc_attr__( 'Payment', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+							<td data-label="<?php echo esc_attr( esc_attr__( 'Payment', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( (string) $c['neto'] ); ?>">
 								<?php echo esc_html( sprintf( /* translators: 1: text, 2: text */ __( '%1$s of %2$s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), Calculadora::euros( $c['neto'] ), Calculadora::euros( $c['total'] ) ) ); ?>
 								<?php if ( $c['devuelto'] > 0 ) : ?>
 									<br><span class="asde-muted"><?php echo esc_html( sprintf( /* translators: %s: text */ __( 'Refunded: %s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), Calculadora::euros( $c['devuelto'] ) ) ); ?></span>
@@ -267,6 +278,47 @@ $devolver = static function ( array $f, array $c ) use ( $campos, $fila_h, $form
 				<?php endforeach; ?>
 			</tbody>
 		</table>
+
+		<?php // Listado para imprimir: solo se ve al imprimir el cuadro (todas las personas, sin acciones; de «quién recoge» solo el nombre, no las observaciones). ?>
+		<div class="asde-listado-impreso">
+			<p class="asde-listado-impreso__titulo"><strong><?php echo esc_html( sprintf( /* translators: 1: event name, 2: date */ __( 'Participants · %1$s · %2$s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), (string) $e['nombre'], wp_date( 'd/m/Y' ) ) ); ?></strong></p>
+			<table class="asde-table asde-table--impreso">
+				<thead>
+					<tr>
+						<th scope="col">#</th>
+						<th scope="col"><?php esc_html_e( 'Name', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Section', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Authorisation', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
+						<?php if ( $e['con_coste'] ) : ?>
+							<th scope="col"><?php esc_html_e( 'Payment', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
+						<?php endif; ?>
+						<th scope="col"><?php esc_html_e( 'Transport', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
+						<?php if ( $datos ) : ?>
+							<th scope="col"><?php esc_html_e( 'Picked up by:', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
+						<?php endif; ?>
+					</tr>
+				</thead>
+				<tbody>
+					<?php foreach ( $activas as $i => $f ) : ?>
+						<tr>
+							<td><?php echo (int) $i + 1; ?></td>
+							<td><?php echo esc_html( $nombre( $f ) ); ?></td>
+							<td><?php echo esc_html( Secciones::nombre( $f['seccion'] ) ); ?></td>
+							<td><?php echo esc_html( InscripcionesTable::estados()[ $f['estado'] ] ); ?></td>
+							<td><?php echo esc_html( InscripcionesTable::autorizaciones()[ $f['autorizacion'] ] ?? '' ); ?></td>
+							<?php if ( $e['con_coste'] ) : ?>
+								<td><?php echo esc_html( sprintf( /* translators: 1: text, 2: text */ __( '%1$s of %2$s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), Calculadora::euros( $cobros[ $f['id'] ]['neto'] ), Calculadora::euros( $cobros[ $f['id'] ]['total'] ) ) ); ?></td>
+							<?php endif; ?>
+							<td><?php echo esc_html( sprintf( /* translators: 1: text, 2: text */ __( 'Outward: %1$s · Return: %2$s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), InscripcionesTable::transportes()[ $f['transporte_ida'] ] ?? '—', InscripcionesTable::transportes()[ $f['transporte_vuelta'] ] ?? '—' ) ); ?></td>
+							<?php if ( $datos ) : ?>
+								<td><?php echo esc_html( $datos[ $f['id'] ]['recoge'] ?? '' ); ?></td>
+							<?php endif; ?>
+						</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
+		</div>
 	<?php endif; ?>
 </section>
 

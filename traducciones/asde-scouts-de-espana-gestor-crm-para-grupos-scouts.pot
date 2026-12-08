@@ -21341,3 +21341,21 @@ msgstr ""
 msgid "🔒 All the data on this record is read-only for you."
 msgstr ""
 
+#: templates/eventos/inscripciones.php
+msgid "Search participants"
+msgstr ""
+
+#: templates/eventos/inscripciones.php
+msgid "Search by name, section or status…"
+msgstr ""
+
+#: templates/eventos/inscripciones.php
+msgid "Print list"
+msgstr ""
+
+#. translators: 1: event name, 2: date
+#: templates/eventos/inscripciones.php
+#, php-format
+msgid "Participants · %1$s · %2$s"
+msgstr ""
+

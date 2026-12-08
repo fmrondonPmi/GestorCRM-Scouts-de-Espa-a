@@ -21343,3 +21343,21 @@ msgstr "✓ Os totais de cada conta (rexistro 33) e o nº de rexistros (88) cadr
 msgid "🔒 All the data on this record is read-only for you."
 msgstr "🔒 Todos os datos desta ficha son de só lectura para ti."
 
+#: templates/eventos/inscripciones.php
+msgid "Search participants"
+msgstr "Buscar inscritos"
+
+#: templates/eventos/inscripciones.php
+msgid "Search by name, section or status…"
+msgstr "Buscar por nome, sección ou estado…"
+
+#: templates/eventos/inscripciones.php
+msgid "Print list"
+msgstr "Imprimir a listaxe"
+
+#. translators: 1: event name, 2: date
+#: templates/eventos/inscripciones.php
+#, php-format
+msgid "Participants · %1$s · %2$s"
+msgstr "Inscritos · %1$s · %2$s"
+
