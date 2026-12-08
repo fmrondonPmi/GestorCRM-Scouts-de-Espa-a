@@ -605,6 +605,13 @@ final class EventosView extends EventosBaseView {
 				}
 				break;
 
+			case 'evento_avisar_impagos':
+				$r = \AsdeBalears\AreaPrivada\Eventos\AvisoImpagos::enviar( $e, $a );
+				if ( ! is_wp_error( $r ) ) {
+					$hecho = sprintf( /* translators: 1: number, 2: number, 3: number */ __( 'Payment notice sent: %1$d email(s) to families, %2$d to Treasury and %3$d to the event director.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $r['familias'], $r['tesoreria'], $r['direccion'] );
+				}
+				break;
+
 			case 'evento_despublicar':
 				$r     = Servicio::despublicar( $e, $a );
 				$hecho = sprintf( /* translators: %s: text */ __( 'Event %s is a draft again.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $num );

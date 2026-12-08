@@ -34,6 +34,8 @@ $valor = static fn( string $v ): string => '' !== $v ? $v : '–';
 				<tr><th scope="row"><?php esc_html_e( 'Town', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><td><?php echo esc_html( $valor( $d['poblacion'] ) ); ?></td></tr>
 				<tr><th scope="row"><?php esc_html_e( 'Province', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><td><?php echo esc_html( $valor( $d['provincia_nombre'] ) ); ?></td></tr>
 				<tr><th scope="row"><?php esc_html_e( 'Contact email', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><td><?php echo esc_html( $valor( $d['email_contacto'] ) ); ?></td></tr>
+				<tr><th scope="row"><?php esc_html_e( 'Bank account (IBAN)', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><td><?php echo esc_html( $valor( $d['iban'] ) ); ?></td></tr>
+				<tr><th scope="row"><?php esc_html_e( 'Account holder', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><td><?php echo esc_html( $valor( $d['titular_cuenta'] ) ); ?></td></tr>
 			</tbody>
 		</table>
 	<?php else : ?>
@@ -58,6 +60,8 @@ $valor = static fn( string $v ): string => '' !== $v ? $v : '–';
 					</select>
 				</p>
 				<p><label for="asde-g-email"><?php esc_html_e( 'Contact email', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label><input type="email" id="asde-g-email" name="email_contacto" maxlength="120" value="<?php echo esc_attr( $d['email_contacto'] ); ?>"></p>
+				<p><label for="asde-g-iban"><?php esc_html_e( 'Bank account (IBAN)', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label><input type="text" id="asde-g-iban" name="iban" maxlength="40" autocomplete="off" value="<?php echo esc_attr( $d['iban'] ); ?>" placeholder="ES00 0000 0000 0000 0000 0000" aria-describedby="asde-g-iban-ayuda"><span class="asde-help" id="asde-g-iban-ayuda"><?php esc_html_e( 'It appears in the payment emails (event sign-ups and others).', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span></p>
+				<p><label for="asde-g-titular"><?php esc_html_e( 'Account holder', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label><input type="text" id="asde-g-titular" name="titular_cuenta" maxlength="120" value="<?php echo esc_attr( $d['titular_cuenta'] ); ?>"></p>
 			</div>
 			<?php if ( '' !== $d['provincia'] ) : ?>
 				<p class="asde-help">

@@ -3,7 +3,7 @@
  * Emails de los eventos (v0.35): publicación, inscripción confirmada, plaza libre,
  * recordatorio y cancelación.
  *
- * @var string   $tipo       publicado | confirmada | plaza | recordatorio | cancelado
+ * @var string   $tipo       publicado | confirmada | plaza | recordatorio | impago | cancelado
  * @var string   $intro      Párrafo propio del grupo al principio ('' si no hay)
  * @var string   $pie        Párrafo propio del grupo al final ('' si no hay)
  * @var string   $saludo     Nombre para saludar (leído del CRM; puede ir vacío)
@@ -21,6 +21,8 @@
  * @var string[] $falta      autorizacion | pago (recordatorio)
  * @var string   $importe    Lo que queda por pagar, «46,00 €» (recordatorio)
  * @var string   $referencia Referencia para la transferencia o el Bizum (recordatorio)
+ * @var string   $iban       IBAN del grupo (impago; '' si no lo ha escrito)
+ * @var string   $titular    A nombre de quién está la cuenta (impago)
  * @var string   $url        «Mis eventos»
  * @var string   $contacto   Email de contacto del grupo ('' si no hay)
  */
@@ -57,6 +59,8 @@ $fuerte  = static fn( string $t ): string => '<strong>' . esc_html( $t ) . '</st
 						<p style="<?php echo esc_attr( $p ); ?>"><?php echo wp_kses( sprintf( /* translators: %s: text */ __( 'Confirm it in "My events" before %s. Otherwise it will go to the next person on the list.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $fuerte( $hasta ) ), asde_html_permitido() ); ?></p>
 					<?php elseif ( 'recordatorio' === $tipo ) : ?>
 						<p style="<?php echo esc_attr( $p ); ?>"><?php echo wp_kses( sprintf( /* translators: 1: text, 2: text */ __( 'We remind you that %1$s is going to %2$s.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $fuerte( $quien ), $fuerte( $evento ) ), asde_html_permitido() ); ?></p>
+					<?php elseif ( 'impago' === $tipo ) : ?>
+						<p style="<?php echo esc_attr( $p ); ?>"><?php echo wp_kses( sprintf( /* translators: 1: text, 2: text */ __( 'We have not yet received the payment for the sign-up of %1$s for %2$s.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $fuerte( $quien ), $fuerte( $evento ) ), asde_html_permitido() ); ?></p>
 					<?php else : ?>
 						<p style="<?php echo esc_attr( $p ); ?>"><?php echo wp_kses( sprintf( /* translators: %s: text */ __( 'The event %s has been cancelled.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $fuerte( $evento ) ), asde_html_permitido() ); ?></p>
 						<?php if ( '' !== $motivo ) : ?>
@@ -88,7 +92,7 @@ $fuerte  = static fn( string $t ): string => '<strong>' . esc_html( $t ) . '</st
 						<p style="<?php echo esc_attr( $p ); ?>"><?php echo wp_kses( sprintf( /* translators: %s: text */ __( 'Sign-up is done in "My events", until %s.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $fuerte( $cierre ) ), asde_html_permitido() ); ?></p>
 					<?php endif; ?>
 
-					<?php if ( 'recordatorio' === $tipo && $falta ) : ?>
+					<?php if ( in_array( $tipo, array( 'recordatorio', 'impago' ), true ) && $falta ) : ?>
 						<p style="<?php echo esc_attr( $p ); ?>"><?php esc_html_e( 'Still missing:', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></p>
 						<ul style="margin:0 0 16px;padding-left:20px;">
 							<?php if ( in_array( 'autorizacion', $falta, true ) ) : ?>
@@ -98,6 +102,10 @@ $fuerte  = static fn( string $t ): string => '<strong>' . esc_html( $t ) . '</st
 								<li><?php echo wp_kses( sprintf( /* translators: 1: text, 2: text */ __( 'pay %1$s (reference %2$s).', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $fuerte( $importe ), esc_html( $referencia ) ), asde_html_permitido() ); ?></li>
 							<?php endif; ?>
 						</ul>
+					<?php endif; ?>
+
+					<?php if ( 'impago' === $tipo && '' !== $iban && '' !== $importe ) : ?>
+						<p style="<?php echo esc_attr( $p ); ?>"><?php echo wp_kses( sprintf( /* translators: 1: text, 2: text, 3: text */ __( 'You can pay by bank transfer to %1$s (account holder: %2$s), stating the reference %3$s.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $fuerte( $iban ), esc_html( $titular ), $fuerte( $referencia ) ), asde_html_permitido() ); ?></p>
 					<?php endif; ?>
 
 					<?php if ( '' !== $pie ) : ?>

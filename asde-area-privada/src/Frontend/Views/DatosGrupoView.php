@@ -124,6 +124,8 @@ final class DatosGrupoView extends View {
 			'poblacion'      => $this->post( 'poblacion' ),
 			'provincia'      => $this->post( 'provincia' ),
 			'email_contacto' => $this->post( 'email_contacto' ),
+			'iban'           => $this->post( 'iban' ),
+			'titular_cuenta' => $this->post( 'titular_cuenta' ),
 		);
 
 		// Cambiar la provincia de un grupo que ya tenía la suya cambia el principio de todos sus números de socio/a.

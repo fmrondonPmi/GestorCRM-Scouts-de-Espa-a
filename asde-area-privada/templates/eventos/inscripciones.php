@@ -134,6 +134,12 @@ $devolver = static function ( array $f, array $c ) use ( $campos, $fila_h, $form
 		<?php // v0.66.1: el buscador, el orden por cabeceras y «Filtrar…» los pone grids.js; aquí solo el botón de imprimir. ?>
 		<div class="asde-inscritos__barra asde-solo-pantalla">
 			<button type="button" class="button asde-button-secundario" data-asde-imprimir-tarjeta><?php esc_html_e( 'Print list', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
+			<?php if ( \AsdeBalears\AreaPrivada\Eventos\AvisoImpagos::puede( $e, $ambito ) && array_filter( $cobros, static fn( $c ) => $c['pendiente'] > 0 ) ) : // v0.66.1: aviso a quienes no han pagado. ?>
+				<form method="post" class="asde-form" onsubmit="return confirm(<?php echo esc_attr( wp_json_encode( __( 'An email will be sent to everyone with a payment pending, and a list with the contact details of the participants and their tutors to Treasury and the event director. Send it?', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) ); ?>);">
+					<?php echo $campos( 'evento_avisar_impagos' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- campos() ya escapa. ?>
+					<button type="submit" class="button"><?php esc_html_e( 'Notify those who have not paid', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
+				</form>
+			<?php endif; ?>
 		</div>
 		<table class="asde-table asde-table--inscripciones asde-solo-pantalla" data-asde-paginar>
 			<thead>
