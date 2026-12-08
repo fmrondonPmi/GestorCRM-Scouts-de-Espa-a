@@ -63,7 +63,7 @@ defined( 'ABSPATH' ) || exit;
 								}
 								?>
 							</td>
-							<td data-label="<?php echo esc_attr( esc_attr__( 'Age', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo null === $p->edad() ? '—' : esc_html( sprintf( /* translators: %d: number */ __( '%d years', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $p->edad() ) ); ?></td>
+							<td data-label="<?php echo esc_attr( esc_attr__( 'Age', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo null === $p->edad() ? '' : (int) $p->edad(); ?>"><?php echo null === $p->edad() ? '—' : esc_html( sprintf( /* translators: %d: number */ __( '%d years', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $p->edad() ) ); ?></td>
 							<td data-label="<?php echo esc_attr( esc_attr__( 'Web access', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
 								<?php if ( $u ) : ?>
 									<?php foreach ( Usuarios::roles_asde( $u ) as $rol ) : ?>

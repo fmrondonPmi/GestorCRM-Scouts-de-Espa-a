@@ -143,7 +143,7 @@ $devolver = static function ( array $f, array $c ) use ( $campos, $fila_h, $form
 					<?php if ( $e['con_coste'] ) : ?>
 						<th scope="col"><?php esc_html_e( 'Payment', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 					<?php endif; ?>
-					<th scope="col"><?php esc_html_e( 'Actions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
+					<th scope="col" data-sin-orden data-sin-filtro><?php esc_html_e( 'Actions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -275,7 +275,7 @@ $devolver = static function ( array $f, array $c ) use ( $campos, $fila_h, $form
 		<?php // Listado para imprimir: solo se ve al imprimir el cuadro (todas las personas, sin acciones; de «quién recoge» solo el nombre, no las observaciones). ?>
 		<div class="asde-listado-impreso">
 			<p class="asde-listado-impreso__titulo"><strong><?php echo esc_html( sprintf( /* translators: 1: event name, 2: date */ __( 'Participants · %1$s · %2$s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), (string) $e['nombre'], wp_date( 'd/m/Y' ) ) ); ?></strong></p>
-			<table class="asde-table asde-table--impreso">
+			<table class="asde-table asde-table--impreso" data-asde-sin-paginar="listado para imprimir de los inscritos (solo se ve al imprimir)">
 				<thead>
 					<tr>
 						<th scope="col">#</th>

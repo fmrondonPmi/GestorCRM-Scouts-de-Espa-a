@@ -84,7 +84,7 @@ $r        = $check['ratio'];
 								<br><span class="asde-comprobacion--aviso"><?php esc_html_e( 'Minor', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
 							<?php endif; ?>
 						</td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Function in the team', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Function in the team', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( InscripcionesTable::papeles()[ $m['papel'] ] ?? $m['papel'] ); ?>">
 							<?php if ( $editable ) : ?>
 								<form method="post" class="asde-inline-form">
 									<?php echo wp_kses( $campos( 'evento_equipo_papel' ), asde_html_permitido() ); ?>

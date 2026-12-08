@@ -72,7 +72,7 @@ defined( 'ABSPATH' ) || exit;
 						</td>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Category', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo '' !== $p['categoria'] ? esc_html( $p['categoria'] ) : '<span class="asde-muted">—</span>'; ?></td>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Visible to', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo ProductosTable::VIS_SOCIOS === $p['visibilidad'] ? esc_html( __( 'Members only', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) : esc_html( __( 'All', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?></td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Price', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num">
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Price', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num" data-valor="<?php echo esc_attr( null === $p['precio'] ? '' : (string) round( (float) $p['precio'], 2 ) ); ?>">
 							<?php if ( null === $p['precio'] ) : ?>
 								<span class="asde-muted"><?php esc_html_e( 'To be confirmed', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
 							<?php else : ?>
@@ -93,7 +93,7 @@ defined( 'ABSPATH' ) || exit;
 							echo $etiquetas ? esc_html( wp_trim_words( implode( ', ', $etiquetas ), 12, '…' ) ) : '<span class="asde-muted">—</span>';
 							?>
 						</td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Stock', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num">
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Stock', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num" data-valor="<?php echo esc_attr( null === $total ? '' : (string) (int) $total ); ?>">
 							<?php echo null === $total ? esc_html( __( 'No limit', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) : (int) $total; ?>
 							<?php if ( null !== $total && 0 === $total && $p['activo'] ) : ?>
 								<span class="asde-badge asde-badge--inv-pocas"><?php esc_html_e( 'Sold out', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>

@@ -134,6 +134,7 @@ final class AccesosView extends View {
 		$nombres = $this->nombres( wp_list_pluck( $users, 'ID' ) );
 		$buscar  = mb_strtolower( $this->get( 'buscar' ) );
 		$rol     = in_array( $this->get( 'rol' ), Catalogo::ROLES_DESTINO, true ) ? $this->get( 'rol' ) : '';
+		$con     = in_array( $this->get( 'extras' ), array( 'con', 'sin' ), true ) ? $this->get( 'extras' ) : '';
 		$filas   = array();
 		$extras  = Concesiones::contar_por_persona();
 		foreach ( $users as $u ) {
@@ -142,6 +143,9 @@ final class AccesosView extends View {
 				continue;
 			}
 			if ( '' !== $rol && ! in_array( $rol, (array) $u->roles, true ) ) {
+				continue;
+			}
+			if ( '' !== $con && ( 'con' === $con ) !== ( ( $extras[ $u->ID ] ?? 0 ) > 0 ) ) {
 				continue;
 			}
 			$filas[] = array(
@@ -167,6 +171,7 @@ final class AccesosView extends View {
 				'tabla'  => $tabla,
 				'buscar' => $this->get( 'buscar' ),
 				'rol'    => $rol,
+				'extras' => $con,
 				'roles'  => array_combine( Catalogo::ROLES_DESTINO, array_map( array( Roles::class, 'label' ), Catalogo::ROLES_DESTINO ) ),
 				'url'    => $this->url( 'accesos', array( 'vista' => 'personas' ) ),
 			)
@@ -216,15 +221,34 @@ final class AccesosView extends View {
 			'permiso'  => $permiso,
 			'desde'    => $periodo ? wp_date( 'Y-m-d', strtotime( '-' . $periodo . ' days' ) ) : '',
 		);
+		$actor   = (int) $this->get( 'actor' );
+		$buscar  = mb_strtolower( remove_accents( $this->get( 'q' ) ) );
 		$todas   = Auditoria::listado();
 		$filas   = Auditoria::listado( $filtros );
+		// Detalle de cada fila (caducidad y motivo): se muestra, se ordena y se busca por él.
+		$detalle = static function ( array $f ): string {
+			$d = array();
+			if ( $f['caduca'] ) {
+				$d[] = sprintf( /* translators: %s: text */ __( 'until %s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), wp_date( 'd/m/Y', strtotime( $f['caduca'] . ' 12:00' ) ) );
+			} elseif ( Auditoria::CONCEDE === $f['accion'] ) {
+				$d[] = __( 'no expiry', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' );
+			}
+			if ( '' !== $f['motivo'] ) {
+				$d[] = $f['motivo'];
+			}
+			return implode( ' · ', $d );
+		};
+		if ( $actor ) {
+			$filas = array_values( array_filter( $filas, static fn( $f ) => (int) $f['actor'] === $actor ) );
+		}
 		// Personas con algo en el historial (para el desplegable) y sus nombres.
 		$ids     = array();
 		foreach ( $todas as $f ) {
 			$ids[] = (int) $f['objetivo'];
 		}
 		$ids     = array_values( array_unique( array_filter( $ids ) ) );
-		$todos_n = array_unique( array_merge( $ids, array_map( fn( $f ) => (int) $f['actor'], $filas ) ) );
+		$actores = array_values( array_unique( array_filter( array_map( static fn( $f ) => (int) $f['actor'], $todas ) ) ) );
+		$todos_n = array_unique( array_merge( $ids, $actores, array_map( fn( $f ) => (int) $f['actor'], $filas ) ) );
 		$nombres = $this->nombres( $todos_n );
 		$cuenta  = static function ( int $uid ) use ( $nombres ): string {
 			if ( ! $uid ) {
@@ -237,6 +261,9 @@ final class AccesosView extends View {
 			}
 			return isset( $nombres[ $uid ] ) ? $nombres[ $uid ] . ' (' . $u->user_login . ')' : $u->user_login;
 		};
+		if ( '' !== $buscar ) {
+			$filas = array_values( array_filter( $filas, static fn( $f ) => str_contains( mb_strtolower( remove_accents( $detalle( $f ) ) ), $buscar ) ) );
+		}
 		$tabla   = new Tabla(
 			array(
 				'fecha'   => static fn( $f ) => $f['creado'],
@@ -244,6 +271,7 @@ final class AccesosView extends View {
 				'accion'  => static fn( $f ) => ( Auditoria::acciones()[ $f['accion'] ] ?? $f['accion'] ),
 				'persona' => static fn( $f ) => (int) $f['objetivo'] ? $cuenta( (int) $f['objetivo'] ) : Roles::label( $f['rol'] ),
 				'permiso' => static fn( $f ) => Catalogo::existe( $f['permiso'] ) ? Catalogo::descripcion( $f['permiso'] ) : $f['permiso'],
+				'detalle' => static fn( $f ) => $detalle( $f ),
 			),
 			'fecha',
 			'desc'
@@ -255,6 +283,11 @@ final class AccesosView extends View {
 			$opciones_personas[ $uid ] = $cuenta( $uid );
 		}
 		asort( $opciones_personas );
+		$opciones_actores = array();
+		foreach ( $actores as $uid ) {
+			$opciones_actores[ $uid ] = $cuenta( $uid );
+		}
+		asort( $opciones_actores );
 		return $this->tpl(
 			'accesos/historial',
 			array(
@@ -264,6 +297,10 @@ final class AccesosView extends View {
 				'cuenta'   => $cuenta,
 				'accion'   => $accion,
 				'persona'  => $objetivo,
+				'actor'    => $actor,
+				'actores'  => $opciones_actores,
+				'q'        => $this->get( 'q' ),
+				'detalle'  => $detalle,
 				'permiso'  => $permiso,
 				'periodo'  => $periodo,
 				'personas' => $opciones_personas,

@@ -52,16 +52,16 @@ $columnas = array(
 
 	<?php if ( $lectura['cuentas'] ) : ?>
 		<table class="asde-table" data-asde-paginar>
-			<thead><tr><th scope="col"><?php esc_html_e( 'Account', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><th scope="col"><?php esc_html_e( 'Period', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><th scope="col"><?php esc_html_e( 'Opening balance', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><th scope="col"><?php esc_html_e( 'Credits', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><th scope="col"><?php esc_html_e( 'Charges', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><th scope="col"><?php esc_html_e( 'Final balance', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><th scope="col"><?php esc_html_e( 'Transactions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th></tr></thead>
+			<thead><tr><th scope="col"><?php esc_html_e( 'Account', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><th scope="col"><?php esc_html_e( 'Period', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><th scope="col" data-sin-filtro><?php esc_html_e( 'Opening balance', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><th scope="col" data-sin-filtro><?php esc_html_e( 'Credits', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><th scope="col" data-sin-filtro><?php esc_html_e( 'Charges', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><th scope="col" data-sin-filtro><?php esc_html_e( 'Final balance', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th><th scope="col"><?php esc_html_e( 'Transactions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th></tr></thead>
 			<tbody>
 				<?php foreach ( $lectura['cuentas'] as $c ) : ?>
 					<tr>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Account', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo esc_html( $c['cuenta'] ); ?></td>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Period', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo esc_html( $fecha( $c['desde'] ) . ' – ' . $fecha( $c['hasta'] ) ); ?></td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Opening balance', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo null !== $c['saldo_inicial'] ? esc_html( Calculadora::euros( $c['saldo_inicial'] ) ) : '—'; ?></td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Credits', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">+<?php echo esc_html( Calculadora::euros( $c['abonos'] ) ); ?></td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Charges', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">−<?php echo esc_html( Calculadora::euros( $c['cargos'] ) ); ?></td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Final balance', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo null !== $c['saldo_final'] ? esc_html( Calculadora::euros( $c['saldo_final'] ) ) : '—'; ?></td>
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Opening balance', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo null !== $c['saldo_inicial'] ? esc_attr( number_format( (float) $c['saldo_inicial'], 2, '.', '' ) ) : ''; ?>"><?php echo null !== $c['saldo_inicial'] ? esc_html( Calculadora::euros( $c['saldo_inicial'] ) ) : '—'; ?></td>
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Credits', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( number_format( (float) $c['abonos'], 2, '.', '' ) ); ?>">+<?php echo esc_html( Calculadora::euros( $c['abonos'] ) ); ?></td>
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Charges', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( number_format( (float) -abs( $c['cargos'] ), 2, '.', '' ) ); ?>">−<?php echo esc_html( Calculadora::euros( $c['cargos'] ) ); ?></td>
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Final balance', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo null !== $c['saldo_final'] ? esc_attr( number_format( (float) $c['saldo_final'], 2, '.', '' ) ) : ''; ?>"><?php echo null !== $c['saldo_final'] ? esc_html( Calculadora::euros( $c['saldo_final'] ) ) : '—'; ?></td>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Transactions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo (int) $c['movimientos']; ?></td>
 					</tr>
 				<?php endforeach; ?>
@@ -101,12 +101,50 @@ $columnas = array(
 	</section>
 <?php endif; ?>
 
-<?php if ( $movs ) : ?>
+<?php if ( $movs || $total ) : ?>
 	<section class="asde-card" data-asde-plegable="banco-previa">
 		<h3><?php echo (int) $total; ?> <?php esc_html_e( 'transactions ·', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?> <?php echo (int) $nuevos; ?> <?php esc_html_e( 'new', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></h3>
 		<?php if ( $posibles ) : ?>
 			<p class="asde-help asde-help--warning"><?php echo (int) $posibles; ?> <?php esc_html_e( 'new ones match another already imported one in account, date and amount (the same transaction from another format?). They will be imported; if they are surplus, mark them as reviewed.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></p>
 		<?php endif; ?>
+		<details class="asde-filtrar"<?php echo ! empty( $filtros_abiertos ) ? ' open' : ''; ?>>
+			<summary><?php esc_html_e( 'Filter…', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></summary>
+			<form method="get" action="<?php echo esc_url( $url ); ?>" class="asde-filtrar__campos">
+				<?php foreach ( ( $ocultos ?? array() ) as $k => $v ) : ?>
+					<input type="hidden" name="<?php echo esc_attr( $k ); ?>" value="<?php echo esc_attr( $v ); ?>">
+				<?php endforeach; ?>
+				<label for="asde-previa-q"><span><?php esc_html_e( 'Description', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
+					<input type="search" id="asde-previa-q" name="q" value="<?php echo esc_attr( $filtros['q'] ?? '' ); ?>" autocomplete="off">
+				</label>
+				<label for="asde-previa-desde"><span><?php esc_html_e( 'Date from', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
+					<input type="date" id="asde-previa-desde" name="desde" value="<?php echo esc_attr( $filtros['desde'] ?? '' ); ?>">
+				</label>
+				<label for="asde-previa-hasta"><span><?php esc_html_e( 'Date to', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
+					<input type="date" id="asde-previa-hasta" name="hasta" value="<?php echo esc_attr( $filtros['hasta'] ?? '' ); ?>">
+				</label>
+				<label for="asde-previa-imin"><span><?php esc_html_e( 'Minimum amount', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
+					<input type="text" id="asde-previa-imin" name="imin" inputmode="decimal" value="<?php echo esc_attr( $filtros['imin'] ?? '' ); ?>">
+				</label>
+				<label for="asde-previa-imax"><span><?php esc_html_e( 'Maximum amount', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
+					<input type="text" id="asde-previa-imax" name="imax" inputmode="decimal" value="<?php echo esc_attr( $filtros['imax'] ?? '' ); ?>">
+				</label>
+				<label for="asde-previa-estado"><span><?php esc_html_e( 'On the website', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
+					<select id="asde-previa-estado" name="estado" data-asde-autoenviar>
+						<option value=""><?php esc_html_e( 'All', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+						<option value="nuevo" <?php selected( $filtros['estado'] ?? '', 'nuevo' ); ?>><?php esc_html_e( 'New', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+						<option value="posible" <?php selected( $filtros['estado'] ?? '', 'posible' ); ?>><?php esc_html_e( 'New (possible duplicate)', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+						<option value="duplicado" <?php selected( $filtros['estado'] ?? '', 'duplicado' ); ?>><?php esc_html_e( 'Already imported', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+					</select>
+				</label>
+				<button type="submit" class="button"><?php esc_html_e( 'Filter', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
+				<?php if ( ! empty( $filtros_abiertos ) ) : ?>
+					<a href="<?php echo esc_url( add_query_arg( 'previa', $token, $url ) ); ?>"><?php esc_html_e( 'Clear filters', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></a>
+				<?php endif; ?>
+			</form>
+		</details>
+		<?php if ( ! $movs ) : ?>
+			<p><?php esc_html_e( 'There are no transactions with this filter.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></p>
+		<?php else : ?>
 		<table class="asde-table" data-asde-paginada="servidor">
 			<thead>
 				<tr>
@@ -139,6 +177,7 @@ $columnas = array(
 				<?php endforeach; ?>
 			</tbody>
 		</table>
+		<?php endif; ?>
 		<?php echo wp_kses( $tabla->paginacion(), asde_html_permitido() ); ?>
 	</section>
 <?php endif; ?>

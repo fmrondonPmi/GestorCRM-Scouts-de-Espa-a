@@ -169,7 +169,7 @@ $yo              = get_current_user_id();
 					<th scope="col"><?php esc_html_e( 'Description', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 					<th scope="col" class="asde-num"><?php esc_html_e( 'Amount', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 					<th scope="col"><?php esc_html_e( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
-					<th scope="col" class="asde-no-print"><?php esc_html_e( 'Actions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
+					<th scope="col" class="asde-no-print" data-sin-orden data-sin-filtro><?php esc_html_e( 'Actions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -207,7 +207,7 @@ $yo              = get_current_user_id();
 							<?php endif; ?>
 						</td>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Amount', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num"><?php echo esc_html( $euros( $g['importe'] ) ); ?></td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( $anulado ? __( 'Cancelled', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) : ( GastosTable::estados()[ $g['estado'] ] ?? $g['estado'] ) ); ?>">
 							<span class="asde-badge asde-badge--gasto-<?php echo esc_attr( $estado ); ?>"><?php echo esc_html( $anulado ? __( 'Cancelled', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) : ( GastosTable::estados()[ $g['estado'] ] ?? $g['estado'] ) ); ?></span>
 							<?php if ( '' !== $g['motivo'] && ( $anulado || GastosTable::RECHAZADO === $g['estado'] ) ) : ?>
 								<br><span class="asde-muted"><?php echo esc_html( sprintf( /* translators: %s: text */ __( 'Reason: %s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), asde_guardado( (string) $g['motivo'] ) ) ); ?></span>

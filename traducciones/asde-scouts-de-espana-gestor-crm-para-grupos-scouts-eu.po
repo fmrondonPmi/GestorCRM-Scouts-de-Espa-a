@@ -9,6 +9,26 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: asde-scouts-de-espana-gestor-crm-para-grupos-scouts\n"
 
+#: templates/tesoreria/banco.php
+msgid "Date from"
+msgstr "Hasierako data"
+
+#: templates/tesoreria/banco.php
+msgid "Date to"
+msgstr "Amaierako data"
+
+#: templates/tesoreria/banco.php
+msgid "Minimum amount"
+msgstr "Gutxieneko zenbatekoa"
+
+#: templates/tesoreria/banco.php
+msgid "Maximum amount"
+msgstr "Gehieneko zenbatekoa"
+
+#: src/Idiomas/TextosJs.php
+msgid "Filter…"
+msgstr "Iragazi…"
+
 #: templates/reintegros/index.php
 msgid "The account is not mine"
 msgstr "Kontua ez da nirea"

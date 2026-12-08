@@ -50,7 +50,7 @@ $naturaleza = static function ( string $nombre, string $actual, string $id ): st
 				<tr>
 					<th scope="col"><?php esc_html_e( 'Name and class', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 					<th scope="col" class="asde-num"><?php esc_html_e( 'Transactions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
-					<th scope="col" class="asde-num"><?php esc_html_e( 'Sum', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
+					<th scope="col" class="asde-num" data-sin-filtro><?php esc_html_e( 'Sum', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
 					<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span></th>
 				</tr>
 			</thead>
@@ -65,7 +65,7 @@ $naturaleza = static function ( string $nombre, string $actual, string $id ): st
 					$n = $u['gastos'] + $u['ingresos'];
 					?>
 					<tr>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Name and class', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Name and class', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( $t['nombre'] ); ?>">
 							<form method="post" action="<?php echo esc_url( $aqui ); ?>" class="asde-form__fila asde-form__fila--compacta">
 								<?php wp_nonce_field( 'asde_banco_tipos' ); ?>
 								<input type="hidden" name="asde_action" value="tipo_cambiar">
@@ -84,7 +84,7 @@ $naturaleza = static function ( string $nombre, string $actual, string $id ): st
 								0
 							<?php endif; ?>
 						</td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Sum', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-num asde-importe <?php echo $u['total'] >= 0 ? 'asde-importe--ingreso' : 'asde-importe--gasto'; ?>"><?php echo $n ? esc_html( ( $u['total'] > 0 ? '+' : '' ) . Calculadora::euros( $u['total'] ) ) : '<span class="asde-muted">—</span>'; ?></td>
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Sum', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo $n ? esc_attr( number_format( (float) $u['total'], 2, '.', '' ) ) : ''; ?>" class="asde-num asde-importe <?php echo $u['total'] >= 0 ? 'asde-importe--ingreso' : 'asde-importe--gasto'; ?>"><?php echo $n ? esc_html( ( $u['total'] > 0 ? '+' : '' ) . Calculadora::euros( $u['total'] ) ) : '<span class="asde-muted">—</span>'; ?></td>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Actions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
 							<?php if ( ! $n ) : ?>
 								<form method="post" action="<?php echo esc_url( $aqui ); ?>">

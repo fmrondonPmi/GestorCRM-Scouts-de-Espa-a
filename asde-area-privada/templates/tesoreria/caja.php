@@ -116,7 +116,7 @@ foreach ( $tipos as $t ) {
 								</span>
 							<?php endif; ?>
 						</td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Item', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo CajaTable::INICIAL === $a['clase'] ? '—' : esc_html( LibroMayor::partida_caja( $a, $tipos ) ); ?></td>
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Item', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"<?php echo CajaTable::INICIAL === $a['clase'] ? ' data-valor=""' : ''; ?>><?php echo CajaTable::INICIAL === $a['clase'] ? '—' : esc_html( LibroMayor::partida_caja( $a, $tipos ) ); ?></td>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Amount', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" class="asde-importe <?php echo $a['importe'] >= 0 ? 'asde-importe--ingreso' : 'asde-importe--gasto'; ?>"><?php echo esc_html( ( $a['importe'] > 0 ? '+' : '' ) . $euros( $a['importe'] ) ); ?></td>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Balance', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo esc_html( $euros( $a['saldo'] ) ); ?></td>
 						<td data-label="">

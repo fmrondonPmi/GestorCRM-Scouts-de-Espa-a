@@ -111,7 +111,7 @@ $revisar = static fn( array $ids ) => add_query_arg(
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Date', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo esc_html( wp_date( 'd/m/Y H:i', strtotime( $l['creado'] . ' UTC' ) ) ); ?></td>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'File', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo esc_html( $l['fichero'] ); ?> <span class="asde-muted">(<?php echo 'n43' === $l['origen'] ? 'Norma 43' : 'CSV'; ?>)</span></td>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Account', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo esc_html( $l['cuentas'] ); ?></td>
-						<td data-label="<?php echo esc_attr( esc_attr__( 'Period', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo $l['desde'] ? esc_html( wp_date( 'd/m/Y', strtotime( $l['desde'] . ' 12:00' ) ) . ' – ' . wp_date( 'd/m/Y', strtotime( $l['hasta'] . ' 12:00' ) ) ) : '—'; ?></td>
+						<td data-label="<?php echo esc_attr( esc_attr__( 'Period', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"<?php echo $l['desde'] ? '' : ' data-valor=""'; ?>><?php echo $l['desde'] ? esc_html( wp_date( 'd/m/Y', strtotime( $l['desde'] . ' 12:00' ) ) . ' – ' . wp_date( 'd/m/Y', strtotime( $l['hasta'] . ' 12:00' ) ) ) : '—'; ?></td>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'Transactions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo (int) $l['nuevos']; ?> <?php esc_html_e( 'new', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?><?php echo (int) $l['duplicados'] ? ' · ' . esc_html( sprintf( /* translators: %d: number */ __( '%d already imported', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), (int) $l['duplicados'] ) ) : ''; ?></td>
 						<td data-label="<?php echo esc_attr( esc_attr__( 'By', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>"><?php echo $autor ? esc_html( $autor->user_login ) : '—'; ?></td>
 					</tr>
@@ -144,36 +144,65 @@ $revisar = static fn( array $ids ) => add_query_arg(
 		<?php endif; ?>
 	</header>
 
-	<?php /* v0.31: primero el cuadro de búsqueda y después los tres desplegables y «Filtrar», en una línea. */ ?>
-	<form method="get" action="<?php echo esc_url( $url ); ?>" class="asde-filter asde-filter--una-linea">
-		<label for="asde-banco-q" class="screen-reader-text"><?php esc_html_e( 'Search', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
-		<input type="search" id="asde-banco-q" name="q" value="<?php echo esc_attr( $filtros['q'] ); ?>" placeholder="<?php echo esc_attr( esc_attr__( 'Description, payer or reference', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
-		<label for="asde-banco-estado" class="screen-reader-text"><?php esc_html_e( 'Show', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
-		<select id="asde-banco-estado" name="estado" data-asde-autoenviar>
-			<option value=""><?php esc_html_e( 'All', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
-			<?php foreach ( ( BancoTable::estados() ) as $k => $label ) : ?>
-				<option value="<?php echo esc_attr( $k ); ?>" <?php selected( $filtros['estado'], $k ); ?>><?php echo esc_html( $label ); ?></option>
-			<?php endforeach; ?>
-		</select>
-		<select name="tipo" aria-label="<?php echo esc_attr( esc_attr__( 'Type', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-asde-autoenviar>
-			<option value=""><?php esc_html_e( 'Income and expenses', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
-			<option value="ingresos" <?php selected( $filtros['tipo'], 'ingresos' ); ?>><?php esc_html_e( 'Income only', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
-			<option value="gastos" <?php selected( $filtros['tipo'], 'gastos' ); ?>><?php esc_html_e( 'Expenses only', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
-		</select>
-		<?php if ( $tipos ) : ?>
-			<select name="clase" aria-label="<?php echo esc_attr( esc_attr__( 'Type of expense or income', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-asde-autoenviar>
-				<option value=""><?php esc_html_e( 'All types', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
-				<?php foreach ( $tipos as $t ) : ?>
-					<option value="<?php echo (int) $t['id']; ?>" <?php selected( $filtros['clase'], (string) $t['id'] ); ?>><?php echo esc_html( $t['nombre'] ); ?></option>
-				<?php endforeach; ?>
-				<option value="sin" <?php selected( $filtros['clase'], 'sin' ); ?>><?php esc_html_e( 'Reviewed with no type', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
-			</select>
-		<?php endif; ?>
-		<button type="submit" class="button"><?php esc_html_e( 'Filter', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
-	</form>
+	<?php /* v0.66.1: el filtro va en el cuadro plegable «Filtrar…», con un campo por columna (fecha, descripción, importe, estado, familia) y los tipos. */ ?>
+	<details class="asde-filtrar"<?php echo ! empty( $filtros_abiertos ) ? ' open' : ''; ?>>
+		<summary><?php esc_html_e( 'Filter…', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></summary>
+		<form method="get" action="<?php echo esc_url( $url ); ?>" class="asde-filtrar__campos">
+			<input type="hidden" name="orden" value="<?php echo esc_attr( $tabla->orden() ); ?>">
+			<input type="hidden" name="dir" value="<?php echo esc_attr( $tabla->dir() ); ?>">
+			<label for="asde-banco-q"><span><?php esc_html_e( 'Description', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
+				<input type="search" id="asde-banco-q" name="q" value="<?php echo esc_attr( $filtros['q'] ); ?>" placeholder="<?php echo esc_attr( esc_attr__( 'Description, payer or reference', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" autocomplete="off">
+			</label>
+			<label for="asde-banco-desde"><span><?php esc_html_e( 'Date from', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
+				<input type="date" id="asde-banco-desde" name="desde" value="<?php echo esc_attr( $filtros['desde'] ?? '' ); ?>">
+			</label>
+			<label for="asde-banco-hasta"><span><?php esc_html_e( 'Date to', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
+				<input type="date" id="asde-banco-hasta" name="hasta" value="<?php echo esc_attr( $filtros['hasta'] ?? '' ); ?>">
+			</label>
+			<label for="asde-banco-imin"><span><?php esc_html_e( 'Minimum amount', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
+				<input type="text" id="asde-banco-imin" name="imin" inputmode="decimal" value="<?php echo esc_attr( $filtros['imin'] ?? '' ); ?>">
+			</label>
+			<label for="asde-banco-imax"><span><?php esc_html_e( 'Maximum amount', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
+				<input type="text" id="asde-banco-imax" name="imax" inputmode="decimal" value="<?php echo esc_attr( $filtros['imax'] ?? '' ); ?>">
+			</label>
+			<label for="asde-banco-estado"><span><?php esc_html_e( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
+				<select id="asde-banco-estado" name="estado" data-asde-autoenviar>
+					<option value=""><?php esc_html_e( 'All', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+					<?php foreach ( ( BancoTable::estados() ) as $k => $label ) : ?>
+						<option value="<?php echo esc_attr( $k ); ?>" <?php selected( $filtros['estado'], $k ); ?>><?php echo esc_html( $label ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</label>
+			<label for="asde-banco-tipo"><span><?php esc_html_e( 'Type', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
+				<select id="asde-banco-tipo" name="tipo" data-asde-autoenviar>
+					<option value=""><?php esc_html_e( 'Income and expenses', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+					<option value="ingresos" <?php selected( $filtros['tipo'], 'ingresos' ); ?>><?php esc_html_e( 'Income only', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+					<option value="gastos" <?php selected( $filtros['tipo'], 'gastos' ); ?>><?php esc_html_e( 'Expenses only', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+				</select>
+			</label>
+			<?php if ( $tipos ) : ?>
+				<label for="asde-banco-clase"><span><?php esc_html_e( 'Type of expense or income', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
+					<select id="asde-banco-clase" name="clase" data-asde-autoenviar>
+						<option value=""><?php esc_html_e( 'All types', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+						<?php foreach ( $tipos as $t ) : ?>
+							<option value="<?php echo (int) $t['id']; ?>" <?php selected( $filtros['clase'], (string) $t['id'] ); ?>><?php echo esc_html( $t['nombre'] ); ?></option>
+						<?php endforeach; ?>
+						<option value="sin" <?php selected( $filtros['clase'], 'sin' ); ?>><?php esc_html_e( 'Reviewed with no type', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+					</select>
+				</label>
+			<?php endif; ?>
+			<label for="asde-banco-fam"><span><?php esc_html_e( 'Family', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
+				<input type="search" id="asde-banco-fam" name="fam" value="<?php echo esc_attr( $filtros['fam'] ?? '' ); ?>" autocomplete="off">
+			</label>
+			<button type="submit" class="button"><?php esc_html_e( 'Filter', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
+			<?php if ( ! empty( $filtros_abiertos ) ) : ?>
+				<a href="<?php echo esc_url( add_query_arg( 'estado', '', $url ) ); ?>"><?php esc_html_e( 'Clear filters', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></a>
+			<?php endif; ?>
+		</form>
+	</details>
 
 	<?php if ( ! $movs ) : ?>
-		<p><?php echo $filtros['estado'] || $filtros['tipo'] || $filtros['q'] || $filtros['clase'] ? esc_html( __( 'There are no transactions with this filter.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) : esc_html( __( 'There are no transactions yet: import the first bank file.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?></p>
+		<p><?php echo $filtros['estado'] || $filtros['tipo'] || $filtros['q'] || $filtros['clase'] || ! empty( $filtros_abiertos ) ? esc_html( __( 'There are no transactions with this filter.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) : esc_html( __( 'There are no transactions yet: import the first bank file.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?></p>
 	<?php else : ?>
 		<?php $hay_pendientes = (bool) array_filter( $movs, static fn( $m ) => BancoTable::PENDIENTE === $m['estado'] ); ?>
 		<?php if ( $hay_pendientes ) : ?>
@@ -194,7 +223,7 @@ $revisar = static fn( array $ids ) => add_query_arg(
 					<?php foreach ( $columnas as $col => $etiqueta ) : ?>
 						<th scope="col"<?php echo wp_kses( $tabla->aria_sort( $col ), asde_html_permitido() ); ?>><?php echo wp_kses( $tabla->cabecera( $col, $etiqueta ), asde_html_permitido() ); ?></th>
 					<?php endforeach; ?>
-					<th scope="col"><?php esc_html_e( 'Family', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></th>
+					<th scope="col"<?php echo wp_kses( $tabla->aria_sort( 'familia' ), asde_html_permitido() ); ?>><?php echo wp_kses( $tabla->cabecera( 'familia', __( 'Family', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ), asde_html_permitido() ); ?></th>
 					<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span></th>
 				</tr>
 			</thead>

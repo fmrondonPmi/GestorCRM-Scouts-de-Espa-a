@@ -10,6 +10,8 @@
  * @var array<string, int>                                  $incid    estado => nº de socios activos
  * @var string                                              $filtro
  * @var string                                              $q
+ * @var string                                              $seccion  Filtro por sección ('' = todas)
+ * @var string                                              $acceso   Filtro por acceso web: 'con' o 'sin' ('' = todos)
  * @var string                                              $siguiente
  * @var array<string, string>                               $generados nº Scouts de España => nº local
  * @var array<string, WP_User>                              $usuarios
@@ -132,32 +134,50 @@ $columnas = array(
 
 <section class="asde-card">
 	<?php /* v0.29: el filtro actualiza solo la lista (parcial.js), y busca al escribir desde la 3.ª letra. */ ?>
-	<form method="get" action="<?php echo esc_url( $url ); ?>" class="asde-filter asde-filter--una-linea" data-asde-parcial-form="personas-lista">
-		<label for="asde-ver"><?php esc_html_e( 'Show', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
-		<select id="asde-ver" name="ver" data-asde-autoenviar>
-			<?php foreach ( ( PersonasView::filtros() ) as $k => $label ) : ?>
-				<option value="<?php echo esc_attr( $k ); ?>" <?php selected( $filtro, $k ); ?>><?php echo esc_html( $label ); ?></option>
-			<?php endforeach; ?>
-		</select>
-		<span class="asde-filter__buscar">
-			<label for="asde-q-personas" class="screen-reader-text"><?php esc_html_e( 'Search', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
-			<input type="search" id="asde-q-personas" name="q" value="<?php echo esc_attr( $q ); ?>" placeholder="<?php echo esc_attr( esc_attr__( 'Name or member no.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-asde-buscar autocomplete="off">
+	<details class="asde-filtrar"<?php echo '' !== $q || 'activas' !== $filtro || '' !== $seccion || '' !== $acceso ? ' open' : ''; ?>>
+		<summary><?php esc_html_e( 'Filter…', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></summary>
+		<form method="get" action="<?php echo esc_url( $url ); ?>" class="asde-filtrar__campos" data-asde-parcial-form="personas-lista">
+			<label><?php esc_html_e( 'Show', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?>
+				<select name="ver" data-asde-autoenviar>
+					<?php foreach ( ( PersonasView::filtros() ) as $k => $label ) : ?>
+						<option value="<?php echo esc_attr( $k ); ?>" <?php selected( $filtro, $k ); ?>><?php echo esc_html( $label ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</label>
+			<label><?php esc_html_e( 'Search', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?>
+				<input type="search" id="asde-q-personas" name="q" value="<?php echo esc_attr( $q ); ?>" placeholder="<?php echo esc_attr( esc_attr__( 'Name or member no.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-asde-buscar autocomplete="off">
+			</label>
+			<label><?php esc_html_e( 'Membership', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?>
+				<select name="seccion" data-asde-autoenviar>
+					<option value=""><?php esc_html_e( 'All', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+					<?php foreach ( Secciones::all() as $slug => $datos ) : ?>
+						<option value="<?php echo esc_attr( $slug ); ?>" <?php selected( $seccion, $slug ); ?>><?php echo esc_html( $datos['nombre'] ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</label>
+			<label><?php esc_html_e( 'Web access', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?>
+				<select name="acceso" data-asde-autoenviar>
+					<option value=""><?php esc_html_e( 'All', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+					<option value="con" <?php selected( $acceso, 'con' ); ?>><?php esc_html_e( 'Yes', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+					<option value="sin" <?php selected( $acceso, 'sin' ); ?>><?php esc_html_e( 'No', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+				</select>
+			</label>
 			<button type="submit" class="button"><?php esc_html_e( 'Filter', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
-		</span>
-		<?php // En el móvil no se ven los encabezados de la tabla: se ordena desde aquí. ?>
-		<span class="asde-solo-movil">
-			<label for="asde-orden-personas"><?php esc_html_e( 'Sort by', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
-			<select id="asde-orden-personas" name="orden">
-				<?php foreach ( $columnas as $col => $etiqueta ) : ?>
-					<option value="<?php echo esc_attr( $col ); ?>" <?php selected( $tabla->orden(), $col ); ?>><?php echo esc_html( $etiqueta ); ?></option>
-				<?php endforeach; ?>
-			</select>
-			<select name="dir" aria-label="<?php echo esc_attr( esc_attr__( 'Direction', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
-				<option value="asc" <?php selected( $tabla->dir(), 'asc' ); ?>><?php esc_html_e( 'Ascending', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
-				<option value="desc" <?php selected( $tabla->dir(), 'desc' ); ?>><?php esc_html_e( 'Descending', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
-			</select>
-		</span>
-	</form>
+			<?php // En el móvil no se ven los encabezados de la tabla: se ordena desde aquí. ?>
+			<span class="asde-solo-movil">
+				<label for="asde-orden-personas"><?php esc_html_e( 'Sort by', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></label>
+				<select id="asde-orden-personas" name="orden">
+					<?php foreach ( $columnas as $col => $etiqueta ) : ?>
+						<option value="<?php echo esc_attr( $col ); ?>" <?php selected( $tabla->orden(), $col ); ?>><?php echo esc_html( $etiqueta ); ?></option>
+					<?php endforeach; ?>
+				</select>
+				<select name="dir" aria-label="<?php echo esc_attr( esc_attr__( 'Direction', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+					<option value="asc" <?php selected( $tabla->dir(), 'asc' ); ?>><?php esc_html_e( 'Ascending', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+					<option value="desc" <?php selected( $tabla->dir(), 'desc' ); ?>><?php esc_html_e( 'Descending', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></option>
+				</select>
+			</span>
+		</form>
+	</details>
 
 	<div data-asde-parcial="personas-lista">
 	<?php if ( $lista ) : ?>

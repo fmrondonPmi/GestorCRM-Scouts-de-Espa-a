@@ -169,7 +169,19 @@
 		Array.prototype.forEach.call( c.querySelectorAll( 'form, details, script, style, select, textarea, .screen-reader-text' ), function ( n ) {
 			n.parentNode.removeChild( n );
 		} );
-		return ( c.textContent || '' ).replace( /\s+/g, ' ' ).trim();
+		var t = ( c.textContent || '' ).replace( /\s+/g, ' ' ).trim();
+		if ( '' === t ) {
+			// Una celda que solo tiene campos (p. ej. «renombrar»): vale el texto de sus campos.
+			t = Array.prototype.map.call( td.querySelectorAll( 'input[type="text"], input[type="search"], input[type="number"], input[type="date"], input:not([type])' ), function ( i ) {
+				return i.value;
+			} ).join( ' ' ).replace( /\s+/g, ' ' ).trim();
+			if ( '' === t ) {
+				t = Array.prototype.map.call( td.querySelectorAll( 'select' ), function ( sel ) {
+					return sel.selectedIndex > -1 && sel.value ? sel.options[ sel.selectedIndex ].text : '';
+				} ).join( ' ' ).replace( /\s+/g, ' ' ).trim(); // Una celda con solo desplegables: el texto de la opción elegida.
+			}
+		}
+		return /^[—–-]$/.test( t ) ? '' : t; // Un guion solo es «sin dato»: los vacíos van siempre al final.
 	}
 
 	function textoCabecera( th ) {
@@ -182,7 +194,7 @@
 
 	// «1.234,50 €» → 1234.5; null si no es un número.
 	function aNumero( v, atributo ) {
-		var t = String( v ).replace( /[\s€%$]/g, '' ).replace( /^\+/, '' );
+		var t = String( v ).replace( /[\s€%$]/g, '' ).replace( /^\+/, '' ).replace( /[−–]/, '-' ); // Signo menos Unicode incluido.
 		if ( '' === t ) {
 			return null;
 		}
@@ -191,6 +203,9 @@
 		}
 		if ( /^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test( t ) ) {
 			return parseFloat( t.replace( /\./g, '' ).replace( ',', '.' ) );
+		}
+		if ( /^-?\d{1,3}(,\d{3})+\.\d+$/.test( t ) ) { // Idioma inglés: 1,234.50
+			return parseFloat( t.replace( /,/g, '' ) );
 		}
 		return /^-?\d+([.,]\d+)?$/.test( t ) ? parseFloat( t.replace( ',', '.' ) ) : null;
 	}
@@ -236,11 +251,16 @@
 			var llenos = valores.filter( function ( v ) {
 				return '' !== v;
 			} );
-			var util = '' !== etiqueta && llenos.length > 0;
+			// El valor de una celda con data-valor se lee como atributo (punto decimal); el de las demás, como texto visible.
+			var esNum = function ( tr ) {
+				var td = tr.cells[ idx ];
+				var v = textoCelda( td );
+				return '' === v || null !== aNumero( v, !! td && td.hasAttribute( 'data-valor' ) );
+			};
+			var oculta = window.getComputedStyle && 'none' === window.getComputedStyle( th ).display;
+			var util = '' !== etiqueta && llenos.length > 0 && ! oculta;
 			var tipo = 'texto';
-			if ( llenos.length && llenos.every( function ( v ) {
-				return null !== aNumero( v, conAtributo );
-			} ) ) {
+			if ( llenos.length && filas.every( esNum ) ) {
 				tipo = 'num';
 			} else if ( llenos.length && llenos.every( function ( v ) {
 				return null !== aFecha( v );
@@ -286,6 +306,10 @@
 			return;
 		}
 		this.ordenables();
+		if ( this.tabla.hasAttribute( 'data-asde-sin-filtro' ) ) {
+			this.quitarPanel(); // Una tabla sin filtro (editor, celdas con campos) no lleva el cuadro «Filtrar…».
+			return;
+		}
 		this.panel();
 	};
 
@@ -347,7 +371,7 @@
 			if ( 'none' === dir ) {
 				v = parseFloat( tr.getAttribute( 'data-asde-orig' ) ) || 0;
 			} else if ( 'num' === col.tipo ) {
-				v = aNumero( texto, col.atributo );
+				v = aNumero( texto, !! tr.cells[ idx ] && tr.cells[ idx ].hasAttribute( 'data-valor' ) );
 			} else if ( 'fecha' === col.tipo ) {
 				v = aFecha( texto );
 			} else {
@@ -426,7 +450,7 @@
 		} );
 		campo( asdeT( 'Search' ), buscar );
 		cols.forEach( function ( c ) {
-			var lista = 'lista' === c.th.getAttribute( 'data-filtro' ) || ( 'texto' !== c.th.getAttribute( 'data-filtro' ) && c.distintos.length > 1 && c.distintos.length <= 8 && c.distintos.every( function ( v ) {
+			var lista = 'lista' === c.th.getAttribute( 'data-filtro' ) || ( 'texto' !== c.th.getAttribute( 'data-filtro' ) && 'texto' === c.tipo && c.distintos.length > 1 && c.distintos.length <= 8 && c.distintos.every( function ( v ) {
 				return v.length <= 40;
 			} ) );
 			var ctl;
@@ -542,8 +566,10 @@
 				var t = textos[ parseInt( k, 10 ) ] || '';
 				return f.lista ? t === normalizar( f.v ) : t.indexOf( normalizar( f.v ) ) > -1;
 			} );
-			total++;
-			visibles += coincide ? 1 : 0;
+			if ( ! tr.hasAttribute( 'hidden' ) ) { // Las filas que oculta otro script no cuentan.
+				total++;
+				visibles += coincide ? 1 : 0;
+			}
 			g.forEach( function ( fila ) {
 				fila.classList.toggle( 'asde-grid-filtrada', ! coincide );
 			} );

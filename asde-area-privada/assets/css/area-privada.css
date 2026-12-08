@@ -3588,7 +3588,7 @@ dialog.asde-modal--email-vista {
 	body.asde-imprime-tarjeta .asde-ap .asde-imprime-esta .asde-listado-impreso { display: block !important; }
 	body.asde-imprime-tarjeta .asde-ap .asde-imprime-esta .asde-listado-impreso .asde-table { font-size: 11px; width: 100%; }
 	body.asde-imprime-tarjeta .asde-ap .asde-imprime-esta .asde-listado-impreso th,
-	body.asde-imprime-tarjeta .asde-ap .asde-imprime-esta .asde-listado-impreso td { border: 1px solid #999; padding: 3px 5px; }
+	body.asde-imprime-tarjeta .asde-ap .asde-imprime-esta .asde-listado-impreso td { border: 1px solid var(--asde-border); padding: 3px 5px; }
 	body.asde-imprime-tarjeta .asde-ap .asde-imprime-esta .asde-listado-impreso tr { break-inside: avoid; }
 	body.asde-imprime-tarjeta .asde-ap .asde-imprime-esta .asde-card__title { font-size: 18px; margin: 0 0 8px; }
 }

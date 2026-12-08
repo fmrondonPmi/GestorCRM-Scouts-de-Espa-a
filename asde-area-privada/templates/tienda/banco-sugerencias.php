@@ -45,7 +45,7 @@ $fecha = static fn( string $f ): string => wp_date( 'd/m/Y', strtotime( $f . ' 1
 						<?php echo esc_html( $fecha( $m['fecha'] ) ); ?><?php echo '' !== $m['ordenante'] ? ' · ' . esc_html( $m['ordenante'] ) : ''; ?><br>
 						<span class="asde-muted"><?php echo esc_html( $m['concepto'] ); ?></span>
 					</td>
-					<td data-label="<?php echo esc_attr( esc_attr__( 'Amount', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>">
+					<td data-label="<?php echo esc_attr( esc_attr__( 'Amount', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ); ?>" data-valor="<?php echo esc_attr( (string) round( (float) $m['importe'], 2 ) ); ?>">
 						<?php echo esc_html( Calculadora::euros( $m['importe'] ) ); ?>
 						<?php if ( $s['coincide'] ) : ?>
 							<br><span class="asde-badge asde-badge--pago-pagado"><?php esc_html_e( 'Matches the order', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
