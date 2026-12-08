@@ -69,7 +69,8 @@ try {
 	$tpl   = (string) file_get_contents( $raiz . '/templates/eventos/inscripciones.php' );
 	$ok( str_contains( $vista, "case 'evento_avisar_impagos'" ) && str_contains( $vista, 'AvisoImpagos::enviar' ), 'la acción del formulario llama a AvisoImpagos::enviar (con la comprobación del nonce del evento)' );
 	$ok( str_contains( $tpl, "campos( 'evento_avisar_impagos' )" ) && str_contains( $tpl, 'AvisoImpagos::puede' ), 'el botón está en Inscripciones y solo lo ve quien puede' );
-	$ok( str_contains( $tpl, 'confirm(' ), 'pide confirmación antes de enviar' );
+	$ok( str_contains( $tpl, 'data-asde-confirmar' ), 'pide confirmación antes de enviar' );
+	$ok( substr_count( $tpl, 'data-filtro="lista"' ) >= 2 && str_contains( $tpl, "? __( 'No'," ), 'el filtro de Inscripciones: Estado y Pago son desplegables (Pago, sí/no)' );
 	$e = array( 'con_coste' => 0, 'estado' => 'publicado', 'cerrado_en' => null );
 	$ok( ! AvisoImpagos::puede( $e, \AsdeBalears\AreaPrivada\Auth\Ambito::actual() ), 'un evento sin coste no tiene aviso de impagos' );
 } catch ( Throwable $e ) {

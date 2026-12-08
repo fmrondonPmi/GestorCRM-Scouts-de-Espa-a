@@ -15,7 +15,7 @@
  *  - cada cabecera con texto se convierte en un botón que ordena (1.º clic ascendente, 2.º descendente, 3.º vuelve al
  *    orden original); detecta números («1.234,50 €»), fechas (dd/mm/aaaa) y texto (sin distinguir acentos ni mayúsculas);
  *    el valor de una celda es su atributo data-valor o, si no lo tiene, su texto (sin formularios ni «details»);
- *  - encima de la tabla, un cuadro plegable «Filtrar…» con un buscador general y un campo por columna (desplegable si
+ *  - encima de la tabla, un cuadro plegable «Filtrar…» con un campo por columna (sin buscador general: cada campo es de una columna; desplegable si
  *    la columna tiene pocos valores distintos, texto si no);
  *  - se excluye una columna con data-sin-orden / data-sin-filtro en su <th> (las de acciones se excluyen solas: su
  *    cabecera no tiene texto visible) y una tabla entera con data-asde-sin-orden / data-asde-sin-filtro="motivo";
@@ -435,20 +435,6 @@
 			l.appendChild( control );
 			caja.appendChild( l );
 		};
-		var buscar = document.createElement( 'input' );
-		buscar.type = 'search';
-		buscar.autocomplete = 'off';
-		buscar.value = previo.q;
-		buscar.addEventListener( 'input', function () {
-			previo.q = buscar.value;
-			self.filtrar();
-		} );
-		buscar.addEventListener( 'keydown', function ( e ) {
-			if ( 'Enter' === e.key ) {
-				e.preventDefault();
-			}
-		} );
-		campo( asdeT( 'Search' ), buscar );
 		cols.forEach( function ( c ) {
 			var lista = 'lista' === c.th.getAttribute( 'data-filtro' ) || ( 'texto' !== c.th.getAttribute( 'data-filtro' ) && 'texto' === c.tipo && c.distintos.length > 1 && c.distintos.length <= 8 && c.distintos.every( function ( v ) {
 				return v.length <= 40;
