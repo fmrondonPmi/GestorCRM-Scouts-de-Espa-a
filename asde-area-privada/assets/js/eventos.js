@@ -47,6 +47,39 @@
 
 	document.addEventListener( 'DOMContentLoaded', reenviar );
 
+	// v0.66.3 · «Imprimir listado» de los inscritos: una ventana para elegir imprimir o descargar el Excel.
+	document.addEventListener( 'DOMContentLoaded', function () {
+		var dialogo = document.querySelector( '[data-asde-salida-dialogo]' );
+		var abrir = document.querySelector( '[data-asde-salida-abrir]' );
+		if ( ! dialogo || ! abrir || 'function' !== typeof dialogo.showModal ) {
+			return;
+		}
+		abrir.hidden = false;
+		abrir.addEventListener( 'click', function () {
+			dialogo.showModal();
+		} );
+		var cerrar = dialogo.querySelector( '[data-asde-cerrar]' );
+		if ( cerrar ) {
+			cerrar.addEventListener( 'click', function () {
+				dialogo.close();
+			} );
+		}
+		dialogo.querySelector( 'form' ).addEventListener( 'submit', function ( e ) {
+			e.preventDefault();
+			var elegido = dialogo.querySelector( 'input[name="salida"]:checked' );
+			dialogo.close();
+			if ( elegido && 'excel' === elegido.value ) {
+				window.location.href = dialogo.getAttribute( 'data-asde-excel' );
+				return;
+			}
+			var tarjeta = dialogo.closest( '.asde-card' );
+			var imprimir = tarjeta ? tarjeta.querySelector( '[data-asde-imprimir-tarjeta]' ) : null;
+			if ( imprimir ) {
+				imprimir.click(); // area.js imprime solo el cuadro de los participantes.
+			}
+		} );
+	} );
+
 	document.addEventListener( 'DOMContentLoaded', function () {
 		var dialogo = document.querySelector( '[data-asde-publicar-dialogo]' );
 		var abrir = document.querySelector( '[data-asde-publicar-abrir]' );

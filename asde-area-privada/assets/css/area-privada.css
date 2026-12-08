@@ -3583,7 +3583,8 @@ dialog.asde-modal--email-vista {
 /* v0.66.1: inscritos de un evento — barra del botón y listado para imprimir. */
 .asde-ap .asde-inscritos__barra { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 0 0 .75rem; }
 .asde-ap .asde-inscritos__barra { justify-content: flex-end; }
-.asde-ap .asde-inscritos__barra form { margin: 0; }
+.asde-ap .asde-inscritos__barra form { margin: 0; display: flex; }
+.asde-ap .asde-inscritos__barra .button { margin: 0; min-height: 2.5rem; padding-block: 0; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; line-height: 1.2; }
 .asde-ap .asde-listado-impreso { display: none; }
 @media print {
 	body.asde-imprime-tarjeta .asde-ap .asde-imprime-esta .asde-listado-impreso { display: block !important; }

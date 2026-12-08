@@ -305,6 +305,9 @@ final class Router {
 		if ( 'xlsx' === $formato && 'libro_mayor' === $key ) {
 			( new LibroMayorView() )->exportar(); // v0.59: el libro mayor (apuntes o resumen).
 		}
+		if ( 'xlsx' === $formato && 'eventos' === $key ) {
+			( new EventosView() )->exportar_inscritos(); // v0.66.3: los inscritos de un evento en Excel.
+		}
 		if ( 'csv' === $formato && 'eventos' === $key ) {
 			( new EventosView() )->exportar_compra(); // v0.41 (B2): la lista de la compra del menú.
 		}

@@ -397,6 +397,58 @@ final class EventosView extends EventosBaseView {
 		exit;
 	}
 
+	/** Los inscritos de un evento en Excel (v0.66.3): los mismos que ve en pantalla quien puede ver el evento. */
+	public function exportar_inscritos(): void {
+		$e = EventosTable::obtener( (int) $this->get( 'evento' ) );
+		if ( ! wp_verify_nonce( $this->get( '_wpnonce' ), 'asde_inscritos_xlsx_' . ( $e['id'] ?? 0 ) ) || ! $e || ! Servicio::ve( $e, Ambito::actual() ) ) {
+			wp_die( esc_html__( 'Download link not valid or expired.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), 403 );
+		}
+		$repo   = \AsdeBalears\AreaPrivada\Crm\PersonaRepository::make();
+		$activas = array_values( array_filter( InscripcionesTable::participantes( $e['id'] ), static fn( $f ) => in_array( $f['estado'], InscripcionesTable::ACTIVAS, true ) ) );
+		$movs   = $activas ? MovimientosTable::de_inscripciones( array_column( $activas, 'id' ) ) : array();
+		$filas  = array();
+		foreach ( $activas as $f ) {
+			try {
+				$p = $repo ? $repo->obtener( $f['socio'] ) : null;
+			} catch ( \AsdeBalears\AreaPrivada\Crm\CrmException $ex ) {
+				$p = null;
+			}
+			$cobro   = Cobros::de( $f, $movs[ $f['id'] ] ?? array() );
+			$filas[] = array(
+				$p ? $p->nombre_completo() : (string) $f['socio'],
+				'' !== (string) $f['seccion'] ? \AsdeBalears\AreaPrivada\Domain\Secciones::nombre( $f['seccion'] ) : '',
+				(string) ( InscripcionesTable::estados()[ $f['estado'] ] ?? '' ),
+				(string) ( InscripcionesTable::autorizaciones()[ $f['autorizacion'] ] ?? '' ),
+				(string) ( InscripcionesTable::transportes()[ $f['transporte_ida'] ] ?? '' ),
+				(string) ( InscripcionesTable::transportes()[ $f['transporte_vuelta'] ] ?? '' ),
+				! empty( $e['con_coste'] ) ? ( $cobro['pendiente'] > 0 ? __( 'No', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) : __( 'Yes', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) : '',
+			);
+		}
+		usort( $filas, static fn( $x, $y ) => strcoll( remove_accents( $x[1] . ' ' . $x[0] ), remove_accents( $y[1] . ' ' . $y[0] ) ) );
+		$cabecera = array(
+			__( 'Name', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+			__( 'Section', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+			__( 'Status', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+			__( 'Authorisation', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+			__( 'Outward', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+			__( 'Return', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+			__( 'Paid', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+		);
+		Logger::log( 'evento_inscritos_exportados', 'evento', (string) $e['id'], array( 'filas' => count( $filas ) ) );
+		\AsdeBalears\AreaPrivada\Informes\Xlsx::descargar(
+			'inscritos-' . sanitize_file_name( EventosTable::numero( $e ) ) . '-' . wp_date( 'Ymd' ) . '.xlsx',
+			__( 'Participants', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),
+			$cabecera,
+			$filas,
+			array(
+				'titulo'    => $e['nombre'] . ' · ' . \AsdeBalears\AreaPrivada\Domain\Grupo::nombre(),
+				'subtitulo' => sprintf( /* translators: %s: text */ __( 'Generated on %s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), wp_date( 'd/m/Y' ) ),
+				'tipos'     => array( 'texto', 'texto', 'texto', 'texto', 'texto', 'texto', 'texto' ),
+			)
+		);
+		exit;
+	}
+
 	/** Lo que necesita la pestaña «Calendario» (v0.40, doc 49). */
 	private function calendario( array $e, Ambito $a, array $cfg, array $equipo, array $nombres ): array {
 		$tareas = TareasTable::de_evento( $e['id'] );
