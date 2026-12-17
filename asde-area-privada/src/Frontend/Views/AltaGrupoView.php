@@ -44,7 +44,7 @@ final class AltaGrupoView extends View {
 
 	/** ¿Se puede servir la página? (HTTPS obligatorio fuera de desarrollo.) */
 	private function permitida(): bool {
-		return Organizacion::es_oficina() && ( is_ssl() || 'production' !== wp_get_environment_type() );
+		return \AsdeBalears\AreaPrivada\Domain\Oficina::invitaciones_activas() && ( is_ssl() || 'production' !== wp_get_environment_type() );
 	}
 
 	private function clave_verificacion( array $invitacion ): string {

@@ -114,6 +114,44 @@ final class Oficina {
 		return true;
 	}
 
+	/**
+	 * Lee los Grupos Scouts que ve la credencial y los da de alta (o baja) en esta web (v0.67). Solo lectura.
+	 *
+	 * @return array{altas:int, bajas:int, total:int}|null null si no hay credencial o el CRM no responde (no se toca nada).
+	 */
+	public static function sincronizar_grupos(): ?array {
+		$client = ClientFactory::para_oficina();
+		if ( ! $client ) {
+			return null;
+		}
+		try {
+			$filas = $client->list_entries( 'SecurityGroups', '', array( 'id', 'name', 'numgrupo_c', 'tipoasociacion_c' ), array(), 0, 500 )['entries'];
+		} catch ( CrmException $e ) {
+			return null;
+		}
+		$visibles = array();
+		foreach ( $filas as $f ) {
+			if ( 'GS' !== ( $f['fields']['tipoasociacion_c'] ?? '' ) ) {
+				continue;
+			}
+			$visibles[] = array(
+				'id'     => (string) $f['id'],
+				'numero' => (string) (int) preg_replace( '/\D/', '', (string) ( $f['fields']['numgrupo_c'] ?? '' ) ),
+				'nombre' => (string) ( $f['fields']['name'] ?? '' ),
+			);
+		}
+		ClientFactory::olvidar();
+		return Grupos::sincronizar_oficina( $visibles );
+	}
+
+	/**
+	 * v0.67: la invitación de grupos solo se ofrece en una web de oficina que aún no tiene credencial propia;
+	 * con ella, los grupos salen de lo que el CRM le deja ver (`sincronizar_grupos`).
+	 */
+	public static function invitaciones_activas(): bool {
+		return Organizacion::es_oficina() && ! self::tiene_credencial();
+	}
+
 	/** Borra la credencial (volver a empezar). */
 	public static function olvidar_credencial(): void {
 		delete_option( self::OPTION );
@@ -135,7 +173,11 @@ final class Oficina {
 				try {
 					$filas           = $client->list_entries( 'SecurityGroups', '', array( 'id', 'name', 'numgrupo_c', 'tipoasociacion_c' ), array(), 0, 500 )['entries'];
 					$visibles        = count( array_filter( $filas, static fn( $f ) => 'GS' === ( $f['fields']['tipoasociacion_c'] ?? '' ) ) );
+					$sinc            = self::sincronizar_grupos();
 					$res->message    = sprintf( /* translators: %d: number */ __( 'Connection successful. The office credential sees %d Scout Groups.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $visibles );
+					if ( $sinc ) {
+						$res->details[] = sprintf( /* translators: 1: new groups, 2: groups removed */ __( 'Groups added: %1$d. Groups no longer visible and removed: %2$d.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $sinc['altas'], $sinc['bajas'] );
+					}
 					$res->warnings[] = __( 'The website cannot check that this credential is read-only: confirm it with the office in the CRM.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' );
 				} catch ( CrmException $e ) {
 					$res = ConnectionResult::fail( __( 'Connection successful, but the CRM groups could not be read: ', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) . $e->getMessage(), $res->details );

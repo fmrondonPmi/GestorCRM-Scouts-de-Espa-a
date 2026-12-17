@@ -36,10 +36,10 @@ final class GruposAltasPage {
 	}
 
 	public function add_menu(): void {
-		if ( ! Organizacion::es_oficina() ) {
-			return;
-		}
 		$n = GrupoSolicitudes::pendientes();
+		if ( ! Organizacion::es_oficina() || ( 0 === $n && ! \AsdeBalears\AreaPrivada\Domain\Oficina::invitaciones_activas() ) ) {
+			return; // Con credencial de la oficina las altas por invitación sobran; se ven solo si quedan pendientes.
+		}
 		add_submenu_page(
 			self::PADRE,
 			__( 'Group registrations', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ),

@@ -64,7 +64,7 @@ final class Mantenimiento {
 		try {
 			self::paso( '', array( Grupos::class, 'verificar_todos' ) );
 			foreach ( Grupos::todos() as $grupo ) {
-				if ( '' === $grupo['crm_id'] ) {
+				if ( '' === $grupo['crm_id'] || 'oficina' === ( $grupo['origen'] ?? '' ) ) {
 					continue; // Sin conexión verificada con el CRM.
 				}
 				$numero = (string) $grupo['numero'];

@@ -15,7 +15,16 @@ Un mismo plugin se instala en dos modos: **de Grupo** (lo de siempre) y **de Ofi
 - **Selector de grupo** en el menú (`Oficina::cambiar_grupo`): solo grupos dados de alta; queda en la auditoría.
 - Informes: niveles `todos`, `global` y `salud`; nunca pagos ni IBAN. Cada ficha consultada y cada descarga quedan **auditadas**.
 
-## Alta de un grupo por invitación
+## Grupos por credencial (v0.67) — el modo habitual de una federación autonómica
+
+La web de la oficina (la federación autonómica) **solo ve los grupos que su credencial del CRM deja ver** (Grupos de Seguridad con `tipoasociacion_c = GS`). No hace falta invitación ni credencial por grupo:
+
+- `Oficina::sincronizar_grupos()` lee esos grupos con la credencial de la oficina y `Grupos::sincronizar_oficina()` los da de alta (con `origen = oficina`, `crm_id` y filtrado por grupo) o de baja si la credencial deja de verlos (sus usuarios y datos se conservan). Se ejecuta al **probar la conexión** y en la **tarea diaria** (`Grupos::verificar_todos`). Si el CRM no responde, no se toca nada.
+- Esos grupos **no guardan credencial propia**: se leen con la de la oficina (`ClientFactory::reader()`), siempre filtrando por su `crm_id`. `Grupos::verificar()` no intenta entrar con credencial propia y el mantenimiento diario por grupo (`Mantenimiento`) los salta.
+- Un grupo dado de alta a mano (p. ej. el 684) conserva su credencial y no se toca.
+- **La invitación de grupos se oculta** (menú «Invitar a un grupo» y página pública de alta) en cuanto la oficina tiene credencial guardada (`Oficina::invitaciones_activas()`); «Altas de grupos» solo se ve si quedan solicitudes pendientes.
+
+## Alta de un grupo por invitación (solo una web de oficina sin credencial propia)
 
 1. wp-admin → Grupos Scouts → **Invitar a un grupo**: enlace de **un solo uso, 14 días**, que se muestra una vez (en la base solo el HMAC) y se puede enviar por email. Tablas `asde_grupo_invitaciones` y `asde_grupo_solicitudes`.
 2. Página pública `alta_grupo`: cualquier token que no valga (falso, usado, anulado, caducado, web que no es de oficina) enseña **la misma página neutra**; límite de intentos, campo trampa, sello de tiempo, HTTPS en producción y `noindex`. El grupo escribe nº, nombre, sede, email, CIF y denominación fiscal (opcionales), usuario y contraseña del CRM y los datos de la primera persona (nombre, DNI, rol Secretaría o Coordinación).
@@ -30,4 +39,4 @@ Un mismo plugin se instala en dos modos: **de Grupo** (lo de siempre) y **de Ofi
 - Pedir a ASDE el usuario del CRM de solo lectura de la oficina y probar con el CRM real (lo lanza el usuario).
 - Capturas del manual «Oficina».
 
-Pruebas: `oficina`, `solo-lectura`, `oficina-pantallas`, `modo-instalacion`, `alta-grupo-invitacion`, `alta-grupo-aprobacion`, `alta-grupo-primer-usuario`.
+Pruebas: `oficina-grupos-credencial` (v0.67), `oficina`, `solo-lectura`, `oficina-pantallas`, `modo-instalacion`, `alta-grupo-invitacion`, `alta-grupo-aprobacion`, `alta-grupo-primer-usuario`.

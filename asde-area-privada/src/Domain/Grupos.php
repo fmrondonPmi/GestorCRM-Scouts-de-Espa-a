@@ -306,6 +306,52 @@ final class Grupos {
 		return implode( ' · ', $partes );
 	}
 
+	/**
+	 * v0.67 (doc 50): en la web de la federación los grupos son los que el CRM deja ver a la credencial de la oficina
+	 * (Grupos de Seguridad GS), sin invitación ni credencial propia. Altas y bajas de los que tienen `origen = oficina`;
+	 * los dados de alta a mano (con su credencial) no se tocan. Cada consulta sigue filtrando por el `crm_id` del grupo.
+	 *
+	 * @param array<int, array{id:string, numero:string, nombre:string}> $visibles Los grupos que ve la credencial.
+	 * @return array{altas:int, bajas:int, total:int}
+	 */
+	public static function sincronizar_oficina( array $visibles ): array {
+		$raw   = self::raw();
+		$altas = 0;
+		$vistos = array();
+		foreach ( $visibles as $v ) {
+			$num = self::normalizar_numero( (string) $v['numero'] );
+			if ( null === $num || '' === (string) $v['id'] ) {
+				continue;
+			}
+			$vistos[ $num ] = true;
+			if ( isset( $raw[ $num ] ) && 'oficina' !== $raw[ $num ]['origen'] ) {
+				continue; // Grupo dado de alta a mano: conserva su credencial y su configuración.
+			}
+			if ( ! isset( $raw[ $num ] ) ) {
+				++$altas;
+				$raw[ $num ] = self::vacio( $num );
+			}
+			$g           = $raw[ $num ];
+			$g['origen'] = 'oficina';
+			$g['nombre'] = '' !== trim( (string) $v['nombre'] ) ? trim( sanitize_text_field( (string) $v['nombre'] ) ) : $num;
+			$g['crm_id']  = (string) $v['id'];
+			$g['filtrar'] = true;
+			$g['estado']  = self::OK;
+			$g['mensaje'] = __( 'Group visible with the office credential.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' );
+			$g['probado'] = time();
+			$raw[ $num ]  = $g;
+		}
+		$bajas = 0;
+		foreach ( $raw as $num => $g ) {
+			if ( 'oficina' === $g['origen'] && ! isset( $vistos[ (string) $num ] ) ) {
+				unset( $raw[ $num ] ); // La credencial ya no lo ve: deja de enseñarse (sus usuarios y datos se conservan).
+				++$bajas;
+			}
+		}
+		self::guardar_raw( $raw );
+		return array( 'altas' => $altas, 'bajas' => $bajas, 'total' => count( $vistos ) );
+	}
+
 	/** Baja del grupo: se borra su configuración; sus usuarios y datos se conservan (y vuelven si se da de alta otra vez). */
 	public static function borrar( string $numero ): bool {
 		$raw = self::raw();
@@ -327,6 +373,9 @@ final class Grupos {
 			return ConnectionResult::fail( __( 'That group does not exist.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
 		}
 		$g      = $raw[ $numero ];
+		if ( 'oficina' === $g['origen'] ) {
+			return new ConnectionResult( true, (string) $g['mensaje'] ); // Sin credencial propia: lo vuelve a comprobar la sincronización de la oficina.
+		}
 		$client = ClientFactory::para_grupo( $numero );
 		if ( ! $client ) {
 			$res = ConnectionResult::fail( '' === Settings::url() ? __( 'The CRM URL is missing.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) : __( 'The CRM username or password for this group is missing (or the stored password cannot be decrypted).', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
@@ -378,6 +427,9 @@ final class Grupos {
 
 	/** Tarea diaria. */
 	public static function verificar_todos(): void {
+		if ( \AsdeBalears\AreaPrivada\Domain\Organizacion::es_oficina() && \AsdeBalears\AreaPrivada\Domain\Oficina::tiene_credencial() ) {
+			\AsdeBalears\AreaPrivada\Domain\Oficina::sincronizar_grupos();
+		}
 		foreach ( array_keys( self::raw() ) as $numero ) {
 			self::verificar( (string) $numero );
 		}
@@ -474,6 +526,7 @@ final class Grupos {
 			'avisos'    => array(),
 			'probado'   => 0,
 			'email_contacto' => '',
+			'origen'         => '', // v0.67: «oficina» = lo ve la credencial de la federación (sin credencial propia).
 			// v0.50 (doc 50, fase 6): datos que da el grupo al darse de alta por invitación (vacíos = como siempre).
 			'sede'         => '',
 			'cif'          => '',

@@ -3,7 +3,7 @@ Tags: scouts, crm, members, treasury, private area
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.66.5
+Stable tag: 0.67.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -61,6 +61,10 @@ Only when a person with permission asks for it (editing a record, fixing a membe
 In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 
 == Changelog ==
+
+= 0.67.0 =
+* Office mode (regional federation): the groups are now the Scout Groups the office's CRM credential can see. They are added or removed automatically when the connection is tested and by the daily task, read with the office credential and always filtered by their own CRM security group. Groups registered by hand keep their own credential.
+* Office mode: the invitation to register a group (admin menu and public form) is hidden once the office credential is saved; group registrations are shown only while some are pending.
 
 = 0.66.5 =
 * Treasury: the page content no longer disappears below the round selector on some servers: the "View" button of the self-submitting selectors is a plain button hidden by CSS when JavaScript runs, instead of a noscript element.
@@ -291,6 +295,9 @@ In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 * The changelog of versions 0.42.0 and earlier is in changelog.txt, in the plugin folder.
 
 == Upgrade Notice ==
+
+= 0.67.0 =
+In the office installation, groups now come from the office credential. No database changes (a new option field, `origen`, is stored with each group).
 
 = 0.66.5 =
 Fixes the Treasury pages showing nothing below the round selector on some servers. No database changes.

@@ -58,6 +58,9 @@ $log0   = $max_id( Logger::table() );
 $mail0  = $max_id( RegistroEmails::table() );
 $tipo0  = get_option( Organizacion::TIPO_OPCION, null );
 $actual = get_current_user_id();
+// v0.67: con credencial de la oficina la invitación se oculta; esta prueba es la de sin credencial (el Local puede tener una guardada).
+$sin_credencial_of = static fn() => array();
+add_filter( 'pre_option_' . \AsdeBalears\AreaPrivada\Domain\Oficina::OPTION, $sin_credencial_of );
 
 $url_falsa  = static fn() => array( 'url' => 'https://crm.example.invalid' );
 $cliente    = static fn( $c, $url, $usuario, $clave ) => new Asde_Prueba_Cliente_Grupo( $usuario, $clave );
@@ -225,6 +228,7 @@ try {
 	$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE id > %d', GrupoInvitaciones::table(), $inv0 ) ); // phpcs:ignore WordPress.DB
 	$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE id > %d', GrupoSolicitudes::table(), $sol0 ) ); // phpcs:ignore WordPress.DB
 	$limpiar_transients();
+	remove_filter( 'pre_option_' . \AsdeBalears\AreaPrivada\Domain\Oficina::OPTION, $sin_credencial_of );
 	wp_using_ext_object_cache( $cache_externa );
 	if ( null === $tipo0 ) {
 		delete_option( Organizacion::TIPO_OPCION );
