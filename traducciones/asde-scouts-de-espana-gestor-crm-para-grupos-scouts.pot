@@ -7,116 +7,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: asde-scouts-de-espana-gestor-crm-para-grupos-scouts\n"
 
-msgid "What do you want to do?"
-msgstr ""
-
-msgid "Print the list"
-msgstr ""
-
-msgid "Download it as an Excel file"
-msgstr ""
-
-msgid "Participants"
-msgstr ""
-
-msgid "Bank account (IBAN)"
-msgstr ""
-
-msgid "Account holder"
-msgstr ""
-
-msgid "It appears in the payment emails (event sign-ups and others)."
-msgstr ""
-
-msgid "[%1$s] Payment pending: %2$s"
-msgstr ""
-
-msgid "We have not yet received the payment for the sign-up of %1$s for %2$s."
-msgstr ""
-
-msgid "You can pay by bank transfer to %1$s (account holder: %2$s), stating the reference %3$s."
-msgstr ""
-
-msgid "List of unpaid sign-ups with contact details. As it contains personal data, the content is not stored: only the fact that it was sent is recorded."
-msgstr ""
-
-msgid "You cannot send payment notices for this event."
-msgstr ""
-
-msgid "Nobody has a payment pending in this event."
-msgstr ""
-
-msgid "[%1$s] Unpaid sign-ups: %2$s"
-msgstr ""
-
-msgid "A payment notice has just been sent for %1$s (%2$s). These %3$d sign-ups still have a payment pending, %4$s in total:"
-msgstr ""
-
-msgid "Tutors"
-msgstr ""
-
-msgid "This email contains personal data: please do not forward it or keep it longer than needed."
-msgstr ""
-
-msgid "Payment notice sent: %1$d email(s) to families, %2$d to Treasury and %3$d to the event director."
-msgstr ""
-
-msgid "An email will be sent to everyone with a payment pending, and a list with the contact details of the participants and their tutors to Treasury and the event director. Send it?"
-msgstr ""
-
-msgid "Notify those who have not paid"
-msgstr ""
-
-#: templates/tesoreria/banco.php
-msgid "Date from"
-msgstr ""
-
-#: templates/tesoreria/banco.php
-msgid "Date to"
-msgstr ""
-
-#: templates/tesoreria/banco.php
-msgid "Minimum amount"
-msgstr ""
-
-#: templates/tesoreria/banco.php
-msgid "Maximum amount"
-msgstr ""
-
-#: src/Idiomas/TextosJs.php
-msgid "Filter…"
-msgstr ""
-
-#: templates/reintegros/index.php
-msgid "The account is not mine"
-msgstr ""
-
-#: templates/reintegros/index.php
-msgid "Account holder's name"
-msgstr ""
-
-#. translators: name of the account holder
-#: templates/reintegros/index.php
-#, php-format
-msgid "Account holder: %s"
-msgstr ""
-
-#: templates/email/reintegro.php
-msgid "Account holder (not the requester)"
-msgstr ""
-
-#: src/Reintegros/Servicio.php
-msgid "The account is not yours: enter the name of the account holder."
-msgstr ""
-
 #. translators: %d: number
-#: src/Frontend/Views/BancoView.php:738
+#: src/Frontend/Views/BancoView.php:803
 #, php-format
 msgid " (%d were already imported and have been ignored)"
 msgstr ""
 
 #. translators: %s: text
-#: templates/personas/listado.php:188
+#: templates/personas/listado.php:208
 #, php-format
 msgid " (in the CRM: %s)"
 msgstr ""
@@ -129,7 +27,7 @@ msgstr ""
 msgid " (saved; leave it empty to keep it)"
 msgstr ""
 
-#: src/Frontend/Views/PersonasView.php:277
+#: src/Frontend/Views/PersonasView.php:289
 msgid " (the CRM user cannot edit records)"
 msgstr ""
 
@@ -141,7 +39,7 @@ msgstr ""
 msgid " (with SEPA payer and description)"
 msgstr ""
 
-#: src/Tienda/Servicio.php:446
+#: src/Tienda/Servicio.php:449
 msgid " + badges (price to be confirmed)"
 msgstr ""
 
@@ -199,7 +97,7 @@ msgstr ""
 msgid " with these filters"
 msgstr ""
 
-#: templates/accesos/historial.php:74 templates/usuarios/emails.php:77
+#: templates/accesos/historial.php:97 templates/usuarios/emails.php:86
 msgid " with this filter"
 msgstr ""
 
@@ -418,7 +316,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number, 2: number
-#: templates/personas/listado.php:60
+#: templates/personas/listado.php:62
 #, php-format
 msgid "%1$d with an active membership · %2$d without an active membership"
 msgstr ""
@@ -519,13 +417,13 @@ msgid "%1$s moves to %2$s as of %3$s. The previous membership is closed with the
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: src/Frontend/Views/PersonasView.php:295
+#: src/Frontend/Views/PersonasView.php:307
 #, php-format
 msgid "%1$s now has member no. <strong>%2$s</strong> (saved in the CRM). The other record keeps theirs."
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: src/Idiomas/TextosJs.php:32 templates/eventos/inscripciones.php:190
+#: src/Idiomas/TextosJs.php:32 templates/eventos/inscripciones.php:212 templates/eventos/inscripciones.php:322
 #, php-format
 msgid "%1$s of %2$s"
 msgstr ""
@@ -537,19 +435,19 @@ msgid "%1$s on %2$s (%3$s)"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: templates/email/reintegro.php:68
+#: templates/email/reintegro.php:72
 #, php-format
 msgid "%1$s requests reimbursement %2$s, which they want to receive by bank transfer. It must be approved and then paid."
 msgstr ""
 
 #. translators: 1: text, 2: text, 3: text
-#: templates/personas/listado.php:228
+#: templates/personas/listado.php:248
 #, php-format
 msgid "%1$s will receive the next free no. (%2$s) and it will be saved in the CRM. The other record keeps %3$s. Continue?"
 msgstr ""
 
 #. translators: 1: text, 2: number, 3: text
-#: templates/eventos/inscripciones.php:380
+#: templates/eventos/inscripciones.php:443
 #, php-format
 msgid "%1$s · %2$d sign-ups · pending %3$s"
 msgstr ""
@@ -573,7 +471,7 @@ msgid "%1$s · %2$s · to %3$s"
 msgstr ""
 
 #. translators: 1: text, 2: text, 3: text
-#: templates/eventos/inscripciones.php:210
+#: templates/eventos/inscripciones.php:232
 #, php-format
 msgid "%1$s · adjustment of %2$s: %3$s"
 msgstr ""
@@ -597,13 +495,13 @@ msgid "%1$s · generated on %2$s"
 msgstr ""
 
 #. translators: 1: text, 2: text, 3: text
-#: templates/eventos/inscripciones.php:206
+#: templates/eventos/inscripciones.php:228
 #, php-format
 msgid "%1$s · payment of %2$s (%3$s)"
 msgstr ""
 
 #. translators: 1: text, 2: text, 3: text, 4: text
-#: templates/eventos/inscripciones.php:208
+#: templates/eventos/inscripciones.php:230
 #, php-format
 msgid "%1$s · refund of %2$s (%3$s): %4$s"
 msgstr ""
@@ -759,7 +657,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number
-#: src/Frontend/Views/BancoView.php:567
+#: src/Frontend/Views/BancoView.php:632
 #, php-format
 msgid "%d deposit assigned."
 msgid_plural "%d deposits assigned."
@@ -775,7 +673,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number
-#: src/Frontend/Views/BancoView.php:570
+#: src/Frontend/Views/BancoView.php:635
 #, php-format
 msgid "%d deposit was already reviewed and has not been touched."
 msgid_plural "%d deposits were already reviewed and have not been touched."
@@ -783,7 +681,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number
-#: src/Frontend/Views/BancoView.php:501
+#: src/Frontend/Views/BancoView.php:566
 #, php-format
 msgid "%d deposits reconciled by their family reference."
 msgstr ""
@@ -1157,7 +1055,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number
-#: src/Frontend/Views/EventosView.php:845
+#: src/Frontend/Views/EventosView.php:904
 #, php-format
 msgid "%d support team member has no account: print it for them."
 msgid_plural "%d support team members have no account: print them for them."
@@ -1173,7 +1071,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number
-#: src/Frontend/Views/EventosView.php:737
+#: src/Frontend/Views/EventosView.php:796
 #, php-format
 msgid "%d task has been created."
 msgid_plural "%d tasks have been created."
@@ -1203,7 +1101,7 @@ msgid "%d to review"
 msgstr ""
 
 #. translators: %d: number
-#: src/Frontend/Views/BancoView.php:390 templates/tesoreria/banco.php:321
+#: src/Frontend/Views/BancoView.php:455 templates/tesoreria/banco.php:350
 #, php-format
 msgid "%d transaction"
 msgid_plural "%d transactions"
@@ -1211,7 +1109,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number
-#: src/Frontend/Views/BancoView.php:534
+#: src/Frontend/Views/BancoView.php:599
 #, php-format
 msgid "%d transaction marked as reviewed."
 msgid_plural "%d transactions marked as reviewed."
@@ -1227,7 +1125,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number
-#: src/Frontend/Views/EventosView.php:782
+#: src/Frontend/Views/EventosView.php:841
 #, php-format
 msgid "%d unit has been deducted from the inventory."
 msgid_plural "%d units have been deducted from the inventory."
@@ -1259,7 +1157,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number
-#: src/Frontend/Views/EventosView.php:758
+#: src/Frontend/Views/EventosView.php:817
 #, php-format
 msgid "%d usual item has been reserved."
 msgid_plural "%d usual items have been reserved."
@@ -1331,7 +1229,7 @@ msgid "%s is not going"
 msgstr ""
 
 #. translators: %s: text
-#: src/Idiomas/Guardados.php:41 src/Idiomas/TextosJs.php:51
+#: src/Idiomas/Guardados.php:41 src/Idiomas/TextosJs.php:56
 #, php-format
 msgid "%s items of equipment ticked"
 msgstr ""
@@ -1355,7 +1253,7 @@ msgid "%s results"
 msgstr ""
 
 #. translators: %s: text
-#: src/Idiomas/Guardados.php:42 src/Idiomas/TextosJs.php:66
+#: src/Idiomas/Guardados.php:42 src/Idiomas/TextosJs.php:71
 #, php-format
 msgid "%s transactions ticked"
 msgstr ""
@@ -1468,7 +1366,7 @@ msgstr ""
 msgid "(authorisation text, version"
 msgstr ""
 
-#: templates/eventos/inscripciones.php:215
+#: templates/eventos/inscripciones.php:237
 msgid "(cancelled)"
 msgstr ""
 
@@ -1605,7 +1503,7 @@ msgstr ""
 msgid "), with their email and their password. They see the same participants and the other account does not change."
 msgstr ""
 
-#: templates/personas/listado.php:69
+#: templates/personas/listado.php:71
 msgid "). If you have just changed something directly in the CRM:"
 msgstr ""
 
@@ -1625,7 +1523,7 @@ msgstr ""
 msgid "+ New report"
 msgstr ""
 
-#: src/Frontend/Views/InventarioComprasView.php:342 src/Idiomas/TextosJs.php:61
+#: src/Frontend/Views/InventarioComprasView.php:342 src/Idiomas/TextosJs.php:66
 msgid "+ no price"
 msgstr ""
 
@@ -1665,7 +1563,7 @@ msgstr ""
 msgid ". If you miss any, talk to Treasury."
 msgstr ""
 
-#: templates/personas/listado.php:66
+#: templates/personas/listado.php:68
 msgid ". In the rest (registration, reports…) only active members are shown."
 msgstr ""
 
@@ -1701,7 +1599,7 @@ msgstr ""
 msgid "1 could not be corrected"
 msgstr ""
 
-#: src/Idiomas/Guardados.php:43 src/Idiomas/TextosJs.php:50
+#: src/Idiomas/Guardados.php:43 src/Idiomas/TextosJs.php:55
 msgid "1 item of equipment ticked"
 msgstr ""
 
@@ -1709,7 +1607,7 @@ msgstr ""
 msgid "1 result"
 msgstr ""
 
-#: src/Idiomas/Guardados.php:44 src/Idiomas/TextosJs.php:65
+#: src/Idiomas/Guardados.php:44 src/Idiomas/TextosJs.php:70
 msgid "1 transaction ticked"
 msgstr ""
 
@@ -1815,7 +1713,7 @@ msgstr ""
 msgid "A correction is already running in your group: wait for it to finish or stop it."
 msgstr ""
 
-#: templates/personas/listado.php:87
+#: templates/personas/listado.php:89
 msgid "A correction is running in the background: its progress is shown in the box above. While it lasts, other corrections for all records cannot be launched."
 msgstr ""
 
@@ -1849,12 +1747,18 @@ msgstr ""
 msgid "A one-day activity, with no overnight stay."
 msgstr ""
 
+#. translators: 1: text, 2: text, 3: number, 4: text
+#: templates/email/impagos-evento.php:37
+#, php-format
+msgid "A payment notice has just been sent for %1$s (%2$s). These %3$d sign-ups still have a payment pending, %4$s in total:"
+msgstr ""
+
 #: src/Accesos/Auditoria.php:29
 msgid "A permission expires"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: templates/email/evento.php:56
+#: templates/email/evento.php:58
 #, php-format
 msgid "A place has been freed up in %1$s for %2$s, who was on the waiting list."
 msgstr ""
@@ -1899,7 +1803,7 @@ msgstr ""
 msgid "A serial no. that is already in the inventory (or repeated in the file) is not imported again."
 msgstr ""
 
-#: templates/eventos/inscripciones.php:374
+#: templates/eventos/inscripciones.php:437
 msgid "A single payment for siblings: it is split among their sign-ups with something pending, in order of sign-up."
 msgstr ""
 
@@ -1945,7 +1849,7 @@ msgstr ""
 msgid "ASDE Scouts de España · CRM Manager for Scout Groups"
 msgstr ""
 
-#: templates/fichas/alergenos.php:51
+#: templates/eventos/inscripciones.php:146 templates/fichas/alergenos.php:51
 msgid "Accept"
 msgstr ""
 
@@ -1953,7 +1857,7 @@ msgstr ""
 msgid "Access"
 msgstr ""
 
-#: src/Idiomas/Guardados.php:49 templates/accesos/personas.php:24
+#: src/Idiomas/Guardados.php:49 templates/accesos/personas.php:25
 msgid "Access by person"
 msgstr ""
 
@@ -1985,7 +1889,7 @@ msgstr ""
 msgid "Access deactivated for user %s: their password and two-step verification have been deleted. To give it back, register them again: they will receive an invitation to choose another password."
 msgstr ""
 
-#: templates/accesos/historial.php:34
+#: templates/accesos/historial.php:39
 msgid "Access history"
 msgstr ""
 
@@ -2056,7 +1960,7 @@ msgid "Account IBAN"
 msgstr ""
 
 #. translators: %d: number
-#: src/Frontend/Views/AccesosView.php:236
+#: src/Frontend/Views/AccesosView.php:260
 #, php-format
 msgid "Account deleted (%d)"
 msgstr ""
@@ -2065,8 +1969,26 @@ msgstr ""
 msgid "Account email (stored encrypted)"
 msgstr ""
 
+#: templates/grupo/datos.php:38 templates/grupo/datos.php:64
+msgid "Account holder"
+msgstr ""
+
+#: templates/email/reintegro.php:46
+msgid "Account holder (not the requester)"
+msgstr ""
+
 #: templates/pagos/sepa-formulario.php:23
 msgid "Account holder's first name and surname"
+msgstr ""
+
+#: templates/reintegros/index.php:160
+msgid "Account holder's name"
+msgstr ""
+
+#. translators: %s: name of the account holder
+#: templates/reintegros/index.php:51
+#, php-format
+msgid "Account holder: %s"
 msgstr ""
 
 #: src/Idiomas/Guardados.php:285 templates/area/inicio.php:193 templates/seguridad/pagina.php:14
@@ -2111,11 +2033,11 @@ msgstr ""
 msgid "Achieved"
 msgstr ""
 
-#: templates/tesoreria/banco.php:280
+#: templates/tesoreria/banco.php:309
 msgid "Action"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:174 templates/accesos/persona.php:44 templates/accesos/personas.php:51 templates/alta/buscar.php:47
+#: src/Admin/SettingsPage.php:174 templates/accesos/persona.php:44 templates/accesos/personas.php:67 templates/alta/buscar.php:47
 msgid "Actions"
 msgstr ""
 
@@ -2139,7 +2061,7 @@ msgstr ""
 msgid "Active with member number issues"
 msgstr ""
 
-#: templates/personas/listado.php:77
+#: templates/personas/listado.php:79
 msgid "Active with number issues"
 msgstr ""
 
@@ -2281,7 +2203,7 @@ msgstr ""
 msgid "Add variants"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:528
+#: src/Frontend/Views/EventosView.php:580
 msgid "Added to the team."
 msgstr ""
 
@@ -2295,7 +2217,7 @@ msgstr ""
 msgid "Address"
 msgstr ""
 
-#: templates/grupo/datos.php:48 templates/pagos/sepa-formulario.php:36
+#: templates/grupo/datos.php:50 templates/pagos/sepa-formulario.php:36
 msgid "Address (street and number)"
 msgstr ""
 
@@ -2339,7 +2261,7 @@ msgstr ""
 msgid "Adjustment of %s removed. It remains in the family's history."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:650
+#: src/Frontend/Views/EventosView.php:709
 msgid "Adjustment saved: the sign-up amount has changed."
 msgstr ""
 
@@ -2351,7 +2273,7 @@ msgstr ""
 msgid "Advance"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:714
+#: src/Frontend/Views/EventosView.php:773
 msgid "Advance cancelled."
 msgstr ""
 
@@ -2361,17 +2283,17 @@ msgstr ""
 msgid "Advance notice sent: %1$d emails to %2$d families."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:702
+#: src/Frontend/Views/EventosView.php:761
 msgid "Advance recorded."
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/EventosView.php:708
+#: src/Frontend/Views/EventosView.php:767
 #, php-format
 msgid "Advance settled, with a difference of %s."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:708
+#: src/Frontend/Views/EventosView.php:767
 msgid "Advance settled."
 msgstr ""
 
@@ -2411,7 +2333,7 @@ msgstr ""
 msgid "Agenda"
 msgstr ""
 
-#: src/Eventos/EventosTable.php:78 src/Frontend/Views/PersonasView.php:47 src/Frontend/Views/TesoreriaView.php:36 src/Informes/Catalogo.php:44
+#: src/Eventos/EventosTable.php:78 src/Frontend/Views/PersonasView.php:47 src/Frontend/Views/TesoreriaView.php:36 src/Idiomas/TextosJs.php:41
 msgid "All"
 msgstr ""
 
@@ -2455,7 +2377,7 @@ msgstr ""
 msgid "All those families are already in another batch whose collections have not yet been recorded."
 msgstr ""
 
-#: templates/tesoreria/banco.php:165
+#: templates/tesoreria/banco.php:186
 msgid "All types"
 msgstr ""
 
@@ -2520,7 +2442,7 @@ msgstr ""
 msgid "Already held"
 msgstr ""
 
-#: templates/tesoreria/banco-previa.php:131
+#: templates/tesoreria/banco-previa.php:136 templates/tesoreria/banco-previa.php:169
 msgid "Already imported"
 msgstr ""
 
@@ -2574,11 +2496,11 @@ msgstr ""
 msgid "Also show the written-off ones"
 msgstr ""
 
-#: templates/accesos/historial.php:63
+#: templates/accesos/historial.php:81
 msgid "Always"
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:384 src/Frontend/Views/TiendaGestionView.php:248 src/Frontend/Views/TiendaGestionView.php:262 src/Frontend/Views/TiendaGestionView.php:276
+#: src/Frontend/Views/BancoView.php:449 src/Frontend/Views/TiendaGestionView.php:248 src/Frontend/Views/TiendaGestionView.php:262 src/Frontend/Views/TiendaGestionView.php:276
 msgid "Amount"
 msgstr ""
 
@@ -2622,6 +2544,10 @@ msgstr ""
 
 #: templates/tesoreria/sepa-remesa.php:62
 msgid "An email will be sent to each family's accounts with the date and amount of the charge. Continue?"
+msgstr ""
+
+#: templates/eventos/inscripciones.php:150
+msgid "An email will be sent to everyone with a payment pending, and a list with the contact details of the participants and their tutors to Treasury and the event director. Send it?"
 msgstr ""
 
 #: templates/eventos/agenda.php:33
@@ -2670,7 +2596,7 @@ msgstr ""
 msgid "Another guardian with their own account"
 msgstr ""
 
-#: templates/eventos/inscripciones.php:352
+#: templates/eventos/inscripciones.php:415
 msgid "Another person from the group (exception, with a reason)"
 msgstr ""
 
@@ -2728,7 +2654,7 @@ msgstr ""
 msgid "Approval undone: list %s is pending again."
 msgstr ""
 
-#: templates/fichas/cambios.php:78 templates/reintegros/index.php:63 templates/solicitudes/detalle.php:151 templates/tesoreria/presupuesto-seccion.php:239
+#: templates/fichas/cambios.php:78 templates/reintegros/index.php:67 templates/solicitudes/detalle.php:151 templates/tesoreria/presupuesto-seccion.php:239
 msgid "Approve"
 msgstr ""
 
@@ -2800,7 +2726,7 @@ msgstr ""
 msgid "Approved, but the CRM did not accept it"
 msgstr ""
 
-#: src/Reintegros/ReintegrosTable.php:30
+#: src/Reintegros/ReintegrosTable.php:31
 msgid "Approved, to be paid"
 msgstr ""
 
@@ -2837,7 +2763,7 @@ msgid "Arrival (place and time)"
 msgstr ""
 
 #. translators: %s: text
-#: templates/email/evento.php:82
+#: templates/email/evento.php:86
 #, php-format
 msgid "Arrival: %s"
 msgstr ""
@@ -2858,7 +2784,7 @@ msgstr ""
 msgid "As part of their rights, the debtor is entitled to a refund from their bank under the terms and conditions of the agreement signed with it. A refund request must be made within eight weeks starting from the date on which your account was debited. You can obtain additional information about your rights from your bank."
 msgstr ""
 
-#: templates/personas/listado.php:156
+#: templates/personas/listado.php:175
 msgid "Ascending"
 msgstr ""
 
@@ -2882,7 +2808,7 @@ msgstr ""
 msgid "Assign"
 msgstr ""
 
-#: templates/personas/listado.php:222
+#: templates/personas/listado.php:242
 msgid "Assign no."
 msgstr ""
 
@@ -2972,11 +2898,11 @@ msgstr ""
 msgid "Attach the receipt for the expense (a photo of the ticket or invoice, or the PDF)."
 msgstr ""
 
-#: src/Reintegros/Servicio.php:123
+#: src/Reintegros/Servicio.php:131
 msgid "Attach the receipt: a photo of the ticket or invoice, or the PDF."
 msgstr ""
 
-#: templates/tesoreria/sepa.php:263 templates/tesoreria/sepa.php:270
+#: src/Frontend/Views/EventosView.php:432 templates/eventos/inscripciones.php:303 templates/tesoreria/sepa.php:263 templates/tesoreria/sepa.php:270
 msgid "Authorisation"
 msgstr ""
 
@@ -2986,7 +2912,7 @@ msgstr ""
 msgid "Authorisation %s cancelled."
 msgstr ""
 
-#: templates/eventos/inscripciones.php:179
+#: templates/eventos/inscripciones.php:201
 msgid "Authorisation and payment missing"
 msgstr ""
 
@@ -3000,7 +2926,7 @@ msgstr ""
 msgid "Authorisation for %1$s to take part in \"%2$s\" (%3$s)."
 msgstr ""
 
-#: src/Eventos/InscripcionesTable.php:70 templates/eventos/inscripciones.php:179
+#: src/Eventos/InscripcionesTable.php:70 templates/eventos/inscripciones.php:201
 msgid "Authorisation missing"
 msgstr ""
 
@@ -3036,7 +2962,7 @@ msgstr ""
 msgid "Authorised"
 msgstr ""
 
-#: src/Frontend/Views/AccesosView.php:231 src/Tesoreria/Banco/Codificacion.php:19 templates/eventos/calendario.php:137
+#: src/Frontend/Views/AccesosView.php:255 src/Tesoreria/Banco/Codificacion.php:19 templates/eventos/calendario.php:137
 msgid "Automatic"
 msgstr ""
 
@@ -3144,6 +3070,10 @@ msgstr ""
 msgid "Bank (optional)"
 msgstr ""
 
+#: templates/grupo/datos.php:37 templates/grupo/datos.php:63
+msgid "Bank account (IBAN)"
+msgstr ""
+
 #: src/Admin/ModulosPage.php:141
 msgid "Bank and SEPA direct debits are part of Treasury: if Treasury is turned off, they are not seen either. \"My payments\" stays while the group uses Treasury, Uniforms or Events."
 msgstr ""
@@ -3199,7 +3129,7 @@ msgstr ""
 msgid "Bank report"
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:386
+#: src/Frontend/Views/BancoView.php:451
 msgid "Bank transactions"
 msgstr ""
 
@@ -3274,13 +3204,13 @@ msgid "Bizum"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: src/Tienda/Servicio.php:434
+#: src/Tienda/Servicio.php:437
 #, php-format
 msgid "Bizum to %1$s, stating order no. %2$s as the description."
 msgstr ""
 
 #. translators: %s: text
-#: src/Tienda/Servicio.php:434
+#: src/Tienda/Servicio.php:437
 #, php-format
 msgid "Bizum to the group's phone, stating order no. %s as the description."
 msgstr ""
@@ -3352,7 +3282,7 @@ msgid "Budget of each section and of the group"
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/EventosView.php:569
+#: src/Frontend/Views/EventosView.php:621
 #, php-format
 msgid "Budget of event %s approved: the price of each section will be fixed when the event is published."
 msgstr ""
@@ -3369,7 +3299,7 @@ msgstr ""
 msgid "Budget reopened: it is a draft again."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:563
+#: src/Frontend/Views/EventosView.php:615
 msgid "Budget sent to Treasury for its go-ahead."
 msgstr ""
 
@@ -3407,7 +3337,7 @@ msgstr ""
 msgid "Bulleted list"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:553
+#: src/Frontend/Views/EventosView.php:605
 msgid "Bus item added to the budget."
 msgstr ""
 
@@ -3463,7 +3393,7 @@ msgstr ""
 msgid "By signing this direct debit mandate, the debtor authorises (A) %1$s to send instructions to the debtor's bank to debit their account and (B) the bank to debit their account in accordance with the instructions of %2$s."
 msgstr ""
 
-#: src/Reintegros/ReintegrosTable.php:45
+#: src/Reintegros/ReintegrosTable.php:46
 msgid "By transfer"
 msgstr ""
 
@@ -3566,7 +3496,7 @@ msgid "Cancel order %s?"
 msgstr ""
 
 #. translators: %s: text
-#: templates/reintegros/index.php:88
+#: templates/reintegros/index.php:92
 #, php-format
 msgid "Cancel reimbursement %s?"
 msgstr ""
@@ -3607,7 +3537,7 @@ msgstr ""
 msgid "Cancel this authorisation?"
 msgstr ""
 
-#: templates/eventos/inscripciones.php:217
+#: templates/eventos/inscripciones.php:239
 msgid "Cancel this transaction? If it is a payment from the family, it is cancelled in full."
 msgstr ""
 
@@ -3839,7 +3769,7 @@ msgstr ""
 msgid "Change the status"
 msgstr ""
 
-#: templates/tesoreria/banco.php:305
+#: templates/tesoreria/banco.php:334
 msgid "Change the type"
 msgstr ""
 
@@ -3993,7 +3923,7 @@ msgstr ""
 msgid "Chocolate and cocoa"
 msgstr ""
 
-#: templates/tesoreria/banco.php:209 templates/tesoreria/familia-banco.php:98 templates/tienda/detalle.php:129
+#: templates/tesoreria/banco.php:238 templates/tesoreria/familia-banco.php:98 templates/tienda/detalle.php:129
 msgid "Choose"
 msgstr ""
 
@@ -4029,7 +3959,7 @@ msgstr ""
 msgid "Choose a person from the group."
 msgstr ""
 
-#: templates/accesos/personas.php:26
+#: templates/accesos/personas.php:27
 msgid "Choose a person to see what their role gives them and which individual permissions they have, and to grant or remove some."
 msgstr ""
 
@@ -4145,7 +4075,7 @@ msgstr ""
 msgid "Choose the bank transaction that corresponds to this transfer: that way the general ledger does not count it as an expense or income. Those of the same amount come first."
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:654
+#: src/Frontend/Views/BancoView.php:719
 msgid "Choose the bank transactions file."
 msgstr ""
 
@@ -4161,7 +4091,7 @@ msgstr ""
 msgid "Choose the date and reason for the withdrawal."
 msgstr ""
 
-#: src/Frontend/Views/AccesosView.php:319
+#: src/Frontend/Views/AccesosView.php:356
 msgid "Choose the date until which the permission is valid, or \"No expiry\"."
 msgstr ""
 
@@ -4173,7 +4103,7 @@ msgstr ""
 msgid "Choose the expense or income type."
 msgstr ""
 
-#: templates/tesoreria/banco-asignar.php:97 templates/tesoreria/banco.php:258
+#: templates/tesoreria/banco-asignar.php:97 templates/tesoreria/banco.php:287
 msgid "Choose the family…"
 msgstr ""
 
@@ -4232,7 +4162,7 @@ msgid "Choose the size…"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: templates/tesoreria/banco.php:211 templates/tesoreria/familia-banco.php:98
+#: templates/tesoreria/banco.php:240 templates/tesoreria/familia-banco.php:98
 #, php-format
 msgid "Choose the transaction of %1$s for %2$s"
 msgstr ""
@@ -4285,7 +4215,7 @@ msgstr ""
 msgid "Choose who paid the expense."
 msgstr ""
 
-#: src/Eventos/Avisos.php:200
+#: src/Eventos/Avisos.php:206
 msgid "Choose who to send the notice to."
 msgstr ""
 
@@ -4317,7 +4247,7 @@ msgstr ""
 msgid "Class"
 msgstr ""
 
-#: templates/usuarios/emails.php:69 templates/usuarios/listado.php:69
+#: src/Idiomas/TextosJs.php:42 templates/accesos/historial.php:91 templates/accesos/personas.php:53 templates/tesoreria/banco-previa.php:141
 msgid "Clear filters"
 msgstr ""
 
@@ -4366,7 +4296,7 @@ msgid "Collapse all"
 msgstr ""
 
 #. translators: %s: text
-#: src/Idiomas/Guardados.php:111 src/Idiomas/TextosJs.php:62
+#: src/Idiomas/Guardados.php:111 src/Idiomas/TextosJs.php:67
 #, php-format
 msgid "Collapse or expand \"%s\""
 msgstr ""
@@ -4458,7 +4388,7 @@ msgid "Confirm"
 msgstr ""
 
 #. translators: %s: text
-#: templates/email/evento.php:57
+#: templates/email/evento.php:59
 #, php-format
 msgid "Confirm it in \"My events\" before %s. Otherwise it will go to the next person on the list."
 msgstr ""
@@ -4513,18 +4443,18 @@ msgstr ""
 msgid "Connection"
 msgstr ""
 
-#: src/Domain/Grupos.php:357 src/Domain/Oficina.php:141
+#: src/Domain/Grupos.php:412 src/Domain/Oficina.php:183
 msgid "Connection successful, but the CRM groups could not be read: "
 msgstr ""
 
 #. translators: %s: text
-#: src/Domain/Grupos.php:342
+#: src/Domain/Grupos.php:397
 #, php-format
 msgid "Connection successful. In the CRM, these credentials see the group \"%s\"."
 msgstr ""
 
 #. translators: %d: number
-#: src/Domain/Oficina.php:138
+#: src/Domain/Oficina.php:177
 #, php-format
 msgid "Connection successful. The office credential sees %d Scout Groups."
 msgstr ""
@@ -4541,7 +4471,7 @@ msgstr ""
 msgid "Consent to administer medication"
 msgstr ""
 
-#: src/Fichas/CamposFicha.php:24 src/Informes/Catalogo.php:32 templates/lista-espera/publica.php:190
+#: src/Fichas/CamposFicha.php:24 src/Informes/Catalogo.php:32 templates/email/impagos-evento.php:42 templates/lista-espera/publica.php:190
 msgid "Contact"
 msgstr ""
 
@@ -4553,7 +4483,7 @@ msgstr ""
 msgid "Contact by phone"
 msgstr ""
 
-#: templates/grupo/datos.php:36 templates/grupo/datos.php:60
+#: templates/grupo/datos.php:36 templates/grupo/datos.php:62
 msgid "Contact email"
 msgstr ""
 
@@ -4633,7 +4563,7 @@ msgstr ""
 msgid "Correct"
 msgstr ""
 
-#: templates/personas/listado.php:226
+#: templates/personas/listado.php:246
 msgid "Correct in the CRM"
 msgstr ""
 
@@ -4641,7 +4571,7 @@ msgstr ""
 msgid "Correct the data"
 msgstr ""
 
-#: src/Socios/TareaNumeracion.php:35 templates/personas/listado.php:92
+#: src/Socios/TareaNumeracion.php:35 templates/personas/listado.php:94
 msgid "Correct the old formats in the CRM"
 msgstr ""
 
@@ -4654,7 +4584,7 @@ msgid "Correct them and load only those rows again (the others are already in th
 msgstr ""
 
 #. translators: %d: number
-#: src/Frontend/Views/PersonasView.php:405
+#: src/Frontend/Views/PersonasView.php:417
 #, php-format
 msgid "Correction started in the background: %d records. You can keep using the website normally; progress is shown in the box above."
 msgstr ""
@@ -4765,7 +4695,7 @@ msgstr ""
 msgid "Create the recipe and add it to the menu"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:790
+#: src/Frontend/Views/EventosView.php:849
 msgid "Create the recipe here and then add it to the menu."
 msgstr ""
 
@@ -4895,12 +4825,16 @@ msgstr ""
 msgid "Cut-off age for youth members (years)"
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:384 src/Frontend/Views/CajaView.php:122 src/Frontend/Views/LibroMayorView.php:86 src/Frontend/Views/TiendaGestionView.php:262
+#: src/Frontend/Views/BancoView.php:449 src/Frontend/Views/CajaView.php:122 src/Frontend/Views/LibroMayorView.php:86 src/Frontend/Views/TiendaGestionView.php:262
 msgid "Date"
 msgstr ""
 
 #: templates/pagos/autorizacion.php:47
 msgid "Date and place of signing"
+msgstr ""
+
+#: templates/tesoreria/banco-previa.php:119 templates/tesoreria/banco.php:156
+msgid "Date from"
 msgstr ""
 
 #: src/Informes/Catalogo.php:61 templates/lista-espera/detalle.php:65 templates/lista-espera/publica.php:125 templates/lista-espera/publica.php:182
@@ -4915,7 +4849,7 @@ msgstr ""
 msgid "Date of the change"
 msgstr ""
 
-#: templates/email/reintegro.php:34 templates/reintegros/index.php:129
+#: templates/email/reintegro.php:35 templates/reintegros/index.php:136
 msgid "Date of the expense"
 msgstr ""
 
@@ -4927,7 +4861,11 @@ msgstr ""
 msgid "Date the bank collected"
 msgstr ""
 
-#: templates/eventos/agenda.php:70 templates/eventos/agenda.php:85 templates/eventos/asistente.php:240 templates/eventos/resumen.php:54
+#: templates/tesoreria/banco-previa.php:122 templates/tesoreria/banco.php:159
+msgid "Date to"
+msgstr ""
+
+#: templates/eventos/agenda.php:70 templates/eventos/agenda.php:89 templates/eventos/asistente.php:240 templates/eventos/resumen.php:54
 msgid "Dates"
 msgstr ""
 
@@ -5139,7 +5077,7 @@ msgid "Departure (place and time)"
 msgstr ""
 
 #. translators: %d: number
-#: src/Frontend/Views/EventosView.php:769
+#: src/Frontend/Views/EventosView.php:828
 #, php-format
 msgid "Departure recorded: %d line."
 msgid_plural "Departure recorded: %d lines."
@@ -5147,12 +5085,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: text
-#: templates/email/evento.php:79
+#: templates/email/evento.php:83
 #, php-format
 msgid "Departure: %s"
 msgstr ""
 
-#: templates/eventos/config.php:52 templates/eventos/config.php:67
+#: templates/eventos/config.php:50 templates/eventos/config.php:52 templates/eventos/config.php:67
 msgid "Depending on nights and minors"
 msgstr ""
 
@@ -5172,7 +5110,7 @@ msgstr ""
 msgid "Deposit or transfer"
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:487
+#: src/Frontend/Views/BancoView.php:552
 msgid "Deposit reconciled: the payment has been recorded in the family's payment control."
 msgstr ""
 
@@ -5180,11 +5118,11 @@ msgstr ""
 msgid "Deposits to reconcile"
 msgstr ""
 
-#: templates/personas/listado.php:157
+#: templates/personas/listado.php:176
 msgid "Descending"
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:384 src/Frontend/Views/CajaView.php:122 src/Frontend/Views/LibroMayorView.php:86 src/Inventario/Importador.php:36
+#: src/Frontend/Views/BancoView.php:449 src/Frontend/Views/CajaView.php:122 src/Frontend/Views/LibroMayorView.php:86 src/Inventario/Importador.php:36
 msgid "Description"
 msgstr ""
 
@@ -5212,7 +5150,7 @@ msgstr ""
 msgid "Description or serial no."
 msgstr ""
 
-#: templates/tesoreria/banco-asociar.php:52 templates/tesoreria/banco-pedido-ingreso.php:49 templates/tesoreria/banco.php:150 templates/tienda/detalle.php:124
+#: templates/tesoreria/banco-asociar.php:52 templates/tesoreria/banco-pedido-ingreso.php:49 templates/tesoreria/banco.php:154 templates/tienda/detalle.php:124
 msgid "Description, payer or reference"
 msgstr ""
 
@@ -5220,7 +5158,7 @@ msgstr ""
 msgid "Dessert"
 msgstr ""
 
-#: templates/accesos/historial.php:82 templates/accesos/historial.php:98 templates/eventos/config.php:221 templates/eventos/config.php:235
+#: templates/accesos/historial.php:34 templates/accesos/historial.php:86 templates/accesos/historial.php:120 templates/eventos/config.php:221
 msgid "Detail"
 msgstr ""
 
@@ -5244,7 +5182,7 @@ msgstr ""
 msgid "Diners"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:829
+#: src/Frontend/Views/EventosView.php:888
 msgid "Diners changed."
 msgstr ""
 
@@ -5280,7 +5218,7 @@ msgstr ""
 msgid "Direct debits · receipts · bills of exchange"
 msgstr ""
 
-#: templates/personas/listado.php:155 templates/usuarios/listado.php:81
+#: templates/personas/listado.php:174 templates/usuarios/listado.php:81
 msgid "Direction"
 msgstr ""
 
@@ -5304,7 +5242,7 @@ msgstr ""
 msgid "Discount / scholarship"
 msgstr ""
 
-#: templates/eventos/inscripciones.php:248
+#: templates/eventos/inscripciones.php:270
 msgid "Discount or scholarship"
 msgstr ""
 
@@ -5312,11 +5250,11 @@ msgstr ""
 msgid "Discounts, scholarships or surcharges that change what the family must pay this round."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:794
+#: src/Frontend/Views/EventosView.php:853
 msgid "Dish added to the menu."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:824
+#: src/Frontend/Views/EventosView.php:883
 msgid "Dish removed from the menu."
 msgstr ""
 
@@ -5418,11 +5356,15 @@ msgstr ""
 msgid "Download in Excel"
 msgstr ""
 
+#: templates/eventos/inscripciones.php:144
+msgid "Download it as an Excel file"
+msgstr ""
+
 #: templates/tesoreria/banco.php:78
 msgid "Download it from online banking (Colonya Directa) in the format"
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:284 src/Frontend/Views/BancoView.php:287 src/Frontend/Views/CajaView.php:95 src/Frontend/Views/CajaView.php:98
+#: src/Frontend/Views/BancoView.php:291 src/Frontend/Views/BancoView.php:294 src/Frontend/Views/CajaView.php:95 src/Frontend/Views/CajaView.php:98
 msgid "Download link not valid or expired."
 msgstr ""
 
@@ -5451,7 +5393,7 @@ msgid "Draft"
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/EventosView.php:882
+#: src/Frontend/Views/EventosView.php:941
 #, php-format
 msgid "Draft %s deleted."
 msgstr ""
@@ -5632,7 +5574,7 @@ msgstr ""
 msgid "Email for the invitation (also works for signing in)"
 msgstr ""
 
-#: src/Idiomas/Guardados.php:269 templates/usuarios/emails.php:33
+#: src/Idiomas/Guardados.php:269 templates/usuarios/emails.php:34
 msgid "Email log"
 msgstr ""
 
@@ -5712,7 +5654,7 @@ msgstr ""
 msgid "Ends"
 msgstr ""
 
-#: templates/eventos/agenda.php:73 templates/eventos/agenda.php:94
+#: templates/eventos/agenda.php:73 templates/eventos/agenda.php:98
 msgid "Enrolled"
 msgstr ""
 
@@ -5950,11 +5892,11 @@ msgstr ""
 msgid "Equipment items"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:752
+#: src/Frontend/Views/EventosView.php:811
 msgid "Equipment removed from the event list."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:742
+#: src/Frontend/Views/EventosView.php:801
 msgid "Equipment reserved for the event."
 msgstr ""
 
@@ -6026,7 +5968,7 @@ msgstr ""
 msgid "Evaluate the camp"
 msgstr ""
 
-#: src/Eventos/Cuentas.php:545 src/Frontend/Views/BancoView.php:384 templates/email/reintegro.php:39 templates/eventos/agenda.php:69
+#: src/Eventos/Cuentas.php:545 src/Frontend/Views/BancoView.php:449 templates/email/reintegro.php:40 templates/eventos/agenda.php:69
 msgid "Event"
 msgstr ""
 
@@ -6055,36 +5997,36 @@ msgid "Event %s"
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/EventosView.php:615
+#: src/Frontend/Views/EventosView.php:674
 #, php-format
 msgid "Event %s cancelled."
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/EventosView.php:482
+#: src/Frontend/Views/EventosView.php:534
 #, php-format
 msgid "Event %s created as a draft. Check what is left to do: the team, the budget if it has a cost, the menu and the calendar."
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/EventosView.php:610
+#: src/Frontend/Views/EventosView.php:669
 #, php-format
 msgid "Event %s is a draft again."
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/EventosView.php:581
+#: src/Frontend/Views/EventosView.php:633
 #, php-format
 msgid "Event %s published."
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/EventosView.php:518
+#: src/Frontend/Views/EventosView.php:570
 #, php-format
 msgid "Event %s saved."
 msgstr ""
 
-#: templates/reintegros/index.php:132
+#: templates/reintegros/index.php:139
 msgid "Event (if for one)"
 msgstr ""
 
@@ -6096,7 +6038,7 @@ msgstr ""
 msgid "Event equipment"
 msgstr ""
 
-#: src/Eventos/Avisos.php:369
+#: src/Eventos/Avisos.php:378
 msgid "Event kitchen sheet. As it contains health data, the content is not stored: only the fact that it was sent is recorded."
 msgstr ""
 
@@ -6120,7 +6062,7 @@ msgstr ""
 msgid "Event team (optional: you can complete it later)."
 msgstr ""
 
-#: templates/tesoreria/banco.php:232
+#: templates/tesoreria/banco.php:261
 msgid "Event:"
 msgstr ""
 
@@ -6152,7 +6094,7 @@ msgstr ""
 msgid "Events: reimbursements"
 msgstr ""
 
-#: templates/usuarios/emails.php:35
+#: templates/usuarios/emails.php:36
 msgid "Every email sent by the private area, from any module (invitations, events, shop, direct debits, equipment, waiting list…), with its result."
 msgstr ""
 
@@ -6205,7 +6147,7 @@ msgid "Excel of the summary"
 msgstr ""
 
 #. translators: %s: text
-#: templates/eventos/inscripciones.php:155
+#: templates/eventos/inscripciones.php:177
 #, php-format
 msgid "Exception: %s"
 msgstr ""
@@ -6266,11 +6208,11 @@ msgstr ""
 msgid "Expense or income"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:667 src/Frontend/Views/PresupuestosView.php:151
+#: src/Frontend/Views/EventosView.php:726 src/Frontend/Views/PresupuestosView.php:151
 msgid "Expense recorded."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:687
+#: src/Frontend/Views/EventosView.php:746
 msgid "Expense rejected."
 msgstr ""
 
@@ -6278,15 +6220,15 @@ msgstr ""
 msgid "Expense removed."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:667
+#: src/Frontend/Views/EventosView.php:726
 msgid "Expense sent to Treasury for review."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:682
+#: src/Frontend/Views/EventosView.php:741
 msgid "Expense validated."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:677
+#: src/Frontend/Views/EventosView.php:736
 msgid "Expense withdrawn."
 msgstr ""
 
@@ -6298,7 +6240,7 @@ msgstr ""
 msgid "Expenses and income"
 msgstr ""
 
-#: templates/tesoreria/banco.php:161
+#: templates/tesoreria/banco.php:180
 msgid "Expenses only"
 msgstr ""
 
@@ -6344,7 +6286,7 @@ msgstr ""
 msgid "Families and members request access with this link. When their document and date of birth are checked against the CRM record, the request appears here for you to approve."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:584
+#: src/Frontend/Views/EventosView.php:636
 msgid "Families and scouters will be notified by email."
 msgstr ""
 
@@ -6366,7 +6308,7 @@ msgstr ""
 msgid "Families only see the methods you tick. \"In person\" is only offered to members, and the card terminal is marked as paid by Treasury on collection."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:582
+#: src/Frontend/Views/EventosView.php:634
 msgid "Families will be notified by email."
 msgstr ""
 
@@ -6402,7 +6344,7 @@ msgstr ""
 msgid "Families: the minor's member number followed by a"
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:384 src/Informes/Catalogo.php:90 templates/eventos/inscripciones.php:377 templates/pagos/mis-pagos.php:45
+#: src/Frontend/Views/BancoView.php:449 src/Informes/Catalogo.php:90 templates/eventos/inscripciones.php:440 templates/pagos/mis-pagos.php:45
 msgid "Family"
 msgstr ""
 
@@ -6485,7 +6427,7 @@ msgstr ""
 msgid "Family account: %s"
 msgstr ""
 
-#: templates/personas/listado.php:209
+#: templates/personas/listado.php:229
 msgid "Family account: siblings and email"
 msgstr ""
 
@@ -6519,7 +6461,7 @@ msgstr ""
 msgid "Family removed."
 msgstr ""
 
-#: templates/tesoreria/banco-asignar.php:96 templates/tesoreria/banco-revisar.php:124 templates/tesoreria/banco.php:257
+#: templates/tesoreria/banco-asignar.php:96 templates/tesoreria/banco-revisar.php:124 templates/tesoreria/banco.php:286
 msgid "Family: no. or surname (3 letters)…"
 msgstr ""
 
@@ -6642,7 +6584,7 @@ msgstr ""
 msgid "Fill in the authorisation"
 msgstr ""
 
-#: templates/accesos/historial.php:67 templates/accesos/personas.php:39 templates/personas/listado.php:145 templates/tesoreria/banco.php:172
+#: templates/accesos/historial.php:89 templates/accesos/personas.php:51 templates/personas/listado.php:165 templates/tesoreria/banco-previa.php:139
 msgid "Filter"
 msgstr ""
 
@@ -6672,6 +6614,10 @@ msgstr ""
 
 #: templates/usuarios/listado.php:97
 msgid "Filter user…"
+msgstr ""
+
+#: src/Idiomas/TextosJs.php:38 templates/accesos/historial.php:44 templates/accesos/personas.php:30 templates/personas/listado.php:138
+msgid "Filter…"
 msgstr ""
 
 #: templates/tesoreria/banco-previa.php:55 templates/tesoreria/banco-previa.php:64
@@ -6718,7 +6664,7 @@ msgstr ""
 msgid "First course"
 msgstr ""
 
-#: templates/tesoreria/banco.php:272
+#: templates/tesoreria/banco.php:301
 msgid "First create the"
 msgstr ""
 
@@ -6734,7 +6680,7 @@ msgstr ""
 msgid "First name of the person"
 msgstr ""
 
-#: src/Idiomas/TextosJs.php:40 templates/comun/paginacion.php:30
+#: src/Idiomas/TextosJs.php:45 templates/comun/paginacion.php:30
 msgid "First page"
 msgstr ""
 
@@ -6770,7 +6716,7 @@ msgstr ""
 msgid "Food intolerance"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:852
+#: src/Frontend/Views/EventosView.php:911
 msgid "Food item added to the budget."
 msgstr ""
 
@@ -6810,7 +6756,7 @@ msgstr ""
 msgid "For camps and activities with food."
 msgstr ""
 
-#: templates/personas/listado.php:95
+#: templates/personas/listado.php:97
 msgid "For each repeated number, it will be kept by whoever signs in to the website with it (or whoever has an active membership, or the oldest Scouts de España no.); the rest will receive the next free number, saved in the CRM. It is done in the background. Continue?"
 msgstr ""
 
@@ -6890,7 +6836,7 @@ msgstr ""
 msgid "Forecast"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:543
+#: src/Frontend/Views/EventosView.php:595
 msgid "Forecast saved: the price has been recalculated."
 msgstr ""
 
@@ -6914,7 +6860,7 @@ msgstr ""
 msgid "Format"
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:662
+#: src/Frontend/Views/BancoView.php:727
 msgid "Format not supported: upload the Norma 43 file (.n43, .q43, .aeb, .txt) or a CSV."
 msgstr ""
 
@@ -7028,7 +6974,7 @@ msgstr ""
 msgid "Fundraising target saved."
 msgstr ""
 
-#: templates/grupo/datos.php:47
+#: templates/grupo/datos.php:49
 msgid "G07123456"
 msgstr ""
 
@@ -7072,12 +7018,12 @@ msgstr ""
 msgid "Generated"
 msgstr ""
 
-#: templates/personas/listado.php:123
+#: templates/personas/listado.php:125
 msgid "Generated numbers pending transfer to the CRM"
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/TiendaProveedorView.php:73
+#: src/Frontend/Views/EventosView.php:445 src/Frontend/Views/TiendaProveedorView.php:73
 #, php-format
 msgid "Generated on %s"
 msgstr ""
@@ -7098,11 +7044,11 @@ msgstr ""
 msgid "Gifts"
 msgstr ""
 
-#: templates/personas/listado.php:228
+#: templates/personas/listado.php:248
 msgid "Give a new no."
 msgstr ""
 
-#: src/Idiomas/Guardados.php:121 templates/alta/buscar.php:19 templates/alta/buscar.php:81 templates/personas/listado.php:212
+#: src/Idiomas/Guardados.php:121 templates/alta/buscar.php:19 templates/alta/buscar.php:81 templates/personas/listado.php:232
 msgid "Give access"
 msgstr ""
 
@@ -7174,7 +7120,7 @@ msgstr ""
 msgid "Go to Member access"
 msgstr ""
 
-#: templates/area/inicio.php:95 templates/email/evento.php:109
+#: templates/area/inicio.php:95 templates/email/evento.php:117
 msgid "Go to My events"
 msgstr ""
 
@@ -7210,7 +7156,7 @@ msgstr ""
 msgid "Go to the settings"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:575
+#: src/Frontend/Views/EventosView.php:627
 msgid "Go-ahead withdrawn: the budget is pending Treasury again."
 msgstr ""
 
@@ -7249,7 +7195,7 @@ msgid "Group"
 msgstr ""
 
 #. translators: %s: text
-#: src/Domain/Grupos.php:136 src/Domain/Grupos.php:268
+#: src/Domain/Grupos.php:136 src/Domain/Grupos.php:274
 #, php-format
 msgid "Group %s is already registered."
 msgstr ""
@@ -7290,7 +7236,7 @@ msgstr ""
 msgid "Group details"
 msgstr ""
 
-#: src/Frontend/Views/DatosGrupoView.php:147
+#: src/Frontend/Views/DatosGrupoView.php:149
 msgid "Group details saved."
 msgstr ""
 
@@ -7328,7 +7274,7 @@ msgstr ""
 msgid "Group management"
 msgstr ""
 
-#: templates/grupo/datos.php:73
+#: templates/grupo/datos.php:77
 msgid "Group member no."
 msgstr ""
 
@@ -7336,11 +7282,11 @@ msgstr ""
 msgid "Group mug"
 msgstr ""
 
-#: src/Emails/Personalizacion.php:45 templates/alta-grupo/formulario.php:41 templates/grupo/datos.php:28 templates/grupo/datos.php:44
+#: src/Emails/Personalizacion.php:45 templates/alta-grupo/formulario.php:41 templates/grupo/datos.php:28 templates/grupo/datos.php:46
 msgid "Group name"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:247 templates/alta-grupo/formulario.php:40 templates/grupo/datos.php:29 templates/grupo/datos.php:45
+#: src/Admin/SettingsPage.php:247 templates/alta-grupo/formulario.php:40 templates/grupo/datos.php:29 templates/grupo/datos.php:47
 msgid "Group no."
 msgstr ""
 
@@ -7360,12 +7306,22 @@ msgstr ""
 msgid "Group registrations"
 msgstr ""
 
+#: src/Domain/Grupos.php:340
+msgid "Group visible with the office credential."
+msgstr ""
+
 #: templates/alta-grupo/formulario.php:57
 msgid "Group's CRM user"
 msgstr ""
 
 #: src/Eventos/EventosTable.php:56
 msgid "Group-wide (all sections)"
+msgstr ""
+
+#. translators: 1: new groups, 2: groups removed
+#: src/Domain/Oficina.php:179
+#, php-format
+msgid "Groups added: %1$d. Groups no longer visible and removed: %2$d."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:47 src/Admin/SettingsPage.php:48
@@ -7441,7 +7397,7 @@ msgid "Hake"
 msgstr ""
 
 #. translators: %s: text
-#: src/Tienda/Servicio.php:437
+#: src/Tienda/Servicio.php:440
 #, php-format
 msgid "Hand the amount in person to Treasury, stating order no. %s."
 msgstr ""
@@ -7578,7 +7534,7 @@ msgstr ""
 msgid "Histamine"
 msgstr ""
 
-#: src/Idiomas/Guardados.php:170 templates/lista-espera/detalle.php:186 templates/reintegros/index.php:183
+#: src/Idiomas/Guardados.php:170 templates/lista-espera/detalle.php:186 templates/reintegros/index.php:192
 msgid "History"
 msgstr ""
 
@@ -7628,7 +7584,7 @@ msgstr ""
 msgid "How do you help in the group?"
 msgstr ""
 
-#: templates/reintegros/index.php:144
+#: templates/reintegros/index.php:151
 msgid "How do you prefer to be paid?"
 msgstr ""
 
@@ -7652,7 +7608,7 @@ msgstr ""
 msgid "How many?"
 msgstr ""
 
-#: templates/email/reintegro.php:36
+#: templates/email/reintegro.php:37
 msgid "How they want to be paid"
 msgstr ""
 
@@ -7744,11 +7700,11 @@ msgstr ""
 msgid "I'm not going"
 msgstr ""
 
-#: templates/email/reintegro.php:42
+#: templates/email/reintegro.php:43
 msgid "IBAN"
 msgstr ""
 
-#: templates/reintegros/index.php:151
+#: templates/reintegros/index.php:158
 msgid "IBAN (transfer only)"
 msgstr ""
 
@@ -7778,7 +7734,7 @@ msgstr ""
 msgid "If %s is on any waiting list, we have sent you an email with your links."
 msgstr ""
 
-#: templates/grupo/datos.php:64
+#: templates/grupo/datos.php:68
 msgid "If I change the province, I understand that the CRM member numbers with the previous province will no longer be recognised as the group's (they will have to be corrected in the CRM). Users already created keep signing in with their usual username or their email."
 msgstr ""
 
@@ -7914,7 +7870,7 @@ msgstr ""
 msgid "If you do nothing, they will be deleted on that day and you will leave the list."
 msgstr ""
 
-#: templates/email/evento.php:65 templates/eventos/mis-eventos.php:92
+#: templates/email/evento.php:69 templates/eventos/mis-eventos.php:92
 msgid "If you had already paid, Treasury will contact you about the refund."
 msgstr ""
 
@@ -7922,7 +7878,7 @@ msgstr ""
 msgid "If you have forgotten it,"
 msgstr ""
 
-#: templates/reintegros/index.php:123
+#: templates/reintegros/index.php:130
 msgid "If you have paid for something for the group out of your own pocket, request here to be repaid. Attach the ticket or invoice. Treasury approves it and Treasury or Coordination pays it."
 msgstr ""
 
@@ -7992,7 +7948,7 @@ msgstr ""
 msgid "Image:"
 msgstr ""
 
-#: templates/inventario/importar.php:89 templates/tesoreria/banco-previa.php:151
+#: templates/inventario/importar.php:89 templates/tesoreria/banco-previa.php:190
 msgid "Import"
 msgstr ""
 
@@ -8021,7 +7977,7 @@ msgid "Import transactions"
 msgstr ""
 
 #. translators: 1: number, 2: text
-#: src/Frontend/Views/BancoView.php:738
+#: src/Frontend/Views/BancoView.php:803
 #, php-format
 msgid "Imported %1$d new transactions%2$s. The file has not been saved."
 msgstr ""
@@ -8044,7 +8000,7 @@ msgstr ""
 msgid "In addition, settings of this WordPress that should be changed (only the ticked ones are touched):"
 msgstr ""
 
-#: src/Reintegros/ReintegrosTable.php:44
+#: src/Reintegros/ReintegrosTable.php:45
 msgid "In cash"
 msgstr ""
 
@@ -8078,7 +8034,7 @@ msgid "In the CRM"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: templates/personas/listado.php:226
+#: templates/personas/listado.php:246
 #, php-format
 msgid "In the CRM it will change from \"%1$s\" to \"%2$s\". Continue?"
 msgstr ""
@@ -8158,7 +8114,7 @@ msgid "Income"
 msgstr ""
 
 #. translators: 1: text, 2: text, 3: text
-#: src/Frontend/Views/BancoView.php:388
+#: src/Frontend/Views/BancoView.php:453
 #, php-format
 msgid "Income %1$s · expenses %2$s · generated on %3$s"
 msgstr ""
@@ -8167,7 +8123,7 @@ msgstr ""
 msgid "Income (grant, group contribution)"
 msgstr ""
 
-#: templates/tesoreria/banco.php:159
+#: templates/tesoreria/banco.php:178
 msgid "Income and expenses"
 msgstr ""
 
@@ -8181,11 +8137,11 @@ msgstr ""
 msgid "Income of %1$s · %2$s"
 msgstr ""
 
-#: templates/tesoreria/banco.php:160
+#: templates/tesoreria/banco.php:179
 msgid "Income only"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:672
+#: src/Frontend/Views/EventosView.php:731
 msgid "Income recorded."
 msgstr ""
 
@@ -8205,11 +8161,11 @@ msgstr ""
 msgid "Incorrect member number or email, password or group."
 msgstr ""
 
-#: templates/accesos/persona.php:64
+#: templates/accesos/persona.php:58 templates/accesos/persona.php:64
 msgid "Individual"
 msgstr ""
 
-#: templates/accesos/personas.php:19 templates/accesos/personas.php:62
+#: templates/accesos/personas.php:20 templates/accesos/personas.php:44 templates/accesos/personas.php:78
 msgid "Individual permissions"
 msgstr ""
 
@@ -8363,7 +8319,7 @@ msgstr ""
 msgid "Invalid link"
 msgstr ""
 
-#: src/Frontend/Views/AccesosView.php:335 src/Frontend/Views/AltaUsuariosView.php:144 src/Frontend/Views/FichaView.php:182 src/Frontend/Views/FichaView.php:298
+#: src/Frontend/Views/AccesosView.php:372 src/Frontend/Views/AltaUsuariosView.php:144 src/Frontend/Views/FichaView.php:182 src/Frontend/Views/FichaView.php:298
 msgid "Invalid request."
 msgstr ""
 
@@ -8422,7 +8378,7 @@ msgid "Invite a group"
 msgstr ""
 
 #. translators: %d: number
-#: templates/eventos/inscripciones.php:303
+#: templates/eventos/inscripciones.php:366
 #, php-format
 msgid "Invited but not signed up (%d)"
 msgstr ""
@@ -8448,6 +8404,10 @@ msgstr ""
 msgid "Is under %d years old and has no document"
 msgstr ""
 
+#: templates/grupo/datos.php:63
+msgid "It appears in the payment emails (event sign-ups and others)."
+msgstr ""
+
 #: src/Frontend/Views/TesoreriaView.php:485
 msgid "It came from the collection of a SEPA batch: the batch still considers it collected."
 msgstr ""
@@ -8456,7 +8416,7 @@ msgstr ""
 msgid "It cannot be changed: the equipment has already gone out or you cannot change the event's."
 msgstr ""
 
-#: templates/tesoreria/banco-previa.php:155
+#: templates/tesoreria/banco-previa.php:194
 msgid "It cannot be imported with errors: check the file or choose the format and columns correctly."
 msgstr ""
 
@@ -8480,7 +8440,7 @@ msgstr ""
 msgid "It completely excludes any animal-origin product, including honey, dairy and eggs."
 msgstr ""
 
-#: src/Frontend/Views/ReintegrosView.php:97
+#: src/Frontend/Views/ReintegrosView.php:99
 msgid "It could not be added to the event's accounts (they are closed): record it by hand if needed."
 msgstr ""
 
@@ -8562,7 +8522,7 @@ msgstr ""
 msgid "It has bank transactions assigned: it cannot be deleted."
 msgstr ""
 
-#: src/Frontend/Views/ReintegrosView.php:95
+#: src/Frontend/Views/ReintegrosView.php:97
 msgid "It has been added as an expense to the event's accounts."
 msgstr ""
 
@@ -8580,7 +8540,7 @@ msgstr ""
 msgid "It has not arrived from the supplier yet: it can be delivered when Coordination marks its order as received."
 msgstr ""
 
-#: src/Frontend/Views/DatosGrupoView.php:132
+#: src/Frontend/Views/DatosGrupoView.php:134
 msgid "It has not been saved: to change the province, tick the confirmation box (CRM member numbers with the previous province will no longer be recognised as the group's)."
 msgstr ""
 
@@ -8652,7 +8612,7 @@ msgstr ""
 msgid "It is named \"%s\""
 msgstr ""
 
-#: templates/tesoreria/banco.php:288
+#: templates/tesoreria/banco.php:317
 msgid "It is not a fee: mark it as reviewed with its type."
 msgstr ""
 
@@ -8688,7 +8648,7 @@ msgstr ""
 msgid "It is set by the ASDE_AP_MODO constant in wp-config.php: it cannot be changed from here."
 msgstr ""
 
-#: templates/grupo/datos.php:45
+#: templates/grupo/datos.php:47
 msgid "It is set by whoever administers the website."
 msgstr ""
 
@@ -8704,7 +8664,7 @@ msgstr ""
 msgid "It is the type of the uniform shirts: it cannot be deleted (uniform management uses it)."
 msgstr ""
 
-#: templates/grupo/datos.php:74
+#: templates/grupo/datos.php:78
 msgid "It is the union of three parts: the two digits of the province (with its leading 0 if it has one), the group no. and an incremental 4-digit number."
 msgstr ""
 
@@ -8728,7 +8688,7 @@ msgstr ""
 msgid "It leaves the CRM memberships."
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:666
+#: src/Frontend/Views/BancoView.php:731
 msgid "It looks like an Excel file or another binary format. Download it from the bank as Norma 43 or as CSV."
 msgstr ""
 
@@ -8782,7 +8742,7 @@ msgstr ""
 msgid "Item"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:548
+#: src/Frontend/Views/EventosView.php:600
 msgid "Item added to the budget."
 msgstr ""
 
@@ -8798,7 +8758,7 @@ msgstr ""
 msgid "Item of data"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:558
+#: src/Frontend/Views/EventosView.php:610
 msgid "Item removed from the budget."
 msgstr ""
 
@@ -8869,7 +8829,7 @@ msgid "Kitchen sheet"
 msgstr ""
 
 #. translators: %d: number
-#: src/Frontend/Views/EventosView.php:845
+#: src/Frontend/Views/EventosView.php:904
 #, php-format
 msgid "Kitchen sheet sent to %d person."
 msgid_plural "Kitchen sheet sent to %d people."
@@ -8898,7 +8858,7 @@ msgstr ""
 msgid "Lactose"
 msgstr ""
 
-#: templates/accesos/historial.php:64
+#: templates/accesos/historial.php:82
 msgid "Last 30 days"
 msgstr ""
 
@@ -8918,7 +8878,7 @@ msgstr ""
 msgid "Last contact: %1$s, %2$s"
 msgstr ""
 
-#: src/Idiomas/TextosJs.php:43 templates/comun/paginacion.php:42
+#: src/Idiomas/TextosJs.php:48 templates/comun/paginacion.php:42
 msgid "Last page"
 msgstr ""
 
@@ -8940,7 +8900,7 @@ msgstr ""
 msgid "Last test"
 msgstr ""
 
-#: templates/accesos/historial.php:65
+#: templates/accesos/historial.php:83
 msgid "Last year"
 msgstr ""
 
@@ -9108,7 +9068,7 @@ msgstr ""
 msgid "Line %d: transaction with an invalid date, amount or debit/credit key."
 msgstr ""
 
-#: templates/grupo/emails.php:86 templates/tesoreria/banco-asociar.php:83 templates/tesoreria/banco.php:290 templates/tesoreria/caja-banco.php:58
+#: templates/grupo/emails.php:86 templates/tesoreria/banco-asociar.php:83 templates/tesoreria/banco.php:319 templates/tesoreria/caja-banco.php:58
 msgid "Link"
 msgstr ""
 
@@ -9116,11 +9076,11 @@ msgstr ""
 msgid "Link in the website menu (text; empty = no link)"
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:603 src/Frontend/Views/CajaView.php:182
+#: src/Frontend/Views/BancoView.php:668 src/Frontend/Views/CajaView.php:182
 msgid "Link removed."
 msgstr ""
 
-#: templates/tesoreria/banco.php:290
+#: templates/tesoreria/banco.php:319
 msgid "Link this transaction with another one (for example a transfer or a return)."
 msgstr ""
 
@@ -9144,11 +9104,11 @@ msgstr ""
 msgid "Linked transactions"
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:556
+#: src/Frontend/Views/BancoView.php:621
 msgid "Linked transactions."
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:384 templates/tesoreria/banco.php:241
+#: src/Frontend/Views/BancoView.php:449 templates/tesoreria/banco.php:270
 msgid "Linked with"
 msgstr ""
 
@@ -9214,6 +9174,10 @@ msgstr ""
 msgid "List of new equipment"
 msgstr ""
 
+#: src/Eventos/Avisos.php:375
+msgid "List of unpaid sign-ups with contact details. As it contains personal data, the content is not stored: only the fact that it was sent is recorded."
+msgstr ""
+
 #: templates/area/inicio.php:176
 msgid "Lists of the whole group with the columns you choose."
 msgstr ""
@@ -9274,7 +9238,7 @@ msgstr ""
 msgid "Lobatos"
 msgstr ""
 
-#: templates/usuarios/email.php:41 templates/usuarios/emails.php:39
+#: templates/usuarios/email.php:41 templates/usuarios/emails.php:40
 msgid "Local environment:"
 msgstr ""
 
@@ -9396,7 +9360,7 @@ msgstr ""
 msgid "Margin (%)"
 msgstr ""
 
-#: templates/tesoreria/banco.php:286
+#: templates/tesoreria/banco.php:315
 msgid "Mark a shop order as paid with this deposit."
 msgstr ""
 
@@ -9412,7 +9376,7 @@ msgstr ""
 msgid "Mark as done"
 msgstr ""
 
-#: templates/reintegros/index.php:83
+#: templates/reintegros/index.php:87
 msgid "Mark as paid"
 msgstr ""
 
@@ -9432,7 +9396,7 @@ msgstr ""
 msgid "Mark as reviewed"
 msgstr ""
 
-#: templates/tesoreria/banco.php:184
+#: templates/tesoreria/banco.php:213
 msgid "Mark as reviewed…"
 msgstr ""
 
@@ -9470,7 +9434,7 @@ msgstr ""
 msgid "Mark reimbursements as paid"
 msgstr ""
 
-#: templates/eventos/inscripciones.php:185
+#: templates/eventos/inscripciones.php:207
 msgid "Mark the paper one as received"
 msgstr ""
 
@@ -9498,6 +9462,10 @@ msgstr ""
 
 #: templates/eventos/asistente.php:151 templates/eventos/formulario.php:135
 msgid "Maximum age (optional)"
+msgstr ""
+
+#: templates/tesoreria/banco-previa.php:128 templates/tesoreria/banco.php:165
+msgid "Maximum amount"
 msgstr ""
 
 #: templates/tienda/producto.php:80
@@ -9564,24 +9532,24 @@ msgstr ""
 msgid "Member no. (Scouts de España) or email"
 msgstr ""
 
-#: templates/personas/listado.php:49
+#: templates/personas/listado.php:51
 msgid "Member no. (username)"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: src/Frontend/Views/PersonasView.php:276
+#: src/Frontend/Views/PersonasView.php:288
 #, php-format
 msgid "Member no. <strong>%1$s</strong> assigned to %2$s and saved in the CRM."
 msgstr ""
 
 #. translators: 1: text, 2: text, 3: text
-#: src/Frontend/Views/PersonasView.php:277
+#: src/Frontend/Views/PersonasView.php:289
 #, php-format
 msgid "Member no. <strong>%1$s</strong> assigned to %2$s, but it could not be saved in the CRM%3$s. 📌 Note it in the CRM (\"Local/territorial member no.\" field)."
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/PersonasView.php:286
+#: src/Frontend/Views/PersonasView.php:298
 #, php-format
 msgid "Member no. of %s saved in the CRM in the correct format."
 msgstr ""
@@ -9598,7 +9566,7 @@ msgstr ""
 msgid "Member price (€, optional)"
 msgstr ""
 
-#: templates/personas/alta.php:37 templates/personas/listado.php:63
+#: templates/personas/alta.php:37 templates/personas/listado.php:65
 msgid "Member registration"
 msgstr ""
 
@@ -9654,7 +9622,7 @@ msgstr ""
 msgid "Members under 14 sign in with their family's account: it is requested by their mother, father or guardian. We have ticked it below; check your details and send it again."
 msgstr ""
 
-#: src/Fichas/CamposFicha.php:23 src/Informes/Catalogo.php:31 templates/personas/alta.php:207 templates/personas/listado.php:51
+#: src/Fichas/CamposFicha.php:23 src/Informes/Catalogo.php:31 templates/personas/alta.php:207 templates/personas/listado.php:53
 msgid "Membership"
 msgstr ""
 
@@ -9722,6 +9690,10 @@ msgstr ""
 
 #: templates/eventos/asistente.php:150 templates/eventos/formulario.php:134
 msgid "Minimum age (optional)"
+msgstr ""
+
+#: templates/tesoreria/banco-previa.php:125 templates/tesoreria/banco.php:162
+msgid "Minimum amount"
 msgstr ""
 
 #: templates/eventos/equipo.php:84
@@ -9836,7 +9808,7 @@ msgstr ""
 msgid "My payments"
 msgstr ""
 
-#: templates/reintegros/index.php:172
+#: templates/reintegros/index.php:181
 msgid "My reimbursements"
 msgstr ""
 
@@ -9848,7 +9820,7 @@ msgstr ""
 msgid "My space"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:171 src/Admin/SettingsPage.php:254 src/Informes/Catalogo.php:58 src/Informes/Informe.php:39
+#: src/Admin/SettingsPage.php:171 src/Admin/SettingsPage.php:254 src/Frontend/Views/EventosView.php:429 src/Informes/Catalogo.php:58
 msgid "Name"
 msgstr ""
 
@@ -9874,7 +9846,7 @@ msgstr ""
 msgid "Name of the type \"%s\""
 msgstr ""
 
-#: templates/personas/listado.php:144
+#: templates/personas/listado.php:148
 msgid "Name or member no."
 msgstr ""
 
@@ -9886,7 +9858,7 @@ msgstr ""
 msgid "Name or reference"
 msgstr ""
 
-#: templates/accesos/personas.php:31
+#: templates/accesos/personas.php:34
 msgid "Name or username"
 msgstr ""
 
@@ -9906,11 +9878,11 @@ msgstr ""
 msgid "Never"
 msgstr ""
 
-#: templates/tesoreria/banco-previa.php:135
+#: templates/tesoreria/banco-previa.php:134 templates/tesoreria/banco-previa.php:173
 msgid "New"
 msgstr ""
 
-#: templates/tesoreria/banco-previa.php:133
+#: templates/tesoreria/banco-previa.php:135 templates/tesoreria/banco-previa.php:171
 msgid "New (possible duplicate)"
 msgstr ""
 
@@ -10020,7 +9992,7 @@ msgstr ""
 msgid "New value"
 msgstr ""
 
-#: src/Idiomas/TextosJs.php:56
+#: src/Idiomas/TextosJs.php:61
 msgid "Next"
 msgstr ""
 
@@ -10028,11 +10000,11 @@ msgstr ""
 msgid "Next charge:"
 msgstr ""
 
-#: templates/personas/listado.php:76
+#: templates/personas/listado.php:78
 msgid "Next free member no."
 msgstr ""
 
-#: src/Idiomas/TextosJs.php:42 templates/comun/paginacion.php:41
+#: src/Idiomas/TextosJs.php:47 templates/comun/paginacion.php:41
 msgid "Next page"
 msgstr ""
 
@@ -10054,7 +10026,7 @@ msgstr ""
 msgid "Nights away: %s."
 msgstr ""
 
-#: src/Fichas/FichaService.php:182 src/Fichas/FichaService.php:185 src/Informes/Catalogo.php:149 templates/eventos/asistente.php:32
+#: src/Fichas/FichaService.php:182 src/Fichas/FichaService.php:185 src/Frontend/Views/EventosView.php:424 src/Informes/Catalogo.php:149
 msgid "No"
 msgstr ""
 
@@ -10074,7 +10046,7 @@ msgstr ""
 msgid "No account was found (record 11)."
 msgstr ""
 
-#: src/Frontend/Views/PersonasView.php:46 templates/fichas/ficha.php:155 templates/fichas/ficha.php:211 templates/personas/listado.php:75
+#: src/Frontend/Views/PersonasView.php:46 templates/fichas/ficha.php:155 templates/fichas/ficha.php:211 templates/personas/listado.php:77
 msgid "No active membership"
 msgstr ""
 
@@ -10103,7 +10075,7 @@ msgid "No answer"
 msgstr ""
 
 #. translators: %d: number
-#: templates/eventos/inscripciones.php:303
+#: templates/eventos/inscripciones.php:366
 #, php-format
 msgid "No answer (%d)"
 msgstr ""
@@ -10136,7 +10108,7 @@ msgstr ""
 msgid "No connection to the CRM for this group."
 msgstr ""
 
-#: src/Idiomas/Guardados.php:287 templates/eventos/agenda.php:97
+#: src/Idiomas/Guardados.php:287 templates/eventos/agenda.php:101
 msgid "No cost"
 msgstr ""
 
@@ -10174,7 +10146,7 @@ msgstr ""
 msgid "No email in the CRM"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:584
+#: src/Frontend/Views/EventosView.php:636
 msgid "No email notice has been sent."
 msgstr ""
 
@@ -10182,7 +10154,7 @@ msgstr ""
 msgid "No equipment matches the filter."
 msgstr ""
 
-#: templates/reintegros/index.php:134
+#: templates/reintegros/index.php:141
 msgid "No event"
 msgstr ""
 
@@ -10274,7 +10246,7 @@ msgstr ""
 msgid "No transaction with a valid date and amount was found. Check the chosen columns."
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:372 src/Tesoreria/HistorialPagos.php:93 templates/eventos/cuentas.php:143 templates/inventario/lista.php:55
+#: src/Frontend/Views/BancoView.php:437 src/Tesoreria/HistorialPagos.php:93 templates/eventos/cuentas.php:143 templates/inventario/lista.php:55
 msgid "No type"
 msgstr ""
 
@@ -10303,13 +10275,13 @@ msgid "No. %1$d · %2$s · %3$s"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: templates/personas/listado.php:222
+#: templates/personas/listado.php:242
 #, php-format
 msgid "No. %1$s will be assigned to %2$s and saved in the CRM. Continue?"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: templates/personas/listado.php:224
+#: templates/personas/listado.php:244
 #, php-format
 msgid "No. %1$s will be saved on %2$s's CRM record. Continue?"
 msgstr ""
@@ -10318,6 +10290,10 @@ msgstr ""
 #: src/Eventos/Normativa.php:226 src/Tienda/Servicio.php:346 src/Usuarios/AvisoBaja.php:148 templates/eventos/equipo.php:77
 #, php-format
 msgid "No. %s"
+msgstr ""
+
+#: src/Eventos/AvisoImpagos.php:86
+msgid "Nobody has a payment pending in this event."
 msgstr ""
 
 #: templates/eventos/menu-hoja.php:58
@@ -10472,7 +10448,7 @@ msgstr ""
 msgid "Not yet"
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:384 src/Inventario/ListaPdf.php:111 templates/eventos/calendario.php:163 templates/eventos/cuentas.php:406
+#: src/Frontend/Views/BancoView.php:449 src/Inventario/ListaPdf.php:111 templates/eventos/calendario.php:163 templates/eventos/cuentas.php:406
 msgid "Note"
 msgstr ""
 
@@ -10514,7 +10490,7 @@ msgstr ""
 msgid "Notes for the team"
 msgstr ""
 
-#: templates/eventos/inscripciones.php:171 templates/tienda/detalle.php:69
+#: templates/eventos/inscripciones.php:193 templates/tienda/detalle.php:69
 msgid "Notes:"
 msgstr ""
 
@@ -10542,11 +10518,11 @@ msgstr ""
 msgid "Nothing is published yet: a draft is created and you can change anything from its page."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:834
+#: src/Frontend/Views/EventosView.php:893
 msgid "Notice confirmed."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:601
+#: src/Frontend/Views/EventosView.php:653
 msgid "Notice sent."
 msgstr ""
 
@@ -10554,7 +10530,7 @@ msgstr ""
 msgid "Notices"
 msgstr ""
 
-#: src/Eventos/Avisos.php:194
+#: src/Eventos/Avisos.php:200
 msgid "Notices can only be resent for a published event."
 msgstr ""
 
@@ -10586,6 +10562,10 @@ msgstr ""
 msgid "Notify the families again"
 msgstr ""
 
+#: templates/eventos/inscripciones.php:152
+msgid "Notify those who have not paid"
+msgstr ""
+
 #: templates/fichas/membresia.php:138
 msgid "Now"
 msgstr ""
@@ -10602,7 +10582,7 @@ msgstr ""
 msgid "Numbered list"
 msgstr ""
 
-#: templates/grupo/datos.php:79
+#: templates/grupo/datos.php:83
 msgid "Numbers that already existed without the leading 0 (e.g. 76840390) remain valid as they are; new ones are generated with the full province."
 msgstr ""
 
@@ -10624,7 +10604,7 @@ msgstr ""
 msgid "Of each fee, %1$s %% goes to the group and %2$s %% to this section."
 msgstr ""
 
-#: templates/eventos/inscripciones.php:348
+#: templates/eventos/inscripciones.php:411
 msgid "Of the invited sections"
 msgstr ""
 
@@ -10676,7 +10656,7 @@ msgstr ""
 msgid "On %s's record there is no sexual offences certificate."
 msgstr ""
 
-#: templates/eventos/inscripciones.php:344
+#: templates/eventos/inscripciones.php:407
 msgid "On behalf of their family: if they are a minor, the authorisation arrives on paper and you mark it here when you have it."
 msgstr ""
 
@@ -10704,7 +10684,7 @@ msgstr ""
 msgid "On the way"
 msgstr ""
 
-#: templates/tesoreria/banco-previa.php:28 templates/tesoreria/banco-previa.php:129
+#: templates/tesoreria/banco-previa.php:28 templates/tesoreria/banco-previa.php:131 templates/tesoreria/banco-previa.php:167
 msgid "On the website"
 msgstr ""
 
@@ -10774,7 +10754,7 @@ msgstr ""
 msgid "Only %2$d of \"%1$s\" can be ordered per person."
 msgstr ""
 
-#: templates/reintegros/index.php:154
+#: templates/reintegros/index.php:163
 msgid "Only Treasury and Coordination see it, and it is deleted when the reimbursement is paid, rejected or cancelled."
 msgstr ""
 
@@ -10814,7 +10794,7 @@ msgstr ""
 msgid "Only members with relevant health or food data"
 msgstr ""
 
-#: templates/usuarios/emails.php:72
+#: templates/usuarios/emails.php:80
 msgid "Only of the user"
 msgstr ""
 
@@ -10965,7 +10945,7 @@ msgstr ""
 msgid "Order management"
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:589
+#: src/Frontend/Views/BancoView.php:654
 msgid "Order marked as paid with this deposit."
 msgstr ""
 
@@ -11117,12 +11097,12 @@ msgstr ""
 msgid "Outings, camps and summer camps: team, regulations and budget."
 msgstr ""
 
-#: templates/eventos/inscripciones.php:357 templates/eventos/mis-eventos.php:214
+#: src/Frontend/Views/EventosView.php:433 templates/eventos/inscripciones.php:420 templates/eventos/mis-eventos.php:214
 msgid "Outward"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: templates/eventos/inscripciones.php:161
+#: templates/eventos/inscripciones.php:183 templates/eventos/inscripciones.php:324
 #, php-format
 msgid "Outward: %1$s · Return: %2$s"
 msgstr ""
@@ -11194,26 +11174,26 @@ msgid "Page %1$d of %2$d"
 msgstr ""
 
 #. translators: %s: text
-#: src/Idiomas/TextosJs.php:44 templates/comun/paginacion.php:38
+#: src/Idiomas/TextosJs.php:49 templates/comun/paginacion.php:38
 #, php-format
 msgid "Page %s"
 msgstr ""
 
-#: src/Idiomas/TextosJs.php:38 templates/comun/paginacion.php:25
+#: src/Idiomas/TextosJs.php:43 templates/comun/paginacion.php:25
 msgid "Pagination"
 msgstr ""
 
-#: src/Frontend/Views/TesoreriaView.php:40 src/Frontend/Views/TesoreriaView.php:346 src/Frontend/Views/TiendaGestionView.php:315 src/Informes/Catalogo.php:93
+#: src/Frontend/Views/EventosView.php:435 src/Frontend/Views/TesoreriaView.php:40 src/Frontend/Views/TesoreriaView.php:346 src/Frontend/Views/TiendaGestionView.php:315
 msgid "Paid"
 msgstr ""
 
 #. translators: %s: text
-#: templates/reintegros/index.php:41
+#: templates/reintegros/index.php:44
 #, php-format
 msgid "Paid on %s"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:627
+#: src/Frontend/Views/EventosView.php:686
 msgid "Paper authorisation recorded."
 msgstr ""
 
@@ -11237,8 +11217,12 @@ msgstr ""
 msgid "Partial payment"
 msgstr ""
 
-#: src/Idiomas/Guardados.php:234
+#: src/Idiomas/Guardados.php:234 templates/email/impagos-evento.php:40
 msgid "Participant"
+msgstr ""
+
+#: src/Frontend/Views/EventosView.php:440
+msgid "Participants"
 msgstr ""
 
 #. translators: %d: number
@@ -11257,6 +11241,12 @@ msgstr ""
 
 #: templates/eventos/formulario.php:195
 msgid "Participants with recognised dependency: write only how many (no names). The regulations require more support monitors."
+msgstr ""
+
+#. translators: 1: event name, 2: date
+#: templates/eventos/inscripciones.php:295
+#, php-format
+msgid "Participants · %1$s · %2$s"
 msgstr ""
 
 #. translators: %d: number
@@ -11298,7 +11288,7 @@ msgid "Pay a shop order with this deposit"
 msgstr ""
 
 #. translators: %s: text
-#: src/Tienda/Servicio.php:440
+#: src/Tienda/Servicio.php:443
 #, php-format
 msgid "Pay by card, in person, with the group's card terminal on collection, stating order no. %s."
 msgstr ""
@@ -11307,7 +11297,7 @@ msgstr ""
 msgid "Pay it into the bank"
 msgstr ""
 
-#: templates/tesoreria/banco.php:283
+#: templates/tesoreria/banco.php:312
 msgid "Pay the fee of a family with this deposit."
 msgstr ""
 
@@ -11323,7 +11313,7 @@ msgstr ""
 msgid "Pay with a bank deposit"
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:384
+#: src/Frontend/Views/BancoView.php:449
 msgid "Payer"
 msgstr ""
 
@@ -11335,7 +11325,7 @@ msgstr ""
 msgid "Paying in person to Treasury is only available to members."
 msgstr ""
 
-#: templates/eventos/inscripciones.php:140 templates/eventos/inscripciones.php:189 templates/tesoreria/familia-movimientos.php:22 templates/tesoreria/familia.php:221
+#: templates/eventos/inscripciones.php:162 templates/eventos/inscripciones.php:211 templates/eventos/inscripciones.php:305 templates/tesoreria/familia-movimientos.php:22
 msgid "Payment"
 msgstr ""
 
@@ -11351,11 +11341,11 @@ msgstr ""
 msgid "Payment control, families, fees and federation cost."
 msgstr ""
 
-#: templates/reintegros/index.php:81
+#: templates/reintegros/index.php:85
 msgid "Payment date"
 msgstr ""
 
-#: templates/eventos/inscripciones.php:373
+#: templates/eventos/inscripciones.php:436
 msgid "Payment from a family"
 msgstr ""
 
@@ -11375,12 +11365,18 @@ msgstr ""
 msgid "Payment methods the group accepts"
 msgstr ""
 
-#: templates/eventos/inscripciones.php:179
+#: templates/eventos/inscripciones.php:201
 msgid "Payment missing"
 msgstr ""
 
 #: templates/tienda/detalle.php:176
 msgid "Payment not yet recorded."
+msgstr ""
+
+#. translators: 1: number, 2: number, 3: number
+#: src/Frontend/Views/EventosView.php:663
+#, php-format
+msgid "Payment notice sent: %1$d email(s) to families, %2$d to Treasury and %3$d to the event director."
 msgstr ""
 
 #: templates/tesoreria/familia.php:115
@@ -11436,13 +11432,13 @@ msgid "Payment of %s recorded"
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/EventosView.php:644
+#: src/Frontend/Views/EventosView.php:703
 #, php-format
 msgid "Payment of %s recorded and split among the family's sign-ups."
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/EventosView.php:638 src/Frontend/Views/TesoreriaView.php:457
+#: src/Frontend/Views/EventosView.php:697 src/Frontend/Views/TesoreriaView.php:457
 #, php-format
 msgid "Payment of %s recorded."
 msgstr ""
@@ -11566,7 +11562,7 @@ msgstr ""
 msgid "People in a family withdrawn in the CRM from the website in the last 30 days: they no longer count in their family's fee."
 msgstr ""
 
-#: src/Idiomas/Guardados.php:242 templates/area/inicio.php:188 templates/personas/listado.php:58
+#: src/Idiomas/Guardados.php:242 templates/area/inicio.php:188 templates/personas/listado.php:60
 msgid "People in the group"
 msgstr ""
 
@@ -11594,15 +11590,15 @@ msgstr ""
 msgid "Period"
 msgstr ""
 
-#: templates/accesos/historial.php:29 templates/accesos/historial.php:54 templates/accesos/historial.php:92 templates/accesos/matriz.php:43
+#: templates/accesos/historial.php:33 templates/accesos/historial.php:71 templates/accesos/historial.php:114 templates/accesos/matriz.php:43
 msgid "Permission"
 msgstr ""
 
-#: src/Frontend/Views/AccesosView.php:323
+#: src/Frontend/Views/AccesosView.php:360
 msgid "Permission granted."
 msgstr ""
 
-#: src/Frontend/Views/AccesosView.php:331
+#: src/Frontend/Views/AccesosView.php:368
 msgid "Permission withdrawn."
 msgstr ""
 
@@ -11611,12 +11607,12 @@ msgid "Permissions by role"
 msgstr ""
 
 #. translators: %d: number
-#: src/Frontend/Views/AccesosView.php:297
+#: src/Frontend/Views/AccesosView.php:334
 #, php-format
 msgid "Permissions saved: %d changes."
 msgstr ""
 
-#: templates/accesos/personas.php:17 templates/accesos/personas.php:57 templates/eventos/equipo.php:55 templates/eventos/equipo.php:76
+#: templates/accesos/personas.php:18 templates/accesos/personas.php:33 templates/accesos/personas.php:73 templates/eventos/equipo.php:55
 msgid "Person"
 msgstr ""
 
@@ -11666,11 +11662,11 @@ msgstr ""
 msgid "Phone (optional)"
 msgstr ""
 
-#: templates/eventos/inscripciones.php:166
+#: templates/eventos/inscripciones.php:188
 msgid "Pick-up and notes"
 msgstr ""
 
-#: templates/eventos/inscripciones.php:168
+#: templates/eventos/inscripciones.php:190 templates/eventos/inscripciones.php:309
 msgid "Picked up by:"
 msgstr ""
 
@@ -11695,7 +11691,7 @@ msgid "Place offered"
 msgstr ""
 
 #. translators: %s: text
-#: templates/eventos/inscripciones.php:281
+#: templates/eventos/inscripciones.php:344
 #, php-format
 msgid "Place offered until %s"
 msgstr ""
@@ -11709,7 +11705,7 @@ msgid "Place the shirt order with the supplier"
 msgstr ""
 
 #. translators: %s: text
-#: templates/email/evento.php:76
+#: templates/email/evento.php:80
 #, php-format
 msgid "Place: %s"
 msgstr ""
@@ -11772,7 +11768,7 @@ msgstr ""
 msgid "Possible siblings (they share an email in the CRM). Tick them if they are from the same family:"
 msgstr ""
 
-#: src/Informes/Catalogo.php:74 templates/grupo/datos.php:33 templates/grupo/datos.php:49 templates/pagos/sepa-formulario.php:41
+#: src/Informes/Catalogo.php:74 templates/grupo/datos.php:33 templates/grupo/datos.php:51 templates/pagos/sepa-formulario.php:41
 msgid "Postcode"
 msgstr ""
 
@@ -11852,20 +11848,20 @@ msgstr ""
 msgid "Preview:"
 msgstr ""
 
-#: src/Idiomas/TextosJs.php:55
+#: src/Idiomas/TextosJs.php:60
 msgid "Previous"
 msgstr ""
 
-#: src/Idiomas/TextosJs.php:41 templates/comun/paginacion.php:31
+#: src/Idiomas/TextosJs.php:46 templates/comun/paginacion.php:31
 msgid "Previous page"
 msgstr ""
 
-#: src/Inventario/ListaPdf.php:71 src/Tienda/ImportadorProductos.php:38 templates/eventos/agenda.php:74 templates/eventos/agenda.php:95
+#: src/Inventario/ListaPdf.php:71 src/Tienda/ImportadorProductos.php:38 templates/eventos/agenda.php:74 templates/eventos/agenda.php:99
 msgid "Price"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: templates/eventos/inscripciones.php:195
+#: templates/eventos/inscripciones.php:217
 #, php-format
 msgid "Price %1$s, adjustments %2$s"
 msgstr ""
@@ -11912,8 +11908,12 @@ msgstr ""
 msgid "Price: %s"
 msgstr ""
 
-#: src/Idiomas/TextosJs.php:63 templates/eventos/calendario.php:66 templates/eventos/cuentas.php:82 templates/eventos/material.php:28
+#: src/Idiomas/TextosJs.php:68 templates/eventos/calendario.php:66 templates/eventos/cuentas.php:82 templates/eventos/material.php:28
 msgid "Print"
+msgstr ""
+
+#: templates/eventos/inscripciones.php:136 templates/eventos/inscripciones.php:140
+msgid "Print list"
 msgstr ""
 
 #: templates/pagos/autorizacion.php:66
@@ -11924,7 +11924,11 @@ msgstr ""
 msgid "Print shopping list"
 msgstr ""
 
-#: src/Idiomas/Guardados.php:326 src/Idiomas/TextosJs.php:64
+#: templates/eventos/inscripciones.php:143
+msgid "Print the list"
+msgstr ""
+
+#: src/Idiomas/Guardados.php:326 src/Idiomas/TextosJs.php:69
 msgid "Print version"
 msgstr ""
 
@@ -12014,12 +12018,12 @@ msgstr ""
 msgid "Proposed changes"
 msgstr ""
 
-#: templates/grupo/datos.php:35 templates/grupo/datos.php:52 templates/pagos/sepa-formulario.php:49
+#: templates/grupo/datos.php:35 templates/grupo/datos.php:54 templates/pagos/sepa-formulario.php:49
 msgid "Province"
 msgstr ""
 
 #. translators: 1: text, 2: text, 3: text
-#: templates/grupo/datos.php:77
+#: templates/grupo/datos.php:81
 #, php-format
 msgid "Province %1$s · group %2$s · incremental 0001 → %3$s"
 msgstr ""
@@ -12078,7 +12082,7 @@ msgstr ""
 msgid "Quantity %d"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:747
+#: src/Frontend/Views/EventosView.php:806
 msgid "Quantity changed."
 msgstr ""
 
@@ -12102,7 +12106,7 @@ msgstr ""
 msgid "Quartermasters and sections to prepare the camping equipment"
 msgstr ""
 
-#: templates/email/evento.php:116
+#: templates/email/evento.php:124
 msgid "Questions? Talk to the section team."
 msgstr ""
 
@@ -12111,13 +12115,13 @@ msgid "Questions? Talk to your group's Treasury."
 msgstr ""
 
 #. translators: %s: text
-#: templates/email/evento.php:114 templates/email/sepa.php:53
+#: templates/email/evento.php:122 templates/email/sepa.php:53
 #, php-format
 msgid "Questions? Write to %s."
 msgstr ""
 
 #. translators: %s: text
-#: templates/email/evento-tarea.php:48 templates/email/lista-espera.php:47 templates/email/menu-alergenos.php:62 templates/email/reintegro.php:84
+#: templates/email/evento-tarea.php:48 templates/email/lista-espera.php:47 templates/email/menu-alergenos.php:62 templates/email/reintegro.php:88
 #, php-format
 msgid "Questions? Write to us at %s."
 msgstr ""
@@ -12178,7 +12182,7 @@ msgstr ""
 msgid "Reason for the error"
 msgstr ""
 
-#: templates/eventos/inscripciones.php:354
+#: templates/eventos/inscripciones.php:417
 msgid "Reason for the exception"
 msgstr ""
 
@@ -12199,7 +12203,7 @@ msgid "Reason:"
 msgstr ""
 
 #. translators: %s: text
-#: templates/email/evento.php:63 templates/email/reintegro.php:63 templates/eventos/cuentas.php:213 templates/inventario/compra.php:52
+#: templates/email/evento.php:67 templates/email/reintegro.php:67 templates/eventos/cuentas.php:213 templates/inventario/compra.php:52
 #, php-format
 msgid "Reason: %s"
 msgstr ""
@@ -12252,7 +12256,7 @@ msgstr ""
 msgid "Recipe copied to your group. You can now edit it."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:819
+#: src/Frontend/Views/EventosView.php:878
 msgid "Recipe created and added to the menu."
 msgstr ""
 
@@ -12278,7 +12282,7 @@ msgstr ""
 msgid "Recipes"
 msgstr ""
 
-#: templates/tesoreria/banco.php:283
+#: templates/tesoreria/banco.php:312
 msgid "Reconcile"
 msgstr ""
 
@@ -12328,7 +12332,7 @@ msgstr ""
 msgid "Record a contact made by another means"
 msgstr ""
 
-#: templates/eventos/inscripciones.php:228
+#: templates/eventos/inscripciones.php:250
 msgid "Record a payment"
 msgstr ""
 
@@ -12380,7 +12384,7 @@ msgstr ""
 msgid "Record the income"
 msgstr ""
 
-#: templates/eventos/inscripciones.php:236 templates/eventos/inscripciones.php:389
+#: templates/eventos/inscripciones.php:258 templates/eventos/inscripciones.php:452
 msgid "Record the payment"
 msgstr ""
 
@@ -12414,7 +12418,7 @@ msgstr ""
 msgid "Records"
 msgstr ""
 
-#: templates/personas/listado.php:69
+#: templates/personas/listado.php:71
 msgid "Records are read from the CRM every few minutes so that pages go fast (the last read was"
 msgstr ""
 
@@ -12450,11 +12454,11 @@ msgstr ""
 msgid "Redo"
 msgstr ""
 
-#: templates/tesoreria/banco.php:220 templates/tesoreria/familia-banco.php:84
+#: templates/tesoreria/banco.php:249 templates/tesoreria/familia-banco.php:84
 msgid "Ref.:"
 msgstr ""
 
-#: src/Tesoreria/Banco/CsvBanco.php:31 src/Tienda/ImportadorProductos.php:43 templates/eventos/inscripciones.php:234 templates/eventos/inscripciones.php:387
+#: src/Tesoreria/Banco/CsvBanco.php:31 src/Tienda/ImportadorProductos.php:43 templates/eventos/inscripciones.php:256 templates/eventos/inscripciones.php:450
 msgid "Reference"
 msgstr ""
 
@@ -12464,7 +12468,7 @@ msgstr ""
 msgid "Reference %s in the description"
 msgstr ""
 
-#: templates/reintegros/index.php:82 templates/tienda/detalle.php:118
+#: templates/reintegros/index.php:86 templates/tienda/detalle.php:118
 msgid "Reference (optional)"
 msgstr ""
 
@@ -12483,12 +12487,12 @@ msgid "Reference:"
 msgstr ""
 
 #. translators: %s: text
-#: templates/eventos/inscripciones.php:198 templates/pagos/mis-pagos.php:113
+#: templates/eventos/inscripciones.php:220 templates/pagos/mis-pagos.php:113
 #, php-format
 msgid "Reference: %s"
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:384
+#: src/Frontend/Views/BancoView.php:449
 msgid "References"
 msgstr ""
 
@@ -12503,12 +12507,12 @@ msgid "Refund of %1$s · event \"%2$s\""
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/EventosView.php:660
+#: src/Frontend/Views/EventosView.php:719
 #, php-format
 msgid "Refund of %s recorded."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:776
+#: src/Frontend/Views/EventosView.php:835
 msgid "Refund recorded."
 msgstr ""
 
@@ -12531,7 +12535,7 @@ msgid "Refunded to families"
 msgstr ""
 
 #. translators: %s: text
-#: templates/eventos/inscripciones.php:192 templates/eventos/inscripciones.php:326
+#: templates/eventos/inscripciones.php:214 templates/eventos/inscripciones.php:389
 #, php-format
 msgid "Refunded: %s"
 msgstr ""
@@ -12604,7 +12608,7 @@ msgstr ""
 msgid "Registrations in the CRM are not enabled for your group (wp-admin → Scout Groups → Modules)."
 msgstr ""
 
-#: src/Crm/Altas.php:556 src/Frontend/Views/FichaView.php:246 src/Frontend/Views/FichaView.php:319 src/Frontend/Views/PersonasView.php:312
+#: src/Crm/Altas.php:556 src/Frontend/Views/FichaView.php:246 src/Frontend/Views/FichaView.php:319 src/Frontend/Views/PersonasView.php:324
 msgid "Registrations in the CRM are not enabled for your group."
 msgstr ""
 
@@ -12624,31 +12628,31 @@ msgstr ""
 msgid "Reimbursed on %1$s (%2$s)"
 msgstr ""
 
-#: src/Usuarios/RegistroEmails.php:83 templates/email/reintegro.php:31 templates/reintegros/index.php:29 templates/reintegros/index.php:105
+#: src/Usuarios/RegistroEmails.php:83 templates/email/reintegro.php:32 templates/reintegros/index.php:30 templates/reintegros/index.php:109
 msgid "Reimbursement"
 msgstr ""
 
-#: src/Frontend/Views/ReintegrosView.php:84
+#: src/Frontend/Views/ReintegrosView.php:86
 msgid "Reimbursement approved. It is pending payment."
 msgstr ""
 
-#: src/Frontend/Views/ReintegrosView.php:80
+#: src/Frontend/Views/ReintegrosView.php:82
 msgid "Reimbursement cancelled."
 msgstr ""
 
-#: src/Frontend/Views/ReintegrosView.php:93
+#: src/Frontend/Views/ReintegrosView.php:95
 msgid "Reimbursement marked as paid."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:692
+#: src/Frontend/Views/EventosView.php:751
 msgid "Reimbursement recorded."
 msgstr ""
 
-#: src/Frontend/Views/ReintegrosView.php:88
+#: src/Frontend/Views/ReintegrosView.php:90
 msgid "Reimbursement rejected."
 msgstr ""
 
-#: src/Frontend/Views/ReintegrosView.php:62
+#: src/Frontend/Views/ReintegrosView.php:64
 msgid "Reimbursement requested. Treasury will review it and we will notify you."
 msgstr ""
 
@@ -12662,7 +12666,7 @@ msgstr ""
 msgid "Reimbursements"
 msgstr ""
 
-#: src/Admin/GruposAltasPage.php:153 templates/eventos/cuentas.php:229 templates/inventario/compra.php:134 templates/reintegros/index.php:71
+#: src/Admin/GruposAltasPage.php:153 templates/eventos/cuentas.php:229 templates/inventario/compra.php:134 templates/reintegros/index.php:75
 msgid "Reject"
 msgstr ""
 
@@ -12718,7 +12722,7 @@ msgstr ""
 msgid "Remove from the website"
 msgstr ""
 
-#: templates/grupo/emails.php:87 templates/tesoreria/banco.php:300
+#: templates/grupo/emails.php:87 templates/tesoreria/banco.php:329
 msgid "Remove link"
 msgstr ""
 
@@ -12734,7 +12738,7 @@ msgstr ""
 msgid "Remove the link"
 msgstr ""
 
-#: templates/tesoreria/banco.php:296
+#: templates/tesoreria/banco.php:325
 msgid "Remove the link between these two transactions?"
 msgstr ""
 
@@ -12762,7 +12766,7 @@ msgstr ""
 msgid "Remove this task?"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:538
+#: src/Frontend/Views/EventosView.php:590
 msgid "Removed from the team."
 msgstr ""
 
@@ -12844,7 +12848,7 @@ msgstr ""
 msgid "Request"
 msgstr ""
 
-#: templates/reintegros/index.php:122
+#: templates/reintegros/index.php:129
 msgid "Request a reimbursement"
 msgstr ""
 
@@ -12900,7 +12904,7 @@ msgstr ""
 msgid "Request sent."
 msgstr ""
 
-#: templates/reintegros/index.php:152
+#: templates/reintegros/index.php:161
 msgid "Request the reimbursement"
 msgstr ""
 
@@ -12912,7 +12916,7 @@ msgstr ""
 msgid "Requested"
 msgstr ""
 
-#: templates/inventario/compras.php:61 templates/inventario/compras.php:73
+#: templates/inventario/compras.php:61 templates/inventario/compras.php:73 templates/reintegros/index.php:35 templates/reintegros/index.php:111
 msgid "Requested by"
 msgstr ""
 
@@ -12980,7 +12984,7 @@ msgstr ""
 msgid "Reset"
 msgstr ""
 
-#: src/Socios/TareaNumeracion.php:37 templates/personas/listado.php:95
+#: src/Socios/TareaNumeracion.php:37 templates/personas/listado.php:97
 msgid "Resolve the duplicates"
 msgstr ""
 
@@ -13028,7 +13032,7 @@ msgstr ""
 msgid "Resulting price"
 msgstr ""
 
-#: templates/eventos/inscripciones.php:357 templates/eventos/mis-eventos.php:214
+#: src/Frontend/Views/EventosView.php:434 templates/eventos/inscripciones.php:420 templates/eventos/mis-eventos.php:214
 msgid "Return"
 msgstr ""
 
@@ -13096,7 +13100,7 @@ msgstr ""
 msgid "Reviewed transactions"
 msgstr ""
 
-#: src/Caja/LibroMayor.php:150 templates/tesoreria/banco.php:169
+#: src/Caja/LibroMayor.php:150 templates/tesoreria/banco.php:190
 msgid "Reviewed with no type"
 msgstr ""
 
@@ -13116,12 +13120,12 @@ msgstr ""
 msgid "Risk activities (mountain, canyoning, climbing, diving, sailing) go with staff qualified in that activity."
 msgstr ""
 
-#: templates/accesos/matriz.php:92 templates/accesos/personas.php:18 templates/accesos/personas.php:32 templates/accesos/personas.php:61
+#: templates/accesos/matriz.php:92 templates/accesos/personas.php:19 templates/accesos/personas.php:36 templates/accesos/personas.php:77
 msgid "Role"
 msgstr ""
 
 #. translators: %s: text
-#: templates/accesos/historial.php:91
+#: templates/accesos/historial.php:113
 #, php-format
 msgid "Role %s"
 msgstr ""
@@ -13142,7 +13146,7 @@ msgstr ""
 msgid "Role or roles given"
 msgstr ""
 
-#: src/Frontend/Views/AccesosView.php:307
+#: src/Frontend/Views/AccesosView.php:344
 msgid "Role restored to the default permissions."
 msgstr ""
 
@@ -13150,11 +13154,11 @@ msgstr ""
 msgid "Roles"
 msgstr ""
 
-#: templates/personas/listado.php:206
+#: templates/personas/listado.php:226
 msgid "Roles, sections and family account"
 msgstr ""
 
-#: templates/tesoreria/banco.php:263 templates/tesoreria/familia-movimientos.php:51 templates/tesoreria/familia-movimientos.php:61 templates/tesoreria/sepa-remesa.php:39
+#: templates/tesoreria/banco.php:292 templates/tesoreria/familia-movimientos.php:51 templates/tesoreria/familia-movimientos.php:61 templates/tesoreria/sepa-remesa.php:39
 msgid "Round"
 msgstr ""
 
@@ -13319,7 +13323,7 @@ msgstr ""
 msgid "Save review"
 msgstr ""
 
-#: templates/eventos/inscripciones.php:251
+#: templates/eventos/inscripciones.php:273
 msgid "Save the adjustment"
 msgstr ""
 
@@ -13347,7 +13351,7 @@ msgstr ""
 msgid "Save the fields"
 msgstr ""
 
-#: templates/grupo/datos.php:67
+#: templates/grupo/datos.php:71
 msgid "Save the group details"
 msgstr ""
 
@@ -13413,7 +13417,7 @@ msgstr ""
 msgid "Scan the QR code below with it."
 msgstr ""
 
-#: templates/eventos/inscripciones.php:245
+#: templates/eventos/inscripciones.php:267
 msgid "Scholarship or adjustment"
 msgstr ""
 
@@ -13456,12 +13460,12 @@ msgid "Scout Groups private area:"
 msgstr ""
 
 #. translators: %d: number
-#: src/Domain/Grupos.php:343
+#: src/Domain/Grupos.php:398
 #, php-format
 msgid "Scout Groups visible with these credentials: %d"
 msgstr ""
 
-#: src/Domain/Grupos.php:353
+#: src/Domain/Grupos.php:408
 msgid "Scout Groups visible: "
 msgstr ""
 
@@ -13509,7 +13513,7 @@ msgstr ""
 msgid "Scouters link renewed: the previous one no longer works."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:583
+#: src/Frontend/Views/EventosView.php:635
 msgid "Scouters will be notified by email."
 msgstr ""
 
@@ -13529,11 +13533,11 @@ msgstr ""
 msgid "Scouts de España member no. (username)"
 msgstr ""
 
-#: src/Informes/Catalogo.php:57 templates/personas/listado.php:50 templates/tienda/detalle.php:58 templates/usuarios/fila.php:74
+#: src/Informes/Catalogo.php:57 templates/personas/listado.php:52 templates/tienda/detalle.php:58 templates/usuarios/fila.php:74
 msgid "Scouts de España no."
 msgstr ""
 
-#: templates/personas/listado.php:111 templates/tesoreria/familia-editar.php:38 templates/tesoreria/familia.php:46 templates/usuarios/fila.php:44
+#: templates/personas/listado.php:113 templates/tesoreria/familia-editar.php:38 templates/tesoreria/familia.php:46 templates/usuarios/fila.php:44
 msgid "Scouts de España no. "
 msgstr ""
 
@@ -13542,7 +13546,7 @@ msgstr ""
 msgid "Scouts de España no. %s"
 msgstr ""
 
-#: templates/personas/listado.php:50
+#: templates/personas/listado.php:52
 msgid "Scouts de España no. (username)"
 msgstr ""
 
@@ -13550,7 +13554,7 @@ msgstr ""
 msgid "Seafood"
 msgstr ""
 
-#: templates/accesos/personas.php:30 templates/alta/buscar.php:24 templates/inventario/lista.php:57 templates/menus/recetas.php:96
+#: src/Idiomas/TextosJs.php:40 templates/alta/buscar.php:24 templates/inventario/lista.php:57 templates/menus/recetas.php:96
 msgid "Search"
 msgstr ""
 
@@ -13606,7 +13610,7 @@ msgstr ""
 msgid "Secretary's office, Coordination, Treasury and Quartermaster are responsibilities of a scouter: also tick the Scouter role, or choose \"Volunteer without a section\"."
 msgstr ""
 
-#: src/Frontend/Views/TiendaGestionView.php:315 src/Informes/Catalogo.php:66 src/Informes/Informe.php:41 templates/alta/buscar.php:44
+#: src/Frontend/Views/EventosView.php:430 src/Frontend/Views/TiendaGestionView.php:315 src/Informes/Catalogo.php:66 src/Informes/Informe.php:41
 msgid "Section"
 msgstr ""
 
@@ -13646,7 +13650,7 @@ msgstr ""
 msgid "Section: the one for their age."
 msgstr ""
 
-#: templates/eventos/agenda.php:71 templates/eventos/agenda.php:86 templates/informes/editor.php:82
+#: templates/eventos/agenda.php:71 templates/eventos/agenda.php:90 templates/informes/editor.php:82
 msgid "Sections"
 msgstr ""
 
@@ -13722,7 +13726,7 @@ msgstr ""
 msgid "See the records of the whole group"
 msgstr ""
 
-#: templates/email/reintegro.php:81
+#: templates/email/reintegro.php:85
 msgid "See the reimbursements"
 msgstr ""
 
@@ -13812,18 +13816,18 @@ msgid "Send to the kitchen team"
 msgstr ""
 
 #. translators: %d: number
-#: src/Frontend/Views/EventosView.php:845
+#: src/Frontend/Views/EventosView.php:904
 #, php-format
 msgid "Sending to %d failed."
 msgid_plural "Sending to %d failed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/accesos/historial.php:95 templates/accesos/matriz.php:28 templates/accesos/matriz.php:56 templates/accesos/persona.php:55
+#: templates/accesos/historial.php:117 templates/accesos/matriz.php:28 templates/accesos/matriz.php:56 templates/accesos/persona.php:55
 msgid "Sensitive"
 msgstr ""
 
-#: src/Usuarios/RegistroEmails.php:37 templates/usuarios/emails.php:35
+#: src/Usuarios/RegistroEmails.php:37 templates/usuarios/emails.php:36
 msgid "Sent"
 msgstr ""
 
@@ -13831,7 +13835,7 @@ msgstr ""
 msgid "Sent by"
 msgstr ""
 
-#: templates/usuarios/email.php:27 templates/usuarios/emails.php:85 templates/usuarios/emails.php:107
+#: templates/usuarios/email.php:27 templates/usuarios/emails.php:29 templates/usuarios/emails.php:115
 msgid "Sent to"
 msgstr ""
 
@@ -13967,7 +13971,7 @@ msgstr ""
 msgid "Shop orders to collect"
 msgstr ""
 
-#: templates/tesoreria/banco.php:286
+#: templates/tesoreria/banco.php:315
 msgid "Shop payment"
 msgstr ""
 
@@ -14007,7 +14011,7 @@ msgstr ""
 msgid "Short text"
 msgstr ""
 
-#: src/Idiomas/TextosJs.php:45 templates/comun/paginacion.php:51 templates/eventos/agenda.php:40 templates/inventario/compras.php:42
+#: src/Idiomas/TextosJs.php:50 templates/comun/paginacion.php:51 templates/eventos/agenda.php:40 templates/inventario/compras.php:42
 msgid "Show"
 msgstr ""
 
@@ -14024,7 +14028,7 @@ msgid "Showing"
 msgstr ""
 
 #. translators: 1: text, 2: text, 3: text
-#: src/Idiomas/Guardados.php:213 src/Idiomas/TextosJs.php:39
+#: src/Idiomas/Guardados.php:213 src/Idiomas/TextosJs.php:44
 #, php-format
 msgid "Showing %1$s–%2$s of %3$s"
 msgstr ""
@@ -14061,7 +14065,7 @@ msgstr ""
 msgid "Sign out"
 msgstr ""
 
-#: templates/eventos/inscripciones.php:343
+#: templates/eventos/inscripciones.php:406
 msgid "Sign someone up"
 msgstr ""
 
@@ -14069,7 +14073,7 @@ msgstr ""
 msgid "Sign the authorisation"
 msgstr ""
 
-#: templates/eventos/inscripciones.php:366 templates/eventos/mis-eventos.php:242
+#: templates/eventos/inscripciones.php:429 templates/eventos/mis-eventos.php:242
 msgid "Sign up"
 msgstr ""
 
@@ -14138,7 +14142,7 @@ msgid "Sign-up is closed. If you still want to sign up, talk to the section team
 msgstr ""
 
 #. translators: %s: text
-#: templates/email/evento.php:88
+#: templates/email/evento.php:92
 #, php-format
 msgid "Sign-up is done in \"My events\", until %s."
 msgstr ""
@@ -14167,7 +14171,7 @@ msgstr ""
 msgid "Sign-up opens on %s."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:621
+#: src/Frontend/Views/EventosView.php:680
 msgid "Sign-up saved."
 msgstr ""
 
@@ -14179,7 +14183,7 @@ msgstr ""
 msgid "Sign-up until (optional)"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:632 src/Frontend/Views/MisEventosView.php:136
+#: src/Frontend/Views/EventosView.php:691 src/Frontend/Views/MisEventosView.php:136
 msgid "Sign-up withdrawn."
 msgstr ""
 
@@ -14267,7 +14271,7 @@ msgstr ""
 msgid "Sorbitol"
 msgstr ""
 
-#: templates/informes/editor.php:133 templates/personas/listado.php:149 templates/usuarios/listado.php:75
+#: src/Idiomas/TextosJs.php:39 templates/informes/editor.php:133 templates/personas/listado.php:168 templates/usuarios/listado.php:75
 msgid "Sort by"
 msgstr ""
 
@@ -14381,7 +14385,7 @@ msgstr ""
 msgid "State the order no. in the description. When Treasury receives the payment, you will see it as paid."
 msgstr ""
 
-#: src/Reintegros/Servicio.php:213
+#: src/Reintegros/Servicio.php:231
 msgid "State the payment date (not later than today)."
 msgstr ""
 
@@ -14389,7 +14393,7 @@ msgstr ""
 msgid "State the reason for the cancellation."
 msgstr ""
 
-#: src/Reintegros/Servicio.php:179
+#: src/Reintegros/Servicio.php:197
 msgid "State the reason for the rejection."
 msgstr ""
 
@@ -14435,7 +14439,7 @@ msgstr ""
 msgid "Still have something to pay"
 msgstr ""
 
-#: templates/email/evento.php:92
+#: templates/email/evento.php:96
 msgid "Still missing:"
 msgstr ""
 
@@ -14503,7 +14507,7 @@ msgstr ""
 msgid "Subject"
 msgstr ""
 
-#: templates/usuarios/emails.php:66
+#: templates/usuarios/emails.php:73
 msgid "Subject, username or address"
 msgstr ""
 
@@ -14523,7 +14527,7 @@ msgstr ""
 msgid "Suggested price"
 msgstr ""
 
-#: templates/tesoreria/banco.php:249 templates/tesoreria/familia-banco.php:87
+#: templates/tesoreria/banco.php:278 templates/tesoreria/familia-banco.php:87
 msgid "Suggested:"
 msgstr ""
 
@@ -14579,7 +14583,7 @@ msgstr ""
 msgid "Support volunteers"
 msgstr ""
 
-#: templates/eventos/inscripciones.php:248 templates/tesoreria/familia.php:189
+#: templates/eventos/inscripciones.php:270 templates/tesoreria/familia.php:189
 msgid "Surcharge"
 msgstr ""
 
@@ -14599,7 +14603,7 @@ msgstr ""
 msgid "Table"
 msgstr ""
 
-#: templates/eventos/inscripciones.php:285 templates/eventos/inscripciones.php:289
+#: templates/eventos/inscripciones.php:348 templates/eventos/inscripciones.php:352
 msgid "Take off the list"
 msgstr ""
 
@@ -14623,7 +14627,7 @@ msgstr ""
 msgid "Task"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:870
+#: src/Frontend/Views/EventosView.php:929
 msgid "Task added."
 msgstr ""
 
@@ -14631,15 +14635,15 @@ msgstr ""
 msgid "Task calendar"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:859
+#: src/Frontend/Views/EventosView.php:918
 msgid "Task done."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:876
+#: src/Frontend/Views/EventosView.php:935
 msgid "Task removed."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:865
+#: src/Frontend/Views/EventosView.php:924
 msgid "Task saved."
 msgstr ""
 
@@ -14647,7 +14651,7 @@ msgstr ""
 msgid "Task template"
 msgstr ""
 
-#: src/Admin/GruposAltasPage.php:123 templates/grupo/datos.php:31 templates/grupo/datos.php:47
+#: src/Admin/GruposAltasPage.php:123 templates/grupo/datos.php:31 templates/grupo/datos.php:49
 msgid "Tax ID"
 msgstr ""
 
@@ -14655,7 +14659,7 @@ msgstr ""
 msgid "Tax ID (optional)"
 msgstr ""
 
-#: src/Admin/GruposAltasPage.php:124 templates/grupo/datos.php:30 templates/grupo/datos.php:46
+#: src/Admin/GruposAltasPage.php:124 templates/grupo/datos.php:30 templates/grupo/datos.php:48
 msgid "Tax name"
 msgstr ""
 
@@ -14667,7 +14671,7 @@ msgstr ""
 msgid "Team"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:533
+#: src/Frontend/Views/EventosView.php:585
 msgid "Team updated."
 msgstr ""
 
@@ -14695,7 +14699,7 @@ msgstr ""
 msgid "Tents"
 msgstr ""
 
-#: templates/personas/alta.php:293 templates/personas/listado.php:49
+#: templates/personas/alta.php:293 templates/personas/listado.php:51
 msgid "Territorial no."
 msgstr ""
 
@@ -14825,7 +14829,7 @@ msgstr ""
 msgid "That event does not exist."
 msgstr ""
 
-#: src/Reintegros/Servicio.php:120
+#: src/Reintegros/Servicio.php:128
 msgid "That event is not available. Choose another or leave it without an event."
 msgstr ""
 
@@ -14865,7 +14869,7 @@ msgstr ""
 msgid "That grant is no longer active."
 msgstr ""
 
-#: src/Domain/Grupos.php:139 src/Domain/Grupos.php:202 src/Domain/Grupos.php:321
+#: src/Domain/Grupos.php:139 src/Domain/Grupos.php:202 src/Domain/Grupos.php:373
 msgid "That group does not exist."
 msgstr ""
 
@@ -14961,7 +14965,7 @@ msgstr ""
 msgid "That person already has that permission through their role."
 msgstr ""
 
-#: src/Crm/Altas.php:268 src/Crm/Altas.php:438 src/Frontend/Views/PersonasView.php:261 src/Usuarios/AltaService.php:153
+#: src/Crm/Altas.php:268 src/Crm/Altas.php:438 src/Frontend/Views/PersonasView.php:273 src/Usuarios/AltaService.php:153
 msgid "That person cannot be found in the group's CRM."
 msgstr ""
 
@@ -14977,7 +14981,7 @@ msgstr ""
 msgid "That person is not among those who receive individual permissions."
 msgstr ""
 
-#: src/Eventos/Avisos.php:222
+#: src/Eventos/Avisos.php:228
 msgid "That person is not on the team, signed up or invited to this event."
 msgstr ""
 
@@ -14989,7 +14993,7 @@ msgstr ""
 msgid "That product is not in the group's shop."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:902
+#: src/Frontend/Views/EventosView.php:961
 msgid "That receipt does not exist or you cannot see it."
 msgstr ""
 
@@ -15009,15 +15013,15 @@ msgstr ""
 msgid "That record is no longer in the group's CRM or has no active membership."
 msgstr ""
 
-#: src/Reintegros/Servicio.php:193
+#: src/Reintegros/Servicio.php:211
 msgid "That reimbursement can no longer be cancelled: Treasury has already reviewed it."
 msgstr ""
 
-#: src/Reintegros/Servicio.php:228
+#: src/Reintegros/Servicio.php:247
 msgid "That reimbursement has already been paid or is no longer approved."
 msgstr ""
 
-#: src/Reintegros/Servicio.php:165 src/Reintegros/Servicio.php:182 src/Reintegros/Servicio.php:196
+#: src/Reintegros/Servicio.php:183 src/Reintegros/Servicio.php:200 src/Reintegros/Servicio.php:214
 msgid "That reimbursement has already been reviewed."
 msgstr ""
 
@@ -15033,7 +15037,7 @@ msgstr ""
 msgid "That request is no longer pending."
 msgstr ""
 
-#: src/Frontend/Views/AccesosView.php:307
+#: src/Frontend/Views/AccesosView.php:344
 msgid "That role already had the default permissions."
 msgstr ""
 
@@ -15049,7 +15053,7 @@ msgstr ""
 msgid "That sign-up is no longer on the waiting list."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:858 src/Frontend/Views/EventosView.php:864 src/Frontend/Views/EventosView.php:875
+#: src/Frontend/Views/EventosView.php:917 src/Frontend/Views/EventosView.php:923 src/Frontend/Views/EventosView.php:934
 msgid "That task does not exist."
 msgstr ""
 
@@ -15105,7 +15109,7 @@ msgstr ""
 msgid "That user does not have a pending invitation."
 msgstr ""
 
-#: src/Eventos/Avisos.php:197
+#: src/Eventos/Avisos.php:203
 msgid "The \"event published\" notice is switched off in the events settings."
 msgstr ""
 
@@ -15151,7 +15155,7 @@ msgstr ""
 msgid "The Bizum phone number does not look valid; it has not been saved."
 msgstr ""
 
-#: src/Domain/Grupos.php:326 src/Domain/Oficina.php:131
+#: src/Domain/Grupos.php:381 src/Domain/Oficina.php:169
 msgid "The CRM URL is missing."
 msgstr ""
 
@@ -15261,7 +15265,7 @@ msgstr ""
 msgid "The CRM has not yet given them a member no. You will see it on their record when it has."
 msgstr ""
 
-#: src/Eventos/Avisos.php:213 src/Eventos/Avisos.php:218
+#: src/Eventos/Avisos.php:219 src/Eventos/Avisos.php:224
 msgid "The CRM is not available right now."
 msgstr ""
 
@@ -15291,7 +15295,7 @@ msgstr ""
 msgid "The CRM rejected the sign-in: %s"
 msgstr ""
 
-#: src/Domain/Grupos.php:326
+#: src/Domain/Grupos.php:381
 msgid "The CRM username or password for this group is missing (or the stored password cannot be decrypted)."
 msgstr ""
 
@@ -15353,8 +15357,16 @@ msgstr ""
 msgid "The account details are stored on the CRM record of each family member at Scouts de España; here it is only shown masked."
 msgstr ""
 
-#: src/Eventos/Avisos.php:488 src/Eventos/AvisosTareas.php:121 src/Inventario/AvisoRevision.php:76 src/Menus/AvisoAlergenos.php:179
+#: src/Eventos/Avisos.php:516 src/Eventos/AvisosTareas.php:121 src/Inventario/AvisoRevision.php:76 src/Menus/AvisoAlergenos.php:179
 msgid "The account has no email address to write to."
+msgstr ""
+
+#: templates/reintegros/index.php:159
+msgid "The account is not mine"
+msgstr ""
+
+#: src/Reintegros/Servicio.php:123
+msgid "The account is not yours: enter the name of the account holder."
 msgstr ""
 
 #: src/Sepa/CuentaCrm.php:86
@@ -15390,18 +15402,18 @@ msgid "The accounts could not be reopened. Try again."
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/EventosView.php:719
+#: src/Frontend/Views/EventosView.php:778
 #, php-format
 msgid "The accounts of event %s are closed: the balance becomes the final report."
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/EventosView.php:724
+#: src/Frontend/Views/EventosView.php:783
 #, php-format
 msgid "The accounts of event %s are reopened: they can be changed now. When everything is done, close them again."
 msgstr ""
 
-#: src/Idiomas/Guardados.php:221 src/Idiomas/TextosJs.php:49
+#: src/Idiomas/Guardados.php:221 src/Idiomas/TextosJs.php:54
 msgid "The action could not be completed. Reload the page to see how it has ended up."
 msgstr ""
 
@@ -15589,11 +15601,11 @@ msgstr ""
 msgid "The collection date must be a working day (Monday to Friday)."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:839
+#: src/Frontend/Views/EventosView.php:898
 msgid "The confirmation has been removed: the notice is unresolved again."
 msgstr ""
 
-#: src/Frontend/AltaSocio.php:117 src/Frontend/Views/FichaView.php:319 src/Frontend/Views/PersonasView.php:240 src/Frontend/Views/PersonasView.php:357
+#: src/Frontend/AltaSocio.php:117 src/Frontend/Views/FichaView.php:319 src/Frontend/Views/PersonasView.php:252 src/Frontend/Views/PersonasView.php:369
 msgid "The connection to the CRM is not available."
 msgstr ""
 
@@ -15605,7 +15617,7 @@ msgstr ""
 msgid "The contact email is not valid."
 msgstr ""
 
-#: templates/personas/listado.php:92
+#: templates/personas/listado.php:94
 msgid "The correct format (7 + group + 4 digits) will be saved in the CRM for all old-format numbers (including those of records without an active membership). It is done in the background: you can keep using the website. Continue?"
 msgstr ""
 
@@ -15614,7 +15626,7 @@ msgid "The correction will be stopped. What has already been corrected stays cor
 msgstr ""
 
 #. translators: %s: text
-#: src/Domain/Grupos.php:352
+#: src/Domain/Grupos.php:407
 #, php-format
 msgid "The credentials work but do not see Scout Group %s in the CRM. Check the group number or ask ASDE for permissions on that group."
 msgstr ""
@@ -15686,7 +15698,7 @@ msgid "The date is not valid."
 msgstr ""
 
 #. translators: %d: number
-#: src/Frontend/Views/EventosView.php:521
+#: src/Frontend/Views/EventosView.php:573
 #, php-format
 msgid "The date of %d calendar task has changed."
 msgid_plural "The dates of %d calendar tasks have changed."
@@ -15774,7 +15786,7 @@ msgid "The emergency fund margin must be between 0 and 50 %."
 msgstr ""
 
 #. translators: %s: text
-#: templates/email/evento.php:61
+#: templates/email/evento.php:65
 #, php-format
 msgid "The event %s has been cancelled."
 msgstr ""
@@ -15960,11 +15972,11 @@ msgstr ""
 msgid "The file is too large (at most %d MB)."
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:659
+#: src/Frontend/Views/BancoView.php:724
 msgid "The file is too large (maximum 5 MB)."
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:654
+#: src/Frontend/Views/BancoView.php:719
 msgid "The file is too large."
 msgstr ""
 
@@ -16071,7 +16083,7 @@ msgid "The group has not yet enabled SEPA direct debits."
 msgstr ""
 
 #. translators: %s: text
-#: templates/email/evento.php:52
+#: templates/email/evento.php:54
 #, php-format
 msgid "The group has published a new event: %s."
 msgstr ""
@@ -16080,7 +16092,7 @@ msgstr ""
 msgid "The group no. is not valid (up to three digits)."
 msgstr ""
 
-#: src/Domain/Grupos.php:127 src/Domain/Grupos.php:264
+#: src/Domain/Grupos.php:127 src/Domain/Grupos.php:270
 msgid "The group number must have up to 3 digits (e.g. 684)."
 msgstr ""
 
@@ -16156,6 +16168,10 @@ msgstr ""
 msgid "The group's team"
 msgstr ""
 
+#: src/Admin/OrganizacionPage.php:307
+msgid "The groups are the Scout Groups this credential can see in the CRM: they are added (or removed) automatically when you test the connection and every day. The office staff view them one at a time, read-only. Ask the office for a CRM user that can only read. The password is stored encrypted and is not shown again."
+msgstr ""
+
 #: src/Informes/Generador.php:81
 msgid "The health data filter is not applied because your role does not have access to that data."
 msgstr ""
@@ -16207,12 +16223,12 @@ msgid "The item \"%1$s\" is only for %2$s, but there are no expected participant
 msgstr ""
 
 #. translators: %d: number
-#: templates/personas/listado.php:107
+#: templates/personas/listado.php:109
 #, php-format
 msgid "The last correction could not correct %d records"
 msgstr ""
 
-#: templates/personas/listado.php:107
+#: templates/personas/listado.php:109
 msgid "The last correction could not correct 1 record"
 msgstr ""
 
@@ -16270,7 +16286,7 @@ msgstr ""
 msgid "The link to join the waiting list, the list for the team and the handover to the CRM."
 msgstr ""
 
-#: src/Idiomas/Guardados.php:220 src/Idiomas/TextosJs.php:48
+#: src/Idiomas/Guardados.php:220 src/Idiomas/TextosJs.php:53
 msgid "The list could not be updated. Reload the page."
 msgstr ""
 
@@ -16360,15 +16376,15 @@ msgstr ""
 msgid "The names could not be read from the CRM: only the member numbers are shown."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:603
+#: src/Frontend/Views/EventosView.php:655
 msgid "The notice could not be sent: that person has no active account or no email address (see the email log)."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:599
+#: src/Frontend/Views/EventosView.php:651
 msgid "The notice will be sent to the event team in a few moments."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:599
+#: src/Frontend/Views/EventosView.php:651
 msgid "The notice will be sent to the families in a few moments."
 msgstr ""
 
@@ -16384,7 +16400,7 @@ msgstr ""
 msgid "The number on this record is not in the old format."
 msgstr ""
 
-#: templates/personas/listado.php:98
+#: templates/personas/listado.php:100
 msgid "The numbers generated from the website will be saved in the CRM. It is done in the background. Continue?"
 msgstr ""
 
@@ -16418,7 +16434,7 @@ msgstr ""
 msgid "The office will review your group's details. We will notify you by email when it is registered."
 msgstr ""
 
-#: src/Domain/Oficina.php:131
+#: src/Domain/Oficina.php:169
 msgid "The office's CRM username or password is missing."
 msgstr ""
 
@@ -16432,7 +16448,7 @@ msgstr ""
 msgid "The one for their age (%s)"
 msgstr ""
 
-#: templates/personas/listado.php:66
+#: templates/personas/listado.php:68
 msgid "The only page of the private area where people also appear"
 msgstr ""
 
@@ -16486,7 +16502,7 @@ msgstr ""
 msgid "The payment date cannot be later than today."
 msgstr ""
 
-#: templates/tesoreria/banco.php:307
+#: templates/tesoreria/banco.php:336
 msgid "The payment recorded on the family will be cancelled."
 msgstr ""
 
@@ -16518,7 +16534,7 @@ msgstr ""
 msgid "The postcode must have 5 digits."
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:87 src/Frontend/Views/BancoView.php:686 src/Frontend/Views/BancoView.php:712
+#: src/Frontend/Views/BancoView.php:87 src/Frontend/Views/BancoView.php:751 src/Frontend/Views/BancoView.php:777
 msgid "The preview has expired. Upload the file again."
 msgstr ""
 
@@ -16592,7 +16608,7 @@ msgstr ""
 msgid "The quantity to buy of \"%s\" is not valid."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:906 src/Frontend/Views/ReintegrosView.php:117
+#: src/Frontend/Views/EventosView.php:965 src/Frontend/Views/ReintegrosView.php:119
 msgid "The receipt could not be read."
 msgstr ""
 
@@ -16630,7 +16646,7 @@ msgstr ""
 msgid "The registration date is not valid."
 msgstr ""
 
-#: src/Reintegros/Servicio.php:140
+#: src/Reintegros/Servicio.php:149
 msgid "The reimbursement could not be saved. Try again."
 msgstr ""
 
@@ -16731,7 +16747,7 @@ msgid "The sign-up is already on the list. We have sent you an email with the si
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: templates/email/evento.php:54
+#: templates/email/evento.php:56
 #, php-format
 msgid "The sign-up of %1$s for %2$s is confirmed."
 msgstr ""
@@ -16770,7 +16786,7 @@ msgstr ""
 msgid "The task calendar, with the dates already worked out"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:859
+#: src/Frontend/Views/EventosView.php:918
 msgid "The task is pending again."
 msgstr ""
 
@@ -16828,7 +16844,7 @@ msgstr[1] ""
 msgid "The type \"%s\" does not exist."
 msgstr ""
 
-#: src/Idiomas/Guardados.php:222 src/Idiomas/TextosJs.php:68
+#: src/Idiomas/Guardados.php:222 src/Idiomas/TextosJs.php:73
 msgid "The type could not be created. Try again."
 msgstr ""
 
@@ -16878,7 +16894,7 @@ msgstr ""
 msgid "The verification code is incorrect or has expired. Try again."
 msgstr ""
 
-#: src/Domain/Oficina.php:139
+#: src/Domain/Oficina.php:181
 msgid "The website cannot check that this credential is read-only: confirm it with the office in the CRM."
 msgstr ""
 
@@ -17004,7 +17020,7 @@ msgid "There are %d youth members whose fee does not cover the registration and 
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: src/Idiomas/Guardados.php:327 src/Idiomas/TextosJs.php:53
+#: src/Idiomas/Guardados.php:327 src/Idiomas/TextosJs.php:58
 #, php-format
 msgid "There are already %1$s units of \"%2$s\" in the inventory. Do more really need to be bought?"
 msgstr ""
@@ -17077,7 +17093,7 @@ msgstr ""
 msgid "There are no pending changes left for this person."
 msgstr ""
 
-#: templates/reintegros/index.php:163
+#: templates/reintegros/index.php:172
 msgid "There are no pending reimbursements."
 msgstr ""
 
@@ -17085,7 +17101,7 @@ msgstr ""
 msgid "There are no pending requests."
 msgstr ""
 
-#: templates/accesos/personas.php:43
+#: templates/accesos/personas.php:59
 msgid "There are no people with that filter."
 msgstr ""
 
@@ -17105,7 +17121,7 @@ msgstr ""
 msgid "There are no recipes yet."
 msgstr ""
 
-#: templates/usuarios/emails.php:77
+#: templates/usuarios/emails.php:86
 msgid "There are no recorded emails"
 msgstr ""
 
@@ -17113,7 +17129,7 @@ msgstr ""
 msgid "There are no recorded payments yet."
 msgstr ""
 
-#: src/Frontend/Views/PersonasView.php:397
+#: src/Frontend/Views/PersonasView.php:409
 msgid "There are no records with that issue."
 msgstr ""
 
@@ -17153,7 +17169,7 @@ msgstr ""
 msgid "There are no templates with tasks. They are created in Events → Settings → Task calendar, or you can add the tasks one by one."
 msgstr ""
 
-#: templates/tesoreria/banco.php:176
+#: templates/tesoreria/banco-previa.php:146 templates/tesoreria/banco.php:205
 msgid "There are no transactions with this filter."
 msgstr ""
 
@@ -17161,7 +17177,7 @@ msgstr ""
 msgid "There are no transactions yet."
 msgstr ""
 
-#: templates/tesoreria/banco.php:176
+#: templates/tesoreria/banco.php:205
 msgid "There are no transactions yet: import the first bank file."
 msgstr ""
 
@@ -17220,7 +17236,7 @@ msgid "There is a swimming pool or sea: a lifeguard must be present."
 msgstr ""
 
 #. translators: %s: text
-#: src/Idiomas/Guardados.php:328 src/Idiomas/TextosJs.php:52
+#: src/Idiomas/Guardados.php:328 src/Idiomas/TextosJs.php:57
 #, php-format
 msgid "There is already 1 unit of \"%s\" in the inventory. Do more really need to be bought?"
 msgstr ""
@@ -17385,11 +17401,11 @@ msgstr ""
 msgid "There is nobody on the waiting list with this filter."
 msgstr ""
 
-#: templates/accesos/historial.php:74
+#: templates/accesos/historial.php:97
 msgid "There is nothing in the history"
 msgstr ""
 
-#: templates/tesoreria/banco-previa.php:153
+#: templates/tesoreria/banco-previa.php:192
 msgid "There is nothing new to import."
 msgstr ""
 
@@ -17421,7 +17437,7 @@ msgstr[1] ""
 msgid "There was no change to save."
 msgstr ""
 
-#: src/Frontend/Views/AccesosView.php:297
+#: src/Frontend/Views/AccesosView.php:334
 msgid "There was nothing to change."
 msgstr ""
 
@@ -17431,7 +17447,7 @@ msgstr ""
 msgid "There were no places left: they are on the waiting list (position %d). If one is freed up, we will let you know by email."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:621
+#: src/Frontend/Views/EventosView.php:680
 msgid "There were no places left: they remain on the waiting list."
 msgstr ""
 
@@ -17460,7 +17476,7 @@ msgid "These bank deposits carry in the description the number of an order that 
 msgstr ""
 
 #. translators: 1: number, 2: text
-#: src/Domain/Grupos.php:345
+#: src/Domain/Grupos.php:400
 #, php-format
 msgid "These credentials see %1$d Scout Groups. The website always filters by group %2$s, but ideally the CRM user should see only their own group."
 msgstr ""
@@ -17469,11 +17485,11 @@ msgstr ""
 msgid "These deposits carry a family, order or event code. Nothing is assigned until you confirm: tick the ones you want and press Confirm. The reliable ones come ticked; the rest need a look first."
 msgstr ""
 
-#: templates/personas/listado.php:124
+#: templates/personas/listado.php:126
 msgid "These numbers have been assigned from the website. Note them in the CRM (\"Local/territorial member no.\" field); when they are detected in the CRM they will disappear from this list."
 msgstr ""
 
-#: templates/personas/listado.php:124
+#: templates/personas/listado.php:126
 msgid "These numbers were assigned from the website and are not yet in the CRM. Transfer them with the button above or from each record."
 msgstr ""
 
@@ -17500,7 +17516,7 @@ msgid "They are confirmed by the coordination team before they take effect. Mean
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/EventosView.php:760
+#: src/Frontend/Views/EventosView.php:819
 #, php-format
 msgid "They are not in the inventory: %s."
 msgstr ""
@@ -17527,7 +17543,7 @@ msgstr ""
 msgid "They belong to the family <strong>%s</strong>: since the withdrawal they no longer count in its fee. Check whether anything needs adjusting in their payments."
 msgstr ""
 
-#: templates/personas/listado.php:116
+#: templates/personas/listado.php:118
 msgid "They can be corrected one by one from the list, or the correction can be launched again once the cause has been resolved."
 msgstr ""
 
@@ -17544,7 +17560,7 @@ msgid "They cannot be given their own access:"
 msgstr ""
 
 #. translators: %s: text
-#: templates/eventos/inscripciones.php:329
+#: templates/eventos/inscripciones.php:392
 #, php-format
 msgid "They had paid %s: Treasury decides on the refund."
 msgstr ""
@@ -17620,6 +17636,10 @@ msgstr ""
 msgid "This email address has more than one account. Choose the one you want to sign in with now; you can sign in again with the other one whenever you need it."
 msgstr ""
 
+#: templates/email/impagos-evento.php:63
+msgid "This email contains personal data: please do not forward it or keep it longer than needed."
+msgstr ""
+
 #: templates/usuarios/email.php:52
 msgid "This email was never sent"
 msgstr ""
@@ -17648,7 +17668,7 @@ msgstr ""
 msgid "This event is not for their section or age."
 msgstr ""
 
-#: src/Eventos/Cobros.php:318 src/Eventos/Cuentas.php:673 src/Frontend/Views/EventosView.php:507
+#: src/Eventos/Cobros.php:318 src/Eventos/Cuentas.php:673 src/Frontend/Views/EventosView.php:559
 msgid "This event's accounts are closed: they can no longer be changed."
 msgstr ""
 
@@ -17684,11 +17704,11 @@ msgstr ""
 msgid "This field cannot be edited from the website."
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:716
+#: src/Frontend/Views/BancoView.php:781
 msgid "This file has errors and cannot be imported."
 msgstr ""
 
-#: templates/grupo/datos.php:81
+#: templates/grupo/datos.php:85
 msgid "This group does not have a province yet: without it member numbers cannot be recognised or generated."
 msgstr ""
 
@@ -17858,7 +17878,7 @@ msgstr ""
 msgid "Those of the report"
 msgstr ""
 
-#: templates/accesos/persona.php:62
+#: templates/accesos/persona.php:58 templates/accesos/persona.php:62
 msgid "Through their role"
 msgstr ""
 
@@ -17870,15 +17890,15 @@ msgstr ""
 msgid "Tick all the equipment shown"
 msgstr ""
 
-#: templates/tesoreria/banco.php:192
+#: templates/tesoreria/banco.php:221
 msgid "Tick all the pending ones on this page"
 msgstr ""
 
-#: src/Frontend/Views/InventarioView.php:213 src/Idiomas/TextosJs.php:58
+#: src/Frontend/Views/InventarioView.php:213 src/Idiomas/TextosJs.php:63
 msgid "Tick at least one item of equipment first."
 msgstr ""
 
-#: src/Idiomas/TextosJs.php:67 templates/tesoreria/banco.php:185
+#: src/Idiomas/TextosJs.php:72 templates/tesoreria/banco.php:214
 msgid "Tick in the list the transactions that are not fees."
 msgstr ""
 
@@ -17922,11 +17942,11 @@ msgstr ""
 msgid "Tick whatever applies. If something is not on the list, write it below and add it."
 msgstr ""
 
-#: templates/reintegros/index.php:143
+#: templates/reintegros/index.php:150
 msgid "Ticket or invoice (image or PDF, up to 5 MB)"
 msgstr ""
 
-#: templates/usuarios/emails.php:63
+#: templates/usuarios/emails.php:69
 msgid "To"
 msgstr ""
 
@@ -17942,11 +17962,11 @@ msgstr ""
 msgid "To add more ingredients, save and reopen the recipe: empty rows always appear."
 msgstr ""
 
-#: src/Reintegros/ReintegrosTable.php:29
+#: src/Reintegros/ReintegrosTable.php:30
 msgid "To approve"
 msgstr ""
 
-#: templates/reintegros/index.php:161
+#: templates/reintegros/index.php:170
 msgid "To approve and to pay"
 msgstr ""
 
@@ -17954,7 +17974,7 @@ msgstr ""
 msgid "To be confirmed"
 msgstr ""
 
-#: src/Reintegros/Servicio.php:116
+#: src/Reintegros/Servicio.php:117
 msgid "To be paid by transfer, enter a valid IBAN."
 msgstr ""
 
@@ -17986,11 +18006,11 @@ msgstr ""
 msgid "To correct any data, write to your group or delete the sign-up and sign up again with the group's link."
 msgstr ""
 
-#: src/Frontend/Views/PersonasView.php:376
+#: src/Frontend/Views/PersonasView.php:388
 msgid "To correct in the CRM, the group's CRM user must be able to edit records."
 msgstr ""
 
-#: templates/personas/listado.php:102
+#: templates/personas/listado.php:104
 msgid "To correct them from here, the group's CRM user needs permission to edit records. In the meantime, correct them in the CRM (\"Local/territorial member no.\" field)."
 msgstr ""
 
@@ -18066,11 +18086,11 @@ msgstr ""
 msgid "To the section"
 msgstr ""
 
-#: templates/eventos/agenda.php:112
+#: templates/eventos/agenda.php:116
 msgid "To validate"
 msgstr ""
 
-#: templates/accesos/historial.php:28 templates/accesos/historial.php:47 templates/accesos/historial.php:91 templates/eventos/cuentas.php:396
+#: templates/accesos/historial.php:32 templates/accesos/historial.php:63 templates/accesos/historial.php:113 templates/eventos/cuentas.php:396
 msgid "To whom"
 msgstr ""
 
@@ -18090,7 +18110,7 @@ msgstr ""
 msgid "Too many failed attempts. Wait a few minutes before trying again or recover your password."
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:390 src/Frontend/Views/CajaView.php:129 src/Frontend/Views/LibroMayorView.php:115 src/Frontend/Views/TesoreriaView.php:353
+#: src/Frontend/Views/BancoView.php:455 src/Frontend/Views/CajaView.php:129 src/Frontend/Views/LibroMayorView.php:115 src/Frontend/Views/TesoreriaView.php:353
 msgid "Total"
 msgstr ""
 
@@ -18136,7 +18156,7 @@ msgstr ""
 msgid "Total ·"
 msgstr ""
 
-#: src/Informes/Catalogo.php:73 templates/grupo/datos.php:34 templates/grupo/datos.php:50 templates/pagos/sepa-formulario.php:45
+#: src/Informes/Catalogo.php:73 templates/grupo/datos.php:34 templates/grupo/datos.php:52 templates/pagos/sepa-formulario.php:45
 msgid "Town"
 msgstr ""
 
@@ -18156,7 +18176,7 @@ msgstr ""
 msgid "Training Officer"
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:655 src/Frontend/Views/EventosView.php:697
+#: src/Frontend/Views/EventosView.php:714 src/Frontend/Views/EventosView.php:756
 msgid "Transaction cancelled."
 msgstr ""
 
@@ -18164,7 +18184,7 @@ msgstr ""
 msgid "Transaction data not valid."
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:511
+#: src/Frontend/Views/BancoView.php:576
 msgid "Transaction pending again (if it had a payment, it has been cancelled)."
 msgstr ""
 
@@ -18202,7 +18222,7 @@ msgstr ""
 msgid "Transfer saved."
 msgstr ""
 
-#: src/Socios/TareaNumeracion.php:36 templates/personas/listado.php:98
+#: src/Socios/TareaNumeracion.php:36 templates/personas/listado.php:100
 msgid "Transfer the generated numbers to the CRM"
 msgstr ""
 
@@ -18212,24 +18232,24 @@ msgstr ""
 msgid "Transfer to %s"
 msgstr ""
 
-#: templates/personas/listado.php:224
+#: templates/personas/listado.php:244
 msgid "Transfer to the CRM"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: src/Tienda/Servicio.php:431
+#: src/Tienda/Servicio.php:434
 #, php-format
 msgid "Transfer to the account %1$s, stating order no. %2$s as the description."
 msgstr ""
 
 #. translators: %s: text
-#: src/Tienda/Servicio.php:431
+#: src/Tienda/Servicio.php:434
 #, php-format
 msgid "Transfer to the group's account, stating order no. %s as the description."
 msgstr ""
 
 #. translators: %s: text
-#: templates/tesoreria/banco.php:237
+#: templates/tesoreria/banco.php:266
 #, php-format
 msgid "Transfer: %s"
 msgstr ""
@@ -18238,7 +18258,7 @@ msgstr ""
 msgid "Transfers with the bank are made by Treasury."
 msgstr ""
 
-#: src/Tesoreria/Banco/TiposMovimiento.php:40 templates/eventos/mis-eventos.php:213
+#: src/Tesoreria/Banco/TiposMovimiento.php:40 templates/eventos/inscripciones.php:307 templates/eventos/mis-eventos.php:213
 msgid "Transport"
 msgstr ""
 
@@ -18285,13 +18305,13 @@ msgid "Treasury has <strong>approved</strong> your equipment shopping list <stro
 msgstr ""
 
 #. translators: %s: text
-#: templates/email/reintegro.php:59
+#: templates/email/reintegro.php:63
 #, php-format
 msgid "Treasury has approved your reimbursement %s. We will let you know as soon as it is paid."
 msgstr ""
 
 #. translators: %s: text
-#: templates/email/reintegro.php:61
+#: templates/email/reintegro.php:65
 #, php-format
 msgid "Treasury has not approved your reimbursement %s."
 msgstr ""
@@ -18320,6 +18340,10 @@ msgstr ""
 
 #: templates/area/inicio.php:22
 msgid "Turn on two-step verification."
+msgstr ""
+
+#: templates/email/impagos-evento.php:43
+msgid "Tutors"
 msgstr ""
 
 #: templates/seguridad/pagina.php:16
@@ -18356,11 +18380,11 @@ msgstr ""
 msgid "Type \"%s\" deleted."
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:635
+#: src/Frontend/Views/BancoView.php:700
 msgid "Type created."
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:635
+#: src/Frontend/Views/BancoView.php:700
 msgid "Type deleted."
 msgstr ""
 
@@ -18368,11 +18392,11 @@ msgstr ""
 msgid "Type of diet"
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:384 templates/tesoreria/banco.php:164 templates/tesoreria/caja.php:179
+#: src/Frontend/Views/BancoView.php:449 templates/tesoreria/banco.php:184 templates/tesoreria/caja.php:179
 msgid "Type of expense or income"
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:635
+#: src/Frontend/Views/BancoView.php:700
 msgid "Type saved."
 msgstr ""
 
@@ -18410,7 +18434,7 @@ msgstr ""
 msgid "Underline"
 msgstr ""
 
-#: templates/grupo/emails.php:88 templates/tesoreria/banco.php:311 templates/tienda/detalle.php:86 templates/tienda/detalle.php:164
+#: templates/grupo/emails.php:88 templates/tesoreria/banco.php:340 templates/tienda/detalle.php:86 templates/tienda/detalle.php:164
 msgid "Undo"
 msgstr ""
 
@@ -18426,7 +18450,7 @@ msgstr ""
 msgid "Undo this order's payment?"
 msgstr ""
 
-#: templates/tesoreria/banco.php:307
+#: templates/tesoreria/banco.php:336
 msgid "Undo?"
 msgstr ""
 
@@ -18478,7 +18502,7 @@ msgstr ""
 msgid "Units to buy, line %d"
 msgstr ""
 
-#: src/Frontend/Views/AltaUsuariosView.php:197 src/Frontend/Views/BancoView.php:642 src/Frontend/Views/CajaView.php:188 src/Frontend/Views/EventosView.php:502
+#: src/Frontend/Views/AltaUsuariosView.php:197 src/Frontend/Views/BancoView.php:707 src/Frontend/Views/CajaView.php:188 src/Frontend/Views/EventosView.php:554
 msgid "Unknown action."
 msgstr ""
 
@@ -18538,7 +18562,7 @@ msgstr ""
 msgid "Update"
 msgstr ""
 
-#: templates/personas/listado.php:69
+#: templates/personas/listado.php:71
 msgid "Update now"
 msgstr ""
 
@@ -18546,7 +18570,7 @@ msgstr ""
 msgid "Update the details before sending the record."
 msgstr ""
 
-#: src/Idiomas/Guardados.php:52 src/Idiomas/TextosJs.php:47
+#: src/Idiomas/Guardados.php:52 src/Idiomas/TextosJs.php:52
 msgid "Updating…"
 msgstr ""
 
@@ -18574,7 +18598,7 @@ msgstr ""
 msgid "User manual"
 msgstr ""
 
-#: templates/alta/detalle.php:129 templates/usuarios/email.php:23 templates/usuarios/emails.php:25 templates/usuarios/emails.php:93
+#: templates/alta/detalle.php:129 templates/usuarios/email.php:23 templates/usuarios/emails.php:25 templates/usuarios/emails.php:101
 msgid "Username"
 msgstr ""
 
@@ -18644,7 +18668,7 @@ msgstr ""
 msgid "Validated on %2$s"
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:384 src/Tesoreria/Banco/CsvBanco.php:25
+#: src/Frontend/Views/BancoView.php:449 src/Tesoreria/Banco/CsvBanco.php:25
 msgid "Value date"
 msgstr ""
 
@@ -18684,7 +18708,7 @@ msgstr ""
 msgid "View / record payment"
 msgstr ""
 
-#: templates/accesos/personas.php:63
+#: templates/accesos/personas.php:79
 msgid "View access"
 msgstr ""
 
@@ -18700,7 +18724,7 @@ msgstr ""
 msgid "View camp site"
 msgstr ""
 
-#: templates/usuarios/emails.php:108
+#: templates/usuarios/emails.php:116
 msgid "View email"
 msgstr ""
 
@@ -18736,11 +18760,11 @@ msgstr ""
 msgid "View rebuilt with the same template and the same data. The name is now read from the CRM, and the"
 msgstr ""
 
-#: templates/eventos/cuentas.php:223 templates/reintegros/index.php:55
+#: templates/eventos/cuentas.php:223 templates/reintegros/index.php:59
 msgid "View receipt"
 msgstr ""
 
-#: templates/personas/listado.php:231
+#: templates/personas/listado.php:251
 msgid "View record"
 msgstr ""
 
@@ -18817,7 +18841,7 @@ msgid "Waiting list"
 msgstr ""
 
 #. translators: %d: number
-#: templates/eventos/inscripciones.php:275
+#: templates/eventos/inscripciones.php:338
 #, php-format
 msgid "Waiting list (%d)"
 msgstr ""
@@ -18876,6 +18900,12 @@ msgstr ""
 
 #: src/Emails/Personalizacion.php:74 templates/email/invitacion.php:40
 msgid "We have checked your access request and it has been approved. From the private area you can view and keep your details up to date."
+msgstr ""
+
+#. translators: 1: text, 2: text
+#: templates/email/evento.php:63
+#, php-format
+msgid "We have not yet received the payment for the sign-up of %1$s for %2$s."
 msgstr ""
 
 #. translators: %s: text
@@ -18953,7 +18983,7 @@ msgid "We let you know that <strong>%1$s</strong> will be charged <strong>%2$s</
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: templates/email/evento.php:59
+#: templates/email/evento.php:61
 #, php-format
 msgid "We remind you that %1$s is going to %2$s."
 msgstr ""
@@ -18988,7 +19018,7 @@ msgstr ""
 msgid "We will send you an email with the sign-up details. It is also your key to see your data later."
 msgstr ""
 
-#: templates/alta/buscar.php:46 templates/alta/buscar.php:67 templates/fichas/ficha.php:165 templates/personas/listado.php:52
+#: templates/alta/buscar.php:46 templates/alta/buscar.php:67 templates/fichas/ficha.php:165 templates/personas/listado.php:54
 msgid "Web access"
 msgstr ""
 
@@ -19010,7 +19040,7 @@ msgstr ""
 msgid "Welcome to the private area of %s!"
 msgstr ""
 
-#: templates/accesos/historial.php:27 templates/accesos/historial.php:90 templates/eventos/asistente.php:37 templates/reintegros/index.php:34
+#: templates/accesos/historial.php:31 templates/accesos/historial.php:112 templates/eventos/asistente.php:37 templates/reintegros/index.php:37
 msgid "What"
 msgstr ""
 
@@ -19042,6 +19072,10 @@ msgstr ""
 msgid "What depends on the Scouts de España federated organisation that uses the system: its name (it appears in the private area's texts) and the federation cost each round starts with in the groups' Treasury. The format of the local member number is set by each group with its province in \"Group details\" (in the private area)."
 msgstr ""
 
+#: templates/eventos/inscripciones.php:142
+msgid "What do you want to do?"
+msgstr ""
+
 #: templates/tesoreria/cuotas.php:23
 msgid "What each family pays in the round. The members of the ticked sections (youth members) pay; scouters and volunteers do not pay."
 msgstr ""
@@ -19050,7 +19084,7 @@ msgstr ""
 msgid "What each group pays the organisation for its active members. It is what each round starts with in the groups' Treasury (Treasury → Federation cost), which they can adjust. Changing it here does not touch rounds a group has already saved."
 msgstr ""
 
-#: templates/accesos/historial.php:40
+#: templates/accesos/historial.php:47
 msgid "What happened"
 msgstr ""
 
@@ -19110,7 +19144,7 @@ msgstr ""
 msgid "What you have paid you can see in"
 msgstr ""
 
-#: templates/reintegros/index.php:128
+#: templates/reintegros/index.php:135
 msgid "What you paid for"
 msgstr ""
 
@@ -19118,7 +19152,7 @@ msgstr ""
 msgid "Wheat"
 msgstr ""
 
-#: templates/accesos/historial.php:61 templates/tesoreria/familia.php:321 templates/tesoreria/familia.php:330
+#: templates/accesos/historial.php:79 templates/tesoreria/familia.php:321 templates/tesoreria/familia.php:330
 msgid "When"
 msgstr ""
 
@@ -19131,7 +19165,7 @@ msgid "When a change is approved it is saved in the CRM. If the CRM value has ch
 msgstr ""
 
 #. translators: %d: number
-#: templates/eventos/inscripciones.php:296
+#: templates/eventos/inscripciones.php:359
 #, php-format
 msgid "When a place is freed up, it is offered in order: they have %d days to confirm it."
 msgstr ""
@@ -19212,11 +19246,11 @@ msgstr ""
 msgid "White fish"
 msgstr ""
 
-#: src/Frontend/Views/TiendaGestionView.php:262 templates/accesos/historial.php:26 templates/accesos/historial.php:89 templates/fichas/cambios.php:149
+#: src/Frontend/Views/TiendaGestionView.php:262 templates/accesos/historial.php:30 templates/accesos/historial.php:55 templates/accesos/historial.php:111
 msgid "Who"
 msgstr ""
 
-#: templates/accesos/historial.php:36
+#: templates/accesos/historial.php:41
 msgid "Who granted or withdrew each permission, to whom and when, and those that expired by themselves. Nothing is deleted."
 msgstr ""
 
@@ -19248,7 +19282,7 @@ msgstr ""
 msgid "Who requests"
 msgstr ""
 
-#: templates/email/reintegro.php:32
+#: templates/email/reintegro.php:33
 msgid "Who requests it"
 msgstr ""
 
@@ -19324,7 +19358,7 @@ msgstr ""
 msgid "With a family account"
 msgstr ""
 
-#: src/Frontend/Views/PersonasView.php:45 templates/personas/listado.php:74
+#: src/Frontend/Views/PersonasView.php:45 templates/personas/listado.php:76
 msgid "With an active membership"
 msgstr ""
 
@@ -19376,10 +19410,6 @@ msgstr ""
 msgid "With the public shop, anyone with the link can buy without signing in whatever the group has on sale \"for everyone\" (never \"members only\"), paying by transfer or Bizum. Their data is stored encrypted and deleted 90 days after the order is delivered or cancelled."
 msgstr ""
 
-#: src/Admin/OrganizacionPage.php:307
-msgid "With this credential the office staff view the groups (one at a time) read-only. Ask the office for a CRM user that can only read. The password is stored encrypted and is not shown again."
-msgstr ""
-
 #: templates/solicitudes/formulario.php:56
 msgid "With those details access cannot be given from here."
 msgstr ""
@@ -19388,7 +19418,7 @@ msgstr ""
 msgid "With what you have said, you will have to:"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:199 templates/eventos/inscripciones.php:257 templates/eventos/inscripciones.php:261 templates/eventos/mis-eventos.php:252
+#: src/Admin/SettingsPage.php:199 templates/eventos/inscripciones.php:279 templates/eventos/inscripciones.php:283 templates/eventos/mis-eventos.php:252
 msgid "Withdraw"
 msgstr ""
 
@@ -19444,7 +19474,7 @@ msgid "Withdrawal notice"
 msgstr ""
 
 #. translators: %d: number
-#: templates/eventos/inscripciones.php:317
+#: templates/eventos/inscripciones.php:380
 #, php-format
 msgid "Withdrawals and \"not going\" (%d)"
 msgstr ""
@@ -19486,12 +19516,12 @@ msgid "Write off"
 msgstr ""
 
 #. translators: %s: text
-#: src/Idiomas/TextosJs.php:60
+#: src/Idiomas/TextosJs.php:65
 #, php-format
 msgid "Write off the %s ticked items of equipment?"
 msgstr ""
 
-#: src/Idiomas/TextosJs.php:59
+#: src/Idiomas/TextosJs.php:64
 msgid "Write off the 1 ticked item of equipment?"
 msgstr ""
 
@@ -19559,7 +19589,7 @@ msgstr ""
 msgid "Year of the premiums"
 msgstr ""
 
-#: src/Fichas/FichaService.php:185 src/Idiomas/Guardados.php:295 src/Informes/Catalogo.php:151 src/ListaEspera/CamposExtra.php:161
+#: src/Fichas/FichaService.php:185 src/Frontend/Views/EventosView.php:424 src/Idiomas/Guardados.php:295 src/Informes/Catalogo.php:151
 msgid "Yes"
 msgstr ""
 
@@ -19615,6 +19645,12 @@ msgstr ""
 msgid "You can only sign up to a published event that has not yet ended."
 msgstr ""
 
+#. translators: 1: text, 2: text, 3: text
+#: templates/email/evento.php:108
+#, php-format
+msgid "You can pay by bank transfer to %1$s (account holder: %2$s), stating the reference %3$s."
+msgstr ""
+
 #. translators: 1: text, 2: text
 #: src/ListaEspera/Avisos.php:229
 #, php-format
@@ -19635,7 +19671,7 @@ msgstr ""
 msgid "You cannot add \"%1$s\" to the role %2$s: it is yours and it would be granting the permission to yourself."
 msgstr ""
 
-#: src/Reintegros/Servicio.php:162
+#: src/Reintegros/Servicio.php:180
 msgid "You cannot approve this reimbursement (Treasury approves it, and nobody approves their own)."
 msgstr ""
 
@@ -19655,7 +19691,7 @@ msgstr ""
 msgid "You cannot change this event's equipment."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:838 src/Menus/MenuEvento.php:59 src/Menus/MenuEvento.php:95 src/Menus/MenuEvento.php:114
+#: src/Frontend/Views/EventosView.php:897 src/Menus/MenuEvento.php:59 src/Menus/MenuEvento.php:95 src/Menus/MenuEvento.php:114
 msgid "You cannot change this event's menu."
 msgstr ""
 
@@ -19691,7 +19727,7 @@ msgstr ""
 msgid "You cannot keep this cash box."
 msgstr ""
 
-#: src/Reintegros/Servicio.php:210
+#: src/Reintegros/Servicio.php:228
 msgid "You cannot mark this reimbursement as paid."
 msgstr ""
 
@@ -19707,15 +19743,15 @@ msgstr ""
 msgid "You cannot record expenses in this event."
 msgstr ""
 
-#: src/Reintegros/Servicio.php:176
+#: src/Reintegros/Servicio.php:194
 msgid "You cannot reject this reimbursement."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:592
+#: src/Frontend/Views/EventosView.php:644
 msgid "You cannot resend notices for this event."
 msgstr ""
 
-#: src/Frontend/Views/AccesosView.php:305
+#: src/Frontend/Views/AccesosView.php:342
 msgid "You cannot restore your own role: it would give you back permissions that had been removed. Another person must do it."
 msgstr ""
 
@@ -19723,8 +19759,12 @@ msgstr ""
 msgid "You cannot review that person's changes."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:916
+#: src/Frontend/Views/EventosView.php:975
 msgid "You cannot see this event's accounts."
+msgstr ""
+
+#: src/Eventos/AvisoImpagos.php:82
+msgid "You cannot send payment notices for this event."
 msgstr ""
 
 #: src/Eventos/Inscripciones.php:332
@@ -19751,7 +19791,7 @@ msgstr ""
 msgid "You do not have access to that authorisation."
 msgstr ""
 
-#: src/Frontend/Views/EventosView.php:81 src/Frontend/Views/EventosView.php:489
+#: src/Frontend/Views/EventosView.php:81 src/Frontend/Views/EventosView.php:541
 msgid "You do not have access to that event."
 msgstr ""
 
@@ -19759,7 +19799,7 @@ msgstr ""
 msgid "You do not have access to that order."
 msgstr ""
 
-#: src/Frontend/Views/ReintegrosView.php:69
+#: src/Frontend/Views/ReintegrosView.php:71
 msgid "You do not have access to that reimbursement."
 msgstr ""
 
@@ -19851,7 +19891,7 @@ msgstr ""
 msgid "You have been given access to the private area of <strong>{grupo}</strong> as <strong>{roles}</strong>."
 msgstr ""
 
-#: src/Frontend/Views/PersonasView.php:353
+#: src/Frontend/Views/PersonasView.php:365
 msgid "You have made many checks in a row. Wait a while and try again."
 msgstr ""
 
@@ -19871,19 +19911,19 @@ msgstr ""
 msgid "You have no sections assigned (or they do not match those of the report). Ask the Secretary's office to check your registration."
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:576
+#: src/Frontend/Views/BancoView.php:641
 msgid "You have not chosen any deposit."
 msgstr ""
 
-#: src/Frontend/Views/BancoView.php:540
+#: src/Frontend/Views/BancoView.php:605
 msgid "You have not chosen any transaction."
 msgstr ""
 
-#: templates/reintegros/index.php:174
+#: templates/reintegros/index.php:183
 msgid "You have not requested any reimbursement yet."
 msgstr ""
 
-#: src/Idiomas/Guardados.php:218 src/Idiomas/TextosJs.php:54
+#: src/Idiomas/Guardados.php:218 src/Idiomas/TextosJs.php:59
 msgid "You have not ticked any equipment from the inventory. Prepare a list with new equipment only?"
 msgstr ""
 
@@ -19903,7 +19943,7 @@ msgstr ""
 msgid "You have two-step verification turned on: enter the 6-digit code from your app and type the password again."
 msgstr ""
 
-#: src/Idiomas/TextosJs.php:57
+#: src/Idiomas/TextosJs.php:62
 msgid "You have unsaved changes. Leave without saving them?"
 msgstr ""
 
@@ -19967,7 +20007,7 @@ msgstr ""
 msgid "Your group's CRM user does not have permission to create people and memberships."
 msgstr ""
 
-#: src/Frontend/Views/FichaView.php:246 src/Frontend/Views/PersonasView.php:312
+#: src/Frontend/Views/FichaView.php:246 src/Frontend/Views/PersonasView.php:324
 msgid "Your group's CRM user does not have permission to create people and memberships. An administrator can review it in wp-admin → Scout Groups."
 msgstr ""
 
@@ -20008,7 +20048,7 @@ msgid "Your record cannot be found in the group's CRM. Contact the Secretary's o
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: templates/email/reintegro.php:66
+#: templates/email/reintegro.php:70
 #, php-format
 msgid "Your reimbursement %1$s has been paid (%2$s)."
 msgstr ""
@@ -20072,7 +20112,7 @@ msgid "Youth members without a family who share an email in the CRM. Review and 
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: src/Eventos/Avisos.php:445
+#: src/Eventos/Avisos.php:470
 #, php-format
 msgid "[%1$s] A place has been freed up in %2$s: confirm it"
 msgstr ""
@@ -20096,13 +20136,13 @@ msgid "[%1$s] Charge notice for %2$s"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: src/Eventos/Avisos.php:451
+#: src/Eventos/Avisos.php:479
 #, php-format
 msgid "[%1$s] Event cancelled: %2$s"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: src/Eventos/Avisos.php:454
+#: src/Eventos/Avisos.php:482
 #, php-format
 msgid "[%1$s] New event: %2$s"
 msgstr ""
@@ -20123,6 +20163,12 @@ msgstr ""
 #: src/Tienda/Avisos.php:101
 #, php-format
 msgid "[%1$s] Order received: %2$s"
+msgstr ""
+
+#. translators: 1: text, 2: text
+#: src/Eventos/Avisos.php:476
+#, php-format
+msgid "[%1$s] Payment pending: %2$s"
 msgstr ""
 
 #. translators: 1: text, 2: text
@@ -20150,7 +20196,7 @@ msgid "[%1$s] Reimbursement rejected: %2$s"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: src/Eventos/Avisos.php:448
+#: src/Eventos/Avisos.php:473
 #, php-format
 msgid "[%1$s] Reminder: %2$s"
 msgstr ""
@@ -20168,7 +20214,7 @@ msgid "[%1$s] Shopping list %2$s awaiting your approval"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: src/Eventos/Avisos.php:442
+#: src/Eventos/Avisos.php:467
 #, php-format
 msgid "[%1$s] Sign-up confirmed: %2$s"
 msgstr ""
@@ -20183,6 +20229,12 @@ msgstr ""
 #: src/Inventario/AvisoRevision.php:31
 #, php-format
 msgid "[%1$s] Treasury has rejected your shopping list %2$s"
+msgstr ""
+
+#. translators: 1: text, 2: text
+#: src/Eventos/AvisoImpagos.php:155
+#, php-format
+msgid "[%1$s] Unpaid sign-ups: %2$s"
 msgstr ""
 
 #. translators: 1: text, 2: text
@@ -20442,10 +20494,6 @@ msgstr ""
 msgid "child/ren)"
 msgstr ""
 
-#: templates/accesos/historial.php:69
-msgid "clear filters"
-msgstr ""
-
 #: templates/tienda/gestion.php:64
 msgid "collected ·"
 msgstr ""
@@ -20514,7 +20562,7 @@ msgstr ""
 msgid "e.g. sleeping bag, mat, torch, uniform…"
 msgstr ""
 
-#: templates/usuarios/emails.php:39
+#: templates/usuarios/emails.php:40
 msgid "emails do not go out to the internet (so they do not reach real families). They are collected in Mailpit:"
 msgstr ""
 
@@ -20560,7 +20608,7 @@ msgstr ""
 msgid "event tasks overdue or due this week"
 msgstr ""
 
-#: templates/tesoreria/banco.php:272
+#: templates/tesoreria/banco.php:301
 msgid "families"
 msgstr ""
 
@@ -20673,7 +20721,7 @@ msgstr ""
 msgid "l"
 msgstr ""
 
-#: templates/personas/listado.php:69
+#: templates/personas/listado.php:71
 msgid "less than a minute ago"
 msgstr ""
 
@@ -20695,7 +20743,7 @@ msgstr ""
 msgid "maximum %d characters."
 msgstr ""
 
-#: templates/usuarios/emails.php:35
+#: templates/usuarios/emails.php:36
 msgid "means the mail server accepted it; if it does not arrive, they should check their spam folder or the Secretary's office should check the email in the CRM."
 msgstr ""
 
@@ -20733,7 +20781,7 @@ msgstr ""
 msgid "new products"
 msgstr ""
 
-#: templates/tesoreria/banco-previa.php:151
+#: templates/tesoreria/banco-previa.php:190
 msgid "new transactions"
 msgstr ""
 
@@ -20745,7 +20793,7 @@ msgstr ""
 msgid "new variants"
 msgstr ""
 
-#: src/Admin/DuplicadosPage.php:119 templates/personas/alta.php:110 templates/personas/listado.php:66
+#: src/Admin/DuplicadosPage.php:119 templates/personas/alta.php:110 templates/personas/listado.php:68
 msgid "no active membership"
 msgstr ""
 
@@ -20757,7 +20805,7 @@ msgstr ""
 msgid "no allergen recorded"
 msgstr ""
 
-#: templates/accesos/historial.php:104 templates/accesos/persona.php:65
+#: src/Frontend/Views/AccesosView.php:234 templates/accesos/persona.php:65
 msgid "no expiry"
 msgstr ""
 
@@ -20848,7 +20896,7 @@ msgid "pain.008"
 msgstr ""
 
 #. translators: 1: text, 2: text
-#: templates/email/evento.php:98
+#: templates/email/evento.php:102
 #, php-format
 msgid "pay %1$s (reference %2$s)."
 msgstr ""
@@ -20891,7 +20939,7 @@ msgstr ""
 msgid "people on the waiting list not yet contacted"
 msgstr ""
 
-#: src/Idiomas/TextosJs.php:46 templates/comun/paginacion.php:57
+#: src/Idiomas/TextosJs.php:51 templates/comun/paginacion.php:57
 msgid "per page"
 msgstr ""
 
@@ -20979,7 +21027,7 @@ msgstr ""
 msgid "same as %d"
 msgstr ""
 
-#: templates/usuarios/emails.php:72
+#: templates/usuarios/emails.php:80
 msgid "see all"
 msgstr ""
 
@@ -20995,7 +21043,7 @@ msgstr ""
 msgid "sign in"
 msgstr ""
 
-#: templates/email/evento.php:95
+#: templates/email/evento.php:99
 msgid "sign the participation authorisation (in \"My events\") or hand it in on paper;"
 msgstr ""
 
@@ -21033,7 +21081,7 @@ msgstr ""
 msgid "the environment still has to be prepared and the group registered."
 msgstr ""
 
-#: src/Domain/DatosGrupo.php:64
+#: src/Domain/DatosGrupo.php:80
 msgid "the full address (street, postcode and town)"
 msgstr ""
 
@@ -21049,7 +21097,7 @@ msgstr ""
 msgid "the one on their access request"
 msgstr ""
 
-#: src/Domain/DatosGrupo.php:58
+#: src/Domain/DatosGrupo.php:74
 msgid "the province (member numbers cannot be generated without it)"
 msgstr ""
 
@@ -21061,7 +21109,7 @@ msgstr ""
 msgid "the start"
 msgstr ""
 
-#: src/Domain/DatosGrupo.php:61
+#: src/Domain/DatosGrupo.php:77
 msgid "the tax ID"
 msgstr ""
 
@@ -21156,7 +21204,7 @@ msgid "unknown reason"
 msgstr ""
 
 #. translators: %s: text
-#: src/Frontend/Views/TiendaGestionView.php:233 templates/accesos/historial.php:102 templates/accesos/persona.php:65
+#: src/Frontend/Views/AccesosView.php:232 src/Frontend/Views/TiendaGestionView.php:233 templates/accesos/persona.php:65
 #, php-format
 msgid "until %s"
 msgstr ""
@@ -21199,7 +21247,7 @@ msgstr ""
 msgid "vegetarian diet"
 msgstr ""
 
-#: templates/accesos/matriz.php:54 templates/accesos/persona.php:53 templates/personas/listado.php:84
+#: templates/accesos/matriz.php:54 templates/accesos/persona.php:53 templates/personas/listado.php:86
 msgid "view"
 msgstr ""
 
@@ -21258,7 +21306,7 @@ msgstr ""
 msgid "· Creditor identifier"
 msgstr ""
 
-#: templates/personas/listado.php:210
+#: templates/personas/listado.php:230
 msgid "· Family account ·"
 msgstr ""
 
@@ -21278,7 +21326,7 @@ msgstr ""
 msgid "— All —"
 msgstr ""
 
-#: templates/grupo/datos.php:54
+#: templates/grupo/datos.php:56
 msgid "— Choose the province —"
 msgstr ""
 
@@ -21395,7 +21443,7 @@ msgstr ""
 msgid "← Waiting list"
 msgstr ""
 
-#: templates/personas/listado.php:127
+#: templates/personas/listado.php:129
 msgid "→ record with Scouts de España no."
 msgstr ""
 
@@ -21441,23 +21489,5 @@ msgstr ""
 
 #: templates/fichas/ficha.php:190
 msgid "🔒 All the data on this record is read-only for you."
-msgstr ""
-
-#: templates/eventos/inscripciones.php
-msgid "Search participants"
-msgstr ""
-
-#: templates/eventos/inscripciones.php
-msgid "Search by name, section or status…"
-msgstr ""
-
-#: templates/eventos/inscripciones.php
-msgid "Print list"
-msgstr ""
-
-#. translators: 1: event name, 2: date
-#: templates/eventos/inscripciones.php
-#, php-format
-msgid "Participants · %1$s · %2$s"
 msgstr ""
 

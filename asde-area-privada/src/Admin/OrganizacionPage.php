@@ -304,7 +304,7 @@ final class OrganizacionPage {
 			<?php if ( Organizacion::es_oficina() ) : ?>
 				<?php $of = Oficina::datos(); ?>
 				<h2><?php esc_html_e( 'Office CRM credential', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></h2>
-				<p class="description"><?php esc_html_e( 'With this credential the office staff view the groups (one at a time) read-only. Ask the office for a CRM user that can only read. The password is stored encrypted and is not shown again.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></p>
+				<p class="description"><?php esc_html_e( 'The groups are the Scout Groups this credential can see in the CRM: they are added (or removed) automatically when you test the connection and every day. The office staff view them one at a time, read-only. Ask the office for a CRM user that can only read. The password is stored encrypted and is not shown again.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></p>
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" autocomplete="off">
 					<input type="hidden" name="action" value="<?php echo esc_attr( self::ACCION_OFICINA ); ?>">
 					<?php wp_nonce_field( self::ACCION_OFICINA ); ?>

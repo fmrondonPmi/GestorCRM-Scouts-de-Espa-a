@@ -49,7 +49,7 @@ Proyecto: plugin de WordPress **«ASDE Scouts de España - Gestor CRM para Grupo
 | [47-avisos-configurables.md](47-avisos-configurables.md) | Avisos y normativa de los eventos configurables por entidad |
 | [48-modulo-tienda.md](48-modulo-tienda.md) | **Tienda** (estado actual): productos, compra con y sin sesión, pagos, datáfono, pedido al proveedor, enlace en el menú |
 | [49-campamentos-y-menus.md](49-campamentos-y-menus.md) | Calendario de tareas, recetario y menús de los campamentos |
-| [50-plan-modo-oficina-y-alta-de-grupos.md](50-plan-modo-oficina-y-alta-de-grupos.md) | **Modo Oficina** (estado actual): credencial, rol de solo lectura, invitación y alta de grupos |
+| [50-plan-modo-oficina-y-alta-de-grupos.md](50-plan-modo-oficina-y-alta-de-grupos.md) | **Modo Oficina** (estado actual): credencial, rol de solo lectura, grupos que ve la credencial (v0.67), invitación y alta de grupos |
 | [53-modulo-reintegros.md](53-modulo-reintegros.md) | Reintegros de gastos de los scouters |
 | [54-pantallas-en-una-linea.md](54-pantallas-en-una-linea.md) | Regla de pantallas: filtros y acciones en una línea |
 | [55-tienda-sobre-el-inventario.md](55-tienda-sobre-el-inventario.md) | La tienda toma sus existencias del inventario general |

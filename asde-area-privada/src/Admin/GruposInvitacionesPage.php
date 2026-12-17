@@ -34,7 +34,7 @@ final class GruposInvitacionesPage {
 	}
 
 	public function add_menu(): void {
-		if ( ! Organizacion::es_oficina() ) {
+		if ( ! \AsdeBalears\AreaPrivada\Domain\Oficina::invitaciones_activas() ) {
 			return;
 		}
 		add_submenu_page( self::PADRE, __( 'Invite a group', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), __( 'Invite a group', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), self::CAPABILITY, self::SLUG, array( $this, 'render' ) );
@@ -45,7 +45,7 @@ final class GruposInvitacionesPage {
 	}
 
 	public function handle_invitar(): void {
-		if ( ! current_user_can( self::CAPABILITY ) || ! Organizacion::es_oficina() ) {
+		if ( ! current_user_can( self::CAPABILITY ) || ! \AsdeBalears\AreaPrivada\Domain\Oficina::invitaciones_activas() ) {
 			wp_die( esc_html__( 'You do not have permission to do this.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), 403 );
 		}
 		check_admin_referer( self::ACCION );
@@ -63,7 +63,7 @@ final class GruposInvitacionesPage {
 	}
 
 	public function handle_anular(): void {
-		if ( ! current_user_can( self::CAPABILITY ) || ! Organizacion::es_oficina() ) {
+		if ( ! current_user_can( self::CAPABILITY ) || ! \AsdeBalears\AreaPrivada\Domain\Oficina::invitaciones_activas() ) {
 			wp_die( esc_html__( 'You do not have permission to do this.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), 403 );
 		}
 		check_admin_referer( self::ANULAR );
