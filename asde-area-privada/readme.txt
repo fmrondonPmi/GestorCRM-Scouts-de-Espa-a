@@ -3,7 +3,7 @@ Tags: scouts, crm, members, treasury, private area
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.66.4
+Stable tag: 0.66.5
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -61,6 +61,9 @@ Only when a person with permission asks for it (editing a record, fixing a membe
 In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 
 == Changelog ==
+
+= 0.66.5 =
+* Treasury: the page content no longer disappears below the round selector on some servers: the "View" button of the self-submitting selectors is a plain button hidden by CSS when JavaScript runs, instead of a noscript element.
 
 = 0.66.4 =
 * Event sign-ups: fixed the layout of the "Print list" window (title, options and buttons were side by side).
@@ -288,6 +291,9 @@ In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 * The changelog of versions 0.42.0 and earlier is in changelog.txt, in the plugin folder.
 
 == Upgrade Notice ==
+
+= 0.66.5 =
+Fixes the Treasury pages showing nothing below the round selector on some servers. No database changes.
 
 = 0.66.4 =
 Fixes the layout of the print window of the event participants. No database changes.

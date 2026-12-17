@@ -3619,3 +3619,8 @@ dialog.asde-modal--email-vista {
 @media print {
 	.asde-ap details.asde-filtrar { display: none !important; }
 }
+/* v0.66.5: botón «Ver» de los selectores que se envían solos; antes iba dentro de un <noscript>. Solo se ve sin JavaScript. */
+.asde-ap .asde-solo-sin-js { display: none; }
+@media (scripting: none) {
+	.asde-ap .asde-solo-sin-js { display: inline-block; }
+}
