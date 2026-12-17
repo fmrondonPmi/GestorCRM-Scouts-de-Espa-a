@@ -28,5 +28,5 @@ if ( ! $es_config && count( $secciones ) < 2 ) {
 			<option value="<?php echo esc_attr( $s ); ?>" <?php selected( $vista, $s ); ?>><?php echo esc_html( sprintf( /* translators: %s: text */ __( 'Budget: %s', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), Servicio::nombre( $s ) ) ); ?></option>
 		<?php endforeach; ?>
 	</select>
-	<noscript><button type="submit" class="button"><?php esc_html_e( 'View', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button></noscript>
+	<button type="submit" class="button asde-solo-sin-js"><?php esc_html_e( 'View', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
 </form>

@@ -40,6 +40,7 @@ defined( 'ABSPATH' ) || exit;
 				<option value="<?php echo esc_attr( $siguiente ); ?>" <?php selected( $ronda, $siguiente ); ?>><?php echo esc_html( sprintf( /* translators: %s: text */ __( '%s (prepare)', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), $siguiente ) ); ?></option>
 			<?php endif; ?>
 		</select>
-		<noscript><button type="submit" class="button"><?php esc_html_e( 'View', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button></noscript>
+		<?php /* v0.66.5: sin <noscript> (en producción algo recortaba la página desde esa etiqueta); el botón solo se ve sin JavaScript (CSS). */ ?>
+		<button type="submit" class="button asde-solo-sin-js"><?php esc_html_e( 'View', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
 	</form>
 </div>
