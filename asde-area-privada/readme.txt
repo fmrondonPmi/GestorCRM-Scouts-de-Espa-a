@@ -3,7 +3,7 @@ Tags: scouts, crm, members, treasury, private area
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.67.1
+Stable tag: 0.67.2
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -61,6 +61,9 @@ Only when a person with permission asks for it (editing a record, fixing a membe
 In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 
 == Changelog ==
+
+= 0.67.2 =
+* Bank: the "Import" and "Cancel" buttons of the file preview now post to the plain Bank address (without the preview's query string), as the file upload does, because on some servers a POST to an address with a query string came back as the same preview without importing.
 
 = 0.67.1 =
 * Bank: an income whose family has nothing left to pay in the event is now marked as reviewed and linked to that event and family, without recording a second payment (before, it failed with "That family has nothing pending in this event").
@@ -299,6 +302,9 @@ In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 * The changelog of versions 0.42.0 and earlier is in changelog.txt, in the plugin folder.
 
 == Upgrade Notice ==
+
+= 0.67.2 =
+Second attempt at the bank file import that did nothing on some servers. No database changes.
 
 = 0.67.1 =
 Fixes importing a bank file that did nothing and registering an income for a family with nothing pending in an event. No database changes.
