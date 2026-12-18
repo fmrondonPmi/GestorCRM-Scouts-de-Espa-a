@@ -183,13 +183,13 @@ $columnas = array(
 <?php endif; ?>
 
 <section class="asde-card">
-	<?php // v0.66.1: la acción va en un campo oculto de cada formulario y no solo en el nombre del botón: en producción el envío llegaba sin «asde_action» y la página se limitaba a recargar la vista previa. ?>
-	<form method="post" id="asde-previa-importar">
+	<?php // v0.67.2: se envían a la dirección limpia del banco (sin «?previa=…&pag=…») y la acción va en un campo oculto de cada formulario y no solo en el nombre del botón: en producción el envío llegaba sin «asde_action» y la página se limitaba a recargar la vista previa. ?>
+	<form method="post" action="<?php echo esc_url( $url ); ?>" id="asde-previa-importar">
 		<?php wp_nonce_field( 'asde_banco_previa' ); ?>
 		<input type="hidden" name="token" value="<?php echo esc_attr( $token ); ?>">
 		<input type="hidden" name="asde_action" value="importar">
 	</form>
-	<form method="post" id="asde-previa-cancelar">
+	<form method="post" action="<?php echo esc_url( $url ); ?>" id="asde-previa-cancelar">
 		<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'asde_banco_previa' ) ); ?>">
 		<input type="hidden" name="token" value="<?php echo esc_attr( $token ); ?>">
 		<input type="hidden" name="asde_action" value="cancelar">

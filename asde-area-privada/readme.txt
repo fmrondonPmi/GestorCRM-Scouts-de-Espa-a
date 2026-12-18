@@ -3,7 +3,7 @@ Tags: scouts, crm, members, treasury, private area
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.67.1
+Stable tag: 0.67.4
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -61,6 +61,15 @@ Only when a person with permission asks for it (editing a record, fixing a membe
 In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 
 == Changelog ==
+
+= 0.67.4 =
+* No template uses <noscript> any more (the server cut the page from that tag): the event "Publish" and "Resend notice" dialogs are no longer duplicated inside a <noscript> (without JavaScript the CSS shows them open), and the "New ingredient" hint of the recipe editor is a plain element shown only without JavaScript. A new test fails if a <noscript> comes back.
+
+= 0.67.3 =
+* Bank: the "Import" button of the file preview works again on the production server. The page-size form of the pagination ended in a <noscript> that the server cut, leaving that form open; the browser then ignored the Import and Cancel forms that follow it. The pagination, the group selector and the report selector now use a plain button shown only without JavaScript (as the Treasury sub-menu already did).
+
+= 0.67.2 =
+* Bank: the "Import" and "Cancel" buttons of the file preview now post to the plain Bank address (without the preview's query string), as the file upload does, because on some servers a POST to an address with a query string came back as the same preview without importing.
 
 = 0.67.1 =
 * Bank: an income whose family has nothing left to pay in the event is now marked as reviewed and linked to that event and family, without recording a second payment (before, it failed with "That family has nothing pending in this event").
@@ -299,6 +308,15 @@ In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 * The changelog of versions 0.42.0 and earlier is in changelog.txt, in the plugin folder.
 
 == Upgrade Notice ==
+
+= 0.67.4 =
+Removes the last <noscript> tags that could break the event and recipe pages on some servers. No database changes.
+
+= 0.67.3 =
+Fixes the bank file import button doing nothing in production. No database changes.
+
+= 0.67.2 =
+Second attempt at the bank file import that did nothing on some servers. No database changes.
 
 = 0.67.1 =
 Fixes importing a bank file that did nothing and registering an income for a family with nothing pending in an event. No database changes.

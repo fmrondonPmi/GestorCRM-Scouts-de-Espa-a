@@ -3623,4 +3623,7 @@ dialog.asde-modal--email-vista {
 .asde-ap .asde-solo-sin-js { display: none; }
 @media (scripting: none) {
 	.asde-ap .asde-solo-sin-js { display: inline-block; }
+	/* v0.67.4: los diálogos de publicar y reenviar el aviso (antes duplicados dentro de un <noscript>) se ven abiertos sin JavaScript. */
+	.asde-ap dialog[data-asde-publicar-dialogo],
+	.asde-ap dialog[data-asde-reenviar-dialogo] { display: block; position: static; margin: 1em 0; box-shadow: none; }
 }

@@ -55,6 +55,6 @@ $boton = static function ( bool $activo, int $p, string $texto, string $etiqueta
 			<?php endforeach; ?>
 		</select>
 		<span><?php esc_html_e( 'per page', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
-		<noscript><button type="submit" class="button"><?php esc_html_e( 'Apply', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button></noscript>
+		<button type="submit" class="button asde-solo-sin-js"><?php esc_html_e( 'Apply', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
 	</form>
 </nav>

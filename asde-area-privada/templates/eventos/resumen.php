@@ -115,8 +115,7 @@ if ( Servicio::puede_publicar( $e, $ambito ) ) {
 			esc_html( __( 'Cancel', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) )
 		);
 		$acciones[] = '<button type="button" class="button button-primary" data-asde-publicar-abrir hidden>' . esc_html( __( 'Publish the event', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) . '</button>'
-			. '<dialog class="asde-modal asde-modal--mini" aria-labelledby="asde-publicar-titulo" data-asde-publicar-dialogo>' . $form_publicar . '</dialog>'
-			. '<noscript>' . $form_publicar . '</noscript>';
+			. '<dialog class="asde-modal asde-modal--mini" aria-labelledby="asde-publicar-titulo" data-asde-publicar-dialogo>' . $form_publicar . '</dialog>'; // v0.67.4: sin <noscript> (el CSS enseña el diálogo abierto si no hay JavaScript).
 	} else {
 		$acciones[] = $form( 'evento_publicar', __( 'Publish the event', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), 'button button-primary', __( 'Publish the event? The scouters of the invited sections will see it.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
 	}
@@ -150,8 +149,7 @@ if ( Servicio::puede_reenviar( $e, $ambito ) && Config::aviso_activo( 'publicado
 		esc_html( __( 'Cancel', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) )
 	);
 	$acciones[]     = '<button type="button" class="button" data-asde-reenviar-abrir hidden>' . esc_html( __( 'Resend notices / invitations', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) ) . '</button>'
-		. '<dialog class="asde-modal asde-modal--mini" aria-labelledby="asde-reenviar-titulo" data-asde-reenviar-dialogo>' . $form_reenviar . '</dialog>'
-		. '<noscript>' . $form_reenviar . '</noscript>';
+		. '<dialog class="asde-modal asde-modal--mini" aria-labelledby="asde-reenviar-titulo" data-asde-reenviar-dialogo>' . $form_reenviar . '</dialog>';
 }
 if ( Servicio::puede_despublicar( $e, $ambito ) ) {
 	$acciones[] = $form( 'evento_despublicar', __( 'Back to draft', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ), 'asde-btn-link', __( 'Leave the event as a draft again?', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ) );
