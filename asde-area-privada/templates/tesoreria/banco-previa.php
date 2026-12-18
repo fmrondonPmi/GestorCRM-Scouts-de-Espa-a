@@ -183,16 +183,25 @@ $columnas = array(
 <?php endif; ?>
 
 <section class="asde-card">
-	<form method="post" class="asde-actions">
+	<?php // v0.66.1: la acción va en un campo oculto de cada formulario y no solo en el nombre del botón: en producción el envío llegaba sin «asde_action» y la página se limitaba a recargar la vista previa. ?>
+	<form method="post" id="asde-previa-importar">
 		<?php wp_nonce_field( 'asde_banco_previa' ); ?>
 		<input type="hidden" name="token" value="<?php echo esc_attr( $token ); ?>">
+		<input type="hidden" name="asde_action" value="importar">
+	</form>
+	<form method="post" id="asde-previa-cancelar">
+		<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'asde_banco_previa' ) ); ?>">
+		<input type="hidden" name="token" value="<?php echo esc_attr( $token ); ?>">
+		<input type="hidden" name="asde_action" value="cancelar">
+	</form>
+	<div class="asde-actions">
 		<?php if ( ! $lectura['errores'] && $nuevos ) : ?>
-			<button type="submit" name="asde_action" value="importar" class="button"><?php esc_html_e( 'Import', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?> <?php echo (int) $nuevos; ?> <?php esc_html_e( 'new transactions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
+			<button type="submit" form="asde-previa-importar" class="button"><?php esc_html_e( 'Import', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?> <?php echo (int) $nuevos; ?> <?php esc_html_e( 'new transactions', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
 		<?php elseif ( ! $lectura['errores'] ) : ?>
 			<span><?php esc_html_e( 'There is nothing new to import.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
 		<?php else : ?>
 			<span><?php esc_html_e( 'It cannot be imported with errors: check the file or choose the format and columns correctly.', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
 		<?php endif; ?>
-		<button type="submit" name="asde_action" value="cancelar" class="asde-btn-link"><?php esc_html_e( 'Cancel', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
-	</form>
+		<button type="submit" form="asde-previa-cancelar" class="asde-btn-link"><?php esc_html_e( 'Cancel', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
+	</div>
 </section>
