@@ -76,7 +76,7 @@ defined( 'ABSPATH' ) || exit;
 						<?php endforeach; ?>
 					</select>
 				</label>
-				<noscript><button type="submit" class="button"><?php esc_html_e( 'Change group', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button></noscript>
+				<button type="submit" class="button asde-solo-sin-js"><?php esc_html_e( 'Change group', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
 				<span class="asde-muted"><?php esc_html_e( 'Office · read-only', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></span>
 			</p>
 		</form>

@@ -51,7 +51,7 @@ $ronda = $res['ronda'] ?? null;
 					<option value="<?php echo esc_attr( $s ); ?>" <?php selected( $seccion, $s ); ?>><?php echo esc_html( Secciones::nombre( $s ) ); ?></option>
 				<?php endforeach; ?>
 			</select>
-			<noscript><button type="submit" class="button"><?php esc_html_e( 'View', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button></noscript>
+			<button type="submit" class="button asde-solo-sin-js"><?php esc_html_e( 'View', 'asde-scouts-de-espana-gestor-crm-para-grupos-scouts' ); ?></button>
 		</form>
 	<?php endif; ?>
 	<?php if ( null !== $ronda ) : ?>
