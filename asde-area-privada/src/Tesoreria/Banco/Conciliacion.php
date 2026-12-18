@@ -281,6 +281,12 @@ final class Conciliacion {
 		if ( ! $e || \AsdeBalears\AreaPrivada\Eventos\EventosTable::PUBLICADO !== $e['estado'] ) {
 			return true; // Un evento sin publicar no tiene inscripciones: queda solo como referencia.
 		}
+		// v0.66.1: si la familia ya no debe nada en el evento (el pago ya estaba apuntado), el movimiento queda revisado y asociado
+		// a ese evento y esa familia sin apuntar un segundo pago: antes daba error y el movimiento no se registraba.
+		$pendiente = (float) ( \AsdeBalears\AreaPrivada\Eventos\Cobros::familias( $e )[ $familia_id ]['pendiente'] ?? 0 );
+		if ( $pendiente <= 0.0 ) {
+			return true;
+		}
 		$sobra = 0.0;
 		$r     = \AsdeBalears\AreaPrivada\Eventos\Cobros::pagar_familia( $e, $familia_id, (float) $m['importe'], 'transferencia', (string) $m['fecha'], (string) ( $m['documento'] ?? '' ), sprintf( 'Banco: movimiento del %s', wp_date( 'd/m/Y', strtotime( $m['fecha'] . ' 12:00' ) ) ), false, $sobra, $lote );
 		return is_wp_error( $r ) ? $r : true;

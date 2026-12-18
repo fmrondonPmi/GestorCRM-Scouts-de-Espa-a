@@ -3,7 +3,7 @@ Tags: scouts, crm, members, treasury, private area
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.67.0
+Stable tag: 0.67.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -61,6 +61,10 @@ Only when a person with permission asks for it (editing a record, fixing a membe
 In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 
 == Changelog ==
+
+= 0.67.1 =
+* Bank: an income whose family has nothing left to pay in the event is now marked as reviewed and linked to that event and family, without recording a second payment (before, it failed with "That family has nothing pending in this event").
+* Bank: the "Import" and "Cancel" buttons of the file preview now send their action in a hidden field of their own form, so the import no longer just reloads the preview on servers where the button's own name did not arrive.
 
 = 0.67.0 =
 * Office mode (regional federation): the groups are now the Scout Groups the office's CRM credential can see. They are added or removed automatically when the connection is tested and by the daily task, read with the office credential and always filtered by their own CRM security group. Groups registered by hand keep their own credential.
@@ -295,6 +299,9 @@ In the separate plugin "ASDE Scouts de España - App móvil del Gestor CRM".
 * The changelog of versions 0.42.0 and earlier is in changelog.txt, in the plugin folder.
 
 == Upgrade Notice ==
+
+= 0.67.1 =
+Fixes importing a bank file that did nothing and registering an income for a family with nothing pending in an event. No database changes.
 
 = 0.67.0 =
 In the office installation, groups now come from the office credential. No database changes (a new option field, `origen`, is stored with each group).
